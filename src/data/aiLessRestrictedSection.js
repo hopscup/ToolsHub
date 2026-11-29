@@ -13,7 +13,7 @@ export const creativeUseDisclaimer = localized(
   'For creative and professional work, not for deepfakes of real people or malicious code: that can get you into legal trouble.',
 );
 export const lessRestrictedSubtitle = localized(
-  'Нейросети с минимальной цензурой: фото, видео, тексты и код без лишних отказов.',
+  'Нейросети с минимальной цензурой: фото, видео, тексты и код без лишних отказов от моделей.',
   'AI with minimal censorship: images, video, text and code without needless refusals.',
 );
 
