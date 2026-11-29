@@ -66,11 +66,11 @@ test('supplied hero markup, styles and stats stay intact except the approved mot
  const hashes={
   'src/lib/homeStats.js':'0c6810fd85f3adb26312de1c5bbc4f1a0106453fc37004517d724a8ad32cdd6d',
  };
- for(const [file,expected]of Object.entries(hashes))assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'),expected,file);
+ for(const [file,expected]of Object.entries(hashes))assert.equal(createHash('sha256').update((await readFile(file,'utf8')).replaceAll('\r\n','\n')).digest('hex'),expected,file);
 });
 
 test('supplied stats count actual services, ruble payments and published indexable guides',()=>{
- assert.deepEqual(homeStats(OFFERS,home.guideCount),{services:107,rub:76,guides:21});
+ assert.deepEqual(homeStats(OFFERS,home.guideCount),{services:109,rub:76,guides:21});
  assert.deepEqual(homeStats([{category:'Guides'},{category:'Proxy',details:{paymentMethods:{ru:'СБП'}}},{category:'Cards',cardStats:{topup:{en:'Russian card'}}},{category:'AI',details:{paymentMethods:{ru:'USDT'}}}],7),{services:3,rub:2,guides:7});
 });
 

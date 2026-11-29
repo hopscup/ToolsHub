@@ -12,6 +12,7 @@ import { foreignCardPages } from '../src/data/foreignCardPages.js';
 import { guidePages } from '../src/data/guidePages.js';
 import { guideCatalog, indexableGuideCatalog } from '../src/data/guideCatalog.js';
 import { isAffiliateUrl } from '../src/lib/externalLinks.js';
+import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
 import { legacyIndexedRoutes } from '../src/data/legacyIndexedRoutes.js';
 import { isIndexablePath, indexablePaths, getCanonicalPath, getIndexAlternates, getLanguageSwitchPath, absoluteIndexUrl } from '../src/data/indexPolicy.js';
 import { loadOffers } from './load-offers.mjs';
@@ -155,7 +156,9 @@ const checkSectionSummaries = (html, language, route) => {
   const landing = seoLandingPages.find(page => page.route === route);
   const category = landing?.category || Object.keys(serviceCategoryRoutes).find(key => serviceCategoryRoutes[key] === route);
   if (!category || category === 'Guides') return;
-  const offers = OFFERS.filter(offer => offer.category === category && (!landing?.subFilter || landing.subFilter === 'None' || offer.subCategory === landing.subFilter || offer.subCategories?.includes(landing.subFilter)));
+  const offers = OFFERS.filter(offer => offer.category === category && (category === 'AI'
+    ? matchesCatalogFilter(offer, landing?.subFilter)
+    : (!landing?.subFilter || landing.subFilter === 'None' || offer.subCategory === landing.subFilter || offer.subCategories?.includes(landing.subFilter))));
   const content = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
   const summaries = matches(content, /<section data-service-summary="([^"]+)">([\s\S]*?)<\/section>/g);
   if (summaries.length !== offers.length) errors.push(`Wrong service summary count: ${route}`);

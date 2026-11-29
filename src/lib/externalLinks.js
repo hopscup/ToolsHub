@@ -43,6 +43,7 @@ export const isAffiliateUrl = (href) => {
     if (fromReferralHosts.has(host) && url.searchParams.get('from')) return true;
     if (host === 'socpublic.com' && url.searchParams.get('i')) return true;
     if (host === 'ls.app' && url.searchParams.get('promo')) return true;
+    if (host === 'app.sogni.ai' && url.searchParams.get('code')) return true;
     const telegram = host === 't.me' || host === 'telegram.me';
     if (telegram && /^ref/i.test(url.searchParams.get('startapp') || '')) return true;
     if (telegram && url.searchParams.get('start')) {

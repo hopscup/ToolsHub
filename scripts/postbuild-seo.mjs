@@ -37,6 +37,8 @@ import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localize
 import { siteDateModified } from '../src/data/buildDate.js';
 import { getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
+import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
+import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
 import { smsPages } from '../src/data/smsPages.js';
 import { socialPages } from '../src/data/socialPages.js';
 import { steamPages } from '../src/data/steamPages.js';
@@ -1727,6 +1729,11 @@ const renderLink = ({ href, label }) => {
   return `<a href="${escapeHtml(href)}"${rel ? ` rel="${rel}"` : ''}>${escapeHtml(label)}</a>`;
 };
 
+const renderServiceRichText = (text, offer, language) => splitServiceText(text, offer, language.code)
+  .map(part => part.href
+    ? renderLink({ href: `${part.href.startsWith('/') ? language.prefix : ''}${part.href}`, label: part.text })
+    : escapeHtml(part.text)).join('');
+
 const renderGuideBlocks = (blocks, headingIds = {}) => {
   const inline = (segments) => segments.map((segment) => {
     let text = segment.href ? renderLink({ href: segment.href, label: segment.text }) : escapeHtml(segment.text);
@@ -1871,9 +1878,9 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
   const groups = getServiceTextGroups(offer, language.code);
   const alternatives = getServiceAlternatives(offer, OFFERS);
   const guide = getServiceGuide(offer);
-  const richText = text => splitServiceText(text, offer, language.code).map(part => part.href ? renderLink({ href: `${part.href.startsWith('/') ? language.prefix : ''}${part.href}`, label: part.text }) : escapeHtml(part.text)).join('');
+  const richText = text => renderServiceRichText(text, offer, language);
   return `<div data-service-content="${escapeHtml(offer.id)}">
-    ${offer.category === 'AI' ? `<p>${richText(value(offer.description))}</p>` : ''}
+    ${offer.category === 'AI' ? splitServiceParagraphs(value(offer.description)).map(text => `<p>${richText(text)}</p>`).join('') : ''}
     ${paragraphs.map(text => `<p>${richText(text)}</p>`).join('')}
     ${offer.editorial?.video ? `<p>${renderLink({ href: offer.editorial.video.url, label: value(offer.editorial.video.caption) })}</p>` : ''}
     ${facts.length ? `<section data-service-facts>${heading(ru ? 'Условия и характеристики' : 'Terms and features')}<dl>${facts.map(fact => `<dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd>`).join('')}</dl></section>` : ''}
@@ -1896,7 +1903,9 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
 const renderSectionOffers = (section, language) => {
   const category = section.category || Object.keys(serviceCategoryRoutes).find(key => serviceCategoryRoutes[key] === section.route);
   if (!category || category === 'Guides') return '';
-  const offers = OFFERS.filter(offer => offer.category === category && (!section.subFilter || section.subFilter === 'None' || offer.subCategory === section.subFilter || offer.subCategories?.includes(section.subFilter)));
+  const offers = OFFERS.filter(offer => offer.category === category && (category === 'AI'
+    ? matchesCatalogFilter(offer, section.subFilter)
+    : (!section.subFilter || section.subFilter === 'None' || offer.subCategory === section.subFilter || offer.subCategories?.includes(section.subFilter))));
   const orderedOffers = category === 'Antidetect' && (!section.subFilter || section.subFilter === 'None') ? orderAntidetectAllOffers(offers) : offers;
   return orderedOffers.map(offer => {
     const route = offer.slug ? `${language.prefix}${serviceCategoryRoutes[category]}/${offer.slug}` : undefined;
@@ -1998,6 +2007,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
           ${section.cover ? `<a href="${escapeHtml(section.cover.src)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(section.cover.src)}" alt="${escapeHtml(section.cover.alt)}" width="${section.cover.width}" height="${section.cover.height}" /></a>` : ''}
           ${article?.updated ? `<p class="fallback-updated">${escapeHtml(article.updated)}</p>` : ''}
         </header>
+        ${section.id === 'ai-less-restricted' ? `<section data-ai-less-restricted-disclaimer>${getLanguage(lessRestrictedDisclaimer, language).map(text => `<p>${escapeHtml(text)}</p>`).join('')}</section>` : ''}
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
         ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody()}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route)}</div>` : `

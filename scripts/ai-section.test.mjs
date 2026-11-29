@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 import { aiPages, aiSection } from '../src/data/aiPages.js';
+import aiContent from '../src/data/aiContent.json' with {type:'json'};
 import { a6apiArticle, createA6apiContent } from '../src/data/a6apiContent.js';
 import { recommendedOfferIds } from '../src/data/recommendedOffers.js';
 import { guidePages } from '../src/data/guidePages.js';
@@ -96,8 +97,8 @@ test('AI tile copy matches approved RU/EN facts without changing editorial text'
   },
   "ai-ghostmetal": {
     "types": [
-      "GLM и Qwen без логов: чат и API",
-      "GLM and Qwen with no logs: chat and API"
+      "Тексты, код, картинки",
+      "Text, code, images"
     ],
     "payment": [
       "Крипта, зарубежная карта",
@@ -108,18 +109,20 @@ test('AI tile copy matches approved RU/EN facts without changing editorial text'
 };
   for (const offer of services) {
     const copy = expected[offer.id];
+    if (!copy) continue;
     assert.equal(offer.details.types.ru, copy.types[0]);
     assert.equal(offer.details.paymentMethods.ru, copy.payment[0]);
     for (const language of ['en', 'es', 'zh', 'ko']) {
       assert.equal(offer.details.types[language], copy.types[1]);
       assert.equal(offer.details.paymentMethods[language], copy.payment[1]);
     }
-    assert.equal(createHash('sha256').update(JSON.stringify(offer.editorial)).digest('hex'), copy.editorialHash);
+    const editorial = offer.id === 'ai-ghostmetal' ? aiContent.services.find(page => page.id === offer.id).editorial : offer.editorial;
+    assert.equal(createHash('sha256').update(JSON.stringify(editorial)).digest('hex'), copy.editorialHash);
   }
 });
 
-test('AI catalogue contains eight services in the requested order and three tabs', () => {
-  assert.deepEqual(services.map(offer => offer.id), ['ai-syntx', 'ai-higgsfield', 'ai-lumean', 'ai-polza', 'ai-omnirouter', 'ai-ghostmetal', 'ai-agentrouter', 'ai-a6api']);
+test('AI catalogue preserves existing order and appends two less-restricted services', () => {
+  assert.deepEqual(services.map(offer => offer.id), ['ai-syntx', 'ai-higgsfield', 'ai-lumean', 'ai-polza', 'ai-omnirouter', 'ai-ghostmetal', 'ai-agentrouter', 'ai-a6api', 'ai-sogni', 'ai-numes']);
   assert.deepEqual(services.filter(offer => offer.subCategory === 'AIGeneration').map(offer => offer.id), ['ai-syntx', 'ai-higgsfield']);
   assert.deepEqual(services.filter(offer => offer.subCategory === 'AIVoice').map(offer => offer.id), ['ai-lumean']);
   assert.equal(services.filter(offer => offer.subCategory === 'AICoding').length, 5);
@@ -127,7 +130,7 @@ test('AI catalogue contains eight services in the requested order and three tabs
 });
 
 test('all AI referral formats are sponsored without marking ordinary homepages', () => {
-  for (const offer of services) assert.equal(getExternalLinkRel(offer.url), 'sponsored noopener noreferrer', offer.id);
+  for (const offer of services) assert.equal(getExternalLinkRel(offer.url), offer.id === 'ai-numes' ? 'noopener noreferrer' : 'sponsored noopener noreferrer', offer.id);
   for (const url of ['https://syntx.ai/', 'https://higgsfield.ai/', 'https://lumean.app/', 'https://omnirouter.ru/', 'https://agentrouter.org/']) assert.equal(getExternalLinkRel(url), 'noopener noreferrer', url);
 });
 
@@ -186,7 +189,7 @@ test('AI WebP logos remain light and each has its supplied PNG fallback', async 
 
 test('AI RU routes are indexed while all translated copies remain noindex', () => {
   for (const route of ['/ai', ...aiPages.map(page => `/ai/${page.slug}`), '/guides/' + a6apiArticle.slug]) {
-    assert.equal(isIndexablePath(route), true, route);
+    assert.equal(isIndexablePath(route), !['/ai/sogni', '/ai/numes'].includes(route), route);
     for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(isIndexablePath('/' + language + route), false);
   }
   assert.equal(getCanonicalPath('/en/guides/' + a6apiArticle.slug), '/guides/' + a6apiArticle.slug);

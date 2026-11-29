@@ -90,9 +90,10 @@ export const splitServiceText = (text, offer, language) => {
       return [link.text, ...(domain ? [domain] : [])].map(text => {
         let index = remaining.indexOf(text);
         const boundary = text === domain ? /[\p{L}\p{N}_./:@-]/u : /[\p{L}\p{N}_]/u;
-        while (index >= 0 && (link.wholeWord || text === domain) && (
-          boundary.test(remaining[index - 1] || '')
-          || boundary.test(remaining[index + text.length] || '')
+        while (index >= 0 && (
+          ((link.wholeWord || text === domain) && (boundary.test(remaining[index - 1] || '')
+            || boundary.test(remaining[index + text.length] || '')))
+          || (link.precededBy && !remaining.slice(0, index).endsWith(link.precededBy))
         )) index = remaining.indexOf(text, index + 1);
         return { ...link, text, index };
       });
@@ -119,7 +120,7 @@ export const getServiceParagraphs = (offer, language, metaDescription) => {
 };
 
 export const serviceFactLabels = {
-  geo: ['Гео', 'GEO'], types: ['Типы', 'Types'], paymentMethods: ['Способы оплаты', 'Payment methods'],
+  geo: ['Гео', 'GEO'], types: ['Типы', 'Types'], models: ['Модели', 'Models'], paymentMethods: ['Способы оплаты', 'Payment methods'],
   price: ['Цена', 'Price'], freeTrial: ['Бесплатный тест', 'Free test'], ipRotation: ['Смена IP', 'IP rotation'],
   rate: ['Курс / комиссия', 'Rate / fee'], fees: ['Комиссии', 'Fees'], kyc: ['KYC', 'KYC'], minTopup: ['Минимальное пополнение', 'Minimum top-up'],
   freeProfiles: ['Бесплатные профили', 'Free profiles'], tariffStartPrice: ['Стартовая цена', 'Starting price'],
@@ -139,7 +140,8 @@ export const getServiceFacts = (offer, language) => {
     const text = localizedServiceValue(value, language);
     if (text !== '' && text != null && (!Array.isArray(text) || text.length)) facts.push({ key, label: label || serviceFactLabels[key]?.[language === 'ru' ? 0 : 1] || key, value: Array.isArray(text) ? text.join(', ') : text });
   };
-  for (const key of ['geo', 'types', 'price', 'freeTrial', 'ipRotation', 'paymentMethods', 'rate', 'fees', 'kyc', 'minTopup']) add(key, offer.details?.[key]);
+  const modelCardLabels = offer.details?.models ? {types: language === 'ru' ? 'Тип' : 'Type', paymentMethods: language === 'ru' ? 'Оплата' : 'Payment'} : {};
+  for (const key of ['geo', 'types', 'models', 'price', 'freeTrial', 'ipRotation', 'paymentMethods', 'rate', 'fees', 'kyc', 'minTopup']) add(key, offer.details?.[key], modelCardLabels[key]);
   if (offer.subCategory === 'VPN') {
     add('allowlist', vpnTerms[offer.slug]?.allowlist);
     add('devices', offer.details?.devices);
@@ -157,7 +159,7 @@ export const getServiceSummaryFacts = (offer, language, { vpnPrice, qr = false }
   if (vpnPrice) facts.push({ key: 'price', label: serviceFactLabels.price[language === 'ru' ? 0 : 1], value: vpnPrice });
   const keys = qr ? ['countries', 'fee', 'kyc'] : offer.subCategory === 'VPN' ? ['price', 'allowlist', 'geo'] : offer.cardStats ? ['issuance', 'topup', 'maintenance']
     : offer.category === 'Antidetect' ? ['freeProfiles', 'tariffStartPrice', 'profiles100Price', 'control', 'format', 'trial']
-    : ['geo', 'types', 'price', 'tariffStartPrice', 'main', 'rate', 'paymentMethods', 'platforms'];
+    : ['geo', 'types', 'models', 'price', 'tariffStartPrice', 'main', 'rate', 'paymentMethods', 'platforms'];
   const visibleKeys = offer.category === 'Stores' && offer.subCategory === 'Bot' ? keys.filter(key => key !== 'types') : keys;
   return visibleKeys.map(key => facts.find(fact => fact.key === key)).filter(Boolean).slice(0, 3);
 };

@@ -3,7 +3,7 @@ import './service-modal.css';
 import {EditorialSkeleton} from './EditorialSkeleton';
 import {motion,AnimatePresence} from './CssTransitions';
 import type {Offer} from '../App';
-import {Globe,CreditCard,Coins,ExternalLink,Users,FileText,Star,Info,Copy,Check,Zap,X,Monitor,Smartphone,Layers,ShieldCheck,ArrowLeftRight,Percent,Clock} from 'lucide-react';
+import {Globe,CreditCard,Coins,ExternalLink,Users,FileText,Star,Info,Copy,Check,Zap,X,Monitor,Smartphone,Layers,Cpu,ShieldCheck,ArrowLeftRight,Percent,Clock} from 'lucide-react';
 export type ServiceModalProps = {
   PROXY_ANTIDETECT_VIDEO_URL:string; LANGUAGE_PREFIXES:Record<string,string>;
   getLocalizedOfferRoute:(offer:Offer,language:any)=>string;
@@ -375,9 +375,20 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                           </div>
                           <div>
                             <h4 className="text-[10px] uppercase font-black text-white/30 tracking-widest mb-1">
-                              {t.types}
+                              {selectedOffer.details.models ? tx({ru:'Тип',en:'Type'}) : t.types}
                             </h4>
                             <p className="text-white font-bold text-lg">{l(selectedOffer.details.types)}</p>
+                          </div>
+                        </div>
+                      )}
+                      {selectedOffer.details?.models && (
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 rounded-xl bg-brand-purple/10 flex items-center justify-center shrink-0">
+                            <Cpu className="w-5 h-5 text-brand-purple" />
+                          </div>
+                          <div>
+                            <h4 className="text-[10px] uppercase font-black text-white/30 tracking-widest mb-1">{tx({ru:'Модели',en:'Models'})}</h4>
+                            <p className="text-white font-bold text-lg">{l(selectedOffer.details.models)}</p>
                           </div>
                         </div>
                       )}
@@ -401,7 +412,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                           </div>
                           <div>
                             <h4 className="text-[10px] uppercase font-black text-white/30 tracking-widest mb-1">
-                              {t.paymentMethods}
+                              {selectedOffer.details.models ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods}
                             </h4>
                             <p className="text-white font-bold text-lg">{l(selectedOffer.details.paymentMethods)}</p>
                           </div>

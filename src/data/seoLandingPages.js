@@ -1,6 +1,8 @@
 import { cryptoQrLanding } from './antarcticWallet.js';
+import { lessRestrictedLanding } from './aiLessRestrictedSection.js';
 
 export const seoLandingPages = [
+  lessRestrictedLanding,
   cryptoQrLanding,
   {
     id: 'proxy-for-accounts',

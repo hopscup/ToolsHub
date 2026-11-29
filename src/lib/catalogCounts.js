@@ -1,7 +1,11 @@
+export const matchesCatalogFilter = (offer, filter = 'None') => {
+  if (filter !== 'None') return offer.subCategory === filter || offer.subCategories?.includes(filter);
+  if (offer.category === 'Crypto') return !['AML', 'Wallet'].includes(offer.subCategory);
+  return true;
+};
+
 export const categoryFilterCount = (offers, category, filter = 'None') => offers.filter(offer => {
-  if (offer.category !== category) return false;
-  if (filter === 'None') return category !== 'Crypto' || !['AML','Wallet'].includes(offer.subCategory);
-  return offer.subCategory === filter || offer.subCategories?.includes(filter);
+  return offer.category === category && matchesCatalogFilter(offer, filter);
 }).length;
 
 export const groupCatalogOffers = (offers, filters) => {

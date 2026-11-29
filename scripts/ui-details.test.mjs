@@ -7,7 +7,7 @@ import {getPartnerIntroduction} from '../src/data/partnerCardRefresh.js';
 import {normalizeServiceText,splitServiceParagraphs} from '../src/data/servicePresentation.js';
 const {OFFERS}=await loadOffers();
 test('desktop controls wrap whole groups, never individual chips or actions, without changing mobile rules',async()=>{
- const app=await readFile('src/App.tsx','utf8'),css=await readFile('src/theme.css','utf8');
+ const app=await readFile('src/App.tsx','utf8'),css=(await readFile('src/theme.css','utf8')).replaceAll('\r\n','\n');
  for(const name of ['site-section-controls-row','site-section-action-group','site-guide-topics'])assert.ok(app.includes(name));
  const desktop=css.slice(css.indexOf('@media(min-width:768px) {\n  .site-section-controls-row'),css.indexOf('@media(max-width:767px) {\n  .site-section-controls > div'));
  for(const rule of ['flex-flow:row wrap','flex:0 0 auto;flex-wrap:nowrap','margin-inline-start:auto','flex-shrink:0;white-space:nowrap','.site-guide-topics { flex-wrap:nowrap'])assert.ok(desktop.includes(rule),rule);

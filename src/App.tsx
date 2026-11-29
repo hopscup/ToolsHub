@@ -14,7 +14,7 @@ import { BackgroundParticles } from './components/BackgroundParticles';
 import { burstPromoStars, useCatalogReveal } from './lib/uiEffects';
 import {SiteThemeToggle} from './components/SiteTheme';
 import {MobileNavigation} from './components/MobileNavigation';
-import {categoryFilterCount,groupCatalogOffers,shouldGroupCatalogOffers} from './lib/catalogCounts.js';
+import {categoryFilterCount,groupCatalogOffers,matchesCatalogFilter,shouldGroupCatalogOffers} from './lib/catalogCounts.js';
 const ProxyGuideArticle = lazy(() => importWithRecovery(() => import('./components/ProxyGuideArticle')).then(module => ({default: module.ProxyGuideArticle})));
 const MobileProxyComparisonArticle = lazy(() => importWithRecovery(() => import('./components/MobileProxyComparisonArticle')).then(module => ({default: module.MobileProxyComparisonArticle})));
 const MobileIpGuideArticle = lazy(() => importWithRecovery(() => import('./components/MobileIpGuideArticle')).then(module => ({default: module.MobileIpGuideArticle})));
@@ -42,6 +42,7 @@ import { aiSubscriptionsArticle } from './data/aiSubscriptionsContent.js';
 const A6apiGuideArticle = lazy(() => importWithRecovery(() => import('./components/A6apiGuideArticle')).then(module => ({default: module.A6apiGuideArticle})));
 import { a6apiArticle } from './data/a6apiContent.js';
 import { aiOffers, aiPages, aiSection } from './data/aiPages.js';
+import { lessRestrictedDisclaimer, lessRestrictedFilter, lessRestrictedLanding, lessRestrictedSubtitle } from './data/aiLessRestrictedSection.js';
 import { botShopOffers, linkenSphereOffers } from './data/botAndLinkenPages.js';
 import {orderAntidetectAllOffers} from './lib/offerOrdering.js';
 import { AiSectionContent } from './components/AiSectionContent';
@@ -140,6 +141,8 @@ import {
   Chrome,
   Store,
   Layers,
+  Cpu,
+  LockOpen,
   Lock,
   Shield,
   ShieldCheck,
@@ -164,7 +167,7 @@ type Localized<T = string> = Partial<Record<Language, T>> & { ru: T; en: T };
 
 type CategoryType = 'Proxy' | 'Antidetect' | 'Stores' | 'AI' | 'Cards' | 'Crypto' | 'SMS' | 'VPS' | 'Social' | 'Steam' | 'Guides';
 
-type SubCategory = 'Proxy' | 'VPN' | 'PCBasic' | 'PCAdvanced' | 'Mobile' | 'NoKYC' | 'WithKYC' | 'CardCrypto' | 'USDTQR' | 'Web' | 'Bot' | 'AML' | 'Wallet' | 'BoostSites' | 'Bux' | 'SteamFast' | 'SteamItems' | 'AIGeneration' | 'AIVoice' | 'AICoding' | 'None';
+type SubCategory = 'Proxy' | 'VPN' | 'PCBasic' | 'PCAdvanced' | 'Mobile' | 'NoKYC' | 'WithKYC' | 'CardCrypto' | 'USDTQR' | 'Web' | 'Bot' | 'AML' | 'Wallet' | 'BoostSites' | 'Bux' | 'SteamFast' | 'SteamItems' | 'AIGeneration' | 'AIVoice' | 'AICoding' | 'AILessRestricted' | 'None';
 type GuideTopic = 'all' | 'proxy' | 'antidetect' | 'accounts' | 'crypto' | 'ai';
 
 const RECOMMENDED_OFFER_IDS = new Set(Object.values(recommendedOfferIds).flat());
@@ -361,6 +364,7 @@ export interface Offer {
   details?: {
     geo?: Localized;
     types?: Localized;
+    models?: Localized;
     fees?: string;
     kyc?: string;
     minTopup?: string;
@@ -390,7 +394,7 @@ export interface Offer {
     payment?: Localized<string[]>;
     gettingStarted?: Localized<string[]>;
     telegramFallback?: Localized<string[]>;
-    inlineLinks?: Localized<{ text: string; href: string; wholeWord?: boolean }[]>;
+    inlineLinks?: Localized<{ text: string; href: string; wholeWord?: boolean; precededBy?: string }[]>;
     links?: { href: string; label: Localized }[];
     video?: { id: string; url: string; caption: Localized };
   };
@@ -460,7 +464,7 @@ const CATEGORIES: { id: CategoryType; icon: any; title: Localized; subFilters?: 
       video: 'https://youtu.be/3wjIQRrOdd0?si=04kDWjWwLatAVipc' 
     } 
   },
-  { id: 'AI', icon: Sparkles, title: { ru: 'Нейросети', en: 'AI tools', es: 'AI tools', zh: 'AI tools', ko: 'AI tools' }, subFilters: ['AIGeneration', 'AIVoice', 'AICoding'] },
+  { id: 'AI', icon: Sparkles, title: { ru: 'Нейросети', en: 'AI tools', es: 'AI tools', zh: 'AI tools', ko: 'AI tools' }, subFilters: ['AIGeneration', 'AIVoice', 'AICoding', 'AILessRestricted'] },
   { id: 'Cards', icon: CreditCard, title: { ru: 'Зарубежные Карты', en: 'Virtual Cards', es: 'Tarjetas virtuales', zh: '虚拟卡', ko: '가상 카드' }, subFilters: ['NoKYC', 'WithKYC'], guides: { text: '#', video: '#' } },
   { 
     id: 'Crypto', 
@@ -5805,12 +5809,12 @@ export default function App() {
       ? isActiveLanguage(lang) ? [...home.featured, ...OFFERS.filter(offer => home.guides.some(guide => guide.id === offer.id))] : OFFERS
       : OFFERS.filter((offer) =>
           offer.category === activeCategory
-          && (
+          && (activeCategory === 'AI' ? matchesCatalogFilter(offer, seoLanding?.subFilter) : (
             !seoLanding?.subFilter
             || seoLanding.subFilter === 'None'
             || offer.subCategory === seoLanding.subFilter
             || offer.subCategories?.includes(seoLanding.subFilter)
-          ),
+          )),
         );
     const pageEntity = proxyArticle || guideArticle
       ? {
@@ -5930,12 +5934,7 @@ export default function App() {
 
     const offers = OFFERS.filter(o => {
       if (!hasQuery) {
-        const matchesCategory = o.category === activeCategory;
-        const matchesSub = subFilter === 'None' || o.subCategory === subFilter || o.subCategories?.includes(subFilter);
-        const hideCryptoToolsFromExchangeList = activeCategory === 'Crypto'
-          && subFilter === 'None'
-          && (o.subCategory === 'AML' || o.subCategory === 'Wallet');
-        return matchesCategory && matchesSub && !hideCryptoToolsFromExchangeList;
+        return o.category === activeCategory && matchesCatalogFilter(o, subFilter);
       }
 
       const categoryData = CATEGORIES.find(c => c.id === o.category);
@@ -6005,7 +6004,9 @@ export default function App() {
 
   const t = {
     heroTitle: "Hopscup's Tools Hub",
-    heroSub: currentSeoLanding
+    heroSub: activeCategory === 'AI' && subFilter === lessRestrictedFilter
+      ? l(lessRestrictedSubtitle)
+      : currentSeoLanding
       ? l(DEFAULT_HERO_SUBTITLE)
       : l(isHomeRoute ? DEFAULT_HERO_SUBTITLE : CATEGORY_HERO_SUBTITLES[activeCategory]),
     visitSite: tx({ ru: 'Перейти', en: 'Visit', es: 'Abrir', zh: '访问', ko: '열기' }),
@@ -6112,6 +6113,7 @@ export default function App() {
       AIGeneration: tx({ ru: 'Генерация', en: 'Generation' }),
       AIVoice: tx({ ru: 'Озвучка', en: 'Voiceover' }),
       AICoding: tx({ ru: 'API и кодинг', en: 'APIs & coding' }),
+      AILessRestricted: tx({ ru: 'Без ограничений', en: 'Fewer restrictions' }),
       Proxy: tx({ ru: 'Прокси', en: 'Proxy', es: 'Proxy', zh: '代理', ko: '프록시' }),
       VPN: 'VPN',
       PCBasic: tx({ ru: 'ПК базовые', en: 'PC Basic', es: 'PC básico', zh: '基础 PC', ko: 'PC 기본' }),
@@ -6233,6 +6235,15 @@ export default function App() {
   };
 
   const handleSubFilterChange = (nextSubFilter: SubCategory) => {
+    if (activeCategory === 'AI') {
+      const nextRoute = nextSubFilter === lessRestrictedFilter
+        ? getLocalizedSeoLandingRoute(lessRestrictedLanding as SeoLandingPage, lang)
+        : getLocalizedRoute('AI', lang);
+      if (window.location.pathname !== nextRoute) {
+        window.history.replaceState({ ...(window.history.state || {}), subFilter }, '', window.location.href);
+        window.history.pushState({ subFilter: nextSubFilter }, '', nextRoute);
+      }
+    }
     if (activeCategory === 'Crypto') {
       const landingId = nextSubFilter === 'USDTQR'
         ? 'crypto-sbp-qr'
@@ -6646,12 +6657,13 @@ export default function App() {
                                   ? tx({ ru: 'Что проверяет', en: 'Checks', es: 'Qué comprueba', zh: '检查内容', ko: '검사 항목' })
                                   : offer.subCategory === 'Wallet'
                                     ? tx({ ru: 'Монета для Gas', en: 'Gas coin', es: 'Moneda para gas', zh: 'Gas 代币', ko: '가스 코인' })
-                                    : t.types}
+                                    : offer.details?.models ? tx({ru:'Тип',en:'Type'}) : t.types}
                                 value={l(offer.details?.types)}
                               />
                             )}
+                            <InfoRow icon={Cpu} label={tx({ru:'Модели',en:'Models'})} value={l(offer.details?.models)} />
                             <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms?.join(', ')} />
-                            <InfoRow icon={Coins} label={t.paymentMethods} value={l(offer.details?.paymentMethods)} />
+                            <InfoRow icon={Coins} label={offer.details?.models ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={l(offer.details?.paymentMethods)} />
                           </>
                         )}
                       </div>
@@ -7051,6 +7063,7 @@ export default function App() {
                       {filter === 'AIGeneration' && <Sparkles aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
                       {filter === 'AIVoice' && <AudioLines aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
                       {filter === 'AICoding' && <Code aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
+                      {filter === 'AILessRestricted' && <LockOpen aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
                       {t.subFilters[filter] || filter}
                       <span className="site-filter-count">{categoryFilterCount(OFFERS,activeCategory,filter)}</span>
                     </button>
@@ -7326,6 +7339,11 @@ export default function App() {
               </div>
             ) : (
             <div className="w-full">
+            {activeCategory === 'AI' && subFilter === lessRestrictedFilter && (
+              <section data-ai-less-restricted-disclaimer className="mb-7 space-y-3 rounded-lg border border-white/10 bg-bg-dark/90 px-5 py-4 text-sm font-medium leading-relaxed text-white/70">
+                {lList<string>(lessRestrictedDisclaimer).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              </section>
+            )}
             {activeCategory === 'Crypto' && subFilter === 'AML' && (
               <section className="mb-7 rounded-2xl border border-brand-purple/20 bg-brand-purple/[0.07] px-5 py-4 text-sm font-medium leading-relaxed text-white/60">
                 <p>
