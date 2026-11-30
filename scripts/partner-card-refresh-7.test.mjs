@@ -81,8 +81,25 @@ test('batch 7 changes the specified tile facts', () => {
   assert.equal(octo.platforms, 'Windows, macOS, Linux, iOS, Android');
   assert.equal(mobile.trial, 'Бесплатный тест был на старте, сейчас приложение входит в подписку Octo');
   assert.equal(mobile.control, 'С iPhone, iPad или Android');
-  assert.equal(mobile.format, 'Антидетект-браузер для iOS');
+  assert.equal(mobile.format, 'Антидетект-браузер для iOS и Android');
   assert.equal(vmos.tariffStartPrice, 'от $4.99 за 30 дней');
+});
+
+test('Octo short descriptions appear in both static catalogs and in desktop alternatives', async () => {
+  for (const [code, index] of [['ru', 0], ['en', 1]]) {
+    const desktop = ["Платный антидетект для ПК с отпечатками реальных устройств. В той же подписке есть приложения для iPhone и Android: на телефоне создаются браузерные профили, но это не клоны телефона с установкой приложений.","A paid desktop antidetect browser with fingerprints from real devices. The same subscription includes iPhone and Android apps that create browser profiles, not full phone clones that can run apps."][index];
+    const mobile = ["Мобильная версия Octo Browser для iPhone, iPad и Android. На телефоне создаются браузерные профили со своими отпечатками и прокси.","Octo Browser for iPhone, iPad and Android. The mobile app creates browser profiles with their own fingerprints and proxies."][index];
+    const catalog = await readStatic('/antidetect', code);
+    for (const [id, copy] of [['ant-octo', desktop], ['ant-octo-mobile', mobile]]) {
+      const summary = catalog.split(`<section data-service-summary="${id}">`)[1]?.split('</section>')[0];
+      assert.ok(summary?.includes(`<p>${copy}</p>`), `${id}: ${code}`);
+    }
+    const ads = await readStatic('/antidetect/adspower', code);
+    const alternatives = ads.split('<section data-service-alternatives>')[1]?.split('</section>')[0];
+    assert.ok(alternatives?.includes(`<p>${desktop}</p>`), code);
+    assert.equal(offerById('ant-octo-mobile').mobileDetails.format[code], code === 'ru'
+      ? 'Антидетект-браузер для iOS и Android' : 'Antidetect browser for iOS and Android');
+  }
 });
 
 test('Octo and GoLogin use Visa/MC and crypto only in all locales; SMS-Fast is unchanged', async () => {

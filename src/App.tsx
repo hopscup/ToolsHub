@@ -3107,7 +3107,7 @@ const OFFERS: Offer[] = [
     logoUrl: '/octo-browser.webp',
     mobileDetails: {
       control: { ru: 'С iPhone, iPad или Android', en: 'From iPhone, iPad or Android' },
-      format: { ru: 'Антидетект-браузер для iOS', en: 'Antidetect browser for iOS', es: 'Navegador antidetect para iOS', zh: 'iOS 反检测浏览器', ko: 'iOS 안티디텍트 브라우저' },
+      format: { ru: 'Антидетект-браузер для iOS и Android', en: 'Antidetect browser for iOS and Android', es: 'Navegador antidetect para iOS', zh: 'iOS 反检测浏览器', ko: 'iOS 안티디텍트 브라우저' },
       trial: { ru: 'Бесплатный тест был на старте, сейчас приложение входит в подписку Octo', en: 'Free trial at launch; the app is now included in the Octo subscription' },
     },
     details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } },

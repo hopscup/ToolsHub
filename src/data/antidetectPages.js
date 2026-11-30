@@ -373,8 +373,8 @@ export const antidetectPages = [
       ko: 'Octo Browser 리뷰, 강화형 안티디텍트, 요금, 프로필 100개',
     },
     tileDescription: {
-      ru: 'Octo Browser остаётся усиленным антидетектом для ПК, а теперь у него есть отдельное приложение для iPhone и iPad. На iOS создаются браузерные профили с Safari-отпечатками и прокси, но это не клоны iPhone с установкой приложений.',
-      en: 'Octo Browser remains an advanced desktop antidetect and now also has an iPhone and iPad app. Its iOS profiles use Safari fingerprints and proxies, but they are not full iPhone clones with installable apps.',
+      ru: 'Платный антидетект для ПК с отпечатками реальных устройств. В той же подписке есть приложения для iPhone и Android: на телефоне создаются браузерные профили, но это не клоны телефона с установкой приложений.',
+      en: 'A paid desktop antidetect browser with fingerprints from real devices. The same subscription includes iPhone and Android apps that create browser profiles, not full phone clones that can run apps.',
       es: 'Octo Browser sigue siendo un antidetect avanzado para PC y ahora tiene app para iPhone y iPad. Los perfiles iOS usan huellas de Safari y proxies, pero no son clones completos con aplicaciones.',
       zh: 'Octo Browser 仍是强化型桌面反检测浏览器，现在也提供 iPhone 和 iPad 应用。iOS 配置文件使用 Safari 指纹和代理，但不是可安装应用的完整 iPhone 克隆。',
       ko: 'Octo Browser는 강화형 PC 안티디텍트이며 이제 iPhone과 iPad 앱도 제공합니다. iOS 프로필은 Safari 지문과 프록시를 사용하지만 앱을 설치하는 완전한 iPhone 복제는 아닙니다.',
@@ -403,8 +403,8 @@ export const antidetectPages = [
       ko: 'Octo Browser Mobile, iPhone 안티디텍트, iOS 안티디텍트, Safari 프로필',
     },
     tileDescription: {
-      ru: 'Отдельная версия Octo Browser для iPhone и iPad. На iOS создаются браузерные профили с Safari-отпечатками и своими прокси.',
-      en: 'A separate Octo Browser version for iPhone and iPad. It creates browser profiles with Safari fingerprints and individual proxies.',
+      ru: 'Мобильная версия Octo Browser для iPhone, iPad и Android. На телефоне создаются браузерные профили со своими отпечатками и прокси.',
+      en: 'Octo Browser for iPhone, iPad and Android. The mobile app creates browser profiles with their own fingerprints and proxies.',
       es: 'Una versión separada de Octo Browser para iPhone y iPad. Crea perfiles con huellas de Safari y proxies individuales.',
       zh: 'Octo Browser 的 iPhone 和 iPad 独立版本，可创建带 Safari 指纹和独立代理的浏览器配置文件。',
       ko: 'iPhone과 iPad용 Octo Browser 별도 버전으로 Safari 지문과 개별 프록시를 사용하는 브라우저 프로필을 만듭니다.',
