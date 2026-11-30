@@ -46,7 +46,6 @@ const shortServiceTitles = {
   '/proxy-vpn/proxywing': ['ProxyWing: IPv4, ISP, Residential и Mobile', 'ProxyWing: IPv4, ISP, Residential and Mobile'],
   '/proxy-vpn/proxy-seller': ['Proxy-Seller: IPv4, ISP, Residential и Mobile', 'Proxy-Seller: IPv4, ISP, Residential and Mobile'],
   '/proxy-vpn/mobileproxy': ['MobileProxy: мобильные прокси со сменой IP', 'MobileProxy: mobile proxies with IP rotation'],
-  '/proxy-vpn/proxys-io': ['Proxys.io: IPv4, Residential, Mobile и Dynamic', 'Proxys.io: IPv4, Residential, Mobile and Dynamic'],
   '/proxy-vpn/giga-dollar-vpn': ['Giga Dollar VPN: тарифы, HAPP и Ускоритель', 'Giga Dollar VPN: plans, HAPP and Accelerator'],
   '/antidetect/dolphin-anty': ['Dolphin{anty}: обзор антидетекта и тарифов', 'Dolphin{anty}: antidetect review and pricing'],
   '/antidetect/geelark': ['GeeLark: облачные Android для мультиаккаунтинга', 'GeeLark: cloud Android for multiple accounts'],

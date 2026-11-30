@@ -1099,12 +1099,12 @@ export const partnerEditorialById = {
       'Все типы в одном кабинете: IPv4, ISP, Residential и Mobile.',
       '200+ стран.',
       'HTTP и SOCKS5, причём SOCKS5 с поддержкой UDP.',
-      'Оплата обычной картой РФ, СБП, Мир или криптой.',
+      'Оплата зарубежной картой или криптой.',
     ], [
       'IPv4, ISP, Residential and Mobile in one dashboard.',
       '200+ countries.',
       'HTTP and SOCKS5, including UDP support over SOCKS5.',
-      'Russian bank cards, SBP, Mir and crypto payments.',
+      'Payment by foreign card or crypto.',
     ]),
     pricing: l([
       'Датацентровые IPv4 примерно 1-2$ за штуку в месяц, ISP немного дороже. Некоторые типы здесь дешевле, чем у других провайдеров.',
@@ -1116,11 +1116,11 @@ export const partnerEditorialById = {
     bestFor: l([
       'YouTube-фермам и обычной работе с аккаунтами: схема 1 аккаунт = 1 прокси = 1 профиль антидетекта.',
       'Claude и другим сервисам, где нужен «домашний» айпи: тут лучше брать ISP.',
-      'Тем, кто хочет платить российской картой без возни с криптой.',
+      'Тем, кому удобно платить зарубежной картой или криптой.',
     ], [
       'YouTube and routine account work: one account, one proxy and one browser profile.',
       'Claude and other services that need a residential-looking IP; ISP is the better starting point here.',
-      'Paying with a Russian card instead of using crypto.',
+      'Paying by foreign card or crypto.',
     ]),
     considerations: l([
       'Начинайте с IPv4: это самый дешёвый вариант. Если площадка принимает их плохо, переходите на ISP или Residential в том же кабинете.',
@@ -1132,15 +1132,19 @@ export const partnerEditorialById = {
       'Use the SOCKS5 port in your antidetect browser profile.',
     ]),
     gettingStarted: l([
-      'Регистрируетесь по ссылке и пополняете баланс картой или СБП.',
+      'Регистрируетесь по ссылке и пополняете баланс зарубежной картой или криптой.',
       'Берёте пару IPv4 нужной страны с промокодом hopscup.',
       'Вставляете строку прокси в профиль антидетекта и проверяете айпи на чекере.',
     ], [
-      'Register through the link and fund your balance by card or SBP.',
+      'Register through the link and fund your balance by foreign card or crypto.',
       'Buy a couple of IPv4 proxies in the country you need and apply hopscup.',
       'Add the proxy string to your browser profile and verify the IP with a checker.',
     ]),
-    verdict: l('Мой основной сервис под датацентровые и ISP прокси: стабильно, недорого и с оплатой российской картой. Для старта лучше варианта я пока не нашёл.', 'My main provider for datacenter and ISP proxies: stable service, low prices and Russian-card payments. It is still my preferred starting point.'),
+    verdict: enFallback('Мой основной сервис под датацентровые и ISP прокси: стабильно, недорого, с оплатой зарубежной картой или криптой. Для старта лучше варианта я пока не нашёл.', 'My main provider for datacenter and ISP proxies: stable service, low prices and payment by foreign card or crypto. It is still my preferred starting point.'),
+    inlineLinks: enFallback(
+      [{ text: 'зарубежной картой', href: '/foreign-cards', wholeWord: true }],
+      [{ text: 'foreign card', href: '/foreign-cards', wholeWord: true }],
+    ),
     links: [
       { href: '/proxy-vpn/luchshie-proksi', label: l('Какие прокси выбрать под задачу, разобрал отдельно', 'Choosing the right proxy type for your task') },
       { href: '/guides/youtube-ferma', label: l('Как собрать YouTube-ферму на прокси и антидетекте', 'Setting up YouTube accounts with proxies and antidetect profiles') },

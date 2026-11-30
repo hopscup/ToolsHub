@@ -83,8 +83,8 @@ export const antidetectSetupAdditions = {
   ],
   freeMore: { text: 'Все антидетекты с тарифами у меня на сайте в разделе Антидетекты', href: '/antidetect' },
   proxy: [
-    { text: 'Для обычных задач хватит IPv4 за 1-2$, для строгих площадок берите ISP. Я беру у ' },
-    { text: 'ProxyWing', service: 'proxywing' }, { text: ' (оплата картой РФ) и ' },
+    { text: 'Для обычных задач хватит IPv4 за 1-2$, для строгих площадок берите ISP. Для оплаты российской картой можно взять ' },
+    { text: 'Proxys World', service: 'proxysWorld' }, { text: '. Если важен SOCKS5 с UDP, можно взять ' },
     { text: 'ShardX (бывший ProxyShard)', service: 'proxyshard' }, { text: ' (лучше всего работают с антидетектом ShardX: SOCKS5 с UDP). Если аккаунтов много и сидите по очереди, удобнее мобильные от ' },
     { text: 'MobileProxy', service: 'mobileproxy' }, { text: '. Промокод ' }, { text: 'hopscup', strong: true }, { text: ' почти везде.' },
   ],
@@ -93,7 +93,7 @@ export const antidetectSetupAdditions = {
   connection: 'Прокси выдают строкой IP:порт:логин:пароль. В профиле выбираете SOCKS5, вставляете данные в поля и жмёте «Проверить». Прошло - сохраняете профиль и запускаете.',
 };
 
-const serviceIds = { proxywing: 'p3', proxyshard: 'p1', mobileproxy: 'p6', adspower: 'ant-adspower', dolphin: 'ant-dolphin', gologin: 'ant-gologin', shardx: 'ant-shardx', donut: 'ant-donut' };
+const serviceIds = { proxysWorld: 'p7', proxyshard: 'p1', mobileproxy: 'p6', adspower: 'ant-adspower', dolphin: 'ant-dolphin', gologin: 'ant-gologin', shardx: 'ant-shardx', donut: 'ant-donut' };
 
 export const getAntidetectGuideServices = offers => Object.fromEntries(Object.entries(serviceIds).map(([key, id]) => {
   const offer = offers.find(offer => offer.id === id);
@@ -116,7 +116,7 @@ export const createAntidetectGuideChecklist = offers => {
     ].map(text => [{ text }]),
     sources: [
       { label: 'Антидетекты бесплатно', links: [link('adspower', 'AdsPower'), link('dolphin', 'Dolphin'), link('shardx', 'ShardX', true)] },
-      { label: 'Прокси', links: [link('proxywing', 'ProxyWing'), link('proxyshard', 'ShardX'), link('mobileproxy', 'MobileProxy')] },
+      { label: 'Прокси', links: [link('proxysWorld', 'Proxys World'), link('proxyshard', 'ShardX'), link('mobileproxy', 'MobileProxy')] },
     ],
     note: [{ text: 'Промокод ' }, { text: 'hopscup', strong: true }, { text: ' почти везде.' }],
     action: { href: '/antidetect', label: 'Все антидетекты на сайте' },

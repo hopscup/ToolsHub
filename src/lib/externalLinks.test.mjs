@@ -15,7 +15,7 @@ test('referral query parameters and existing path referrals are sponsored', () =
     'https://dashboard.proxywing.com/billing/aff.php?aff=813',
     'https://gglead.org/go20580',
     'https://proxy6.net/?r=103460',
-    'https://proxys.io/?refid=54507',
+    'https://proxys.world/?refid=54507',
     'https://lis-skins.com/?rf=3576023',
     'https://proxyline.net/?line=152448',
     'https://socpublic.com/?i=9368855',

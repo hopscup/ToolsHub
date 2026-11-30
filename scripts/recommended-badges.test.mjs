@@ -19,7 +19,8 @@ test('only the four requested antidetect cards receive the frequent-choice badge
 });
 
 test('existing recommendation labels outside the requested cards remain unchanged', () => {
-  assert.deepEqual(recommendedOfferIds['/proxy-vpn'], ['p6', 'p3', 'p4', 'p1']);
+  assert.deepEqual(recommendedOfferIds['/proxy-vpn'], ['p6', 'p3', 'p4', 'p1', 'p7']);
+  assert.equal(recommendedOfferLabels.p7.ru, 'Качество + РФ оплата');
   assert.equal(recommendedOfferLabels['prosto-exchange'].ru, 'Топ онлайн');
   assert.equal(recommendedOfferLabels['keine-exchange'].ru, 'Топ офлайн');
   assert.equal(recommendedOfferLabels['antarctic-card'].ru, 'Топ');

@@ -44,7 +44,7 @@ import { a6apiArticle } from './data/a6apiContent.js';
 import { aiOffers, aiPages, aiSection } from './data/aiPages.js';
 import { lessRestrictedDisclaimer, lessRestrictedFilter, lessRestrictedLanding, lessRestrictedSubtitle } from './data/aiLessRestrictedSection.js';
 import { botShopOffers, linkenSphereOffers } from './data/botAndLinkenPages.js';
-import {orderAntidetectAllOffers} from './lib/offerOrdering.js';
+import {compareProxyOffers,orderAntidetectAllOffers} from './lib/offerOrdering.js';
 import { AiSectionContent } from './components/AiSectionContent';
 import type { ArticleBlock } from './components/ImportedGuideArticle';
 import { ServiceEditorialSections, ServiceRichText, ServiceParagraphs } from './components/ServiceEditorialSections';
@@ -78,6 +78,7 @@ import { guidePages } from './data/guidePages.js';
 import { guideCatalogById, guideCardMeta, guideTopicLabels } from './data/guideCatalog.js';
 import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedOffers.js';
 import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
+import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide } from './data/servicePresentation.js';
 import { siteDateModified } from './data/buildDate.js';
 import { seoLandingPages } from './data/seoLandingPages.js';
@@ -1319,20 +1320,9 @@ const ADDITIONAL_PROXY_EDITORIALS: Record<string, NonNullable<Offer['editorial']
     },
   },
   'proxys-io': {
-    title: {
-      ru: 'Proxys.io: обзор IPv4, Residential, Mobile и Dynamic прокси | Hopscup Tools',
-      en: 'Proxys.io review: IPv4, Residential, Mobile, and Dynamic proxies | Hopscup Tools',
-      es: 'Proxys.io: análisis de IPv4, Residential, Mobile y Dynamic | Hopscup Tools',
-      zh: 'Proxys.io 评测：IPv4、Residential、Mobile 与 Dynamic 代理 | Hopscup Tools',
-      ko: 'Proxys.io 리뷰: IPv4, Residential, Mobile 및 Dynamic 프록시 | Hopscup Tools',
-    },
-    description: {
-      ru: 'Обзор Proxys.io: IPv4, IPv6, Shared, Residential, Mobile и Dynamic-прокси, более 240 стран, способы оплаты и подходящие задачи.',
-      en: 'Proxys.io review covering IPv4, IPv6, Shared, Residential, Mobile, and Dynamic proxies, 240+ countries, payments, and use cases.',
-      es: 'Análisis de Proxys.io: IPv4, IPv6, Shared, Residential, Mobile y Dynamic, más de 240 países, pagos y usos.',
-      zh: 'Proxys.io 评测：IPv4、IPv6、Shared、Residential、Mobile 和 Dynamic 代理，覆盖 240 多个国家、付款方式及适用场景。',
-      ko: 'Proxys.io 리뷰: IPv4, IPv6, Shared, Residential, Mobile, Dynamic 프록시, 240개 이상의 국가, 결제 수단과 활용 사례.',
-    },
+    title: proxysWorld.title,
+    seoDescription: proxysWorld.description,
+    description: proxysWorld.intro,
     bestFor: {
       ru: [
         'Обычные аккаунты, антидетекты, автоматизация и парсинг на IPv4.',
@@ -1362,33 +1352,28 @@ const ADDITIONAL_PROXY_EDITORIALS: Record<string, NonNullable<Offer['editorial']
     },
     considerations: {
       ru: [
-        'Shared используют несколько клиентов, поэтому для важных аккаунтов я бы всё же брал отдельный IP.',
         'IPv6 нужен далеко не везде. Перед покупкой проверьте, поддерживает ли его нужный сервис.',
         'У Dynamic и Residential свои правила смены IP и оплаты за трафик, их лучше посмотреть заранее.',
       ],
       en: [
-        'Shared and Dynamic differ from a dedicated static IP and do not fit every account task.',
         'Choose IPv6 only when the target site or software supports it.',
         'Compare locations, IP delivery format, and rotation rules before paying.',
       ],
       es: [
-        'Shared y Dynamic no son iguales a una IP estática individual y no sirven para todas las cuentas.',
         'Elige IPv6 solo cuando el sitio o programa lo admita.',
         'Compara GEO, formato de entrega y reglas de rotación antes de pagar.',
       ],
       zh: [
-        'Shared 和 Dynamic 与独立静态 IP 不同，并不适合所有账号任务。',
         '只有目标网站或软件支持时才选择 IPv6。',
         '付款前比较可用地区、IP 提供方式和更换规则。',
       ],
       ko: [
-        'Shared와 Dynamic은 개별 고정 IP와 달라 모든 계정 작업에 적합하지 않습니다.',
         '대상 사이트나 프로그램이 지원할 때만 IPv6를 선택하세요.',
         '결제 전에 지역, IP 제공 방식과 변경 규칙을 비교하세요.',
       ],
     },
     verdict: {
-      ru: 'Proxys.io могу рекомендовать и для обычных IPv4, и для Residential. Оба типа я здесь тестировал, всё работало хорошо. Для простых задач начинал бы с IPv4, а Residential брал только когда нужен более высокий траст.',
+      ru: 'Proxys World могу рекомендовать и для обычных IPv4, и для Residential. Оба типа я здесь тестировал, всё работало хорошо. Для простых задач начинал бы с IPv4, а Residential брал только когда нужен более высокий траст.',
       en: 'A versatile service with many formats. It is especially convenient when different projects need both regular server IPs and dynamic or higher-trust options.',
       es: 'Un servicio versátil con muchos formatos. Es cómodo si tus proyectos necesitan tanto IP de servidor como opciones dinámicas o de mayor confianza.',
       zh: '这是代理格式丰富的综合服务，适合不同项目同时需要普通服务器 IP、动态地址或更高信任度来源的情况。',
@@ -2420,8 +2405,8 @@ const OFFERS: Offer[] = [
     slug: 'proxywing',
     name: 'ProxyWing',
     description: {
-      ru: 'С начала 2025 сижу на их ISP. Начинать советую с IPv4, а если площадка принимает их плохо, в том же кабинете есть ISP, Residential и Mobile. Оплата картой РФ.',
-      en: 'I have used their ISP proxies since early 2025. Start with IPv4; if a platform has trouble with it, ISP, Residential and Mobile are in the same dashboard. Russian cards accepted.'
+      ru: 'С начала 2025 сижу на их ISP. Начинать советую с IPv4, а если площадка принимает их плохо, в том же кабинете есть ISP, Residential и Mobile. Оплата зарубежной картой или криптой.',
+      en: 'I have used their ISP proxies since early 2025. Start with IPv4; if a platform has trouble with it, ISP, Residential and Mobile are in the same dashboard. Pay by foreign card or crypto.',
     },
     url: 'https://dashboard.proxywing.com/billing/aff.php?aff=813',
     logoUrl: '/proxywing.webp',
@@ -2430,7 +2415,7 @@ const OFFERS: Offer[] = [
     details: {
       geo: { ru: '200+ стран', en: '200+ countries', es: 'Más de 200 países', zh: '200 多个国家', ko: '200개 이상의 국가' },
       types: { ru: 'IPv4, ISP, Residential', en: 'IPv4, ISP, Residential', es: 'IPv4, ISP, Residential', zh: 'IPv4、ISP、Residential', ko: 'IPv4, ISP, Residential' },
-      paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта', en: 'Visa/Mastercard, SBP/Mir, Crypto', es: 'Visa/Mastercard, SBP/Mir, cripto', zh: 'Visa/Mastercard、SBP/Mir、加密货币', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐' }
+      paymentMethods: proxyWingPaymentMethods,
     },
     editorial: withPartnerEditorial({
       title: {
@@ -2440,13 +2425,7 @@ const OFFERS: Offer[] = [
         zh: 'ProxyWing 评测：IPv4、ISP、Residential 与 Mobile 代理 | Hopscup Tools',
         ko: 'ProxyWing 리뷰: IPv4, ISP, Residential 및 Mobile 프록시 | Hopscup Tools',
       },
-      description: {
-        ru: 'Обзор ProxyWing: IPv4, ISP, Residential и Mobile-прокси, 200+ локаций, HTTP/SOCKS5 и оплата картой, СБП/Мир или криптовалютой.',
-        en: 'ProxyWing review covering IPv4, ISP, Residential, and Mobile proxies, 200+ locations, HTTP/SOCKS5, and card, SBP/Mir, or crypto payments.',
-        es: 'Análisis de ProxyWing: proxies IPv4, ISP, Residential y Mobile, más de 200 ubicaciones, HTTP/SOCKS5 y pagos con tarjeta, SBP/Mir o cripto.',
-        zh: 'ProxyWing 评测：IPv4、ISP、Residential 和 Mobile 代理，覆盖 200 多个地区，支持 HTTP/SOCKS5，以及银行卡、SBP/Mir 或加密货币付款。',
-        ko: 'ProxyWing 리뷰: IPv4, ISP, Residential, Mobile 프록시, 200개 이상의 지역, HTTP/SOCKS5, 카드, SBP/Mir 및 암호화폐 결제.',
-      },
+      description: proxyWingSeoDescription,
       bestFor: {
         ru: [
           'Обычные IPv4 для Gmail, Twitter, Discord, Telegram, Яндекса, нейронок, антидетектов и других повседневных задач.',
@@ -2648,7 +2627,7 @@ const OFFERS: Offer[] = [
       freeTrial: { ru: '3 часа', en: '3 hours' },
       ipRotation: { ru: 'по кнопке раз в 10 секунд, гео раз в 10 минут', en: 'IP change by button every 10 seconds, location change every 10 minutes' },
       geo: { ru: '20+ стран', en: '20+ countries', es: 'Más de 20 países', zh: '20 多个国家', ko: '20개 이상의 국가' },
-      types: { ru: 'Mobile', en: 'Mobile', es: 'Mobile', zh: 'Mobile', ko: 'Mobile' },
+      types: { ru: mobileProxyTypes, en: mobileProxyTypes, es: mobileProxyTypes, zh: mobileProxyTypes, ko: mobileProxyTypes },
       paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта', en: 'Visa/Mastercard, SBP/Mir, Crypto', es: 'Visa/Mastercard, SBP/Mir, cripto', zh: 'Visa/Mastercard、SBP/Mir、加密货币', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐' }
     },
     editorial: withPartnerEditorial({
@@ -2734,17 +2713,16 @@ const OFFERS: Offer[] = [
     category: 'Proxy',
     subCategory: 'Proxy',
     slug: 'proxys-io',
-    name: 'Proxys.io',
-    description: {
-      ru: 'Универсальный сервис с большим выбором прокси под разные задачи: IPv4/IPv6, shared, residential, mobile и dynamic. Подойдет как для работы с аккаунтами, так и для автоматизации.',
-      en: 'A universal service with a wide proxy selection for different tasks: IPv4/IPv6, shared, residential, mobile, and dynamic proxies. Good for both account work and automation.'
-    },
-    url: 'https://proxys.io/?refid=54507',
+    name: proxysWorld.name,
+    description: proxysWorld.intro,
+    url: proxysWorld.url,
     logoUrl: '/proxys-io.webp',
+    promoCode: proxysWorld.promoCode,
+    promoDiscount: proxysWorld.promoDiscount,
     details: {
       geo: { ru: '240+ стран', en: '240+ countries', es: 'Más de 240 países', zh: '240 多个国家', ko: '240개 이상의 국가' },
-      types: { ru: 'IPv4, IPv6, Shared IPv4, Residential, Mobile, Dynamic', en: 'IPv4, IPv6, Shared IPv4, Residential, Mobile, Dynamic', es: 'IPv4, IPv6, Shared IPv4, Residential, Mobile, Dynamic', zh: 'IPv4、IPv6、Shared IPv4、Residential、Mobile、Dynamic', ko: 'IPv4, IPv6, Shared IPv4, Residential, Mobile, Dynamic' },
-      paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта, Alipay', en: 'Visa/Mastercard, SBP/Mir, Crypto, Alipay', es: 'Visa/Mastercard, SBP/Mir, cripto, Alipay', zh: 'Visa/Mastercard、SBP/Mir、加密货币、Alipay', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐, Alipay' }
+      types: { ru: proxysWorld.types, en: proxysWorld.types },
+      paymentMethods: proxysWorld.paymentMethods,
     },
     editorial: ADDITIONAL_PROXY_EDITORIALS['proxys-io'],
   },
@@ -5949,7 +5927,6 @@ export default function App() {
       return normalizedText.includes(query) || (compactQuery.length > 1 && compactText.includes(compactQuery));
     });
 
-    const proxyOrder = ['MobileProxy', 'Proxyline', 'ProxyWing', 'Proxy-Seller', 'Proxys.io', 'ShardX', 'Proxy6'];
     const cardOrder = ['Zarub', 'PGON', 'Antarctic Wallet', 'QR2Pay', 'Vezdekarta', 'Pionex', 'Cashin Out'];
     const cryptoOrder = ['Prosto Exchange', 'Keine Exchange', 'PGON', 'Antarctic Wallet', 'QR2Pay', 'Hermes Exchange', 'AMLBot', 'BitOK', 'GetBlock', 'MetaMask', 'Rabby Wallet', 'Phantom', 'Backpack', 'Trust Wallet', 'TronLink'];
     if (activeCategory === 'Antidetect' && subFilter === 'None' && !hasQuery) return orderAntidetectAllOffers(offers) as Offer[];
@@ -5967,10 +5944,7 @@ export default function App() {
         return cryptoOrder.indexOf(first.name) - cryptoOrder.indexOf(second.name);
       }
       if (first.category !== 'Proxy' || second.category !== 'Proxy') return 0;
-      const firstIndex = proxyOrder.indexOf(first.name);
-      const secondIndex = proxyOrder.indexOf(second.name);
-      if (firstIndex === -1 || secondIndex === -1) return 0;
-      return firstIndex - secondIndex;
+      return compareProxyOffers(first, second);
     });
   }, [activeCategory, subFilter, searchQuery, searchContent]);
 

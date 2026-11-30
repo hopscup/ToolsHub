@@ -4,6 +4,39 @@ import {EditorialSkeleton} from './EditorialSkeleton';
 import {motion,AnimatePresence} from './CssTransitions';
 import type {Offer} from '../App';
 import {Globe,CreditCard,Coins,ExternalLink,Users,FileText,Star,Info,Copy,Check,Zap,X,Monitor,Smartphone,Layers,Cpu,ShieldCheck,ArrowLeftRight,Percent,Clock} from 'lucide-react';
+
+const residentPromoCode = 'HOPSCUPREZ';
+
+function ModalPromoButton({code, discount, source, copied, promoLabel, copiedLabel, onCopy, label}: {
+  code: string; discount?: string; source: string; copied: boolean; promoLabel: string;
+  copiedLabel: string; onCopy: (code: string, source: string) => void; label?: string;
+}) {
+  return <button
+    type="button"
+    onClick={() => onCopy(code, source)}
+    data-promo-source={source}
+    aria-label={`${copied ? copiedLabel : promoLabel} ${label || code}`}
+    title={label || `${promoLabel}: ${code}`}
+    aria-live="polite"
+    className="group/copy flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-brand-purple/5 px-4 py-2 text-left transition-all hover:border-white/15 hover:bg-brand-purple/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BD7BFF]/60"
+  >
+    <div className="flex min-w-0 items-center gap-2.5">
+      <Percent className="h-4 w-4 shrink-0 text-[#BD7BFF]" />
+      {label ? <span className="min-w-0 text-xs font-bold leading-relaxed text-white">{label}</span> :
+        <div className="min-w-0">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <span className="shrink-0 text-[9px] font-black uppercase tracking-[0.14em] text-[#BD7BFF]/75">{copied ? copiedLabel : promoLabel}</span>
+            <span className="truncate font-mono text-sm font-black tracking-normal text-white">{code}</span>
+          </div>
+        </div>}
+    </div>
+    <div className="flex shrink-0 items-center gap-2">
+      {discount && <span className="text-[11px] font-black text-[#BD7BFF]">{discount}</span>}
+      {copied ? <Check className="h-4 w-4 text-[#BD7BFF]" /> :
+        <Copy className="h-3.5 w-3.5 text-white/35 transition-colors group-hover/copy:text-[#BD7BFF]" />}
+    </div>
+  </button>;
+}
 export type ServiceModalProps = {
   PROXY_ANTIDETECT_VIDEO_URL:string; LANGUAGE_PREFIXES:Record<string,string>;
   getLocalizedOfferRoute:(offer:Offer,language:any)=>string;
@@ -70,7 +103,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                   <div className="flex flex-col justify-center">
                     <div className="flex items-center gap-3">
                       <OfferModalHeading className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-                        {selectedOfferHeading ? l(selectedOfferHeading) : offerTitle(selectedOffer)}
+                        {selectedOfferHeading && !(selectedOffer.id === 'p7' && isCatalogModal) ? l(selectedOfferHeading) : offerTitle(selectedOffer)}
                       </OfferModalHeading>
                     </div>
                   </div>
@@ -427,6 +460,13 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                 </div>
 
                 <div className="flex shrink-0 flex-col gap-3 border-t border-white/10 bg-bg-dark/95 p-4 md:px-8 md:py-5">
+                  {selectedOffer.id === 'p7' && (
+                    <ModalPromoButton code={residentPromoCode} source="modal-p7-residential" copied={copiedPromoId === 'modal-p7-residential'}
+                      label={tx({
+                        ru: `${residentPromoCode}: −35% на резидентские прокси по трафику`,
+                        en: `${residentPromoCode}: −35% on traffic-based residential proxies`,
+                      })} promoLabel={t.promo} copiedLabel={t.copied} onCopy={copyToClipboard} />
+                  )}
                   <a
                     href={selectedOffer.url}
                     target="_blank"
@@ -486,36 +526,9 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                     </a>
                   )}
                   {selectedOffer.promoCode && (
-                    <button
-                      onClick={() => copyToClipboard(selectedOffer.promoCode || '', `modal-${selectedOffer.id}`)}
-                      data-promo-source={`modal-${selectedOffer.id}`}
-                      aria-label={`${copiedPromoId === `modal-${selectedOffer.id}` ? t.copied : t.promo} ${selectedOffer.promoCode}`}
-                      title={`${t.promo}: ${selectedOffer.promoCode}`}
-                      aria-live="polite"
-                      className="group/copy flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-brand-purple/5 px-4 py-2 text-left transition-all hover:border-white/15 hover:bg-brand-purple/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BD7BFF]/60"
-                    >
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <Percent className="h-4 w-4 shrink-0 text-[#BD7BFF]" />
-                        <div className="flex min-w-0 items-baseline gap-2">
-                          <span className="shrink-0 text-[9px] font-black uppercase tracking-[0.14em] text-[#BD7BFF]/75">
-                            {copiedPromoId === `modal-${selectedOffer.id}` ? t.copied : t.promo}
-                          </span>
-                          <span className="truncate font-mono text-sm font-black tracking-normal text-white">{selectedOffer.promoCode}</span>
-                        </div>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-2">
-                        {selectedOffer.promoDiscount && (
-                          <span className="text-[11px] font-black text-[#BD7BFF]">
-                            {l(selectedOffer.promoDiscount)}
-                          </span>
-                        )}
-                        {copiedPromoId === `modal-${selectedOffer.id}` ? (
-                          <Check className="h-4 w-4 text-[#BD7BFF]" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5 text-white/35 transition-colors group-hover/copy:text-[#BD7BFF]" />
-                        )}
-                      </div>
-                    </button>
+                    <ModalPromoButton code={selectedOffer.promoCode} discount={l(selectedOffer.promoDiscount)}
+                      source={`modal-${selectedOffer.id}`} copied={copiedPromoId === `modal-${selectedOffer.id}`}
+                      promoLabel={t.promo} copiedLabel={t.copied} onCopy={copyToClipboard} />
                   )}
                 </div>
               </div>

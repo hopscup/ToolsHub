@@ -7,12 +7,14 @@ import { a6apiArticle, createA6apiContent } from '../src/data/a6apiContent.js';
 import { getServiceEditorialSections, splitServiceText } from '../src/data/servicePresentation.js';
 import { antidetectPages } from '../src/data/antidetectPages.js';
 import { orderAntidetectAllOffers } from '../src/data/botAndLinkenPages.js';
+import { compareProxyOffers } from '../src/lib/offerOrdering.js';
 import { cryptoExchangePages } from '../src/data/cryptoExchangePages.js';
 import { foreignCardPages } from '../src/data/foreignCardPages.js';
 import { guidePages } from '../src/data/guidePages.js';
 import { indexableGuideCatalog, guideCardMeta, guideTopicLabels } from '../src/data/guideCatalog.js';
 import { getExternalLinkRel } from '../src/lib/externalLinks.js';
 import { proxyGuideMeta, proxyGuideBlocks, proxyProviders, proxyTypes, proxyCopy, proxyChecklist } from '../src/data/proxyGuideContent.js';
+import { proxysWorld, proxyWingSeoDescription } from '../src/data/proxyPartnerUpdates.js';
 import { mobileIpGuideBlocks, mobileIpChecklist, mobileIpProvider } from '../src/data/mobileIpGuideContent.js';
 import { antidetectSetupCopy, antidetectSetupAdditions, antidetectVideoUrl, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
 import { articleSocialLinks, articleSocialBanner, withoutArticleSocialFooter } from '../src/data/articleSocialFooter.js';
@@ -162,7 +164,7 @@ const sections = [
       zh: ['移动、住宅和 ISP 代理更适合高信任度任务。', 'IPv4/IPv6 通常足够用于采集和简单自动化。', '购买前检查地区、代理类型、支付方式和 fraud score。'],
       ko: ['신뢰가 중요한 작업에는 mobile, residential, ISP 프록시가 더 적합합니다.', '스크래핑과 단순 자동화에는 IPv4/IPv6로 충분한 경우가 많습니다.', '구매 전 GEO, 프록시 유형, 결제 방식, fraud score를 확인하세요.'],
     },
-    items: ['ShardX', 'Proxyline', 'ProxyWing', 'Proxy-Seller', 'Proxy6', 'MobileProxy', 'Proxys.io', 'ALL VPN', 'PPL VPN', 'ProstoVPN', 'GIGA VPN', 'Точка G', 'Giga Dollar VPN', 'iMP VPN'],
+    items: ['ShardX', 'Proxyline', 'ProxyWing', 'Proxy-Seller', 'Proxy6', 'MobileProxy', proxysWorld.name, 'ALL VPN', 'PPL VPN', 'ProstoVPN', 'GIGA VPN', 'Точка G', 'Giga Dollar VPN', 'iMP VPN'],
     serviceLinks: {
       ShardX: '/proxy-vpn/proxyshard',
       Proxyline: '/proxy-vpn/proxyline',
@@ -170,7 +172,7 @@ const sections = [
       'Proxy-Seller': '/proxy-vpn/proxy-seller',
       Proxy6: '/proxy-vpn/proxy6',
       MobileProxy: '/proxy-vpn/mobileproxy',
-      'Proxys.io': '/proxy-vpn/proxys-io',
+      [proxysWorld.name]: '/proxy-vpn/proxys-io',
       'ALL VPN': '/proxy-vpn/all-vpn',
       'PPL VPN': '/proxy-vpn/ppl-vpn',
       ProstoVPN: '/proxy-vpn/prostovpn',
@@ -641,13 +643,7 @@ const servicePages = [
       zh: 'ProxyWing 评测：IPv4、ISP、Residential 与 Mobile 代理 | Hopscup Tools',
       ko: 'ProxyWing 리뷰: IPv4, ISP, Residential 및 Mobile 프록시 | Hopscup Tools',
     },
-    description: {
-      ru: 'Обзор ProxyWing: IPv4, ISP, Residential и Mobile-прокси, 200+ локаций, HTTP/SOCKS5 и оплата картой, СБП/Мир или криптовалютой.',
-      en: 'ProxyWing review covering IPv4, ISP, Residential, and Mobile proxies, 200+ locations, HTTP/SOCKS5, and card, SBP/Mir, or crypto payments.',
-      es: 'Análisis de ProxyWing: proxies IPv4, ISP, Residential y Mobile, más de 200 ubicaciones, HTTP/SOCKS5 y pagos con tarjeta, SBP/Mir o cripto.',
-      zh: 'ProxyWing 评测：IPv4、ISP、Residential 和 Mobile 代理，覆盖 200 多个地区，支持 HTTP/SOCKS5，以及银行卡、SBP/Mir 或加密货币付款。',
-      ko: 'ProxyWing 리뷰: IPv4, ISP, Residential, Mobile 프록시, 200개 이상의 지역, HTTP/SOCKS5, 카드, SBP/Mir 및 암호화폐 결제.',
-    },
+    description: proxyWingSeoDescription,
     heading: pageHeadings['/proxy-vpn/proxywing'],
     intro: {
       ru: 'В ProxyWing есть обычные IPv4, ISP, Residential и Mobile-прокси. Я бы начинал с IPv4: их хватает для Gmail, Twitter, Discord, Telegram, антидетектов, парсинга и большинства обычных задач. Если конкретная площадка принимает их плохо, уже можно перейти на более дорогой тип и не менять сервис.',
@@ -1151,37 +1147,13 @@ const servicePages = [
   createServicePage({
     id: 'proxys-io',
     route: '/proxy-vpn/proxys-io',
-    name: 'Proxys.io',
+    name: proxysWorld.name,
     logo: '/proxys-io.png',
-    title: {
-      ru: 'Proxys.io: обзор IPv4, Residential, Mobile и Dynamic прокси | Hopscup Tools',
-      en: 'Proxys.io review: IPv4, Residential, Mobile, and Dynamic proxies | Hopscup Tools',
-      es: 'Proxys.io: análisis de IPv4, Residential, Mobile y Dynamic | Hopscup Tools',
-      zh: 'Proxys.io 评测：IPv4、Residential、Mobile 与 Dynamic 代理 | Hopscup Tools',
-      ko: 'Proxys.io 리뷰: IPv4, Residential, Mobile 및 Dynamic 프록시 | Hopscup Tools',
-    },
-    description: {
-      ru: 'Обзор Proxys.io: IPv4, IPv6, Shared, Residential, Mobile и Dynamic-прокси, более 240 стран, способы оплаты и подходящие задачи.',
-      en: 'Proxys.io review covering IPv4, IPv6, Shared, Residential, Mobile, and Dynamic proxies, 240+ countries, payments, and use cases.',
-      es: 'Análisis de Proxys.io: IPv4, IPv6, Shared, Residential, Mobile y Dynamic, más de 240 países, pagos y usos.',
-      zh: 'Proxys.io 评测：IPv4、IPv6、Shared、Residential、Mobile 和 Dynamic 代理，覆盖 240 多个国家、付款方式及适用场景。',
-      ko: 'Proxys.io 리뷰: IPv4, IPv6, Shared, Residential, Mobile, Dynamic 프록시, 240개 이상의 국가, 결제 수단과 활용 사례.',
-    },
+    title: proxysWorld.title,
+    description: proxysWorld.description,
     heading: pageHeadings['/proxy-vpn/proxys-io'],
-    intro: {
-      ru: 'Proxys.io могу рекомендовать и для обычных IPv4, и для Residential. Оба типа я здесь тестировал, всё работало хорошо. Для простых задач начал бы с IPv4.',
-      en: 'Proxys.io combines IPv4, IPv6, Shared, Residential, Mobile, and Dynamic proxies for automation, accounts, and IP rotation.',
-      es: 'Proxys.io reúne IPv4, IPv6, Shared, Residential, Mobile y Dynamic para automatización, cuentas y rotación.',
-      zh: 'Proxys.io 提供 IPv4、IPv6、Shared、Residential、Mobile 和 Dynamic，适合自动化、账号和 IP 轮换。',
-      ko: 'Proxys.io는 IPv4, IPv6, Shared, Residential, Mobile, Dynamic을 제공해 자동화, 계정과 IP 변경에 활용할 수 있습니다.',
-    },
-    keywords: {
-      ru: 'Proxys.io обзор, Proxys.io прокси, IPv4, IPv6, shared, residential, mobile, dynamic прокси',
-      en: 'Proxys.io review, IPv4, IPv6, shared, residential, mobile, dynamic proxy',
-      es: 'Proxys.io análisis, IPv4, IPv6, shared, residential, mobile, dynamic',
-      zh: 'Proxys.io 评测, IPv4, IPv6, Shared, Residential, Mobile, Dynamic 代理',
-      ko: 'Proxys.io 리뷰, IPv4, IPv6, Shared, Residential, Mobile, Dynamic 프록시',
-    },
+    intro: proxysWorld.intro,
+    keywords: { ru: 'Proxys World обзор, IPv4, IPv6, ISP, Residential, Mobile, Dynamic', en: 'Proxys World review, IPv4, IPv6, ISP, Residential, Mobile, Dynamic' },
     points: {
       ru: ['Обычные аккаунты, антидетекты и автоматизация на IPv4.', 'Residential и Mobile для более высокого траста.', 'Dynamic-прокси, когда нужно часто менять IP.'],
       en: ['Several proxy types in one dashboard.', 'Accounts, antidetect, and automation.', 'Dynamic and Mobile for IP rotation.'],
@@ -1190,11 +1162,11 @@ const servicePages = [
       ko: ['한 대시보드의 여러 프록시 유형.', '계정, 안티디텍트와 자동화.', 'IP 변경용 Dynamic과 Mobile.'],
     },
     items: {
-      ru: ['Для важных аккаунтов я бы не брал Shared.', 'IPv6 нужен далеко не всем сервисам.', 'У Dynamic заранее проверьте правила смены адреса.'],
-      en: ['Shared and Dynamic differ from a dedicated static IP.', 'Confirm IPv6 support.', 'Compare locations and rotation rules.'],
-      es: ['Shared y Dynamic no son una IP estática individual.', 'Confirma IPv6.', 'Compara GEO y reglas de rotación.'],
-      zh: ['Shared 和 Dynamic 不等于独立静态 IP。', '确认 IPv6 支持。', '比较地区和更换规则。'],
-      ko: ['Shared와 Dynamic은 개별 고정 IP와 다릅니다.', 'IPv6 지원을 확인하세요.', '지역과 변경 규칙을 비교하세요.'],
+      ru: ['IPv6 нужен далеко не всем сервисам.', 'У Dynamic заранее проверьте правила смены адреса.'],
+      en: ['Confirm IPv6 support.', 'Compare locations and rotation rules.'],
+      es: ['Confirma IPv6.', 'Compara GEO y reglas de rotación.'],
+      zh: ['确认 IPv6 支持。', '比较地区和更换规则。'],
+      ko: ['IPv6 지원을 확인하세요.', '지역과 변경 규칙을 비교하세요.'],
     },
   }),
   createServicePage({
@@ -1906,7 +1878,8 @@ const renderSectionOffers = (section, language) => {
   const offers = OFFERS.filter(offer => offer.category === category && (category === 'AI'
     ? matchesCatalogFilter(offer, section.subFilter)
     : (!section.subFilter || section.subFilter === 'None' || offer.subCategory === section.subFilter || offer.subCategories?.includes(section.subFilter))));
-  const orderedOffers = category === 'Antidetect' && (!section.subFilter || section.subFilter === 'None') ? orderAntidetectAllOffers(offers) : offers;
+  const orderedOffers = category === 'Antidetect' && (!section.subFilter || section.subFilter === 'None') ? orderAntidetectAllOffers(offers)
+    : section.route === '/proxy-vpn' ? offers.sort(compareProxyOffers) : offers;
   return orderedOffers.map(offer => {
     const route = offer.slug ? `${language.prefix}${serviceCategoryRoutes[category]}/${offer.slug}` : undefined;
     const facts = getServiceSummaryFacts(offer, language.code, { vpnPrice: offer.subCategory === 'VPN' ? localizedServiceValue(vpnTerms[offer.slug]?.price, language.code) : undefined, qr: section.subFilter === 'USDTQR' });

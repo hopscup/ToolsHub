@@ -14,8 +14,8 @@ const fields = ['description', 'capabilities', 'pricing', 'bestFor', 'considerat
 const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const expected = {
   'st-dark': {route: '/account-shop/darkstore', copy: 'f0e5f7a39ed88166971a0970a0200f136e3f80c325688db384a2c2b42571c263', facts: '0e2920c105b65dd61444e86f568833058525f274f6bca156d92195b5dc2c3245'},
-  p6: {route: '/proxy-vpn/mobileproxy', copy: 'fcf73024f979aa001ed5a18636da9fd2d64f6041f68b760b5a6d2175a67d4e00', facts: 'be055157733819db203eb2077daa15462230e070ec494829b5a362eb589822ab'},
-  p3: {route: '/proxy-vpn/proxywing', copy: '44ca842c66fa8f42c730ccc05c678421a79b4991b2c868ada3e9184d2f06d3e7', facts: 'df8673337fa35b30b5e95cfb3342c5159adf08fc90f5447d76367bff4ed81130'},
+  p6: {route: '/proxy-vpn/mobileproxy', copy: 'fcf73024f979aa001ed5a18636da9fd2d64f6041f68b760b5a6d2175a67d4e00', facts: '96b73e394d654639dad3b4f776565cd112d0719a50055434b47de9f869679da2'},
+  p3: {route: '/proxy-vpn/proxywing', copy: 'b93560cacbba64605fd1eab4a3e846db9636b10ba36439cbdef0fff4c79ee1ca', facts: '0d01480dc9371e3eb6ba41373f45751e234588bd456173ddd4b1fdd70a56b6d3'},
 };
 
 test('three partner cards preserve the exact approved Russian editorial and original facts', () => {

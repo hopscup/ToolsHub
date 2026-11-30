@@ -110,7 +110,7 @@ test('canonical home counters do not depend on the language of payment descripti
   for(const language of ['ru','en','es','zh','ko']){
     const file=(await readdir('dist/assets')).find(name=>new RegExp('^'+language+'-[\\w-]+\\.js$').test(name));
     const {default:content}=await import(new URL('../dist/assets/'+file,import.meta.url));
-    assert.deepEqual(content.constants.HOME_STATS,{services:109,rub:76,guides:21},language);
+    assert.deepEqual(content.constants.HOME_STATS,{services:109,rub:75,guides:21},language);
   }
 });
 

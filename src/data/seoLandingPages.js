@@ -1,5 +1,6 @@
 import { cryptoQrLanding } from './antarcticWallet.js';
 import { lessRestrictedLanding } from './aiLessRestrictedSection.js';
+import { proxysWorld } from './proxyPartnerUpdates.js';
 
 export const seoLandingPages = [
   lessRestrictedLanding,
@@ -99,7 +100,7 @@ export const seoLandingPages = [
       zh: '账号代理对比',
       ko: '계정용 프록시 비교',
     },
-    items: ['MobileProxy', 'Proxyline', 'ProxyWing', 'Proxy-Seller', 'Proxy6', 'ShardX', 'Proxys.io'],
+    items: ['MobileProxy', 'Proxyline', 'ProxyWing', 'Proxy-Seller', 'Proxy6', 'ShardX', proxysWorld.name],
     serviceLinks: {
       ShardX: '/proxy-vpn/proxyshard',
       Proxyline: '/proxy-vpn/proxyline',
@@ -107,7 +108,7 @@ export const seoLandingPages = [
       'Proxy-Seller': '/proxy-vpn/proxy-seller',
       Proxy6: '/proxy-vpn/proxy6',
       MobileProxy: '/proxy-vpn/mobileproxy',
-      'Proxys.io': '/proxy-vpn/proxys-io',
+      [proxysWorld.name]: '/proxy-vpn/proxys-io',
     },
   },
   {

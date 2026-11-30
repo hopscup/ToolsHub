@@ -1,4 +1,5 @@
 import { youtubeFarmGuideLink } from './contextualGuideLinks.js';
+import { mobileProxyTypes, proxysWorld } from './proxyPartnerUpdates.js';
 
 export const proxyGuideMeta = {
   cover: {
@@ -20,7 +21,7 @@ export const proxyProviders = [
     "url": "https://dashboard.proxywing.com/billing/aff.php?aff=813",
     "types": "IPv4, ISP, Residential, Mobile",
     "choice": "Универсальный вариант",
-    "note": "С начала 2025 сижу на их ISP: перешёл с Proxyma по совету из чата, Германия и Франция работают стабильно. Начинать советую с IPv4, а если площадка принимает их плохо, в том же кабинете берёте ISP, Residential или Mobile. Оплатить можно картой РФ.",
+    "note": "С начала 2025 сижу на их ISP: перешёл с Proxyma по совету из чата, Германия и Франция работают стабильно. Начинать советую с IPv4, а если площадка принимает их плохо, в том же кабинете берёте ISP, Residential или Mobile. Оплата зарубежной картой или криптой.",
     "promoCode": "hopscup",
     "promoDiscount": "−10%"
   },
@@ -40,7 +41,7 @@ export const proxyProviders = [
     "name": "MobileProxy",
     "logo": "/mobileproxy.webp",
     "url": "https://mobileproxy.rent/user.html?free&p=105422",
-    "types": "Mobile",
+    "types": mobileProxyTypes,
     "choice": "Мобильные прокси",
     "note": "Пользуюсь больше трёх лет. Трафик безлимитный, IP меняется по кнопке раз в 10 секунд, гео можно выбрать вплоть до города. Минус: профили сидят на одном IP, поэтому работают по очереди. Есть бесплатный тест на 3 часа.",
     "promoCode": "hopscup",
@@ -80,12 +81,14 @@ export const proxyProviders = [
   },
   {
     "id": "p7",
-    "name": "Proxys.io",
+    "name": proxysWorld.name,
     "logo": "/proxys-io.webp",
-    "url": "https://proxys.io/?refid=54507",
-    "types": "IPv4, IPv6, Residential, Mobile, Dynamic",
+    "url": proxysWorld.url,
+    "types": proxysWorld.types,
     "choice": "Большой выбор форматов",
-    "note": "Я тестировал здесь обычные IPv4 и Residential, оба варианта работали хорошо. Есть динамические прокси и много способов оплаты."
+    "note": "Я тестировал здесь обычные IPv4 и Residential, оба варианта работали хорошо. Есть динамические прокси и много способов оплаты.",
+    "promoCode": proxysWorld.promoCode,
+    "promoDiscount": proxysWorld.promoDiscount.ru,
   }
 ];
 

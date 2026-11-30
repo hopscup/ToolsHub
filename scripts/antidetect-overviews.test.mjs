@@ -44,7 +44,7 @@ for (const source of antidetectOverviewArticles) {
     assert.equal(checklist.items.length, 5);
     assert.equal(checklist.action.href, '/antidetect');
     assert.equal(checklist.note.map(part => part.text).join(''), 'Промокод hopscup почти везде.');
-    for (const id of ['p1', 'p3', 'p6']) {
+    for (const id of ['p1', 'p3', 'p6', 'p7']) {
       const url = OFFERS.find(offer => offer.id === id).url;
       assert.ok(JSON.stringify({ article, checklist }).includes(url));
       assert.match(getExternalLinkRel(url), /sponsored/);

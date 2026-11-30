@@ -77,27 +77,27 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                       {tx({
                         ru: (
                         <>
-                          Для Gmail, Twitter, Discord, Telegram, web3-проектов, Яндекса, базовых нейронок и небольшого количества аккаунтов до 20-30 штук чаще всего достаточно обычных <span className="text-brand-purple font-bold">IPv4</span>. Смотреть можно <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys.io</span> и <span className="text-brand-purple font-bold">Proxy-Seller</span>.
+                          Для Gmail, Twitter, Discord, Telegram, web3-проектов, Яндекса, базовых нейронок и небольшого количества аккаунтов до 20-30 штук чаще всего достаточно обычных <span className="text-brand-purple font-bold">IPv4</span>. Смотреть можно <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys World</span> и <span className="text-brand-purple font-bold">Proxy-Seller</span>.
                         </>
                         ),
                         en: (
                         <>
-                          For Gmail, Twitter, Discord, Telegram, web3 projects, Yandex, basic AI tools, and up to 20-30 accounts, regular <span className="text-brand-purple font-bold">IPv4</span> is usually enough. Check <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys.io</span>, and <span className="text-brand-purple font-bold">Proxy-Seller</span>.
+                          For Gmail, Twitter, Discord, Telegram, web3 projects, Yandex, basic AI tools, and up to 20-30 accounts, regular <span className="text-brand-purple font-bold">IPv4</span> is usually enough. Check <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys World</span>, and <span className="text-brand-purple font-bold">Proxy-Seller</span>.
                         </>
                         ),
                         es: (
                         <>
-                          Para Gmail, Twitter, Discord, Telegram, proyectos web3, Yandex, herramientas básicas de IA y hasta 20-30 cuentas, normalmente basta con <span className="text-brand-purple font-bold">IPv4</span>. Puedes mirar <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys.io</span> y <span className="text-brand-purple font-bold">Proxy-Seller</span>.
+                          Para Gmail, Twitter, Discord, Telegram, proyectos web3, Yandex, herramientas básicas de IA y hasta 20-30 cuentas, normalmente basta con <span className="text-brand-purple font-bold">IPv4</span>. Puedes mirar <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys World</span> y <span className="text-brand-purple font-bold">Proxy-Seller</span>.
                         </>
                         ),
                         zh: (
                         <>
-                          Gmail、Twitter、Discord、Telegram、web3 项目、Yandex、基础 AI 工具以及 20-30 个以内账号，通常普通 <span className="text-brand-purple font-bold">IPv4</span> 就够了。可以看 <span className="text-brand-purple font-bold">Proxyline</span>、<span className="text-brand-purple font-bold">Proxy6</span>、<span className="text-brand-purple font-bold">ProxyWing</span>、<span className="text-brand-purple font-bold">Proxys.io</span> 和 <span className="text-brand-purple font-bold">Proxy-Seller</span>。
+                          Gmail、Twitter、Discord、Telegram、web3 项目、Yandex、基础 AI 工具以及 20-30 个以内账号，通常普通 <span className="text-brand-purple font-bold">IPv4</span> 就够了。可以看 <span className="text-brand-purple font-bold">Proxyline</span>、<span className="text-brand-purple font-bold">Proxy6</span>、<span className="text-brand-purple font-bold">ProxyWing</span>、<span className="text-brand-purple font-bold">Proxys World</span> 和 <span className="text-brand-purple font-bold">Proxy-Seller</span>。
                         </>
                         ),
                         ko: (
                         <>
-                          Gmail, Twitter, Discord, Telegram, web3 프로젝트, Yandex, 기본 AI 도구, 20-30개 이하 계정에는 보통 일반 <span className="text-brand-purple font-bold">IPv4</span>로 충분합니다. <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys.io</span>, <span className="text-brand-purple font-bold">Proxy-Seller</span>를 보면 됩니다.
+                          Gmail, Twitter, Discord, Telegram, web3 프로젝트, Yandex, 기본 AI 도구, 20-30개 이하 계정에는 보통 일반 <span className="text-brand-purple font-bold">IPv4</span>로 충분합니다. <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys World</span>, <span className="text-brand-purple font-bold">Proxy-Seller</span>를 보면 됩니다.
                         </>
                         )
                       })}
