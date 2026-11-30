@@ -1,6 +1,6 @@
 export const antidetectSetupMeta = {
   datePublished: '2026-09-06T21:36:58+03:00',
-  dateModified: '2026-11-10',
+  dateModified: '2026-11-30',
   cover: {
     src: '/article/antidetect-setup/cover.webp',
     previewSrc: '/article/antidetect-setup/cover-preview.webp',
@@ -74,9 +74,9 @@ export const antidetectSetupCopy = {
 
 export const antidetectSetupAdditions = {
   free: [
-    { text: 'Для 2-5 аккаунтов платить за антидетект вообще не нужно. ' },
+    { text: 'Для 2-3 аккаунтов платить за антидетект вообще не нужно. ' },
     { text: 'AdsPower', service: 'adspower' }, { text: ' даёт 2 профиля навсегда, ' },
-    { text: 'Dolphin', service: 'dolphin' }, { text: ' 5, ' },
+    { text: 'Dolphin', service: 'dolphin' }, { text: ' 3, ' },
     { text: 'GoLogin', service: 'gologin' }, { text: ' 3. А ' },
     { text: 'ShardX', service: 'shardx' }, { text: ' и ' },
     { text: 'Donut Browser', service: 'donut' }, { text: ' бесплатные без лимита профилей, они хранятся у вас на ПК.' },

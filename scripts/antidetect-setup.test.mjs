@@ -29,7 +29,7 @@ test('antidetect article keeps fixed editorial dates and complete settings and s
   assert.equal(page.title.ru, 'Как настроить антидетект: Dolphin, AdsPower, ShardX | Hopscup');
   assert.equal(page.description.ru, 'Практическая настройка антидетект-браузера на примере Dolphin Anty, AdsPower и ShardX: прокси, WebRTC, часовой пояс, язык, геолокация и проверка отпечатка.');
   assert.equal(page.datePublished, '2026-09-06T21:36:58+03:00');
-  assert.equal(page.dateModified, '2026-11-10');
+  assert.equal(page.dateModified, '2026-11-30');
   assert.equal(page.cover, antidetectSetupMeta.cover);
   assert.equal(copy.settings.length, 9);
   assert.equal(copy.screenshots.length, 5);

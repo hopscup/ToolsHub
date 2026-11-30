@@ -1,3 +1,5 @@
+import { partnerMetadataById, withPartnerEditorial } from './partnerCardRefresh.js';
+
 const smsTitle = (name) => ({
   ru: `${name}: обзор виртуальных номеров для SMS | Hopscup Tools`,
   en: `${name} review: virtual numbers for SMS verification | Hopscup Tools`,
@@ -12,20 +14,8 @@ export const smsPages = [
     slug: 'herosms',
     name: 'HeroSMS',
     logo: '/hero-sms.png',
-    title: {
-      ru: 'HeroSMS (ХироСМС): виртуальные номера и SMS-активации | Hopscup Tools',
-      en: 'HeroSMS review: virtual numbers and SMS activation | Hopscup Tools',
-      es: 'HeroSMS: números virtuales y activación SMS | Hopscup Tools',
-      zh: 'HeroSMS 评测：虚拟号码与短信验证 | Hopscup Tools',
-      ko: 'HeroSMS 리뷰: 가상 번호와 SMS 인증 | Hopscup Tools',
-    },
-    description: {
-      ru: 'Обзор HeroSMS, или ХироСМС: недорогие виртуальные номера, большой выбор сервисов и статистика успешности SMS-регистраций.',
-      en: 'HeroSMS review covering affordable virtual numbers, a broad service catalog, and success statistics for SMS registrations.',
-      es: 'Análisis de HeroSMS: números virtuales baratos, muchos servicios y estadísticas de éxito para registros por SMS.',
-      zh: 'HeroSMS 评测：价格较低的虚拟号码、丰富的平台选择和短信注册成功率统计。',
-      ko: 'HeroSMS 리뷰: 저렴한 가상 번호, 다양한 국가와 서비스, SMS 가입 성공률 통계와 대량 인증 활용 방법을 확인합니다.',
-    },
+    title: partnerMetadataById['sms-hero'].title,
+    description: partnerMetadataById['sms-hero'].description,
     heading: {
       ru: 'HeroSMS для недорогих номеров и большого объёма',
       en: 'HeroSMS for affordable numbers and higher volume',
@@ -40,50 +30,22 @@ export const smsPages = [
       zh: 'HeroSMS 评测, HeroSMS 虚拟号码, 购买短信号码, 短信接码, 低价虚拟号码',
       ko: 'HeroSMS 리뷰, HeroSMS 가상 번호, SMS 번호 구매, SMS 인증, 저렴한 가상 번호',
     },
-    editorial: {
-      description: {
-        ru: 'HeroSMS стал особенно заметным после закрытия SMS-Activate. Здесь обычно смотрят недорогие номера, большой выбор сервисов и статистику успешности по нужному направлению.',
-        en: 'HeroSMS became more visible after SMS-Activate closed. It is mainly worth checking for affordable numbers, a broad service catalog, and success statistics for the direction you need.',
-        es: 'HeroSMS ganó visibilidad tras el cierre de SMS-Activate. Conviene mirarlo por sus números baratos, su amplio catálogo y las estadísticas de éxito por dirección.',
-        zh: 'SMS-Activate 关闭后，HeroSMS 变得更受关注。它的优势主要是价格较低、平台选择多，并能查看所需方向的成功率。',
-        ko: 'SMS-Activate 종료 후 HeroSMS의 인지도가 높아졌습니다. 저렴한 번호, 다양한 서비스와 방향별 성공률 통계를 볼 때 유용합니다.',
-      },
-      bestFor: {
-        ru: ['Когда нужно много номеров по невысокой цене.', 'Регистрации в популярных сервисах с выбором страны.', 'Сравнение доступности и успешности перед покупкой номера.'],
-        en: ['Higher-volume registrations at a lower price.', 'Popular services where you need a country choice.', 'Checking availability and success rates before buying a number.'],
-        es: ['Registros en volumen a un precio bajo.', 'Servicios populares donde necesitas elegir país.', 'Comprobar disponibilidad y éxito antes de comprar.'],
-        zh: ['以较低价格进行批量注册。', '需要选择国家的热门平台。', '购买前查看可用性和成功率。'],
-        ko: ['낮은 가격으로 많은 번호가 필요한 작업.', '국가 선택이 필요한 인기 서비스 가입.', '구매 전 가용성과 성공률 확인.'],
-      },
-      considerations: {
-        ru: ['Сначала проверь процент успешных активаций для нужного сервиса и страны.', 'Если код не приходит, не подтверждай активацию и используй возврат по правилам сервиса.', 'Для важных аккаунтов лучше не гнаться только за самой низкой ценой.'],
-        en: ['Check the success rate for the required service and country first.', 'If the code does not arrive, do not complete the activation and use the refund flow.', 'For important accounts, price should not be the only factor.'],
-        es: ['Comprueba primero el éxito para el servicio y país necesarios.', 'Si el código no llega, no completes la activación y usa el reembolso.', 'Para cuentas importantes no elijas solo por el precio más bajo.'],
-        zh: ['先查看目标平台和国家的成功率。', '如果验证码未到，请勿完成激活，并按服务规则申请退款。', '重要账号不要只看最低价格。'],
-        ko: ['필요한 서비스와 국가의 성공률을 먼저 확인하세요.', '코드가 오지 않으면 인증을 완료하지 말고 환불 절차를 이용하세요.', '중요한 계정은 최저가만 보고 선택하지 않는 것이 좋습니다.'],
-      },
-      verdict: {
-        ru: 'HeroSMS я бы смотрел, когда нужно много недорогих номеров. Перед оплатой лучше проверить статистику именно по нужной связке сервиса и страны.',
-        en: 'HeroSMS is worth checking when you need many affordable numbers. Review the statistics for the exact service and country before paying.',
-        es: 'HeroSMS merece la pena cuando necesitas muchos números baratos. Revisa las estadísticas del servicio y país exactos antes de pagar.',
-        zh: '需要大量低价号码时可以优先看看 HeroSMS。付款前最好检查目标平台和国家组合的统计数据。',
-        ko: '저렴한 번호가 많이 필요할 때 HeroSMS를 확인할 만합니다. 결제 전 서비스와 국가 조합의 통계를 확인하세요.',
-      },
+    tileDescription: {
+      ru: 'HeroSMS стал особенно заметным после закрытия SMS-Activate. Здесь обычно смотрят недорогие номера, большой выбор сервисов и статистику успешности по нужному направлению.',
+      en: 'HeroSMS became more visible after SMS-Activate closed. It is mainly worth checking for affordable numbers, a broad service catalog, and success statistics for the direction you need.',
+      es: 'HeroSMS ganó visibilidad tras el cierre de SMS-Activate. Conviene mirarlo por sus números baratos, su amplio catálogo y las estadísticas de éxito por dirección.',
+      zh: 'SMS-Activate 关闭后，HeroSMS 变得更受关注。它的优势主要是价格较低、平台选择多，并能查看所需方向的成功率。',
+      ko: 'SMS-Activate 종료 후 HeroSMS의 인지도가 높아졌습니다. 저렴한 번호, 다양한 서비스와 방향별 성공률 통계를 볼 때 유용합니다.',
     },
+    editorial: withPartnerEditorial({}, 'sms-hero'),
   },
   {
     id: 'sms-fast',
     slug: 'sms-fast',
     name: 'SMS Fast',
     logo: '/sms-fast.png',
-    title: smsTitle('SMS Fast'),
-    description: {
-      ru: 'Обзор SMS Fast: виртуальные номера из большого количества стран, статистика доставки, короткая и длительная аренда, оплата картами и СБП.',
-      en: 'SMS Fast review covering many countries, delivery statistics, short and long rentals, cards, crypto, and SBP payments.',
-      es: 'Análisis de SMS Fast: muchos países, estadísticas de entrega, alquiler corto o largo y pagos cómodos.',
-      zh: 'SMS Fast 评测：覆盖多个国家，提供到达率统计、短期与长期租用以及多种付款方式。',
-      ko: 'SMS Fast 리뷰: 다양한 국가의 가상 번호, 메시지 수신 통계, 단기 및 장기 대여와 카드, SBP, 암호화폐 결제를 확인합니다.',
-    },
+    title: partnerMetadataById['sms-fast'].title,
+    description: partnerMetadataById['sms-fast'].description,
     heading: {
       ru: 'SMS Fast для повседневных активаций и аренды номеров',
       en: 'SMS Fast for everyday activations and number rental',
@@ -98,36 +60,14 @@ export const smsPages = [
       zh: 'SMS Fast 评测, SMS Fast 虚拟号码, 注册号码, 租用虚拟号码, 短信接码',
       ko: 'SMS Fast 리뷰, SMS Fast 가상 번호, 가입 번호 구매, 가상 번호 대여, SMS 인증',
     },
-    editorial: {
-      description: {
-        ru: 'SMS Fast удобен как основной сервис на каждый день. Есть много стран, показывается процент доставки, а номер можно взять как для одной активации, так и в аренду на более долгий срок.',
-        en: 'SMS Fast works well as an everyday service. It offers many countries, displays delivery percentages, and supports both one-time activations and longer rentals.',
-        es: 'SMS Fast funciona bien como servicio principal. Tiene muchos países, muestra el porcentaje de entrega y permite activaciones únicas o alquileres más largos.',
-        zh: 'SMS Fast 适合作为日常主力服务。国家选择多，会显示短信到达率，也支持一次性激活和较长期租用。',
-        ko: 'SMS Fast는 일상용 주 서비스로 쓰기 좋습니다. 국가가 다양하고 수신률을 보여주며, 1회 인증과 장기 대여를 모두 지원합니다.',
-      },
-      bestFor: {
-        ru: ['Повседневные регистрации с оплатой картой, СБП или криптой.', 'Выбор страны по статистике доставки.', 'Длительная аренда номера, когда одного кода недостаточно.'],
-        en: ['Everyday registrations with card, SBP, or crypto payments.', 'Choosing a country using delivery statistics.', 'Longer number rental when one code is not enough.'],
-        es: ['Registros diarios con tarjeta, SBP o cripto.', 'Elegir país según las estadísticas de entrega.', 'Alquiler más largo cuando un solo código no basta.'],
-        zh: ['使用银行卡、SBP 或加密货币付款的日常注册。', '根据到达率统计选择国家。', '需要多个验证码时租用更长时间。'],
-        ko: ['카드, SBP 또는 암호화폐 결제의 일상 가입.', '수신 통계를 보고 국가 선택.', '한 번의 코드로 부족할 때 장기 대여.'],
-      },
-      considerations: {
-        ru: ['Смотри статистику по конкретному сервису, а не только общую доступность страны.', 'Номер той же страны, что и прокси, нужен не всегда, но для капризных сервисов это может помочь.', 'Если сообщение не дошло, проверь правила отмены активации до повторной покупки.'],
-        en: ['Check statistics for the exact platform, not only country availability.', 'Matching the number country to the proxy is not always required, but it can help with stricter platforms.', 'Review cancellation rules before buying another number after a failed message.'],
-        es: ['Mira las estadísticas de la plataforma exacta, no solo la disponibilidad del país.', 'No siempre hace falta que el número y el proxy sean del mismo país, pero puede ayudar.', 'Revisa las reglas de cancelación antes de comprar otro número.'],
-        zh: ['查看具体平台的统计数据，不要只看国家是否有号。', '号码和代理不一定必须同一国家，但对要求严格的平台可能有帮助。', '短信未到时，重新购买前先查看取消规则。'],
-        ko: ['국가 가용성만 보지 말고 정확한 플랫폼의 통계를 확인하세요.', '번호와 프록시 국가가 항상 같을 필요는 없지만 까다로운 플랫폼에는 도움이 될 수 있습니다.', '문자가 오지 않으면 재구매 전에 취소 규칙을 확인하세요.'],
-      },
-      verdict: {
-        ru: 'SMS Fast я чаще всего рассматривал бы как основной вариант: удобно оплачивать, стран много и сразу видно, какое направление сейчас работает лучше.',
-        en: 'SMS Fast is a strong everyday option thanks to convenient payments, many countries, and visible delivery statistics.',
-        es: 'SMS Fast es una buena opción principal por sus pagos cómodos, muchos países y estadísticas visibles.',
-        zh: 'SMS Fast 很适合作为日常主力：付款方便、国家多，并能直接看到哪个方向当前表现更好。',
-        ko: 'SMS Fast는 결제가 편하고 국가가 많으며 수신 통계를 바로 볼 수 있어 일상용으로 좋은 선택입니다.',
-      },
+    tileDescription: {
+      ru: 'SMS Fast удобен как основной сервис на каждый день. Есть много стран, показывается процент доставки, а номер можно взять как для одной активации, так и в аренду на более долгий срок.',
+      en: 'SMS Fast works well as an everyday service. It offers many countries, displays delivery percentages, and supports both one-time activations and longer rentals.',
+      es: 'SMS Fast funciona bien como servicio principal. Tiene muchos países, muestra el porcentaje de entrega y permite activaciones únicas o alquileres más largos.',
+      zh: 'SMS Fast 适合作为日常主力服务。国家选择多，会显示短信到达率，也支持一次性激活和较长期租用。',
+      ko: 'SMS Fast는 일상용 주 서비스로 쓰기 좋습니다. 국가가 다양하고 수신률을 보여주며, 1회 인증과 장기 대여를 모두 지원합니다.',
     },
+    editorial: withPartnerEditorial({}, 'sms-fast'),
   },
   {
     id: 'sms-pool',

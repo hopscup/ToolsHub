@@ -555,27 +555,27 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                       {tx({
                         ru: (
                         <>
-                          Хорошо подходят <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a> и <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>. Оба сервиса поддерживают российские способы оплаты и в целом показывают стабильную работу. Для повседневных задач чаще всего используют <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a> как основной вариант.
+                          Хорошо подходят <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> и <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>. Оба сервиса поддерживают российские способы оплаты и в целом показывают стабильную работу. Для повседневных задач чаще всего используют <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> как основной вариант.
                         </>
                         ),
                         en: (
                         <>
-                          <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a> and <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> are good choices. Both support Russian payment methods and are generally stable.
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> and <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> are good choices. Both support Russian payment methods and are generally stable.
                         </>
                         ),
                         es: (
                         <>
-                          <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a> y <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> son buenas opciones. Ambos aceptan métodos de pago rusos y suelen funcionar de forma estable.
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> y <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> son buenas opciones. Ambos aceptan métodos de pago rusos y suelen funcionar de forma estable.
                         </>
                         ),
                         zh: (
                         <>
-                          <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a> 和 <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> 是不错的选择。两者都支持俄罗斯支付方式，整体比较稳定。
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> 和 <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> 是不错的选择。两者都支持俄罗斯支付方式，整体比较稳定。
                         </>
                         ),
                         ko: (
                         <>
-                          <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a>와 <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>가 좋은 선택입니다. 둘 다 러시아 결제 수단을 지원하고 전반적으로 안정적입니다.
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a>와 <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>가 좋은 선택입니다. 둘 다 러시아 결제 수단을 지원하고 전반적으로 안정적입니다.
                         </>
                         )
                       })}
@@ -667,27 +667,27 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                         <p>{tx({
                           ru: (
                           <>
-                            Проверяйте нужный сервис+гео на % доходимости сообщений. Эта функция есть в - <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a>, <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>.
+                            Проверяйте нужный сервис+гео на % доходимости сообщений. Эта функция есть в - <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a>, <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>.
                           </>
                           ),
                           en: (
                           <>
-                            Check delivery success rates for your target service and GEO. This feature is available on <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a>, and <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>.
+                            Check delivery success rates for your target service and GEO. This feature is available on <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a>, and <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>.
                           </>
                           ),
                           es: (
                           <>
-                            Revisa el porcentaje de entrega para el servicio y GEO que necesitas. Esta función está en <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a> y <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>.
+                            Revisa el porcentaje de entrega para el servicio y GEO que necesitas. Esta función está en <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> y <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>.
                           </>
                           ),
                           zh: (
                           <>
-                            检查目标服务和地区的短信到达率。这个功能在 <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>、<a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>、<a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a> 和 <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a> 上都有。
+                            检查目标服务和地区的短信到达率。这个功能在 <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>、<a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>、<a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> 和 <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a> 上都有。
                           </>
                           ),
                           ko: (
                           <>
-                            필요한 서비스와 GEO의 메시지 도달률을 확인하세요. 이 기능은 <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.pro/?ref=1100157" target="_blank" className="text-brand-purple hover:underline">SMS Fast</a>, <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>에서 볼 수 있습니다.
+                            필요한 서비스와 GEO의 메시지 도달률을 확인하세요. 이 기능은 <a href="https://hero-sms.com/?ref=687296" target="_blank" className="text-brand-purple hover:underline">HeroSMS</a>, <a href="https://grizzlysms.com/ru/?r=1654440" target="_blank" className="text-brand-purple hover:underline">GrizzlySMS</a>, <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a>, <a href="https://smspool.net/?r=AcN28TiKAr" target="_blank" className="text-brand-purple hover:underline">SMSPool</a>에서 볼 수 있습니다.
                           </>
                           )
                         })}</p>

@@ -1887,6 +1887,7 @@ const SMS_PAGE_BY_ID = Object.fromEntries(
   ]),
 ) as Record<string, {
   slug: string;
+  tileDescription?: Localized;
   editorial: NonNullable<Offer['editorial']>;
 }>;
 
@@ -2961,13 +2962,13 @@ const OFFERS: Offer[] = [
     slug: ANTIDETECT_PAGE_BY_ID['ant-dolphin'].slug,
     editorial: ANTIDETECT_PAGE_BY_ID['ant-dolphin'].editorial,
     name: 'Dolphin{anty}',
-    description: ANTIDETECT_PAGE_BY_ID['ant-dolphin'].editorial.description,
+    description: ANTIDETECT_PAGE_BY_ID['ant-dolphin'].tileDescription,
     url: 'https://dolphin-anty.net/a/1384647/nvjWq92',
     logoUrl: '/dolphin.webp',
     isBestChoice: true,
-    freeProfiles: { ru: '5', en: '5' },
+    freeProfiles: { ru: '3', en: '3' },
     tariffStartPrice: { ru: 'от ≈ $10/мес', en: 'from ≈ $10/mo', es: 'desde ≈ $10/mes', zh: '约 $10/月起', ko: '약 $10/월부터' },
-    profiles100Price: { ru: '≈ $49/мес', en: '≈ $49/mo', es: '≈ $49/mes', zh: '约 $49/月', ko: '약 $49/월' },
+    profiles100Price: { ru: '≈ $89/мес', en: '≈ $89/mo', es: '≈ $89/mes', zh: '约 $89/月', ko: '약 $89/월' },
     platforms: ['Windows', 'macOS', 'Linux'],
     details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
   },
@@ -2978,7 +2979,7 @@ const OFFERS: Offer[] = [
     slug: ANTIDETECT_PAGE_BY_ID['ant-adspower'].slug,
     editorial: ANTIDETECT_PAGE_BY_ID['ant-adspower'].editorial,
     name: 'AdsPower',
-    description: ANTIDETECT_PAGE_BY_ID['ant-adspower'].editorial.description,
+    description: ANTIDETECT_PAGE_BY_ID['ant-adspower'].tileDescription,
     url: 'https://www.adspower-ru.com/share/e1UrIy',
     logoUrl: '/adspower.webp',
     isPopular: true,
@@ -2986,7 +2987,7 @@ const OFFERS: Offer[] = [
     tariffStartPrice: { ru: 'от ≈ $9.9/мес', en: 'from ≈ $9.9/mo', es: 'desde ≈ $9.9/mes', zh: '约 $9.9/月起', ko: '약 $9.9/월부터' },
     profiles100Price: { ru: '≈ $36-45/мес', en: '≈ $36-45/mo', es: '≈ $36-45/mes', zh: '约 $36-45/月', ko: '약 $36-45/월' },
     platforms: ['Windows', 'macOS', 'Linux'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, Crypto', zh: 'Visa/MC, Crypto', ko: 'Visa/MC, Crypto' } }
   },
   {
     id: 'ant-octo',
@@ -3937,12 +3938,12 @@ const OFFERS: Offer[] = [
     slug: SMS_PAGE_BY_ID['sms-hero'].slug,
     editorial: SMS_PAGE_BY_ID['sms-hero'].editorial,
     name: 'HeroSMS',
-    description: SMS_PAGE_BY_ID['sms-hero'].editorial.description,
+    description: SMS_PAGE_BY_ID['sms-hero'].tileDescription,
     url: 'https://hero-sms.com/?ref=687296',
     logoUrl: '/hero-sms.webp',
     isBestChoice: true,
     details: { 
-      geo: { ru: '40+ стран', en: '40+ countries' }, 
+      geo: { ru: '180+ стран', en: '180+ countries' },
       paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
     }
   },
@@ -3952,8 +3953,8 @@ const OFFERS: Offer[] = [
     slug: SMS_PAGE_BY_ID['sms-fast'].slug,
     editorial: SMS_PAGE_BY_ID['sms-fast'].editorial,
     name: 'SMS Fast',
-    description: SMS_PAGE_BY_ID['sms-fast'].editorial.description,
-    url: 'https://smsfast.pro/?ref=1100157',
+    description: SMS_PAGE_BY_ID['sms-fast'].tileDescription,
+    url: 'https://smsfast.vip/?ref=1100157',
     logoUrl: '/sms-fast.webp',
     details: { 
       geo: { ru: '190+ стран', en: '190+ countries' }, 
@@ -6622,6 +6623,9 @@ export default function App() {
                             )}
                             <InfoRow icon={Users} label={t.freeProfiles} value={l(offer.freeProfiles)} />
                             <InfoRow icon={CreditCard} label={t.tariffStart} value={l(offer.tariffStartPrice)} />
+                            {offer.id === 'ant-dolphin' && (
+                              <InfoRow icon={CreditCard} label={tx({ ru: 'Цена за 100 профилей', en: 'Price for 100 profiles' })} value={l(offer.profiles100Price)} />
+                            )}
                             <InfoRow icon={Percent} label={t.rate} value={l(offer.details?.rate)} />
                             <InfoRow
                               icon={offer.subCategory === 'AML' ? Monitor : offer.subCategory === 'Wallet' ? Layers : Globe}

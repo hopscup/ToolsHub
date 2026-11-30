@@ -16,7 +16,7 @@ test('YouTube farm guide metadata and dates use the shared author source', () =>
   assert.equal(page.heading.ru, 'YouTube-ферма с нуля: антидетект, прокси и как проверить теневой бан');
   assert.equal(page.description.ru, article.description);
   assert.equal(page.datePublished, '2026-11-11');
-  assert.equal(page.dateModified, '2026-11-11');
+  assert.equal(page.dateModified, '2026-11-30');
   assert.ok(article.blocks.filter(block => block.type === 'heading').every(block => article.headingIds[block.text]));
   assert.equal(Object.keys(article.headingIds).length, 9);
   assert.ok(!/[—–]|\(Ссылки?:|ССЫЛКА НА РОЛИК/.test(JSON.stringify(article)));

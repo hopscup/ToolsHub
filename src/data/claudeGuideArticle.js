@@ -11,7 +11,7 @@ const services = {
   proxyshard: 'https://shardx.com/?ref=hopscup',
   adspower: 'https://www.adspower-ru.com/share/e1UrIy',
   shardx: 'https://github.com/ProxyShard/ShardBrowser',
-  smsFast: 'https://smsfast.pro/?ref=1100157',
+  smsFast: 'https://smsfast.vip/?ref=1100157',
   heroSms: 'https://hero-sms.com/?ref=687296',
   pgon: 'https://t.me/pgon?start=ref_1ob10bl6',
   zarub: 'https://t.me/zarub_robot?start=ref_PqBrBs',

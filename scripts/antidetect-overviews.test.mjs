@@ -28,7 +28,7 @@ for (const source of antidetectOverviewArticles) {
     assert.equal(page.heading.ru, source.title);
     assert.equal(page.description.ru, source.description);
     assert.equal(page.datePublished, '2026-11-11');
-    assert.equal(page.dateModified, '2026-11-11');
+    assert.equal(page.dateModified, '2026-11-30');
     assert.ok(!/[—–]/.test(JSON.stringify(source)));
     assert.ok(!/\(Ссылки?:|Выноска \(warning\)|ССЫЛКА НА РОЛИК/.test(JSON.stringify(source.blocks)));
     assert.ok(source.blocks.filter(block => block.type === 'heading').every(block => source.headingIds[block.text]));
