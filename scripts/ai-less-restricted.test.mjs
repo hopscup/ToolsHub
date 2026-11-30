@@ -11,9 +11,10 @@ import {getServiceSummaryFacts, splitServiceText} from '../src/data/servicePrese
 import {categoryFilterCount} from '../src/lib/catalogCounts.js';
 
 const fixture=(await readFile(new URL('./fixtures/ai-less-restricted.txt',import.meta.url),'utf8')).replaceAll('\r\n','\n');
+const huggingFaceFixture=(await readFile(new URL('./fixtures/ai-hugging-face.txt',import.meta.url),'utf8')).replaceAll('\r\n','\n');
 const fields={Описание:'description','Что умеет':'capabilities',Цены:'pricing',Подойдёт:'bestFor',Учтите:'considerations','Как начать':'gettingStarted',Вывод:'verdict'};
 const parseCard=name=>{
- const text=fixture.split('# '+name+' (')[1].split('\n---')[0];
+ const text=(name==='Hugging Face'?huggingFaceFixture:fixture).split('# '+name+' (')[1].split('\n---')[0];
  const matches=[...text.matchAll(/\*\*(Описание\.|Что умеет|Цены|Подойдёт|Учтите|Как начать|Вывод\.)\*\*/g)];
  const result={};
  matches.forEach((match,index)=>{
@@ -26,7 +27,7 @@ const parseCard=name=>{
 };
 
 test('new AI cards match the supplied Russian copy, including paragraph boundaries and metadata',()=>{
- for(const name of ['Sogni','Numes']){
+ for(const name of ['Sogni','Numes','Hugging Face']){
   const expected=parseCard(name),actual=aiPages.find(page=>page.name===name);
   assert.equal(actual.title.ru,expected.title);
   for(const title of Object.values(actual.title))assert.ok(title.length<=60,title);
@@ -48,12 +49,12 @@ test('new tab repeats neither the disclaimer nor GhostMetal and preserves its or
  assert.equal(lessRestrictedSubtitle.ru,fixture.split('## Подзаголовок под логотипом')[1].split('\n\n')[1]);
  assert.doesNotMatch(JSON.stringify(lessRestrictedDisclaimer),/[\u2013\u2014]/u);
  assert.equal(lessRestrictedLanding.subFilter,lessRestrictedFilter);
- assert.deepEqual(aiPages.filter(page=>page.subCategory===lessRestrictedFilter||page.subCategories?.includes(lessRestrictedFilter)).map(page=>page.id),['ai-ghostmetal','ai-sogni','ai-numes']);
+ assert.deepEqual(aiPages.filter(page=>page.subCategory===lessRestrictedFilter||page.subCategories?.includes(lessRestrictedFilter)).map(page=>page.id),['ai-ghostmetal','ai-sogni','ai-numes','ai-huggingface']);
  assert.equal(new Set(aiPages.map(page=>page.id)).size,aiPages.length);
  assert.equal(aiPages.find(page=>page.id==='ai-ghostmetal').subCategory,'AICoding');
  assert.equal(indexablePaths.length,93);
  assert.ok(isIndexablePath('/ai/ghostmetal'));
- for(const language of ['','/en','/es','/zh','/ko'])for(const route of ['/ai/sogni','/ai/numes',lessRestrictedLanding.route]){
+ for(const language of ['','/en','/es','/zh','/ko'])for(const route of ['/ai/sogni','/ai/numes','/ai/hugging-face',lessRestrictedLanding.route]){
   assert.equal(isIndexablePath(language+route),false);
   assert.ok(!indexablePaths.includes(language+route));
  }
@@ -116,27 +117,29 @@ test('Sogni is sponsored, Numes is an ordinary service link and no nonexistent O
 });
 
 test('static AI descriptions preserve the supplied paragraph boundaries',async()=>{
- for(const slug of ['sogni','numes'])for(const language of ['ru','en','es','zh','ko']){
+ for(const slug of ['sogni','numes','hugging-face'])for(const language of ['ru','en','es','zh','ko']){
   const page=aiPages.find(page=>page.slug===slug);
   const html=await readFile(new URL(`../dist/${language==='ru'?'':language+'/'}ai/${slug}/index.html`,import.meta.url),'utf8');
   for(const paragraph of page.editorial.description[language].split('\n\n'))assert.ok(html.replace(/<a\b[^>]*>|<\/a>/g,'').includes('<p>'+paragraph+'</p>'),`${language}/${slug}: ${paragraph}`);
  }
 });
 
-test('the subsection shows three model cards and links only the foreign-card phrases',async()=>{
- assert.equal(categoryFilterCount(aiPages,'AI'),10);
- assert.equal(categoryFilterCount(aiPages,'AI',lessRestrictedFilter),3);
+test('the subsection shows four cards and keeps chips as plain text',async()=>{
+ assert.equal(categoryFilterCount(aiPages,'AI'),11);
+ assert.equal(categoryFilterCount(aiPages,'AI',lessRestrictedFilter),4);
  const expected={
   sogni:['Изображения, видео','Seedream 5.5, Wan, Seedance 2.5 и др.','Зарубежная карта'],
   numes:['Тексты, код','DeepSeek, GLM, Kimi и др.','Зарубежная карта'],
   ghostmetal:['Тексты, код, картинки','DeepSeek, GLM, Qwen и др.','Крипта, зарубежная карта'],
+  'hugging-face':['Открытые модели, локально','Llama, Qwen, Mistral и др.','Бесплатно, PRO зарубежной картой'],
  };
  const readDist=route=>readFile(new URL('../dist'+route+'/index.html',import.meta.url),'utf8');
  const tab=await readDist(lessRestrictedLanding.route);
  const all=await readDist('/ai');
  assert.ok(tab.includes('<p>'+lessRestrictedSubtitle.ru+'</p>'));
  assert.ok(!all.includes(lessRestrictedSubtitle.ru));
- assert.deepEqual([...all.matchAll(/data-service-summary="([^"]+)"/g)].map(match=>match[1]).slice(-3),['ai-a6api','ai-sogni','ai-numes']);
+ assert.deepEqual([...all.matchAll(/data-service-summary="([^"]+)"/g)].map(match=>match[1]).slice(-3),['ai-sogni','ai-numes','ai-huggingface']);
+ assert.deepEqual([...tab.matchAll(/data-service-summary="([^"]+)"/g)].map(match=>match[1]),['ai-ghostmetal','ai-sogni','ai-numes','ai-huggingface']);
  assert.equal((tab.match(/data-ai-less-restricted-disclaimer/g)||[]).length,1);
  assert.ok(tab.includes('<section data-ai-less-restricted-disclaimer>'+lessRestrictedDisclaimer.ru.map(text=>'<p>'+text+'</p>').join('')+'</section>'));
  for(const [slug,values] of Object.entries(expected)){
@@ -153,7 +156,7 @@ test('the subsection shows three model cards and links only the foreign-card phr
   const body=card.split(`data-service-content="${offer.id}"`)[1].split('data-service-alternatives')[0];
   const inline='<a href="/foreign-cards">зарубежной картой</a>';
   const footer='<a href="/foreign-cards">Как оплатить зарубежный сервис из России</a>';
-  const expectedLinks=slug==='sogni'?[inline,footer]:slug==='numes'?[inline,inline,footer]:['<a href="/foreign-cards">зарубежная</a>'];
+  const expectedLinks=slug==='ghostmetal'?['<a href="/foreign-cards">зарубежная</a>']:slug==='numes'?[inline,inline,footer]:[inline,footer];
   assert.deepEqual(body.match(/<a href="\/foreign-cards">[^<]+<\/a>/g),expectedLinks);
   if(slug==='sogni')assert.ok(body.includes('Оплата '+inline+'.'));
   if(slug==='numes'){
@@ -169,4 +172,25 @@ test('the subsection shows three model cards and links only the foreign-card phr
    assert.ok(linked.every(part=>part.href==='/foreign-cards'),language+'/'+slug);
   }
  }
+});
+
+test('Hugging Face has an ordinary service link and preserves the verdict links, noindex and sitemap policy',async()=>{
+ const page=aiPages.find(page=>page.id==='ai-huggingface');
+ assert.equal(page.url,'https://huggingface.co/');
+ assert.equal(getExternalLinkRel(page.url),'noopener noreferrer');
+ assert.equal(page.title.ru.length,59);
+ assert.equal(page.logo,'/ai-huggingface.webp');
+ assert.equal(page.logoFallback,'/ai-huggingface.png');
+ assert.deepEqual(page.editorial.links.map(({href,label})=>[href,label.ru]),[
+  ['/ai/bez-ogranicheniy','Другие нейросети без ограничений'],
+  ['/foreign-cards','Как оплатить зарубежный сервис из России'],
+ ]);
+ for(const prefix of ['','en/','es/','zh/','ko/']){
+  const html=await readFile(new URL(`../dist/${prefix}ai/hugging-face/index.html`,import.meta.url),'utf8');
+  assert.match(html,/<meta name="robots" content="noindex, follow"/);
+  assert.match(html,/<a href="https:\/\/huggingface\.co\/" rel="noopener noreferrer"/);
+  for(const [slug,name] of [['numes','Numes'],['ghostmetal','Ghostmetal']])assert.ok(html.includes(`<a href="/${prefix}ai/${slug}">${name}</a>`));
+ }
+ const sitemap=await readFile(new URL('../dist/sitemap.xml',import.meta.url),'utf8');
+ assert.doesNotMatch(sitemap,/\/ai\/hugging-face/);
 });

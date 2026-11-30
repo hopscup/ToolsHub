@@ -122,7 +122,7 @@ test('AI tile copy matches approved RU/EN facts without changing editorial text'
 });
 
 test('AI catalogue preserves existing order and appends two less-restricted services', () => {
-  assert.deepEqual(services.map(offer => offer.id), ['ai-syntx', 'ai-higgsfield', 'ai-lumean', 'ai-polza', 'ai-omnirouter', 'ai-ghostmetal', 'ai-agentrouter', 'ai-a6api', 'ai-sogni', 'ai-numes']);
+  assert.deepEqual(services.map(offer => offer.id), ['ai-syntx', 'ai-higgsfield', 'ai-lumean', 'ai-polza', 'ai-omnirouter', 'ai-ghostmetal', 'ai-agentrouter', 'ai-a6api', 'ai-sogni', 'ai-numes', 'ai-huggingface']);
   assert.deepEqual(services.filter(offer => offer.subCategory === 'AIGeneration').map(offer => offer.id), ['ai-syntx', 'ai-higgsfield']);
   assert.deepEqual(services.filter(offer => offer.subCategory === 'AIVoice').map(offer => offer.id), ['ai-lumean']);
   assert.equal(services.filter(offer => offer.subCategory === 'AICoding').length, 5);
@@ -130,7 +130,7 @@ test('AI catalogue preserves existing order and appends two less-restricted serv
 });
 
 test('all AI referral formats are sponsored without marking ordinary homepages', () => {
-  for (const offer of services) assert.equal(getExternalLinkRel(offer.url), offer.id === 'ai-numes' ? 'noopener noreferrer' : 'sponsored noopener noreferrer', offer.id);
+  for (const offer of services) assert.equal(getExternalLinkRel(offer.url), ['ai-numes', 'ai-huggingface'].includes(offer.id) ? 'noopener noreferrer' : 'sponsored noopener noreferrer', offer.id);
   for (const url of ['https://syntx.ai/', 'https://higgsfield.ai/', 'https://lumean.app/', 'https://omnirouter.ru/', 'https://agentrouter.org/']) assert.equal(getExternalLinkRel(url), 'noopener noreferrer', url);
 });
 
@@ -189,7 +189,7 @@ test('AI WebP logos remain light and each has its supplied PNG fallback', async 
 
 test('AI RU routes are indexed while all translated copies remain noindex', () => {
   for (const route of ['/ai', ...aiPages.map(page => `/ai/${page.slug}`), '/guides/' + a6apiArticle.slug]) {
-    assert.equal(isIndexablePath(route), !['/ai/sogni', '/ai/numes'].includes(route), route);
+    assert.equal(isIndexablePath(route), !['/ai/sogni', '/ai/numes', '/ai/hugging-face'].includes(route), route);
     for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(isIndexablePath('/' + language + route), false);
   }
   assert.equal(getCanonicalPath('/en/guides/' + a6apiArticle.slug), '/guides/' + a6apiArticle.slug);

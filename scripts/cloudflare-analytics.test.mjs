@@ -28,7 +28,7 @@ test('Cloudflare is loaded once after load and idle without changing the Vercel 
 
 test('every generated static HTML page, including 404, contains the same deferred Cloudflare snippet',async()=>{
   const pages=(await readdir('dist',{recursive:true})).filter(file=>file.endsWith('.html'));
-  assert.equal(pages.length,741);
+  assert.equal(pages.length,746);
   assert.ok(pages.includes('404.html'));
   for(const file of pages)scriptIn(await readFile('dist/'+file,'utf8'));
 });

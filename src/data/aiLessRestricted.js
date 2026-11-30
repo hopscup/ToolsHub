@@ -4,6 +4,8 @@ const foreignCard = (text, precededBy) => ({ text, precededBy, href: '/foreign-c
 const foreignCardPayment = localized('Зарубежная карта', 'Foreign card');
 const foreignCardGuide = { href: '/foreign-cards', label: localized('Как оплатить зарубежный сервис из России', 'Paying for international services from Russia') };
 
+const huggingFaceTitle = localized("Hugging Face: отзыв, модели без цензуры бесплатно | Hopscup", "Hugging Face review: free uncensored models | Hopscup");
+
 export const lessRestrictedPages = [
   {
     id: 'ai-sogni', slug: 'sogni', name: 'Sogni', category: 'AI', subCategory: lessRestrictedFilter,
@@ -141,6 +143,82 @@ export const lessRestrictedPages = [
       ], ['Register and add funds with a foreign card.', 'Create an API key.', 'Paste the key into OpenCode or your app and select a model.']),
       verdict: localized('Удобно, когда нужно много моделей по одному ключу. Для серьёзной работы брал бы платные модели из-за скорости, благо цены тут невысокие.', 'Convenient for using many models with a single key. I would choose paid models for serious work because they are faster and still inexpensive.'),
       links: [{ href: '/ai', label: localized('Другие нейросети из России', 'More AI tools accessible from Russia') }, foreignCardGuide],
+    },
+  },
+  {
+    id: 'ai-huggingface', slug: 'hugging-face', name: 'Hugging Face', category: 'AI', subCategory: lessRestrictedFilter,
+    url: 'https://huggingface.co/', logo: '/ai-huggingface.webp',
+    title: huggingFaceTitle,
+    heading: localized('Hugging Face', 'Hugging Face'),
+    description: localized("Мой отзыв о Hugging Face: больше миллиона открытых нейросетей, версии без цензуры (uncensored, abliterated), которые можно скачать и запустить у себя на ПК через LM Studio или Ollama. Бесплатно, PRO за $9.", "My Hugging Face review: download over a million open models, including uncensored and abliterated versions for LM Studio or Ollama. Downloads are free and PRO is $9."),
+    details: {
+      types: localized('Открытые модели, локально', 'Open models, local use'),
+      models: localized('Llama, Qwen, Mistral и др.', 'Llama, Qwen, Mistral and more'),
+      paymentMethods: localized('Бесплатно, PRO зарубежной картой', 'Free, PRO requires a foreign card'),
+    },
+    editorial: {
+      title: huggingFaceTitle,
+      inlineLinks: localized(
+        [foreignCard('зарубежной картой', 'PRO оплачивается '), { text: 'Numes', href: '/ai/numes', wholeWord: true }, { text: 'Ghostmetal', href: '/ai/ghostmetal', wholeWord: true }],
+        [foreignCard('foreign card', 'Pay for PRO with a '), { text: 'Numes', href: '/ai/numes', wholeWord: true }, { text: 'Ghostmetal', href: '/ai/ghostmetal', wholeWord: true }],
+      ),
+      description: localized("Hugging Face это главная библиотека открытых нейросетей. Тут лежат почти все модели, которые можно скачать и запустить у себя, регистрация и скачивание бесплатные.\n\nДля этой вкладки главное: тут полно версий без цензуры. Их ищут по словам uncensored и abliterated, это обычные Llama, Qwen или Mistral, у которых убраны отказы.\n\nМодель работает у вас на ПК, поэтому нет ни фильтров сервиса, ни логов на чужом сервере.", "Hugging Face is the main library for open AI models. You can download and run nearly any model you find here, and both registration and downloads are free.\n\nFor this category, the main draw is how many uncensored versions it hosts. Search for uncensored or abliterated to find versions of familiar models such as Llama, Qwen or Mistral with fewer refusals.\n\nThe model runs on your own computer, so there are no service-side filters or server logs."),
+      capabilities: localized([
+        "Больше миллиона открытых моделей для текста, кода, картинок и звука.",
+        "Версии без цензуры: в поиске пишете uncensored или abliterated.",
+        "Файлы GGUF для LM Studio и Ollama: скачали, открыли, работает даже без интернета.",
+        "Spaces: готовые демки нейросетей прямо в браузере, многие бесплатно.",
+        "API к части моделей через Inference Providers.",
+      ], [
+        "Over a million open models for text, code, images and audio.",
+        "Find uncensored versions by searching for uncensored or abliterated.",
+        "Download GGUF files for LM Studio and Ollama and run them offline.",
+        "Spaces offers ready-to-use browser demos, many of them free.",
+        "Access some models by API through Inference Providers.",
+      ]),
+      pricing: localized([
+        "Скачивание моделей и большинство Spaces бесплатно.",
+        "PRO $9 в месяц: больше бесплатного GPU в Spaces и около $2 в месяц на запросы к API.",
+        "PRO оплачивается зарубежной картой.",
+      ], [
+        "Model downloads and most Spaces are free.",
+        "PRO costs $9 a month and includes more free GPU time in Spaces and about $2 a month in API credits.",
+        "Pay for PRO with a foreign card.",
+      ]),
+      bestFor: localized([
+        "Тем, у кого есть видеокарта и кто хочет модель без цензуры у себя, без подписок.",
+        "Текстам, художке и коду, где ChatGPT и Claude отказываются отвечать.",
+        "Попробовать модель в Spaces перед тем, как качать.",
+      ], [
+        "People with a GPU who want to run an uncensored model locally without a subscription.",
+        "Writing, fiction and coding tasks that ChatGPT or Claude decline.",
+        "Trying a model in Spaces before downloading it.",
+      ]),
+      considerations: localized([
+        "Для творчества и работы, а не для дипфейков реальных людей и вредоносного кода: за такое можно получить ответственность.",
+        "Нужна своя видеокарта. В сжатом виде (Q4) модели 7-8B идут на 8 ГБ видеопамяти, 12-14B на 12-16 ГБ, около 30B на 24 ГБ.",
+        "Версии без цензуры бывают чуть слабее оригинала: снятие отказов задевает качество.",
+        "Перед скачиванием читайте карточку модели: там лицензия и требования к железу.",
+      ], [
+        "For creative and professional work, not for deepfakes of real people or malicious code: that can get you into legal trouble.",
+        "You need your own GPU. Quantized Q4 models with 7-8B parameters run on 8 GB of VRAM; 12-14B models need 12-16 GB, and models around 30B need 24 GB.",
+        "Uncensored versions can perform slightly worse than the originals because removing refusals can affect quality.",
+        "Read the model card before downloading for licensing and hardware requirements.",
+      ]),
+      gettingStarted: localized([
+        "Ставите LM Studio или Ollama.",
+        "На Hugging Face ищете модель с пометкой uncensored или abliterated в формате GGUF, под объём своей видеопамяти.",
+        "Скачиваете файл, открываете в LM Studio и пишете промпт.",
+      ], [
+        "Install LM Studio or Ollama.",
+        "On Hugging Face, find a GGUF model marked uncensored or abliterated that fits your GPU memory.",
+        "Download the file, open it in LM Studio and enter a prompt.",
+      ]),
+      verdict: localized("Бесплатный вариант для тех, у кого есть видеокарта: модель без цензуры работает у вас, без подписок и чужих фильтров. Без мощной видеокарты проще взять Numes или Ghostmetal.", "A free option if you have a GPU: the uncensored model runs locally, without subscriptions or someone else's filters. Without a powerful GPU, Numes or Ghostmetal is easier."),
+      links: [
+        { href: '/ai/bez-ogranicheniy', label: localized('Другие нейросети без ограничений', 'More AI tools with fewer restrictions') },
+        foreignCardGuide,
+      ],
     },
   },
 ];
