@@ -150,7 +150,7 @@ const checkServiceContent = (html, offer, language, route) => {
     if (!content.includes(`<dd>${escapeHtml(fact.value)}</dd>`)) errors.push(`Missing service fact ${fact.key}: ${route}`);
   }
   const texts = [getPartnerIntroduction(offer, code) || localizedServiceValue(offer.description, code), localizedServiceValue(offer.details?.descriptionDetailed, code), localizedServiceValue(offer.details?.targetAudience, code), localizedServiceValue(offer.editorial?.description, code), localizedServiceValue(offer.editorial?.verdict, code), ...(offer.promoCode ? [localizedServiceValue(offer.promoDiscount, code)] : []), ...getServiceTextGroups(offer, code).flatMap(group => group.items)].filter(Boolean);
-  texts.push(...getServiceEditorialSections(offer, code).flatMap(section => section.items));
+  texts.push(...getServiceEditorialSections(offer, code).flatMap(section => [section.intro, ...section.items, section.outro].filter(Boolean)));
   const visibleContent = normalizeServiceText(content.replace(/<\/(?:p|li|h[1-6]|div|section|dd|dt)>/gi, ' ').replace(/<[^>]*>/g, ''));
   for (const text of texts.filter(text => !isMeta(text))) if (!visibleContent.includes(normalizeServiceText(escapeHtml(text)))) errors.push(`Missing service text: ${route}: ${text}`);
   const metaParagraphs = matches(content, /<p\b[^>]*>([\s\S]*?)<\/p>/g)

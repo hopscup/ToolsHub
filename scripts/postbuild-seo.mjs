@@ -1858,7 +1858,10 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
     ${offer.editorial?.video ? `<p>${renderLink({ href: offer.editorial.video.url, label: value(offer.editorial.video.caption) })}</p>` : ''}
     ${facts.length ? `<section data-service-facts>${heading(ru ? 'Условия и характеристики' : 'Terms and features')}<dl>${facts.map(fact => `<dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd>`).join('')}</dl></section>` : ''}
     ${offer.promoCode ? `<section data-service-promo>${heading(ru ? 'Промокод и скидка' : 'Promo code and discount')}<p><code>${escapeHtml(offer.promoCode)}</code>${offer.promoDiscount ? ` ${escapeHtml(value(offer.promoDiscount))}` : ''}</p></section>` : ''}
-    ${getServiceEditorialSections(offer, language.code).map(section => `<section data-editorial-section="${section.key}">${heading(section.heading)}<${section.ordered ? 'ol' : 'ul'}>${section.items.map(text => `<li>${richText(text)}</li>`).join('')}</${section.ordered ? 'ol' : 'ul'}></section>`).join('')}
+    ${getServiceEditorialSections(offer, language.code).map(section => {
+      const list = section.ordered ? 'ol' : 'ul';
+      return `<section data-editorial-section="${section.key}">${heading(section.heading)}${section.intro ? `<p>${richText(section.intro)}</p>` : ''}<${list}>${section.items.map(text => `<li>${richText(text)}</li>`).join('')}</${list}>${section.outro ? `<p>${richText(section.outro)}</p>` : ''}</section>`;
+    }).join('')}
     ${groups.map(group => `<section data-service-group="${group.key}">${heading(group.heading)}<ul>${group.items.map(text => `<li>${richText(text)}</li>`).join('')}</ul></section>`).join('')}
     ${offer.editorial?.setupGuide ? `<p data-setup-guide>${renderLink({ href: `${language.prefix}${offer.editorial.setupGuide.href}`, label: value(offer.editorial.setupGuide.label) })}</p>` : ''}
     ${getServiceContextualGuideLinks(offer).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}

@@ -76,7 +76,14 @@ export const getServiceEditorialSections = (offer, language) => [
   ['capabilities', 'Что умеет', 'Features'], ['pricing', 'Цены', 'Pricing'],
   ['payment', 'Оплата', 'Payment'], ['gettingStarted', 'Как начать', 'Getting started'],
   ['telegramFallback', 'Если не работает Telegram', 'If Telegram is unavailable'],
-].map(([key, ru, en]) => ({ key, heading: language === 'ru' ? ru : en, ordered: key === 'gettingStarted', items: localizedServiceValue(offer.editorial?.[key], language) || [] })).filter(section => section.items.length);
+].map(([key, ru, en]) => ({
+  key,
+  heading: language === 'ru' ? ru : en,
+  ordered: key === 'gettingStarted',
+  items: localizedServiceValue(offer.editorial?.[key], language) || [],
+  intro: key === 'pricing' ? localizedServiceValue(offer.editorial?.pricingIntro, language) : '',
+  outro: key === 'pricing' ? localizedServiceValue(offer.editorial?.pricingOutro, language) : '',
+})).filter(section => section.items.length);
 
 export const splitServiceText = (text, offer, language) => {
   const links = localizedServiceValue(offer.editorial?.inlineLinks, language) || [];

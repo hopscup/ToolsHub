@@ -23,7 +23,7 @@ const snapshot = {
     "ant-shardx": "3a99a06a80a74fc9433906f81eadf72863ee794750403b4793ccfe1b9b78d7b4",
     "bot-lachuga": "956f17ae9ffb52e074f9328ca338f67f4ddb9308794f18c2e4574c2e5992a8a8"
   },
-  "others": "8013686363cc0e79eda3f7e52d9721927084e14ae54f35028ab7b7517798f065",
+  "others": "d3e55275f07b04dcca85960687321bebc344ab20413da0ca17e22b103494306e",
   "guideDates": "86f881dafdb81dec5c51492aff4c5a60fbb2ffdd835e11dda09e3610a41d6d35",
   "headings": [
     {
@@ -99,8 +99,8 @@ test('Lachuga and ShardX keep all original tile fields, other offers and guide d
   assert.equal(getExternalLinkRel(OFFERS.find(item => item.id === 'ant-shardx').url), 'noopener noreferrer');
 });
 
-test('only Lachuga overrides the shop metadata and shared bot considerations stay intact', () => {
-  const otherBots = accountShopPages.filter(page => ['bot-thegod', 'bot-crassus', 'bot-apel0sin', 'bot-apel0sin-market-2', 'bot-petrovich'].includes(page.id));
+test('the non-editorial bot pages still share the original shop metadata and considerations', () => {
+  const otherBots = accountShopPages.filter(page => ['bot-thegod', 'bot-crassus', 'bot-apel0sin-market-2', 'bot-petrovich'].includes(page.id));
   assert.ok(otherBots.length > 1);
   assert.ok(otherBots.every(page => page.editorial.considerations === otherBots[0].editorial.considerations));
   const lachuga = accountShopPages.find(page => page.id === 'bot-lachuga');

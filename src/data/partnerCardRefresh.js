@@ -1,10 +1,12 @@
 import { partnerMetadata6, partnerEditorial6 } from './partnerCardRefresh6.js';
+import { partnerMetadata7, partnerEditorial7 } from './partnerCardRefresh7.js';
 
 const l = (ru, en) => ({ ru, en });
 const enFallback = (ru, en) => ({ ru, en, es: en, zh: en, ko: en });
 
 export const partnerMetadataById = {
   ...partnerMetadata6,
+  ...partnerMetadata7,
   'vpn-giga-dollar': {
     route: '/proxy-vpn/giga-dollar-vpn',
     title: enFallback('Giga Dollar VPN: обзор, белые списки без лимита | Hopscup', 'Giga Dollar VPN: unlimited allowlist traffic | Hopscup'),
@@ -104,6 +106,7 @@ export const darkShoppingMetadata = {
 
 export const partnerEditorialById = {
   ...partnerEditorial6,
+  ...partnerEditorial7,
   'vpn-giga-dollar': {
     description: l('Giga Dollar VPN интересен двумя вещами: Ускорителем для белых списков без ограничений по трафику и гибкими тарифами.\n\nМожно взять VPN хоть на несколько дней, хоть на год, и выбрать от 1 до 15 устройств. А если Telegram не открывается, всё то же самое есть на сайте с входом по почте.', 'Giga Dollar VPN stands out for two things: an Accelerator with unlimited traffic for allowlist networks and flexible plans.\n\nYou can subscribe for a few days or a full year and choose between 1 and 15 devices. If Telegram will not open, the website offers the same features with email sign-in.'),
     capabilities: l([

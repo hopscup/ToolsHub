@@ -393,6 +393,8 @@ export interface Offer {
     setupGuide?: { href: string; label: Localized };
     capabilities?: Localized<string[]>;
     pricing?: Localized<string[]>;
+    pricingIntro?: Localized;
+    pricingOutro?: Localized;
     payment?: Localized<string[]>;
     gettingStarted?: Localized<string[]>;
     telegramFallback?: Localized<string[]>;
@@ -2996,14 +2998,14 @@ const OFFERS: Offer[] = [
     slug: ANTIDETECT_PAGE_BY_ID['ant-octo'].slug,
     editorial: ANTIDETECT_PAGE_BY_ID['ant-octo'].editorial,
     name: 'Octo Browser',
-    description: ANTIDETECT_PAGE_BY_ID['ant-octo'].editorial.description,
+    description: ANTIDETECT_PAGE_BY_ID['ant-octo'].tileDescription,
     url: 'https://octobrowser.org/signup/?p=10441198',
     logoUrl: '/octo-browser.webp',
     freeProfiles: { ru: '0', en: '0', es: '0', zh: '0', ko: '0' },
-    tariffStartPrice: { ru: 'от ≈ €29/мес', en: 'from ≈ €29/mo', es: 'desde ≈ €29/mes', zh: '约 €29/月起', ko: '약 €29/월부터' },
+    tariffStartPrice: { ru: 'от ≈ €10/мес', en: 'from ≈ €10/mo', es: 'desde ≈ €10/mes', zh: '约 €10/月起', ko: '약 €10/월부터' },
     profiles100Price: { ru: '≈ €79/мес', en: '≈ €79/mo', es: '≈ €79/mes', zh: '约 €79/月', ko: '약 €79/월' },
-    platforms: ['Windows', 'macOS', 'Linux'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'],
+    details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } }
   },
   {
     id: 'ant-incogniton',
@@ -3075,7 +3077,7 @@ const OFFERS: Offer[] = [
     tariffStartPrice: { ru: 'от ≈ $24/мес', en: 'from ≈ $24/mo', es: 'desde ≈ $24/mes', zh: '约 $24/月起', ko: '약 $24/월부터' },
     profiles100Price: { ru: '≈ $49/мес', en: '≈ $49/mo', es: '≈ $49/mes', zh: '约 $49/月', ko: '약 $49/월' },
     platforms: ['Windows', 'macOS', 'Linux'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } }
   },
   {
     id: 'ant-morelogin',
@@ -3100,15 +3102,15 @@ const OFFERS: Offer[] = [
     slug: ANTIDETECT_PAGE_BY_ID['ant-octo-mobile'].slug,
     editorial: ANTIDETECT_PAGE_BY_ID['ant-octo-mobile'].editorial,
     name: 'Octo Browser Mobile',
-    description: ANTIDETECT_PAGE_BY_ID['ant-octo-mobile'].editorial.description,
+    description: ANTIDETECT_PAGE_BY_ID['ant-octo-mobile'].tileDescription,
     url: 'https://octobrowser.org/signup/?p=10441198',
     logoUrl: '/octo-browser.webp',
     mobileDetails: {
-      control: { ru: 'С iPhone или iPad', en: 'From iPhone or iPad', es: 'Desde iPhone o iPad', zh: '通过 iPhone 或 iPad', ko: 'iPhone 또는 iPad에서' },
+      control: { ru: 'С iPhone, iPad или Android', en: 'From iPhone, iPad or Android' },
       format: { ru: 'Антидетект-браузер для iOS', en: 'Antidetect browser for iOS', es: 'Navegador antidetect para iOS', zh: 'iOS 反检测浏览器', ko: 'iOS 안티디텍트 브라우저' },
-      trial: { ru: '100 iOS-профилей бесплатно во время открытого теста', en: '100 free iOS profiles during open testing', es: '100 perfiles iOS gratis durante la prueba abierta', zh: '公开测试期间免费提供 100 个 iOS 配置文件', ko: '오픈 테스트 기간 무료 iOS 프로필 100개' },
+      trial: { ru: 'Бесплатный тест был на старте, сейчас приложение входит в подписку Octo', en: 'Free trial at launch; the app is now included in the Octo subscription' },
     },
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } },
+    details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } },
   },
   {
     id: 'ant-gologin-mobile',
@@ -3117,7 +3119,7 @@ const OFFERS: Offer[] = [
     slug: ANTIDETECT_PAGE_BY_ID['ant-gologin-mobile'].slug,
     editorial: ANTIDETECT_PAGE_BY_ID['ant-gologin-mobile'].editorial,
     name: 'GoLogin Mobile',
-    description: ANTIDETECT_PAGE_BY_ID['ant-gologin-mobile'].editorial.description,
+    description: ANTIDETECT_PAGE_BY_ID['ant-gologin-mobile'].tileDescription,
     url: 'https://gologin.com/join/hopscup-IOKNLPB',
     logoUrl: '/gologin.webp',
     mobileDetails: {
@@ -3125,7 +3127,7 @@ const OFFERS: Offer[] = [
       format: { ru: 'Антидетект-браузер для Android', en: 'Antidetect browser for Android', es: 'Navegador antidetect para Android', zh: 'Android 反检测浏览器', ko: 'Android 안티디텍트 브라우저' },
       trial: { ru: '3 профиля бесплатно, в начале есть пробный период', en: '3 free profiles with an initial trial', es: '3 perfiles gratis y prueba inicial', zh: '3 个免费配置文件，并提供初始试用', ko: '무료 프로필 3개와 초기 체험 기간' },
     },
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } },
+    details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } },
   },
   {
     id: 'ant-morelogin-mobile',
@@ -3172,10 +3174,10 @@ const OFFERS: Offer[] = [
     slug: ANTIDETECT_PAGE_BY_ID['ant-vmos-cloud'].slug,
     editorial: ANTIDETECT_PAGE_BY_ID['ant-vmos-cloud'].editorial,
     name: 'VMOS Cloud',
-    description: ANTIDETECT_PAGE_BY_ID['ant-vmos-cloud'].editorial.description,
+    description: ANTIDETECT_PAGE_BY_ID['ant-vmos-cloud'].tileDescription,
     url: 'https://www.vmoscloud.com/invite/vmosagxpapvm',
     logoUrl: '/vmos-cloud.webp',
-    tariffStartPrice: { ru: 'примерно $4-10 за телефон', en: 'about $4-10 per phone', es: 'aprox. $4-10 por teléfono', zh: '每台约 $4-10', ko: '폰 1대당 약 $4-10' },
+    tariffStartPrice: { ru: 'от $4.99 за 30 дней', en: 'from $4.99 per 30 days' },
     mobileDetails: {
       control: { ru: 'С ПК или Android-смартфона', en: 'From a computer or Android phone', es: 'Desde PC o teléfono Android', zh: '通过电脑或 Android 手机', ko: 'PC 또는 Android 스마트폰에서' },
       format: { ru: 'Облачный Android с приложениями', en: 'Cloud Android with apps', es: 'Android en la nube con aplicaciones', zh: '可安装应用的云端 Android', ko: '앱 설치가 가능한 클라우드 Android' },
@@ -3420,7 +3422,7 @@ const OFFERS: Offer[] = [
     slug: ACCOUNT_SHOP_PAGE_BY_ID['bot-apel0sin'].slug,
     editorial: ACCOUNT_SHOP_PAGE_BY_ID['bot-apel0sin'].editorial,
     name: 'Apel0sin',
-    description: ACCOUNT_SHOP_PAGE_BY_ID['bot-apel0sin'].editorial.description,
+    description: ACCOUNT_SHOP_PAGE_BY_ID['bot-apel0sin'].tileDescription,
     url: 'https://t.me/vibecodinzz_bot?start=contest_ultra_ref_467483565',
     logoUrl: '/apel0sin.webp',
     details: {
@@ -6611,6 +6613,12 @@ export default function App() {
                             <InfoRow icon={Smartphone} label={t.control} value={l(offer.mobileDetails.control)} />
                             <InfoRow icon={Layers} label={t.format} value={l(offer.mobileDetails.format)} />
                             <InfoRow icon={Clock} label={t.trial} value={l(offer.mobileDetails.trial)} />
+                            {offer.id === 'ant-vmos-cloud' && (
+                              <InfoRow icon={CreditCard} label={t.tariffStart} value={l(offer.tariffStartPrice)} />
+                            )}
+                            {(offer.id === 'ant-octo-mobile' || offer.id === 'ant-gologin-mobile') && (
+                              <InfoRow icon={Coins} label={t.paymentMethods} value={l(offer.details?.paymentMethods)} />
+                            )}
                           </>
                         ) : (
                           <>
