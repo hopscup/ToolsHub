@@ -80,6 +80,7 @@ import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedO
 import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide } from './data/servicePresentation.js';
+import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { siteDateModified } from './data/buildDate.js';
 import { seoLandingPages } from './data/seoLandingPages.js';
 import { smsPages } from './data/smsPages.js';
@@ -444,41 +445,41 @@ const CATEGORIES: { id: CategoryType; icon: any; title: Localized; subFilters?: 
   { 
     id: 'Proxy', 
     icon: Globe, 
-    title: { ru: 'Proxy / VPN', en: 'Proxy / VPN', es: 'Proxy / VPN', zh: '代理 / VPN', ko: '프록시 / VPN' },
+    title: { ru: ruSectionMenuNames['/proxy-vpn'], en: 'Proxy / VPN', es: 'Proxy / VPN', zh: '代理 / VPN', ko: '프록시 / VPN' },
     subFilters: ['Proxy', 'VPN'],
     guides: { text: '#', video: '#' }
   },
   { 
     id: 'Antidetect', 
     icon: Laptop, 
-    title: { ru: 'Антидетект', en: 'Antidetect', es: 'Antidetect', zh: '反检测', ko: '안티디텍트' },
+    title: { ru: ruSectionMenuNames['/antidetect'], en: 'Antidetect', es: 'Antidetect', zh: '反检测', ko: '안티디텍트' },
     subFilters: ['PCBasic', 'PCAdvanced', 'Mobile'],
     guides: { text: '#', video: '#' }
   },
   { 
     id: 'Stores', 
     icon: ShoppingBag, 
-    title: { ru: 'Аккаунт Shop', en: 'Account Shop', es: 'Tienda de cuentas', zh: '账号商店', ko: '계정 스토어' }, 
+    title: { ru: ruSectionMenuNames['/account-shop'], en: 'Account Shop', es: 'Tienda de cuentas', zh: '账号商店', ko: '계정 스토어' },
     subFilters: ['Web', 'Bot'],
     guides: { 
       text: true, 
       video: 'https://youtu.be/3wjIQRrOdd0?si=04kDWjWwLatAVipc' 
     } 
   },
-  { id: 'AI', icon: Sparkles, title: { ru: 'Нейросети', en: 'AI tools', es: 'AI tools', zh: 'AI tools', ko: 'AI tools' }, subFilters: ['AIGeneration', 'AIVoice', 'AICoding', 'AILessRestricted'] },
-  { id: 'Cards', icon: CreditCard, title: { ru: 'Зарубежные Карты', en: 'Virtual Cards', es: 'Tarjetas virtuales', zh: '虚拟卡', ko: '가상 카드' }, subFilters: ['NoKYC', 'WithKYC'], guides: { text: '#', video: '#' } },
+  { id: 'AI', icon: Sparkles, title: { ru: ruSectionMenuNames['/ai'], en: 'AI tools', es: 'AI tools', zh: 'AI tools', ko: 'AI tools' }, subFilters: ['AIGeneration', 'AIVoice', 'AICoding', 'AILessRestricted'] },
+  { id: 'Cards', icon: CreditCard, title: { ru: ruSectionMenuNames['/foreign-cards'], en: 'Virtual Cards', es: 'Tarjetas virtuales', zh: '虚拟卡', ko: '가상 카드' }, subFilters: ['NoKYC', 'WithKYC'], guides: { text: '#', video: '#' } },
   { 
     id: 'Crypto', 
     icon: Coins, 
-    title: { ru: 'Купить/продать крипту', en: 'Buy/Sell Crypto', es: 'Comprar/vender cripto', zh: '买卖加密货币', ko: '암호화폐 매매' },
+    title: { ru: ruSectionMenuNames['/crypto-exchange'], en: 'Buy/Sell Crypto', es: 'Comprar/vender cripto', zh: '买卖加密货币', ko: '암호화폐 매매' },
     subFilters: ['USDTQR', 'AML', 'Wallet'],
     guides: { text: '#', video: '#' }
   },
-  { id: 'SMS', icon: MessageSquare, title: { ru: 'SMS Активаторы', en: 'SMS Activators', es: 'SMS Activadores', zh: '短信接码', ko: 'SMS 인증' } },
-  { id: 'VPS', icon: Server, title: { ru: 'VDS/VPS серверы', en: 'VDS/VPS Servers', es: 'Servidores VPS', zh: 'VPS 服务器', ko: 'VPS 서버' }, guides: { text: '#', video: '#' } },
-  { id: 'Social', icon: ThumbsUp, title: { ru: 'Накрутка', en: 'Social Boost', es: 'Boost social', zh: '社交增长', ko: '소셜 부스트' }, subFilters: ['BoostSites', 'Bux'], guides: { text: '#', video: '#' } },
-  { id: 'Steam', icon: Gamepad2, title: { ru: 'Пополнение Steam', en: 'Steam Top-up', es: 'Recarga Steam', zh: 'Steam 充值', ko: 'Steam 충전' }, subFilters: ['SteamFast', 'SteamItems'], guides: { text: '#', video: '#' } },
-  { id: 'Guides', icon: FileText, title: { ru: 'Полезные гайды', en: 'Useful Guides', es: 'Guías útiles', zh: '实用指南', ko: '유용한 가이드' } },
+  { id: 'SMS', icon: MessageSquare, title: { ru: ruSectionMenuNames['/sms-activators'], en: 'SMS Activators', es: 'SMS Activadores', zh: '短信接码', ko: 'SMS 인증' } },
+  { id: 'VPS', icon: Server, title: { ru: ruSectionMenuNames['/vps'], en: 'VDS/VPS Servers', es: 'Servidores VPS', zh: 'VPS 服务器', ko: 'VPS 서버' }, guides: { text: '#', video: '#' } },
+  { id: 'Social', icon: ThumbsUp, title: { ru: ruSectionMenuNames['/social-boost'], en: 'Social Boost', es: 'Boost social', zh: '社交增长', ko: '소셜 부스트' }, subFilters: ['BoostSites', 'Bux'], guides: { text: '#', video: '#' } },
+  { id: 'Steam', icon: Gamepad2, title: { ru: ruSectionMenuNames['/steam-topup'], en: 'Steam Top-up', es: 'Recarga Steam', zh: 'Steam 充值', ko: 'Steam 충전' }, subFilters: ['SteamFast', 'SteamItems'], guides: { text: '#', video: '#' } },
+  { id: 'Guides', icon: FileText, title: { ru: ruSectionMenuNames['/guides'], en: 'Useful Guides', es: 'Guías útiles', zh: '实用指南', ko: '유용한 가이드' } },
 ];
 
 const CATEGORY_ROUTES: Record<CategoryType, string> = {
@@ -5699,10 +5700,10 @@ export default function App() {
         || sectionSeo.title.en;
     const currentRoute = stripLanguagePrefix(window.location.pathname);
     const sectionTitle = !selectedOffer && !seoLanding && isActiveLanguage(lang) ? sectionSeoTitles[currentRoute] : undefined;
-    const title = partnerMetadataById[selectedOffer?.id]?.title
+    const baseTitle = partnerMetadataById[selectedOffer?.id]?.title
       ? getLocalizedValue<string>(partnerMetadataById[selectedOffer.id].title, lang)
       : compactSeoTitle(sectionTitle ? l(sectionTitle) + ' | Hopscup' : rawTitle, currentRoute, lang);
-    const description = proxyGuideArticle
+    const baseDescription = proxyGuideArticle
       ? proxyGuideMeta.description
       : mobileProxyComparisonArticle
         ? mobileProxyMeta.description
@@ -5714,6 +5715,8 @@ export default function App() {
         || runtimeSeo?.description
         || getLocalizedValue(sectionSeo.description, lang)
         || sectionSeo.description.en;
+    const baseMetadata = { title: baseTitle, description: baseDescription };
+    const { title, description } = lang === 'ru' ? getRuHeadMetadata(currentRoute, baseMetadata) : baseMetadata;
     const currentLanguageOption = LANGUAGE_OPTIONS.find(({ value }) => value === lang);
 
     const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
@@ -5798,11 +5801,11 @@ export default function App() {
       ? {
           '@context': 'https://schema.org',
           '@type': 'Article',
-          headline: title,
+          headline: baseTitle,
           ...(proxyGuideArticle ? { datePublished: proxyGuideMeta.datePublished, dateModified: proxyGuideMeta.dateModified }
             : mobileProxyComparisonArticle ? { datePublished: mobileProxyMeta.datePublished, dateModified: mobileProxyMeta.dateModified, image: `${SITE_URL}${mobileProxyMeta.cover.src}` }
             : guideArticle?.datePublished ? { datePublished: guideArticle.datePublished, dateModified: guideArticle.dateModified } : {}),
-          description,
+          description: baseDescription,
           url: canonicalUrl,
           inLanguage: russianOnlyArticle ? 'ru-RU' : currentLanguageOption?.inLanguage || 'en',
           author: {
@@ -5823,8 +5826,8 @@ export default function App() {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
           dateModified: selectedOffer.editorial?.dateModified || siteDateModified,
-          name: title,
-          description,
+          name: baseTitle,
+          description: baseDescription,
           url: canonicalUrl,
           inLanguage: currentLanguageOption?.inLanguage || 'en',
           isPartOf: {
@@ -5835,7 +5838,7 @@ export default function App() {
           mainEntity: {
             '@type': 'Service',
             name: offerTitle(selectedOffer),
-            description,
+            description: baseDescription,
             url: canonicalUrl,
             image: `${SITE_URL}${selectedOffer.logoUrl || '/logo.png'}`,
           },
@@ -5844,8 +5847,8 @@ export default function App() {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           dateModified: siteDateModified,
-          name: title,
-          description,
+          name: baseTitle,
+          description: baseDescription,
           url: canonicalUrl,
           isPartOf: {
             '@type': 'WebSite',
@@ -5862,6 +5865,10 @@ export default function App() {
             })),
           },
         };
+    const breadcrumbHeading = guideArticle?.heading?.ru || getHeadPageLabel(seoLanding?.heading?.ru, seoLanding?.heroHeading?.ru)
+      || pageHeadings[currentRoute as keyof typeof pageHeadings]?.ru
+      || SERVICE_PAGE_SEO_BY_ID[selectedOffer?.id]?.heading?.ru || selectedOffer?.name;
+    const breadcrumbs = lang === 'ru' && getRuBreadcrumbs(currentRoute, breadcrumbHeading, SITE_URL);
     structuredData.textContent = JSON.stringify([
       {
         '@context': 'https://schema.org',
@@ -5883,6 +5890,7 @@ export default function App() {
         ],
       },
       pageEntity,
+      ...(breadcrumbs ? [breadcrumbs] : []),
     ]);
   }, [activeCategory, currentSeoLanding?.id, isHomeRoute, lang, selectedOffer]);
 

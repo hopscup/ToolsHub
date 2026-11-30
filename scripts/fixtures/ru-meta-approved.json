@@ -1,0 +1,270 @@
+{
+  "/account-shop/darkstore": {
+    "title": {
+      "before": "DarkShopping: отзыв, аккаунты и почты, как покупать | Hopscup",
+      "after": "DarkShopping: отзыв, аккаунты и почты | Hopscup"
+    },
+    "description": {
+      "before": "Мой отзыв о DarkShopping: Gmail, Outlook, Telegram, Discord, Facebook и другие аккаунты для работы. Как выбрать продавца, сколько стоит и что делать сразу после покупки.",
+      "after": "Мой отзыв о DarkShopping: Gmail, Outlook, Telegram, Discord и другие аккаунты для работы. Как выбрать продавца, цены и что делать сразу после покупки."
+    }
+  },
+  "/account-shop/podpiski-neyrosetey": {
+    "title": {
+      "before": "Где купить ChatGPT Plus, Gemini Pro и Claude дешевле | Hopscup Tools",
+      "after": "Где купить ChatGPT Plus, Gemini и Claude дешевле | Hopscup"
+    }
+  },
+  "/crypto-exchange/keine-exchange": {
+    "title": {
+      "before": "Keine Exchange: покупка, продажа и обмен криптовалюты | Hopscup Tools",
+      "after": "Keine Exchange: покупка и обмен криптовалюты | Hopscup"
+    }
+  },
+  "/crypto-exchange/koshelki": {
+    "title": {
+      "before": "Криптокошельки для браузера: MetaMask, Rabby, Phantom и другие | Hopscup Tools",
+      "after": "Криптокошельки: MetaMask, Rabby, Phantom и другие | Hopscup"
+    }
+  },
+  "/crypto-exchange/obmen-kripty": {
+    "title": {
+      "before": "Где купить и продать крипту онлайн или за наличные | Hopscup Tools",
+      "after": "Где купить и продать крипту онлайн и за наличные | Hopscup"
+    }
+  },
+  "/crypto-exchange/prosto-exchange": {
+    "title": {
+      "before": "Prosto Exchange: покупка, продажа и обмен криптовалюты | Hopscup Tools",
+      "after": "Prosto Exchange: покупка и обмен криптовалюты | Hopscup"
+    }
+  },
+  "/crypto-exchange/qr-sbp": {
+    "title": {
+      "before": "Оплата криптой по QR СБП: PGON, Antarctic, QR2Pay, Prosto | Hopscup Tools",
+      "after": "Оплата криптой по QR СБП: PGON, Antarctic, QR2Pay | Hopscup"
+    }
+  },
+  "/foreign-cards/antarctic-wallet": {
+    "title": {
+      "before": "Antarctic Wallet: зарубежная карта за 9,99$ с Apple Pay | Hopscup Tools",
+      "after": "Antarctic Wallet: зарубежная карта с Apple Pay | Hopscup"
+    }
+  },
+  "/foreign-cards/oplatit-zarubezhnye-servisy": {
+    "title": {
+      "before": "Зарубежные виртуальные карты для оплаты сервисов | Hopscup Tools",
+      "after": "Зарубежные виртуальные карты для оплаты сервисов | Hopscup"
+    }
+  },
+  "/guides": {
+    "title": {
+      "before": "Полезные гайды по аккаунтам, IP, Gmail и крипте | Hopscup Tools",
+      "after": "Гайды по аккаунтам, IP, Gmail и крипте | Hopscup"
+    }
+  },
+  "/guides/account-farm": {
+    "title": {
+      "before": "Ферма аккаунтов: где купить Twitter, Discord, Gmail | Hopscup",
+      "after": "Ферма аккаунтов: где брать Twitter, Discord, Gmail | Hopscup"
+    }
+  },
+  "/guides/claude-zabanili-kak-sohranit-dannye": {
+    "title": {
+      "before": "Забанили Claude: как вернуть данные и сделать бэкап | Hopscup",
+      "after": "Забанили Claude: как вернуть данные и бэкап | Hopscup"
+    }
+  },
+  "/guides/kak-nastroit-antidetect-brauzer": {
+    "title": {
+      "before": "Как настроить антидетект: Dolphin, AdsPower, ShardX | Hopscup",
+      "after": "Настройка антидетекта: Dolphin, AdsPower, ShardX | Hopscup"
+    }
+  },
+  "/sms-activators": {
+    "title": {
+      "before": "SMS-активаторы и виртуальные номера для регистрации | Hopscup Tools",
+      "after": "SMS-активаторы и виртуальные номера | Hopscup"
+    }
+  },
+  "/sms-activators/herosms": {
+    "title": {
+      "before": "HeroSMS (ХироСМС): виртуальные номера и SMS-активации | Hopscup Tools",
+      "after": "HeroSMS (ХироСМС): отзыв, виртуальные номера | Hopscup"
+    }
+  },
+  "/sms-activators/virtualnye-nomera": {
+    "title": {
+      "before": "Виртуальные номера для SMS и регистрации аккаунтов | Hopscup Tools",
+      "after": "Виртуальные номера для SMS и регистрации | Hopscup"
+    }
+  },
+  "/steam-topup": {
+    "title": {
+      "before": "Пополнение Steam из РФ по логину и через предметы | Hopscup Tools",
+      "after": "Пополнение Steam из РФ по логину и через предметы | Hopscup"
+    }
+  },
+  "/steam-topup/kak-vygodno-popolnit-steam": {
+    "title": {
+      "before": "Как выгодно пополнить Steam по логину или предметами | Hopscup Tools",
+      "after": "Как дешевле пополнить Steam: логин или предметы | Hopscup"
+    }
+  },
+  "/vps": {
+    "title": {
+      "before": "VDS и VPS серверы для ботов, скриптов и работы | Hopscup Tools",
+      "after": "VDS и VPS серверы для ботов, скриптов и работы | Hopscup"
+    }
+  },
+  "/vps/kakoy-vps-vybrat": {
+    "title": {
+      "before": "Какой VDS/VPS выбрать для бота, сайта или скрипта | Hopscup Tools",
+      "after": "Какой VPS выбрать для бота, сайта или скрипта | Hopscup"
+    }
+  },
+  "/": {
+    "description": {
+      "before": "Сервисы, которыми я пользуюсь сам: VPN, который работает на 4G, прокси, антидетекты, номера для регистрации, зарубежные карты и нейросети из России. Промокоды и гайды.",
+      "after": "Сервисы, которыми пользуюсь сам: VPN для 4G, прокси, антидетекты, номера для регистрации, зарубежные карты и нейросети из России. Промокоды и гайды."
+    }
+  },
+  "/account-shop": {
+    "description": {
+      "before": "Подборка сайтов и Telegram-магазинов для покупки аккаунтов, дешевых подписок ChatGPT Plus, Gemini Pro, Claude, Discord, Twitter, Google и других цифровых товаров.",
+      "after": "Сайты и Telegram-магазины, где покупать аккаунты и дешёвые подписки ChatGPT Plus, Gemini Pro и Claude, а ещё Discord, Twitter и Google."
+    }
+  },
+  "/ai/ghostmetal": {
+    "description": {
+      "before": "Обзор GhostMetal: DeepSeek 4.1, GLM-5.3 и Qwen-3.8 без цензуры на собственных видеокартах сервиса, промпты не хранятся, чат и API в формате OpenAI, 20 кредитов на тест.",
+      "after": "Обзор GhostMetal: DeepSeek 4.1, GLM-5.3 и Qwen-3.8 без цензуры на своих видеокартах сервиса. Промпты не хранятся, чат и API, 20 кредитов на тест."
+    }
+  },
+  "/ai/lumean": {
+    "description": {
+      "before": "Обзор Lumean Studio: 4200+ голосов ElevenLabs и других провайдеров, клонирование голоса, звуковые эффекты, чат с нейросетями и API. 100 ₽ хватает на десятки видео.",
+      "after": "Обзор Lumean Studio: 4200+ голосов ElevenLabs и других, клонирование голоса, звуковые эффекты, чат и API. 100 ₽ хватает на десятки видео."
+    }
+  },
+  "/antidetect/shardx": {
+    "description": {
+      "before": "Мой отзыв о ShardX: полностью бесплатный антидетект от одноимённого прокси-сервиса, профили без лимита, без регистрации. Проверка на утечки, API и MCP, минусы и как начать.",
+      "after": "Мой отзыв о ShardX: бесплатный антидетект от одноимённого прокси-сервиса, профили без лимита и без регистрации. Проверка утечек, API и MCP, минусы."
+    }
+  },
+  "/foreign-cards/zarub": {
+    "description": {
+      "before": "Мой отзыв о Zarub: зарубежная Visa без KYC, пополнение через СБП или USDT. Оплачиваю ей ChatGPT, Claude, Higgsfield и другие подписки. Выпуск, комиссии и промокод HOPS.",
+      "after": "Мой отзыв о Zarub: зарубежная Visa без KYC, пополнение по СБП или USDT. Оплачиваю ей ChatGPT, Claude и Higgsfield. Выпуск, комиссии и промокод HOPS."
+    }
+  },
+  "/guides/antidetekt-na-telefone": {
+    "description": {
+      "before": "Как сделать много аккаунтов с телефона: клонирование приложений, мобильные антидетекты GoLogin и Octo Browser, облачные Android VMOS и DuoPlus. Что выбрать под 2, 10 и 50 аккаунтов.",
+      "after": "Много аккаунтов с телефона: клоны приложений, мобильные GoLogin и Octo, облачные Android VMOS и DuoPlus. Что выбрать под 2, 10 и 50 аккаунтов."
+    }
+  },
+  "/guides/besplatnye-antidetekt-brauzery": {
+    "description": {
+      "before": "Какие антидетект-браузеры бесплатные в 2026: AdsPower, Dolphin, GoLogin, BitBrowser и безлимитные ShardX и Donut. Сколько профилей дают, как настроить и чем менять IP.",
+      "after": "Бесплатные антидетект-браузеры 2026: AdsPower, Dolphin, GoLogin, BitBrowser и безлимитные ShardX и Donut. Сколько профилей дают и как настроить."
+    }
+  },
+  "/guides/claude-iz-rossii-bez-bana": {
+    "description": {
+      "before": "Как Claude решает, кого банить, и как пройти грамотно регистрацию, где взять номер, как оплатить подписку из России, или купить готовый аккаунт. Теория китайского комьюнити и мой личный опыт.",
+      "after": "Как Claude решает, кого банить: регистрация, номер, оплата подписки из России или готовый аккаунт. Теория китайского комьюнити и мой опыт."
+    }
+  },
+  "/guides/gpt-image-deshevo-a6api": {
+    "description": {
+      "before": "Как генерировать картинки GPT Image 2, Grok и Gemini примерно за полцента через китайский API A6API: регистрация, оплата USDT, Cherry Studio и свой генератор за 15 минут.",
+      "after": "Картинки GPT Image 2, Grok и Gemini примерно за полцента через китайский API A6API: регистрация, оплата USDT, Cherry Studio и свой генератор."
+    }
+  },
+  "/guides/mnogo-rf-nomerov": {
+    "description": {
+      "before": "Где взять российские номера для регистраций в 2026: смена номера в Т-Мобайл, Tele2, Билайн и МегаФон за 50-150 ₽, лимиты, как не потерять номер и что с SMS-активаторами.",
+      "after": "Где взять российские номера для регистраций в 2026: смена номера у Т-Мобайл, Tele2, Билайна и МегаФона за 50-150 ₽, лимиты и SMS-активаторы."
+    }
+  },
+  "/guides/mobile-ip-airplane-mode": {
+    "description": {
+      "before": "Самый дешёвый способ сменить IP: режим самолёта на телефоне. Пошагово для Android, iPhone и ПК через USB или Wi-Fi, ограничения и что делать, если IP не меняется.",
+      "after": "Самый дешёвый способ сменить IP: режим самолёта. Пошагово для Android, iPhone и ПК через USB или Wi-Fi, и что делать, если IP не меняется."
+    }
+  },
+  "/guides/shardx-obzor": {
+    "description": {
+      "before": "Обзор ShardX: бесплатный антидетект без лимита профилей от одноимённого прокси-сервиса ShardX (бывший ProxyShard). Как скачать, создать профиль, подключить прокси и проверить на утечки. Плюсы и минусы.",
+      "after": "Обзор ShardX (бывший ProxyShard): бесплатный антидетект без лимита профилей. Как скачать, создать профиль, подключить прокси и проверить утечки."
+    }
+  },
+  "/guides/virtualnyj-nomer-dlya-registracii": {
+    "description": {
+      "before": "Как купить виртуальный номер для регистрации ChatGPT, Claude, Google и Discord: HeroSMS и SMS-Fast по шагам, какую страну выбрать, что делать, если SMS не пришла. Цены от 1 цента.",
+      "after": "Виртуальный номер для регистрации ChatGPT, Claude, Google и Discord: HeroSMS и SMS-Fast по шагам, какую страну выбрать, если SMS не пришла."
+    }
+  },
+  "/guides/vpn-ne-rabotaet-na-4g": {
+    "description": {
+      "before": "Почему VPN работает на вайфае и не работает на мобильном интернете: белые списки, старые протоколы, Happ на айфоне. Как купить VPN, если не работает Telegram, и доступ к сайтам на ПК за 2$.",
+      "after": "Почему VPN работает на Wi-Fi, но не на мобильном интернете: белые списки, старые протоколы, Happ на iPhone. Где взять VPN, если не открывается Telegram."
+    }
+  },
+  "/guides/youtube-ferma": {
+    "description": {
+      "before": "Как организовать несколько YouTube-каналов: схема аккаунтов, бесплатные антидетекты, прокси за 1-2$, прогрев, уровни функций канала и как понять, есть ли теневой бан, по аналитике.",
+      "after": "Как вести несколько YouTube-каналов: схема аккаунтов, бесплатные антидетекты, прокси за 1-2$, прогрев и проверка на теневой бан по аналитике."
+    }
+  },
+  "/proxy-vpn/all-vpn": {
+    "description": {
+      "before": "Обзор ALL VPN: больше 50 разных VPN в одной подписке, переключение прямо в Happ, 50 ГБ на белые списки. 3 часа бесплатно, от 199 ₽ в месяц, оплата по СБП, картой, звёздами или криптой.",
+      "after": "Обзор ALL VPN: 50+ VPN в одной подписке, переключение в Happ, 50 ГБ на белые списки. 3 часа бесплатно, от 199 ₽, оплата СБП, картой, звёздами, криптой."
+    }
+  },
+  "/proxy-vpn/giga-dollar-vpn": {
+    "description": {
+      "before": "Обзор Giga Dollar VPN: Ускоритель для белых списков без лимита трафика, от 1 до 15 устройств, посуточные тарифы, сайт без Telegram и расширение для браузера. 3 дня бесплатно, от 169 ₽.",
+      "after": "Обзор Giga Dollar VPN: Ускоритель для белых списков без лимита трафика, до 15 устройств, посуточные тарифы и расширение. 3 дня бесплатно, от 169 ₽."
+    }
+  },
+  "/proxy-vpn/giga-vpn": {
+    "description": {
+      "before": "Обзор GIGA VPN: VPN в Telegram-боте, 3 дня бесплатно, обход белых списков, подключение через INCY или Happ. Оплата по СБП, картой РФ, криптой или звёздами Telegram, от 149 ₽.",
+      "after": "Обзор GIGA VPN: VPN в Telegram-боте, обход белых списков через INCY или Happ. 3 дня бесплатно, от 149 ₽, оплата СБП, картой РФ, криптой, звёздами."
+    }
+  },
+  "/proxy-vpn/imp-vpn": {
+    "description": {
+      "before": "Мой отзыв о iMP VPN: пользуюсь как запасным на ПК и телефоне. 3 дня бесплатно, до 5 устройств, безлимитный трафик и 50 ГБ на белые списки, российские сайты работают без отключения VPN.",
+      "after": "Мой отзыв о iMP VPN: запасной VPN на ПК и телефоне. 3 дня бесплатно, до 5 устройств, безлимит и 50 ГБ на белые списки, сайты РФ без отключения VPN."
+    }
+  },
+  "/proxy-vpn/ppl-vpn": {
+    "description": {
+      "before": "Мой отзыв о PPL VPN: пользуюсь около 8 месяцев на ПК и телефоне. 3 дня бесплатно, от 124 ₽ в месяц, сайт для оплаты без Telegram и VPN, приложения для всех систем.",
+      "after": "Мой отзыв о PPL VPN: пользуюсь около 8 месяцев на ПК и телефоне. 3 дня бесплатно, от 124 ₽, оплата на сайте без Telegram, приложения для всех систем."
+    }
+  },
+  "/proxy-vpn/prostovpn": {
+    "description": {
+      "before": "Обзор ProstoVPN: обход белых списков в режиме X100, устройства без лимита, 1000 ГБ трафика в месяц, Smart TV и Linux. 3 дня бесплатно, от 249 ₽, оплата картой или СБП.",
+      "after": "Обзор ProstoVPN: белые списки в режиме X100, устройства без лимита, 1000 ГБ в месяц, Smart TV и Linux. 3 дня бесплатно, от 249 ₽, карта или СБП."
+    }
+  },
+  "/proxy-vpn/proxyshard": {
+    "description": {
+      "before": "Мой отзыв о ShardX, бывшем ProxyShard: IPv4, ISP, резидентские и мобильные прокси от команды одноимённого бесплатного антидетекта. SOCKS5 с UDP, пополнение от 5$, оплата криптой или зарубежной картой.",
+      "after": "Мой отзыв о ShardX (бывший ProxyShard): IPv4, ISP, резидентские и мобильные прокси, SOCKS5 с UDP. Пополнение от 5$, оплата криптой или зарубежной картой."
+    }
+  },
+  "/proxy-vpn/tochka-g": {
+    "description": {
+      "before": "Обзор Точки G: VPN в Telegram с подпиской G, тарифом G Premium под белые списки и бесплатной ссылкой на 40 минут, чтобы зайти в Telegram и оплатить VPN. 2 дня бесплатно, от 179 ₽.",
+      "after": "Обзор Точки G: VPN в Telegram, тариф G Premium под белые списки и бесплатная ссылка на 40 минут, чтобы зайти в Telegram и оплатить. 2 дня бесплатно, от 179 ₽."
+    }
+  }
+}

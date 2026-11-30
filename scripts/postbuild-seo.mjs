@@ -5,6 +5,7 @@ import { getPartnerIntroduction, partnerMetadataById } from '../src/data/partner
 import { aiPages, aiSection } from '../src/data/aiPages.js';
 import { a6apiArticle, createA6apiContent } from '../src/data/a6apiContent.js';
 import { getServiceEditorialSections, splitServiceText } from '../src/data/servicePresentation.js';
+import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
 import { antidetectPages } from '../src/data/antidetectPages.js';
 import { orderAntidetectAllOffers } from '../src/data/botAndLinkenPages.js';
 import { compareProxyOffers } from '../src/lib/offerOrdering.js';
@@ -1943,9 +1944,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
   const vpn = section.route.startsWith('/proxy-vpn/') ? vpnTerms[section.route.slice('/proxy-vpn/'.length)] : undefined;
   const title = article?.title || getLanguage(section.heading, language);
   const intro = getLanguage(section.intro, language);
-  const heroTitle = section.heroHeading && getLanguage(section.heroHeading, language) !== "Hopscup's Tools Hub"
-    ? getLanguage(section.heroHeading, language)
-    : title;
+  const heroTitle = getHeadPageLabel(title, section.heroHeading && getLanguage(section.heroHeading, language));
   const heroIntro = offer ? getPartnerIntroduction(offer, language.code) || getOfferDescription(offer, language) : article?.intro || (section.heroIntro ? getLanguage(section.heroIntro, language) : intro);
   const points = getLanguage(section.points, language);
   const items = Array.isArray(section.items) ? section.items : getLanguage(section.items, language);
@@ -2100,8 +2099,10 @@ const stripSeoFallback = (html) =>
 
 const replaceHead = (html, section, language) => {
   const contentLanguage = section.russianOnly ? languages[0] : language;
-  const title = escapeHtml(getLanguage(section.title, contentLanguage));
-  const description = escapeHtml(getLanguage(section.description, contentLanguage));
+  const baseMetadata = { title: getLanguage(section.title, contentLanguage), description: getLanguage(section.description, contentLanguage) };
+  const metadata = language.code === 'ru' ? getRuHeadMetadata(section.route, baseMetadata) : baseMetadata;
+  const title = escapeHtml(metadata.title);
+  const description = escapeHtml(metadata.description);
   const keywords = escapeHtml(getLanguage(section.keywords, contentLanguage));
   const url = canonicalUrl(section, language);
   const pageSchema = section.type === 'article'
@@ -2110,6 +2111,12 @@ const replaceHead = (html, section, language) => {
       ? serviceSchema(section, language)
       : collectionSchema(section, language);
   const structuredData = [websiteSchema(contentLanguage), organizationSchema, pageSchema];
+  const guideHeading = guidePages.find(page => `/guides/${page.slug}` === section.route)?.heading.ru;
+  const breadcrumbs = language.code === 'ru' && getRuBreadcrumbs(section.route, guideHeading || getHeadPageLabel(
+    articleFallbackByRoute[section.route]?.title || getLanguage(section.heading, contentLanguage),
+    section.heroHeading && getLanguage(section.heroHeading, contentLanguage),
+  ), siteUrl);
+  if (breadcrumbs) structuredData.push(breadcrumbs);
 
   return html
     .replace(/<link\b[^>]*\sdata-client-catalogue\s[^>]*>/g, tag => {
@@ -2219,7 +2226,7 @@ await writeFile(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#08050d" />
-    <title>Страница не найдена | Hopscup Tools</title>
+    <title>Страница не найдена | Hopscup</title>
     <style>
       :root { color-scheme: dark; font-family: Inter, Arial, sans-serif; }
       body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #08050d; color: #fff; }

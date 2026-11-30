@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {getRuHeadMetadata} from '../src/lib/ruHeadMetadata.js';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -111,8 +112,10 @@ test('static fifth-batch cards include full copy, single links, fixed dates, ori
     const language=prefix?'en':'ru',offer=OFFERS.find(item=>item.id===page.id);
     const html=await readFile('dist'+prefix+page.route+'/index.html','utf8');
     const body=html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1],text=staticServiceText(body);
-    assert.ok(html.includes('<title>'+escape(partnerMetadataById[page.id].title[language])+'</title>'));
-    assert.ok(html.includes('name="description" content="'+escape(partnerMetadataById[page.id].description[language])+'"'));
+    const original = {title: partnerMetadataById[page.id].title[language], description: partnerMetadataById[page.id].description[language]};
+    const metadata = language === 'ru' ? getRuHeadMetadata(page.route, original) : original;
+    assert.ok(html.includes('<title>'+escape(metadata.title)+'</title>'));
+    assert.ok(html.includes('name="description" content="'+escape(metadata.description)+'"'));
     const schemas=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match=>JSON.parse(match[1]));
     assert.equal(schemas.find(schema=>schema['@type']==='WebPage').dateModified,'2026-11-22');
     if(!prefix||prefix==='/en')assert.ok(body.includes('<h1>'+escape(snapshot.headings.find(item=>item.route===prefix+page.route).h1)+'</h1>'));

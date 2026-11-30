@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { parseFragment } from 'parse5';
 import {pageLayers} from './html-layers.mjs';
 import { accountShopPages } from '../src/data/accountShopPages.js';
 import { getPartnerIntroduction, partnerMetadataById } from '../src/data/partnerCardRefresh.js';
@@ -40,6 +41,7 @@ import { aiSubscriptionsArticle, createAiSubscriptionsContent } from '../src/dat
 import { mobileAntidetectArticle, createMobileAntidetectContent } from '../src/data/mobileAntidetectContent.js';
 import { createGuideRefreshContent, guideRefreshMeta } from '../src/data/guideRefreshContent.js';
 import { antidetectSetupMeta, antidetectSetupCopy, antidetectSetupAdditions, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
+import { getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
 
 const distDir = path.resolve('dist');
 const siteUrl = 'https://hopscup.tools';
@@ -109,6 +111,20 @@ const titles = new Set();
 const read = (file) => readFile(path.join(distDir, file), 'utf8');
 const matches = (html, expression) => [...html.matchAll(expression)];
 const escapeHtml = (value) => plainSeoText(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const decodeHtml = (value = '') => parseFragment(`<textarea>${value}</textarea>`).childNodes[0]?.childNodes[0]?.value || '';
+const checkRuHead = (html, route) => {
+  const title = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]);
+  const description = decodeHtml(html.match(/<meta name="description" content="([^"]*)" \/>/)?.[1]);
+  if (!title || title.length > 60 || / \| Hopscup Tools$/.test(title)) errors.push(`Invalid RU title: ${route} (${title.length})`);
+  // The description audit covers the indexable RU pages, not the existing noindex copy.
+  if (!description || (isIndexablePath(route) && description.length > 160)) errors.push(`Invalid RU description: ${route} (${description.length})`);
+  if (/[\u2013\u2014]/.test(title + description)) errors.push(`Forbidden punctuation in RU metadata: ${route}`);
+  for (const [attribute, key, value] of [['property', 'og:title', title], ['name', 'twitter:title', title], ['property', 'og:description', description], ['name', 'twitter:description', description]]) {
+    const pattern = new RegExp(`<meta ${attribute}="${key}" content="([^"]*)" />`);
+    if (decodeHtml(html.match(pattern)?.[1]) !== value) errors.push(`Wrong ${key}: ${route}`);
+  }
+};
 
 const checkIndexPolicy = (html, route) => {
   const indexable = isIndexablePath(route);
@@ -277,7 +293,9 @@ const checkArticleContent = (html, route, localizedRoute) => {
       if (!content.includes(`href="${escapeHtml(link.href)}"`)) errors.push(`Missing account farm link: ${localizedRoute}: ${link.href}`);
     }
     if (/EditThisCookie|EditCookie|auth_token|Vak-sms|Навигация|Похожие статьи|FAQPage|image-(?:11|12|13|14|17|18|19|20|25|26|27|36)\./.test(content)) errors.push(`Obsolete account farm content returned: ${localizedRoute}`);
-    if (!html.includes(`<title>${escapeHtml(article.seoTitle)}</title>`) || !html.includes(`<h1>${escapeHtml(article.title)}</h1>`) || !html.includes(`<meta name="description" content="${escapeHtml(article.description)}"`)) errors.push(`Wrong account farm metadata: ${localizedRoute}`);
+    const original = { title: article.seoTitle, description: article.description };
+    const metadata = localizedRoute === route ? getRuHeadMetadata(route, original) : original;
+    if (!html.includes(`<title>${escapeHtml(metadata.title)}</title>`) || !html.includes(`<h1>${escapeHtml(article.title)}</h1>`) || !html.includes(`<meta name="description" content="${escapeHtml(metadata.description)}"`)) errors.push(`Wrong account farm metadata: ${localizedRoute}`);
     const schema = JSON.parse(html.match(/<script[^>]*id="structured-data"[^>]*>([\s\S]*?)<\/script>/)?.[1] || '[]').find(item => item['@type'] === 'Article');
     if (schema?.datePublished !== article.datePublished || schema?.dateModified !== article.dateModified) errors.push(`Wrong account farm dates: ${localizedRoute}`);
   }
@@ -426,6 +444,7 @@ for (const language of languages) {
       errors.push(`Outdated visible DarkStore brand: ${localizedRoute}`);
     }
     const description = html.match(/<meta name="description" content="([^"]+)" \/>/)?.[1]?.trim();
+    if (!language.prefix) checkRuHead(html, localizedRoute);
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)" \/>/)?.[1];
     const h1Count = matches(html, /<h1[\s>]/g).length;
     const internalLinkCount = matches(html, /<a href="\/(?:en\/|es\/|zh\/|ko\/)?(?:proxy-vpn|antidetect|account-shop|foreign-cards|crypto-exchange|sms-activators|vps|social-boost|steam-topup|guides)(?:\/[^"]*)?"/g).length;
@@ -450,6 +469,11 @@ for (const language of languages) {
     try {
       const structuredData = JSON.parse(structuredDataText || 'null');
       const types = Array.isArray(structuredData) ? structuredData.map((item) => item?.['@type']) : [];
+      const breadcrumbs = structuredData.filter(item => item['@type'] === 'BreadcrumbList');
+      const heading = guidePages.find(page => `/guides/${page.slug}` === route)?.heading.ru
+        || decodeHtml(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, ''));
+      const expectedBreadcrumbs = language.prefix ? [] : [getRuBreadcrumbs(route, heading, siteUrl)].filter(Boolean);
+      if (JSON.stringify(breadcrumbs) !== JSON.stringify(expectedBreadcrumbs)) errors.push(`Wrong breadcrumb schema: ${localizedRoute}`);
       const pageType = articleRoutes.has(route) ? 'Article' : serviceRoutes.includes(route) ? 'WebPage' : 'CollectionPage';
       for (const requiredType of ['WebSite', 'Organization', pageType]) {
         if (!types.includes(requiredType)) errors.push(`Missing ${requiredType} schema: ${localizedRoute}`);
@@ -472,6 +496,7 @@ if (rootLayers.prerendered && rootLayers.headingCount !== 1) errors.push('Expect
 const rootHtml = rootLayers.staticDocument;
 checkFallback(rootHtml, '/');
 checkIndexPolicy(rootHtml, '/');
+checkRuHead(rootHtml, '/');
 for (const language of languages.filter(item => item.prefix)) checkIndexPolicy(await read(language.prefix.slice(1) + '/index.html'), language.prefix);
 if (!rootHtml.includes(`<link rel="canonical" href="${siteUrl}" />`)) {
   errors.push('Root page must use a self-referencing canonical');
