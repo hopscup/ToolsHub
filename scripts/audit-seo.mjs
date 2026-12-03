@@ -18,6 +18,7 @@ import { legacyIndexedRoutes } from '../src/data/legacyIndexedRoutes.js';
 import { isIndexablePath, indexablePaths, getCanonicalPath, getIndexAlternates, getLanguageSwitchPath, absoluteIndexUrl } from '../src/data/indexPolicy.js';
 import { loadOffers } from './load-offers.mjs';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, plainSeoText, normalizeServiceText } from '../src/data/servicePresentation.js';
+import { isCatalogCategoryVisible, isCatalogOfferVisible } from '../src/lib/catalogLanguagePolicy.js';
 import { siteDateModified } from '../src/data/buildDate.js';
 import { proxyGuideMeta } from '../src/data/proxyGuideContent.js';
 import { mobileIpGuideMeta } from '../src/data/mobileIpGuideContent.js';
@@ -162,8 +163,8 @@ const checkServiceContent = (html, offer, language, route) => {
   }
   if (offer.promoCode && !content.includes(`<code>${escapeHtml(offer.promoCode)}</code>`)) errors.push(`Missing service promo: ${route}`);
   if (!content.includes(`href="${escapeHtml(offer.url)}"`)) errors.push(`Missing service CTA: ${route}`);
-  const alternatives = getServiceAlternatives(offer, OFFERS);
-  if (alternatives.length !== 3) errors.push(`Expected three alternatives for ${route}`);
+  const alternatives = getServiceAlternatives(offer, OFFERS.filter(item => isCatalogOfferVisible(item, code)));
+  if (alternatives.length !== (isCatalogCategoryVisible(offer.category, code) ? 3 : 0)) errors.push(`Unexpected alternative count for ${route}`);
   for (const item of alternatives) if (!content.includes(`href="${language.prefix}${serviceCategoryRoutes[item.category]}/${item.slug}"`)) errors.push(`Missing alternative ${item.id}: ${route}`);
   if (html.includes('data-landing-links')) errors.push(`Service page has redundant landing navigation: ${route}`);
 };
@@ -172,7 +173,7 @@ const checkSectionSummaries = (html, language, route) => {
   const landing = seoLandingPages.find(page => page.route === route);
   const category = landing?.category || Object.keys(serviceCategoryRoutes).find(key => serviceCategoryRoutes[key] === route);
   if (!category || category === 'Guides') return;
-  const offers = OFFERS.filter(offer => offer.category === category && (category === 'AI'
+  const offers = OFFERS.filter(offer => isCatalogOfferVisible(offer, language.hrefLang) && offer.category === category && (category === 'AI'
     ? matchesCatalogFilter(offer, landing?.subFilter)
     : (!landing?.subFilter || landing.subFilter === 'None' || offer.subCategory === landing.subFilter || offer.subCategories?.includes(landing.subFilter))));
   const content = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
@@ -400,16 +401,17 @@ const checkLinkPolicy = (html, route) => {
 const checkGuideCatalog = (html, language) => {
   const fallback = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
   const hrefs = new Set(matches(fallback, /<a\b[^>]*\bhref="([^"]+)"/g).map((match) => match[1]));
+  const code = language.prefix.slice(1) || 'ru';
   if (indexableGuideCatalog.length < 10) errors.push('Static guide catalogue must contain at least 10 indexable guides');
   for (const guide of guideCatalog) {
     const href = `${language.prefix}${guide.route}`;
-    if (guide.indexable === false) {
-      if (hrefs.has(href)) errors.push(`Noindex guide must not appear in static catalogue: ${href}`);
+    if (guide.indexable === false || !isCatalogOfferVisible(guide, code)) {
+      if (hrefs.has(href)) errors.push(`Excluded guide must not appear in static catalogue: ${href}`);
       continue;
     }
     if (!hrefs.has(href)) errors.push(`Missing guide catalogue link: ${href}`);
     for (const text of [guide.title, guide.description]) {
-      if (!fallback.includes(escapeHtml(text[language.prefix.slice(1) || 'ru'] || text.en || text.ru))) {
+      if (!fallback.includes(escapeHtml(text[code] || text.en || text.ru))) {
         errors.push(`Missing shared guide title or description: ${href}`);
       }
     }
@@ -452,6 +454,7 @@ for (const language of languages) {
     const minimumDescriptionLength = language.hrefLang.startsWith('zh') ? 20 : 50;
 
     if (!title) errors.push(`Missing title: ${localizedRoute}`);
+    if (language.hrefLang === 'en' && / \| Hopscup Tools$/.test(title || '')) errors.push(`Legacy EN title suffix: ${localizedRoute}`);
     if (language.indexable && /^\/(proxy-vpn|antidetect)(?:\/|$)/.test(route) && title?.length > 60) errors.push(`Proxy/antidetect title exceeds 60 characters: ${localizedRoute}`);
     const russianOnlyArticle = articleRoutes.has(route);
     const indexablePage = isIndexablePath(localizedRoute);
@@ -464,7 +467,8 @@ for (const language of languages) {
     if (!indexablePage && robotsMeta !== 'noindex, follow') errors.push(`Page expected to be noindex: ${localizedRoute}`);
     if (indexablePage && !robotsMeta?.startsWith('index, follow')) errors.push(`Indexable page has wrong robots meta: ${localizedRoute}`);
     if (h1Count !== 1) errors.push(`Expected one H1: ${localizedRoute}`);
-    if (internalLinkCount < 10) errors.push(`Missing crawlable navigation: ${localizedRoute}`);
+    const minimumNavigationLinks = Math.min(10, Object.keys(serviceCategoryRoutes).filter(category => isCatalogCategoryVisible(category, language.hrefLang)).length);
+    if (internalLinkCount < minimumNavigationLinks) errors.push(`Missing crawlable navigation: ${localizedRoute}`);
 
     try {
       const structuredData = JSON.parse(structuredDataText || 'null');

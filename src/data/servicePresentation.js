@@ -1,4 +1,5 @@
 import { vpnTerms } from './vpnDetails.js';
+import { catalogPaymentText } from '../lib/catalogLanguagePolicy.js';
 
 export const serviceCategoryRoutes = {
   Proxy: '/proxy-vpn', Antidetect: '/antidetect', Stores: '/account-shop', AI: '/ai', Cards: '/foreign-cards',
@@ -160,8 +161,12 @@ export const getServiceFacts = (offer, language) => {
   return facts;
 };
 
+export const getCatalogServiceFacts = (offer, language) => getServiceFacts(offer, language)
+  .map(fact => fact.key === 'paymentMethods' ? { ...fact, value: catalogPaymentText(fact.value, language) } : fact)
+  .filter(fact => fact.value !== '');
+
 export const getServiceSummaryFacts = (offer, language, { vpnPrice, qr = false } = {}) => {
-  const facts = getServiceFacts(offer, language);
+  const facts = getCatalogServiceFacts(offer, language);
   if (vpnPrice) facts.push({ key: 'price', label: serviceFactLabels.price[language === 'ru' ? 0 : 1], value: vpnPrice });
   const keys = qr ? ['countries', 'fee', 'kyc'] : offer.subCategory === 'VPN' ? ['price', 'allowlist', 'geo'] : offer.cardStats ? ['issuance', 'topup', 'maintenance']
     : offer.category === 'Antidetect' ? ['freeProfiles', 'tariffStartPrice', 'profiles100Price', 'control', 'format', 'trial']

@@ -82,7 +82,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                         ),
                         en: (
                         <>
-                          For Gmail, Twitter, Discord, Telegram, web3 projects, Yandex, basic AI tools, and up to 20-30 accounts, regular <span className="text-brand-purple font-bold">IPv4</span> is usually enough. Check <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys World</span>, and <span className="text-brand-purple font-bold">Proxy-Seller</span>.
+                          For Gmail, Twitter, Discord, Telegram, web3 projects, Reddit, basic AI tools, and up to 20-30 accounts, regular <span className="text-brand-purple font-bold">IPv4</span> is usually enough. Check <span className="text-brand-purple font-bold">Proxyline</span>, <span className="text-brand-purple font-bold">Proxy6</span>, <span className="text-brand-purple font-bold">ProxyWing</span>, <span className="text-brand-purple font-bold">Proxys World</span>, and <span className="text-brand-purple font-bold">Proxy-Seller</span>.
                         </>
                         ),
                         es: (
@@ -560,7 +560,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                         ),
                         en: (
                         <>
-                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> and <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> are good choices. Both support Russian payment methods and are generally stable.
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS-Fast</a> and <a href="https://hero-sms.com/?ref=687296" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">HeroSMS</a> are good choices: both accept crypto and show delivery rates by country before you buy.
                         </>
                         ),
                         es: (
@@ -1061,7 +1061,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                     <p>
                       {tx({
                         ru: 'Если нужен результат сразу, проще пополнять Steam по логину: обычно это быстро, но с комиссией. Если готовы потратить время, можно купить предмет дешевле Steam Market, продать его в Steam и получить баланс в плюс. Второй способ выгоднее, но требует проверки цены и ликвидности.',
-                        en: 'If you need the result right away, direct login top-up is simpler: usually fast, but with a fee. If you are ready to spend some time, you can buy an item cheaper than on Steam Market, sell it on Steam, and get more balance. The second method is more profitable, but requires checking price and liquidity.',
+                        en: <>If your Steam account is from Russia or the CIS, the fastest option is a top-up by login on marketplaces such as GGsel or Playerok: Playerok often has offers around 5%. Steam login top-ups usually don't work for other regions, so there the option is CS2 skins: sell or buy them on <a href="https://lis-skins.com/?rf=3576023" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple font-bold hover:underline">LIS-SKINS</a> or <a href="https://cs.money/" target="_blank" rel="noopener noreferrer" className="text-brand-purple font-bold hover:underline">CS.MONEY</a> and check the payment methods on the site.</>,
                         es: 'Si necesitas el resultado al instante, es más simple recargar Steam por login: suele ser rápido, pero con comisión. Si puedes esperar, compra un ítem más barato que en Steam Market, véndelo en Steam y recibe más saldo. El segundo método es más rentable, pero exige revisar precio y liquidez.',
                         zh: '如果需要立刻到账，按 Steam 登录名充值最简单：通常很快，但有手续费。如果愿意花时间，可以购买比 Steam 市场便宜的物品，在 Steam 出售后获得更多余额。第二种更划算，但必须检查价格和流动性。',
                         ko: '바로 결과가 필요하면 Steam 로그인 충전이 가장 쉽습니다. 보통 빠르지만 수수료가 있습니다. 시간을 쓸 수 있다면 Steam Market보다 싼 아이템을 사서 Steam에서 팔아 더 많은 잔액을 얻을 수 있습니다. 두 번째 방식이 더 유리하지만 가격과 유동성 확인이 필요합니다.'
@@ -1069,6 +1069,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                     </p>
                   </section>
 
+                  {tx({ en: false, ru: true, es: true, zh: true, ko: true }) && <>
                   <section className="p-6 bg-white/5 rounded-2xl border border-white/10">
                     <h3 className="text-brand-purple font-bold text-lg mb-4 flex items-center gap-2">
                       <Zap className="w-5 h-5" />
@@ -1121,6 +1122,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                     </p>
                   </section>
 
+                  </>}
                   <section>
                     <h3 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
                       <Shield className="w-5 h-5 text-brand-orange" />

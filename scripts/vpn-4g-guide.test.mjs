@@ -89,7 +89,7 @@ test('Happ backlinks are limited to qualifying VPN cards and the VPN tab without
 });
 
 test('VPN 4G static HTML is complete and indexed only in RU', async () => {
-  assert.equal(indexablePaths.length, 93);
+  assert.equal(indexablePaths.length, 90);
   const sitemap = (await Promise.all(['money', 'core', 'services'].map(name => readFile(`dist/sitemap-${name}.xml`, 'utf8')))).join('');
   assert.ok(sitemap.includes(`<loc>https://hopscup.tools${route}</loc>`));
   for (const prefix of ['', '/en', '/es', '/zh', '/ko']) {

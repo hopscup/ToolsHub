@@ -133,29 +133,42 @@ export const antarcticSteamPage = {
   },
 };
 
+const qrLandingTitle = { ...localized('Оплата криптой по QR СБП: PGON, Antarctic, QR2Pay, Prosto | Hopscup Tools', 'Crypto SBP QR payments: PGON, Antarctic, QR2Pay, Prosto | Hopscup Tools'), en: 'Pay QR with crypto: Thailand, Vietnam, Russia | Hopscup' };
+const qrLandingHeading = { ...localized('Оплата криптой по QR СБП в России', 'Crypto payments via SBP QR in Russia'), en: 'Pay QR codes with crypto in Asia and Russia' };
+const qrLandingIntro = {
+  ...localized('Оплата криптой по QR-коду СБП в магазинах России: USDT конвертируется в рубли внутри сервиса', 'Pay with crypto via SBP QR codes in Russian stores: USDT is converted to RUB inside the service'),
+  en: 'Pay local QR codes with USDT in Thailand, Vietnam, Russia and other countries: the service converts crypto to local currency at the checkout.',
+};
+const qrLandingPoints = localized([
+  'PGON: оплата по QR СБП/НСПК в России.',
+  'Antarctic Wallet: оплата по QR в РФ с USDT-баланса после KYC «Расширенный».',
+  'QR2Pay: оплата по QR без KYC, комиссия 3%, до 150 000 ₽ за операцию.',
+  'Prosto Exchange: QR-оплата без KYC, стоимость заложена в курс USDT (по заявлению сервиса, октябрь 2026).',
+], [
+  'PGON: SBP/NSPK QR payments in Russia.',
+  'Antarctic Wallet: QR payments in Russia from a USDT balance after Advanced KYC.',
+  'QR2Pay: QR payments without KYC, a 3% fee, up to RUB 150,000 per transaction.',
+  'Prosto Exchange: QR payments without KYC, with the cost included in the USDT rate (according to the service, October 2026).',
+]);
+
 export const cryptoQrLanding = {
   id: 'crypto-sbp-qr',
   route: '/crypto-exchange/qr-sbp',
   category: 'Crypto',
   subFilter: 'USDTQR',
   eyebrow: localized('QR СБП', 'SBP QR'),
-  title: localized('Оплата криптой по QR СБП: PGON, Antarctic, QR2Pay, Prosto | Hopscup Tools', 'Crypto SBP QR payments: PGON, Antarctic, QR2Pay, Prosto | Hopscup Tools'),
-  heading: localized('Оплата криптой по QR СБП в России', 'Crypto payments via SBP QR in Russia'),
-  heroHeading: localized('Оплата криптой по QR СБП в России', 'Crypto payments via SBP QR in Russia'),
-  description: localized('Оплата криптой по QR-коду СБП в магазинах России: USDT конвертируется в рубли внутри сервиса', 'Pay with crypto via SBP QR codes in Russian stores: USDT is converted to RUB inside the service'),
-  heroIntro: localized('Оплата криптой по QR-коду СБП в магазинах России: USDT конвертируется в рубли внутри сервиса', 'Pay with crypto via SBP QR codes in Russian stores: USDT is converted to RUB inside the service'),
-  intro: localized('Оплата криптой по QR-коду СБП в магазинах России: USDT конвертируется в рубли внутри сервиса', 'Pay with crypto via SBP QR codes in Russian stores: USDT is converted to RUB inside the service'),
-  points: localized([
-    'PGON: оплата по QR СБП/НСПК в России.',
-    'Antarctic Wallet: оплата по QR в РФ с USDT-баланса после KYC «Расширенный».',
-    'QR2Pay: оплата по QR без KYC, комиссия 3%, до 150 000 ₽ за операцию.',
-    'Prosto Exchange: QR-оплата без KYC, стоимость заложена в курс USDT (по заявлению сервиса, октябрь 2026).',
-  ], [
-    'PGON: SBP/NSPK QR payments in Russia.',
-    'Antarctic Wallet: QR payments in Russia from a USDT balance after Advanced KYC.',
-    'QR2Pay: QR payments without KYC, a 3% fee, up to RUB 150,000 per transaction.',
-    'Prosto Exchange: QR payments without KYC, with the cost included in the USDT rate (according to the service, October 2026).',
-  ]),
+  title: qrLandingTitle,
+  heading: qrLandingHeading,
+  heroHeading: qrLandingHeading,
+  description: qrLandingIntro,
+  heroIntro: qrLandingIntro,
+  intro: qrLandingIntro,
+  points: { ...qrLandingPoints, en: [
+    'PGON: pay QR codes with crypto in Russia and abroad, including Thailand, Vietnam and Indonesia, through a Telegram bot.',
+    'Antarctic Wallet: QR payments from a USDT balance after Advanced KYC in Russia, Kazakhstan, Thailand, Vietnam, the Philippines, Cambodia, Laos and Mongolia.',
+    'QR2Pay: Russia only, no KYC, a 3% fee, up to RUB 150,000 per payment.',
+    qrLandingPoints.en[3],
+  ] },
   keywords: localized('оплата криптой по QR, QR СБП, USDT в магазинах России, PGON, Antarctic Wallet, QR2Pay, Prosto Exchange', 'crypto QR payments, SBP QR, USDT in Russian stores, PGON, Antarctic Wallet, QR2Pay, Prosto Exchange'),
   linkLabel: localized('Выбрать сервис для оплаты по QR', 'Choose a QR payment service'),
   items: ['Prosto Exchange', 'Antarctic Wallet', 'QR2Pay', 'PGON'],

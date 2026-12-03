@@ -70,7 +70,7 @@ test('new VPN order, facts and sponsored destinations preserve existing bot link
 });
 
 test('only approved RU Quattro is indexed while Taynik and all translated VPNs remain noindex', () => {
-  assert.equal(indexablePaths.length, 93);
+  assert.equal(indexablePaths.length, 90);
   for (const page of newVpnPages) for (const prefix of ['', '/en', '/es', '/zh', '/ko']) {
     const route = `${prefix}/proxy-vpn/${page.slug}`;
     const indexed = !prefix && page.id === 'vpn-quattro';

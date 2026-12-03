@@ -52,7 +52,7 @@ test('new tab repeats neither the disclaimer nor GhostMetal and preserves its or
  assert.deepEqual(aiPages.filter(page=>page.subCategory===lessRestrictedFilter||page.subCategories?.includes(lessRestrictedFilter)).map(page=>page.id),['ai-ghostmetal','ai-sogni','ai-numes','ai-huggingface']);
  assert.equal(new Set(aiPages.map(page=>page.id)).size,aiPages.length);
  assert.equal(aiPages.find(page=>page.id==='ai-ghostmetal').subCategory,'AICoding');
- assert.equal(indexablePaths.length,93);
+ assert.equal(indexablePaths.length,90);
  assert.ok(isIndexablePath('/ai/ghostmetal'));
  for(const language of ['','/en','/es','/zh','/ko'])for(const route of ['/ai/sogni','/ai/numes','/ai/hugging-face',lessRestrictedLanding.route]){
   assert.equal(isIndexablePath(language+route),false);

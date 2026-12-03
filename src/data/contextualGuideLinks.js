@@ -24,7 +24,7 @@ export const getServiceContextualGuideLinks = offer => [
 export const sectionContextualGuideLinks = {
   '/account-shop/podpiski-neyrosetey': [{
     href: '/ai',
-    label: { ru: 'Если не хочется покупать подписку, есть агрегаторы нейросетей с оплатой рублями', en: 'Instead of a subscription, try AI aggregators with RUB payments' },
+    label: { ru: 'Если не хочется покупать подписку, есть агрегаторы нейросетей с оплатой рублями', en: 'Instead of a subscription, try AI aggregators and APIs', es: 'Instead of a subscription, try AI aggregators with RUB payments', zh: 'Instead of a subscription, try AI aggregators with RUB payments', ko: 'Instead of a subscription, try AI aggregators with RUB payments' },
   }],
   '/crypto-exchange': [{
     href: '/guides/exchange-uids-addresses',

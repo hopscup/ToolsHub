@@ -2,6 +2,7 @@ import { guidePages } from './guidePages.js';
 import { guideCatalog } from './guideCatalog.js';
 import { proxyGuideMeta } from './proxyGuideContent.js';
 import { mobileProxyMeta } from './articleFallbackContent.js';
+import { isCatalogRouteVisible } from '../lib/catalogLanguagePolicy.js';
 
 export const homeSeo = {
   title: {
@@ -10,7 +11,7 @@ export const homeSeo = {
   },
   description: {
     ru: 'Сервисы, которыми я пользуюсь сам: VPN, который работает на 4G, прокси, антидетекты, номера для регистрации, зарубежные карты и нейросети из России. Промокоды и гайды.',
-    en: 'Services I use myself: VPNs for mobile data, proxies, antidetect browsers, verification numbers, international cards and AI tools accessible from Russia. Promo codes and guides.',
+    en: 'Services I use myself: proxies, antidetect browsers, SMS verification numbers, AI tools, VPNs that work in Russia and crypto payments. Promo codes and guides.',
   },
 };
 
@@ -44,8 +45,8 @@ const tasks = [
   },
   {
     id: 'ai', icon: 'sparkles',
-    title: { ru: 'Нейросети из России', en: 'AI tools from Russia' },
-    text: { ru: 'ChatGPT, Claude, Gemini, генерация картинок и видео с оплатой рублями.', en: 'ChatGPT, Claude, Gemini, image and video generation, with ways to pay in rubles.' },
+    title: { ru: 'Нейросети из России', en: 'AI tools and APIs' },
+    text: { ru: 'ChatGPT, Claude, Gemini, генерация картинок и видео с оплатой рублями.', en: 'ChatGPT and Claude alternatives, image and video generation, open models and cheap APIs, many of them paid with crypto.' },
     links: [
       { href: '/ai', label: { ru: 'Нейросети', en: 'AI tools' } },
       { href: '/guides/deshevye-podpiski-chatgpt-claude-gemini', label: { ru: 'Дешёвые подписки', en: 'Lower-cost subscriptions' } },
@@ -81,7 +82,7 @@ const tasks = [
   {
     id: 'crypto', icon: 'coins',
     title: { ru: 'Крипта и оплата по QR', en: 'Crypto and QR payments' },
-    text: { ru: 'Обменники, кошельки и оплата криптой по QR в России и за границей.', en: 'Exchanges, wallets and crypto-funded QR payments in Russia and abroad.' },
+    text: { ru: 'Обменники, кошельки и оплата криптой по QR в России и за границей.', en: 'Wallet AML checks, crypto cards and paying local QR codes with crypto in Thailand, Vietnam and Russia.' },
     links: [
       { href: '/crypto-exchange', label: { ru: 'Крипта', en: 'Crypto services' } },
       { href: '/crypto-exchange/qr-sbp', label: { ru: 'Оплата по QR', en: 'QR payments' } },
@@ -90,7 +91,7 @@ const tasks = [
   {
     id: 'steam', icon: 'gamepad',
     title: { ru: 'Пополнить Steam', en: 'Top up Steam' },
-    text: { ru: 'Где пополнить из России без лишних комиссий.', en: 'Ways to top up from Russia without unnecessary fees.' },
+    text: { ru: 'Где пополнить из России без лишних комиссий.', en: 'Top up Steam by login for Russian and CIS accounts, or through CS2 skins for any region.' },
     links: [
       { href: '/steam-topup', label: { ru: 'Пополнение Steam', en: 'Steam top-ups' } },
       { href: '/steam-topup/kak-vygodno-popolnit-steam', label: { ru: 'Как выгодно пополнить', en: 'Finding a better rate' } },
@@ -109,19 +110,19 @@ export const homeCopy = {
   selectionText: { ru: 'Все сервисы на сайте я тестировал сам и оставляю только те, что реально работают.', en: 'I have tested the services on this site myself and keep only the ones that actually work.' },
   selectionPoints: {
     ru: ['Большинство принимают рубли или крипту и работают из России.', 'В каждой карточке расписаны все нюансы: цены, оплата, ограничения.', 'Ссылки ведут только на официальные сайты и ботов.', 'Цены и условия обновляю, когда они меняются.'],
-    en: ['Most accept rubles or crypto and can be used from Russia.', 'Every card explains pricing, payment options and limitations.', 'Links go only to official websites and bots.', 'I update prices and terms when they change.'],
+    en: ['Most accept crypto or international cards, and I note every payment caveat in the card.', 'Every card explains pricing, payment options and limitations.', 'Links go only to official websites and bots.', 'I update prices and terms when they change.'],
   },
   tasks,
 };
 
-// Static copy mirrors the supplied HomeHero without changing that component.
+// Shared by the static home page and the hero.
 export const homeHeroCopy = {
   wordmark: 'Hopscup’s Tools Hub',
   eyebrow: {ru:'Проверено лично',en:'Personally tested'},
   subtitle: {ru:'Прокси, антидетекты и сервисы для работы с аккаунтами',en:'Proxies, antidetect browsers and tools for account work'},
   lead: {
     ru:'Всё, чем пользуюсь сам: прокси, антидетекты, аккаунты, номера и зарубежные карты. В каждой карточке собрал всё, что нужно знать до покупки: цены, оплату, промокоды и все нюансы.',
-    en:'Everything I use myself: proxies, antidetect browsers, accounts, numbers and foreign cards. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.',
+    en:'Everything I use myself: proxies, antidetect browsers, accounts, SMS numbers and AI tools. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.',
   },
   choose: {ru:'Подобрать под задачу',en:'Find by task'},
   youtube: {ru:'Смотреть на YouTube',en:'Watch on YouTube'},
@@ -131,7 +132,7 @@ export const homeHeroCopy = {
   discount: {ru:'до −20%',en:'up to −20%'},
   statsLabels: {
     ru:['сервисов на сайте','принимают рубли или СБП','пошаговых гайдов','проверено лично мной'],
-    en:['services listed','accept rubles or SBP','step-by-step guides','personally tested'],
+    en:['services listed','step-by-step guides','personally tested'],
   },
   tasks: [
     {offerId:'p6',title:{ru:'Прокси для аккаунтов и фермы',en:'Proxies for accounts and farms'}},
@@ -143,9 +144,12 @@ export const homeHeroCopy = {
 };
 
 export const homeFeaturedIds = ['p6', 'p3', 'st-dark', 'zarub', 'vpn-all', 'ant-shardx'];
+export const getHomeTasks = language => language !== 'en' ? homeCopy.tasks : homeCopy.tasks
+  .map(task => ({ ...task, links: task.links.filter(link => isCatalogRouteVisible(link.href, language)) }))
+  .filter(task => task.id !== 'cards');
 export const homeGuideEnglish = {
   'guide-vpn-4g': { title: 'VPN not working on 4G: what to do when nothing loads', description: 'Mobile-data allowlists, older protocols, Happ on iPhone and ways to buy a VPN when Telegram will not open.' },
-  'guide-happ-routing': { title: 'Set up Happ routing so Russian sites work with your VPN on', description: 'Split tunneling in Happ: send Russian banking and shopping traffic directly while international services use the VPN.' },
+  'guide-free-antidetect': { title: 'Free antidetect browsers in 2026: where to get profiles without paying', description: 'Compare free plans from AdsPower, Dolphin, GoLogin and BitBrowser, plus unlimited profiles from ShardX and Donut.' },
   'guide-a6api': { title: 'Generate 200+ images with GPT Image 2, Grok and Gemini for a couple of dollars', description: 'Getting started with A6API: registration, USDT payments and image generation through a low-cost API.' },
   'guide-mobile-antidetect': { title: 'Antidetect on your phone: what to choose', description: 'Mobile browsers, cloud Android phones, app cloning and physical devices: what works for managing separate accounts.' },
 };
@@ -155,16 +159,22 @@ export function homeLink(href, language) {
   return `/en${href}`;
 }
 
-export function getHomeSelections(offers) {
+export const homeGuideLink = (guide, language) => language === 'en' && guide.id === 'guide-free-antidetect'
+  ? `/en${guide.route}` : guide.route;
+
+export function getHomeSelections(offers, language = 'ru') {
   const dates = Object.fromEntries(guidePages.map(page => [page.id, page.datePublished]));
   dates['guide-best-proxies'] = proxyGuideMeta.datePublished;
   dates['guide-best-mobile-proxies'] = mobileProxyMeta.datePublished;
+  const datedGuides = guideCatalog.filter(guide => guide.indexable !== false && dates[guide.id]);
+  const guides = datedGuides.sort((a, b) => Date.parse(dates[b.id]) - Date.parse(dates[a.id])).slice(0, 4)
+    .map(guide => language === 'en' && guide.id === 'guide-happ-routing'
+      ? datedGuides.find(entry => entry.id === 'guide-free-antidetect') : guide)
+    .filter((guide, index, list) => guide && list.indexOf(guide) === index);
   return {
     serviceCount: offers.filter(offer => offer.category !== 'Guides').length,
-    guideCount: guideCatalog.filter(guide => guide.indexable !== false && dates[guide.id]).length,
+    guideCount: datedGuides.length,
     featured: homeFeaturedIds.map(id => offers.find(offer => offer.id === id)).filter(Boolean),
-    guides: guideCatalog.filter(guide => guide.indexable !== false && dates[guide.id])
-      .sort((a, b) => Date.parse(dates[b.id]) - Date.parse(dates[a.id]))
-      .slice(0, 4),
+    guides,
   };
 }

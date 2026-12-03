@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion } from './CssTransitions';
 import { Coins, CreditCard, Gamepad2, Globe, Laptop, MessageSquare, ShieldCheck, Sparkles, Star, Users } from 'lucide-react';
-import { homeCopy, homeLink } from '../data/homePage.js';
+import { getHomeTasks, homeCopy, homeLink } from '../data/homePage.js';
 
 type Props = {
   language: 'ru' | 'en';
@@ -16,7 +16,7 @@ export function HomeHub({ language, services, guides }: Props) {
       <h2 id="home-tasks-title" tabIndex={-1} className="font-display text-2xl md:text-3xl font-black text-white mb-3 focus:outline-none">{text(homeCopy.tasksTitle)}</h2>
       <p className="text-sm md:text-base text-white/60 leading-relaxed mb-8">{text(homeCopy.tasksSubtitle)}</p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 w-full">
-        {homeCopy.tasks.map(task => {
+        {getHomeTasks(language).map(task => {
           const Icon = icons[task.icon as keyof typeof icons];
           return <motion.div key={task.id} data-home-task={task.id} data-catalog-card={`home-task-${task.id}`} initial={false}
             className="bg-[#111111]/80 backdrop-blur-xl p-7 rounded-[1.5rem] group flex flex-col justify-between gap-8 relative overflow-hidden h-full border border-white/5 shadow-2xl hover:border-brand-purple/30 hover:shadow-[0_0_60px_rgba(129,28,254,0.15)] transition-all duration-500 hover:-translate-y-1">

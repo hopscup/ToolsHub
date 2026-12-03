@@ -3,14 +3,14 @@
     "route": "/ai",
     "title": {
       "ru": "Нейросети из России: агрегаторы и API | Hopscup",
-      "en": "AI tools from Russia: aggregators and APIs | Hopscup",
+      "en": "AI tools and APIs: aggregators and open models | Hopscup",
       "es": "AI tools from Russia: aggregators and APIs | Hopscup",
       "zh": "AI tools from Russia: aggregators and APIs | Hopscup",
       "ko": "AI tools from Russia: aggregators and APIs | Hopscup"
     },
     "heading": {
       "ru": "Нейросети из России: агрегаторы, видео, озвучка и API",
-      "en": "AI tools from Russia: generation, voiceover and APIs",
+      "en": "AI tools: generation, voiceover and APIs",
       "es": "AI tools from Russia: generation, voiceover and APIs",
       "zh": "AI tools from Russia: generation, voiceover and APIs",
       "ko": "AI tools from Russia: generation, voiceover and APIs"
@@ -461,7 +461,7 @@
           "type": "paragraph",
           "content": [
             {
-              "text": "Compare AI aggregators for images, video, speech and code. Payment methods vary: some accept rubles, others require crypto or a foreign card."
+              "text": "Compare AI aggregators for images, video, speech and code. Payment methods vary: some accept crypto, others need an international card."
             }
           ]
         },
@@ -476,7 +476,7 @@
           "items": [
             [
               {
-                "text": "Generation: Syntx and Higgsfield."
+                "text": "Generation: Higgsfield and Sogni."
               }
             ],
             [
@@ -486,7 +486,7 @@
             ],
             [
               {
-                "text": "APIs and coding: polza.ai, OmniRouter, GhostMetal, AgentRouter and A6API."
+                "text": "APIs and coding: OmniRouter, GhostMetal, AgentRouter and A6API."
               }
             ]
           ]

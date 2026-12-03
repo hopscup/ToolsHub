@@ -80,6 +80,7 @@ import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedO
 import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide } from './data/servicePresentation.js';
+import { catalogPaymentText, isCatalogCategoryVisible, isCatalogFilterVisible, isCatalogOfferVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { siteDateModified } from './data/buildDate.js';
 import { seoLandingPages } from './data/seoLandingPages.js';
@@ -92,7 +93,7 @@ import { HomeHub } from './components/HomeHub';
 import { HomeHero } from './components/HomeHero';
 import { CryptoSubtitle } from './components/CryptoSubtitle';
 import { homeStats } from './lib/homeStats.js';
-import { homeSeo, homeGuideEnglish, getHomeSelections } from './data/homePage.js';
+import { homeSeo, homeGuideEnglish, homeGuideLink, getHomeSelections } from './data/homePage.js';
 import { allVpnPros, allVpnSummary, impVpnPage, vpnTerms } from './data/vpnDetails.js';
 import { newVpnOffers, vpnEditorialAdditions } from './data/vpnUpdates.js';
 import { pgonQrAbroad } from './data/pgonQrAbroad.js';
@@ -276,7 +277,7 @@ const CATEGORY_HERO_SUBTITLES: Record<CategoryType, Localized> = {
   },
   SMS: {
     ru: 'Номера для регистраций с оплатой картой, СБП или криптой',
-    en: 'Choose a number for registration and pay by card, SBP, or crypto',
+    en: 'Choose a number for registration and pay by card or crypto',
     es: 'Elige un número para registrarte y paga con tarjeta, SBP o cripto',
     zh: '选择注册所需的号码，并使用银行卡、SBP 或加密货币付款',
     ko: '가입용 번호를 고르고 카드, SBP 또는 암호화폐로 결제하세요',
@@ -902,7 +903,7 @@ const SECTION_SEO: Record<CategoryType, {
     route: CATEGORY_ROUTES.SMS,
     title: {
       ru: 'SMS-активаторы для регистрации аккаунтов | Hopscup Tools',
-      en: 'SMS activators for account registration | Hopscup Tools',
+      en: 'SMS activators and virtual numbers | Hopscup',
     },
     description: {
       ru: 'SMS-активаторы и виртуальные номера для регистрации аккаунтов: гео, способы оплаты, крипта, карты и российские способы пополнения.',
@@ -929,7 +930,7 @@ const SECTION_SEO: Record<CategoryType, {
     },
     description: {
       ru: 'Подборка VDS/VPS хостингов для ботов, скриптов, парсинга, нод и удаленной работы: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-      en: 'VDS/VPS hosting list for bots, scripts, scraping, nodes, and remote work: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
+      en: 'VDS/VPS hosting for bots, scripts, scraping, nodes and remote work: Xorek, VDSina, SpaceCore and AEZA.',
     },
     heading: {
       ru: 'VDS/VPS серверы для постоянной работы',
@@ -5447,7 +5448,9 @@ export default function App() {
   );
   const [subFilter, setSubFilter] = useState<SubCategory>(getDefaultSubFilter());
   const isHomeHub = isHomeRoute && isActiveLanguage(lang);
-  const home = getHomeSelections(OFFERS);
+  const catalogOffers = useMemo(() => OFFERS.filter(offer => isCatalogOfferVisible(offer, lang)), [lang]);
+  const catalogCategories = CATEGORIES.filter(category => isCatalogCategoryVisible(category.id, lang));
+  const home = getHomeSelections(catalogOffers, lang);
   const [selectedOffer, setSelectedOffer] = useState<Offer | null>(getOfferFromPath());
   const [offerLoadError, setOfferLoadError] = useState(false);
   const [offerLoadAttempt, setOfferLoadAttempt] = useState(0);
@@ -5703,9 +5706,9 @@ export default function App() {
         || sectionSeo.title.en;
     const currentRoute = stripLanguagePrefix(window.location.pathname);
     const sectionTitle = !selectedOffer && !seoLanding && isActiveLanguage(lang) ? sectionSeoTitles[currentRoute] : undefined;
-    const baseTitle = partnerMetadataById[selectedOffer?.id]?.title
+    const baseTitle = localizePageTitle(partnerMetadataById[selectedOffer?.id]?.title
       ? getLocalizedValue<string>(partnerMetadataById[selectedOffer.id].title, lang)
-      : compactSeoTitle(sectionTitle ? l(sectionTitle) + ' | Hopscup' : rawTitle, currentRoute, lang);
+      : compactSeoTitle(sectionTitle ? l(sectionTitle) + ' | Hopscup' : rawTitle, currentRoute, lang), lang);
     const baseDescription = proxyGuideArticle
       ? proxyGuideMeta.description
       : mobileProxyComparisonArticle
@@ -5790,8 +5793,8 @@ export default function App() {
       document.head.appendChild(structuredData);
     }
     const sectionOffers = isHomeRoute
-      ? isActiveLanguage(lang) ? [...home.featured, ...OFFERS.filter(offer => home.guides.some(guide => guide.id === offer.id))] : OFFERS
-      : OFFERS.filter((offer) =>
+      ? isActiveLanguage(lang) ? [...home.featured, ...catalogOffers.filter(offer => home.guides.some(guide => guide.id === offer.id))] : catalogOffers
+      : catalogOffers.filter((offer) =>
           offer.category === activeCategory
           && (activeCategory === 'AI' ? matchesCatalogFilter(offer, seoLanding?.subFilter) : (
             !seoLanding?.subFilter
@@ -5921,7 +5924,7 @@ export default function App() {
     const compactQuery = compactSearchText(searchQuery);
     const hasQuery = query.length > 0;
 
-    const offers = OFFERS.filter(o => {
+    const offers = catalogOffers.filter(o => {
       if (!hasQuery) {
         return o.category === activeCategory && matchesCatalogFilter(o, subFilter);
       }
@@ -5957,7 +5960,7 @@ export default function App() {
       if (first.category !== 'Proxy' || second.category !== 'Proxy') return 0;
       return compareProxyOffers(first, second);
     });
-  }, [activeCategory, subFilter, searchQuery, searchContent]);
+  }, [catalogOffers, activeCategory, subFilter, searchQuery, searchContent]);
 
 
   const renderGuideIcon = (id: string, className: string) => {
@@ -6036,7 +6039,7 @@ export default function App() {
     saveProfiles: tx({ ru: 'Как экономить на профилях', en: 'How to save on profiles', es: 'Cómo ahorrar en perfiles', zh: '如何节省配置文件成本', ko: '프로필 비용 절약법' }),
     whatToCheckBefore: tx({ ru: 'Что проверять перед работой:', en: 'What to check before working:', es: 'Qué revisar antes de trabajar:', zh: '开始前要检查什么：', ko: '작업 전 확인할 것:' }),
     mainProblem: tx({ ru: 'Основная проблема:', en: 'Main problem:', es: 'Problema principal:', zh: '主要问题：', ko: '주요 문제:' }),
-    russianCardsSbp: tx({ ru: 'Для оплаты российскими картами или через СБП', en: 'For payment via Russian cards or SBP', es: 'Para pagar con tarjetas rusas o SBP', zh: '使用俄罗斯银行卡或 SBP 支付', ko: '러시아 카드 또는 SBP 결제' }),
+    russianCardsSbp: tx({ ru: 'Для оплаты российскими картами или через СБП', en: 'If you want to pay with crypto', es: 'Para pagar con tarjetas rusas o SBP', zh: '使用俄罗斯银行卡或 SBP 支付', ko: '러시아 카드 또는 SBP 결제' }),
     cryptoNonCisCards: tx({ ru: 'Если оплачиваете криптовалютой или не СНГ банковской картой', en: 'If paying with crypto or non-CIS cards', es: 'Si pagas con cripto o tarjeta no CIS', zh: '如果使用加密货币或非 CIS 银行卡支付', ko: '암호화폐 또는 비CIS 카드 결제' }),
     bulkNumbersMinPrice: tx({ ru: 'Когда нужен большой объём номеров по минимальной цене', en: 'When you need bulk numbers at min price', es: 'Cuando necesitas muchos números al menor precio', zh: '需要大量低价号码时', ko: '저렴하게 많은 번호가 필요할 때' }),
     whereBuyAccounts: tx({ ru: 'Где покупать аккаунты?', en: 'Where to buy accounts?', es: '¿Dónde comprar cuentas?', zh: '在哪里购买账号？', ko: '계정은 어디서 살까?' }),
@@ -6396,7 +6399,7 @@ export default function App() {
     !['prosto-exchange', 'antarctic-exchange', 'qr2pay-exchange', 'qr2pay-card'].includes(selectedOffer?.id || '')
       || !lList(selectedOffer?.details?.nuances).includes(item),
   );
-  const selectedAlternatives = selectedOffer && selectedOffer.category !== 'Guides' ? getServiceAlternatives(selectedOffer, OFFERS) as Offer[] : [];
+  const selectedAlternatives = selectedOffer && selectedOffer.category !== 'Guides' ? getServiceAlternatives(selectedOffer, catalogOffers) as Offer[] : [];
 
   const isProxyGuideArticle = isProxyGuideArticlePath();
   const isMobileProxyComparisonArticle = isMobileProxyComparisonArticlePath();
@@ -6466,7 +6469,7 @@ export default function App() {
                         </div>
 
                         <div className="flex flex-col gap-4">
-                          <InfoRow icon={Coins} label={t.paymentMethods} value={l(offer.details?.paymentMethods)} />
+                          <InfoRow icon={Coins} label={t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
                           <InfoRow icon={Globe} label={t.geo} value={l(offer.details?.geo)} />
                           {!(offer.category === 'Stores' && offer.subCategory === 'Bot') && <InfoRow icon={Layers} label={t.types} value={l(offer.details?.types)} />}
                           <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms?.join(', ')} />
@@ -6617,7 +6620,7 @@ export default function App() {
                               <InfoRow icon={CreditCard} label={t.tariffStart} value={l(offer.tariffStartPrice)} />
                             )}
                             {(offer.id === 'ant-octo-mobile' || offer.id === 'ant-gologin-mobile') && (
-                              <InfoRow icon={Coins} label={t.paymentMethods} value={l(offer.details?.paymentMethods)} />
+                              <InfoRow icon={Coins} label={t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
                             )}
                           </>
                         ) : (
@@ -6657,7 +6660,7 @@ export default function App() {
                             )}
                             <InfoRow icon={Cpu} label={tx({ru:'Модели',en:'Models'})} value={l(offer.details?.models)} />
                             <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms?.join(', ')} />
-                            <InfoRow icon={Coins} label={offer.details?.models ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={l(offer.details?.paymentMethods)} />
+                            <InfoRow icon={Coins} label={offer.details?.models ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
                           </>
                         )}
                       </div>
@@ -6828,7 +6831,7 @@ export default function App() {
     <motion.a
       layout
       key={offer.id}
-      href={homeCards ? guide.route : getLocalizedOfferRoute(offer, lang)}
+      href={homeCards ? homeGuideLink(guide, lang) : getLocalizedOfferRoute(offer, lang)}
       onClick={(event) => {
         if (
           offer.id === 'guide-best-mobile-proxies'
@@ -6931,7 +6934,7 @@ export default function App() {
           <div className="site-header-actions flex items-center gap-4">
             <SiteThemeToggle/>
             <LanguageToggle lang={lang} />
-            <MobileNavigation items={CATEGORIES.map(cat => {const Icon = cat.icon || Globe;return {href:getLocalizedRoute(cat.id,lang),label:l(cat.title),icon:<Icon className="h-5 w-5"/>};})}
+            <MobileNavigation items={catalogCategories.map(cat => {const Icon = cat.icon || Globe;return {href:getLocalizedRoute(cat.id,lang),label:l(cat.title),icon:<Icon className="h-5 w-5"/>};})}
               socials={t.social.map(social => {const Icon=social.icon;return <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" className="site-theme-toggle" aria-label={social.id==='yt'?'YouTube':'Telegram'}><Icon className="h-5 w-5"/></a>;})}/>
           </div>
         </div>
@@ -6939,7 +6942,7 @@ export default function App() {
         {/* Bottom Row: Categories */}
         <div className="site-section-navigation py-3 px-4 overflow-x-auto scrollbar-hide">
           <div className="max-w-7xl mx-auto flex flex-nowrap md:flex-wrap justify-start md:justify-center gap-3">
-            {CATEGORIES.map((cat) => {
+            {catalogCategories.map((cat) => {
               const Icon = cat.icon || Globe;
               const isActive = !isHomeHub && activeCategory === cat.id;
               return (
@@ -6968,7 +6971,7 @@ export default function App() {
       </div>
 
       {/* Hero Section */}
-      {isHomeHub ? <HomeHero lang={lang} offers={OFFERS} stats={HOME_STATS}
+      {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount } : HOME_STATS}
         youtubeUrl={lang === 'ru' ? 'https://www.youtube.com/@hopscup' : 'https://www.youtube.com/@Hopscup_eng'}
         onOpenOffer={handleOfferOpen} onCopyPromo={copyToClipboard} copiedPromoId={copiedPromoId}
         onPickTask={() => {
@@ -7036,9 +7039,9 @@ export default function App() {
                     {activeCategory === 'Crypto'
                       ? tx({ ru: 'Обменники', en: 'Exchanges', es: 'Exchanges', zh: '兑换服务', ko: '환전소' })
                       : t.all}
-                    <span className="site-filter-count">{categoryFilterCount(OFFERS,activeCategory)}</span>
+                    <span className="site-filter-count">{categoryFilterCount(catalogOffers,activeCategory)}</span>
                   </button>
-                  {activeCategoryData.subFilters.map(filter => (
+                  {activeCategoryData.subFilters.filter(filter => isCatalogFilterVisible(filter, lang)).map(filter => (
                     <button
                       key={filter}
                       onClick={() => {
@@ -7059,7 +7062,7 @@ export default function App() {
                       {filter === 'AICoding' && <Code aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
                       {filter === 'AILessRestricted' && <LockOpen aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
                       {t.subFilters[filter] || filter}
-                      <span className="site-filter-count">{categoryFilterCount(OFFERS,activeCategory,filter)}</span>
+                      <span className="site-filter-count">{categoryFilterCount(catalogOffers,activeCategory,filter)}</span>
                     </button>
                   ))}
                 </>

@@ -1,3 +1,5 @@
+export const englishCryptoCatalogSubtitle = 'Buy and sell crypto, check wallets for AML risk and pay with crypto by QR';
+
 export const cryptoSubtitles = {
   None: {
     ru: 'Обменивайте крипту на рубли и обратно без P2P и блокировок',
@@ -18,4 +20,6 @@ export const cryptoSubtitles = {
 };
 
 export const getCryptoSubtitle = (filter, language) =>
-  (cryptoSubtitles[filter] || cryptoSubtitles.None)[language === 'ru' ? 'ru' : 'en'];
+  language === 'en' && (!cryptoSubtitles[filter] || filter === 'None')
+    ? englishCryptoCatalogSubtitle
+    : (cryptoSubtitles[filter] || cryptoSubtitles.None)[language === 'ru' ? 'ru' : 'en'];

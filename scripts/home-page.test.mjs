@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {homeCopy,homeHeroCopy,homeSeo,homeFeaturedIds,homeGuideEnglish,homeLink,getHomeSelections} from '../src/data/homePage.js';
+import {homeCopy,homeHeroCopy,homeSeo,homeFeaturedIds,homeGuideEnglish,homeGuideLink,homeLink,getHomeSelections,getHomeTasks} from '../src/data/homePage.js';
+import {isCatalogOfferVisible} from '../src/lib/catalogLanguagePolicy.js';
 import {homeStats} from '../src/lib/homeStats.js';
 import {guideCatalog} from '../src/data/guideCatalog.js';
 import {guidePages} from '../src/data/guidePages.js';
 import {loadOffers} from './load-offers.mjs';
-import {plainSeoText,getServiceFacts} from '../src/data/servicePresentation.js';
+import {plainSeoText,getCatalogServiceFacts} from '../src/data/servicePresentation.js';
 const {OFFERS,HOME_STATS}=await loadOffers({extraNames:['HOME_STATS']}),home=getHomeSelections(OFFERS);
 
 test('homepage counts and featured services use live data without modifying the offer order',()=>{
@@ -23,22 +24,26 @@ test('homepage counts and featured services use live data without modifying the 
 
 test('RU and EN static homepages contain every authored hub paragraph, link, featured service and latest guide',async()=>{
  for(const language of ['ru','en']){
+  const offers=OFFERS.filter(offer=>isCatalogOfferVisible(offer,language));
+  const selection=getHomeSelections(offers,language);
   const html=await readFile(`dist/${language==='ru'?'':'en/'}index.html`,'utf8');
   const staticHtml=html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1]||'';
   const text=plainSeoText(staticHtml.replace(/<[^>]*>/g,' '));
   assert.equal((staticHtml.match(/<h1[ >]/g)||[]).length,1);
   assert.ok(html.includes(`<title>${homeSeo.title[language]}</title>`));
   for(const copy of [...Object.values(homeCopy),...Object.values(homeHeroCopy)])if(copy?.[language])for(const paragraph of Array.isArray(copy[language])?copy[language]:[copy[language]])assert.ok(text.includes(plainSeoText(paragraph)),paragraph);
-  for(const task of homeHeroCopy.tasks){assert.ok(text.includes(task.title[language]));const offer=OFFERS.find(item=>item.id===task.offerId);assert.ok(text.includes(offer.name));}
+  for(const task of homeHeroCopy.tasks.filter(task=>offers.some(offer=>offer.id===task.offerId))){assert.ok(text.includes(task.title[language]));const offer=OFFERS.find(item=>item.id===task.offerId);assert.ok(text.includes(offer.name));}
   assert.ok(staticHtml.includes('id="home-tasks"'));
-  assert.deepEqual([...staticHtml.matchAll(/data-service-summary="([^"]+)"/g)].map(match=>match[1]),homeFeaturedIds);
-  for(const task of homeCopy.tasks){assert.ok(text.includes(task.title[language]));assert.ok(text.includes(task.text[language]));for(const link of task.links){assert.ok(staticHtml.includes(`href="${homeLink(link.href,language)}"`));assert.ok(text.includes(link.label[language]));}}
-  for(const offer of home.featured){
+  assert.deepEqual([...staticHtml.matchAll(/data-service-summary="([^"]+)"/g)].map(match=>match[1]),selection.featured.map(offer=>offer.id));
+  for(const task of getHomeTasks(language)){assert.ok(text.includes(task.title[language]));assert.ok(text.includes(task.text[language]));for(const link of task.links){assert.ok(staticHtml.includes(`href="${homeLink(link.href,language)}"`));assert.ok(text.includes(link.label[language]));}}
+  for(const offer of selection.featured){
     assert.ok(staticHtml.includes(`data-service-summary="${offer.id}"`));
     if(offer.promoCode)assert.ok(staticHtml.includes(`<code>${offer.promoCode}</code>`));
-    for(const fact of getServiceFacts(offer,language))assert.ok(text.includes(plainSeoText(String(fact.value))),`${offer.id}: ${fact.key}`);
+    for(const fact of getCatalogServiceFacts(offer,language))assert.ok(text.includes(plainSeoText(String(fact.value))),`${offer.id}: ${fact.key}`);
   }
-  for(const guide of home.guides){assert.ok(staticHtml.includes(`href="${guide.route}"`));if(language==='en'&&homeGuideEnglish[guide.id])assert.ok(text.includes(homeGuideEnglish[guide.id].title));}
+  assert.equal(selection.guides.length,4);
+  for(const guide of selection.guides){assert.ok(staticHtml.includes(`href="${homeGuideLink(guide,language)}"`));if(language==='en'&&homeGuideEnglish[guide.id])assert.ok(text.includes(homeGuideEnglish[guide.id].title));}
+  if(language==='en') assert.doesNotMatch(staticHtml, /href="(?:\/en)?\/guides\/happ-marshrutizaciya"/);
   assert.ok(!/[\u2013\u2014]/u.test(Object.values(homeCopy).flatMap(value=>typeof value==='object'&&value?.[language]?[value[language]]:[]).join(' ')));
  }
 });
@@ -49,7 +54,7 @@ test('homepage composes the existing service and guide renderers and leaves inac
  assert.ok(app.includes('const isActive = !isHomeHub && activeCategory === cat.id'));
  assert.ok(app.includes('!isHomeHub && Boolean(activeCategoryData'));
  assert.ok(app.includes('isHomeHub ? <HomeHero'));
- assert.ok(app.includes('stats={HOME_STATS}'));
+ assert.ok(app.includes("stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount } : HOME_STATS}"));
  assert.deepEqual(HOME_STATS,homeStats(OFFERS,home.guideCount));
  assert.ok(hub.includes('id="home-tasks"'));
  assert.ok(!hub.includes('<style'));assert.ok(!hub.includes('animate='));
@@ -57,11 +62,12 @@ test('homepage composes the existing service and guide renderers and leaves inac
  assert.equal(homeLink('/ai','en'),'/en/ai');
 });
 
-test('supplied hero markup, styles and stats stay intact except the approved motion policy',async()=>{
+test('hero markup, styles and stats retain the approved locale-specific layout',async()=>{
  const hash=text=>createHash('sha256').update(text.replaceAll('\r\n','\n').trim()).digest('hex');
  const hero=await readFile('src/components/HomeHero.tsx','utf8');
- assert.equal(hash(hero.slice(hero.indexOf('export function HomeHero'))),'0be19adb89d35736ac9c74d046fb4a50a576553f36a8cefe6e531bb201989d34');
- assert.equal(hash(await readFile('src/components/home-hero.css','utf8')),'c6549316ab5fdaee0c07ece6f5b5dd43e3fc0c131fdc1658a13a7226c83e9346');
+ const layout=hero.slice(hero.indexOf('export function HomeHero')).replace('homeHeroCopy.lead.en', "'Everything I use myself: proxies, antidetect browsers, accounts, numbers and foreign cards. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.'");
+ assert.equal(hash(layout),'53feee2800dc24ed0c731e295c560c846aaba07ebc917ee4835dd45f409f9c41');
+ assert.equal(hash(await readFile('src/components/home-hero.css','utf8')),'0252951a7ea3b9c77d71f6a08a1d58ba993e5e6dff57ffaf58cbdf8745009d86');
  assert.ok(!hero.includes('prefers-reduced-motion'));
  const hashes={
   'src/lib/homeStats.js':'0c6810fd85f3adb26312de1c5bbc4f1a0106453fc37004517d724a8ad32cdd6d',
@@ -74,12 +80,12 @@ test('supplied stats count actual services, ruble payments and published indexab
  assert.deepEqual(homeStats([{category:'Guides'},{category:'Proxy',details:{paymentMethods:{ru:'СБП'}}},{category:'Cards',cardStats:{topup:{en:'Russian card'}}},{category:'AI',details:{paymentMethods:{ru:'USDT'}}}],7),{services:3,rub:2,guides:7});
 });
 
-test('shared header, footer, mobile menu and theme toggle retain their pre-integration source',async()=>{
+test('shared header and mobile menu retain approved navigation while footer and theme stay intact',async()=>{
  const hash=text=>createHash('sha256').update(text.replaceAll('\r\n','\n')).digest('hex'),s=await readFile('src/App.tsx','utf8');
  const header=s.slice(s.indexOf('      {/* Unified Header & Navigation */}'),s.indexOf('      {/* Hero Section */}')),a=s.indexOf('      <footer className='),footer=s.slice(a,s.indexOf('      </footer>',a)+15);
- assert.equal(hash(header.replace('site-section-navigation py-3 px-4 overflow-x-auto scrollbar-hide','site-section-navigation hidden py-3 px-4 overflow-x-auto scrollbar-hide md:block')),'48e2a8a1d78f23e8ceed79bc55d1f39b40c16a517a68b3da0065e1b464ad8a99');
+ assert.equal(hash(header.replace('site-section-navigation py-3 px-4 overflow-x-auto scrollbar-hide','site-section-navigation hidden py-3 px-4 overflow-x-auto scrollbar-hide md:block')),'80ed3b770e3b43043d04391a2413607d99f2380de79fabd9c9810bb57d692b10');
  assert.equal(hash(footer),'9e3a50a951d18276e194d29ea5e87dfabc8f604c63d4e8d0a48ad834e8169d30');
- assert.equal(hash(await readFile('src/components/MobileNavigation.tsx','utf8')),'3355e16243429a9ade4a5123e8289965154351f39d4543044ce052929b73ca9f');
+ assert.equal(hash(await readFile('src/components/MobileNavigation.tsx','utf8')),'6d69706d03b27ad9df8e97a4474e8e66dd261aae122956cd8500fd9f76da21f6');
  const theme=await readFile('src/components/SiteTheme.tsx','utf8');
  assert.ok(theme.includes("useState<SiteTheme>('dark')"));
  assert.ok(theme.includes('sync();'));

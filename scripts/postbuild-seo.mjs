@@ -20,7 +20,7 @@ import { mobileIpGuideBlocks, mobileIpChecklist, mobileIpProvider } from '../src
 import { antidetectSetupCopy, antidetectSetupAdditions, antidetectVideoUrl, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
 import { articleSocialLinks, articleSocialBanner, withoutArticleSocialFooter } from '../src/data/articleSocialFooter.js';
 import { pageHeadings } from '../src/data/pageHeadings.js';
-import { homeCopy, homeHeroCopy, homeSeo, homeGuideEnglish, homeLink, getHomeSelections } from '../src/data/homePage.js';
+import { homeCopy, homeHeroCopy, homeSeo, homeGuideEnglish, homeGuideLink, homeLink, getHomeSelections, getHomeTasks } from '../src/data/homePage.js';
 import { homeStats } from '../src/lib/homeStats.js';
 import { articleFallbackByRoute, mobileProxyChecklist, mobileProxyCopy, mobileProxyMeta, mobileProxyProviders } from '../src/data/articleFallbackContent.js';
 import { loadOffers } from './load-offers.mjs';
@@ -38,7 +38,8 @@ import { getServiceContextualGuideLinks, getSectionContextualGuideLinks } from '
 import { createGuideRefreshContent } from '../src/data/guideRefreshContent.js';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, serviceCategoryNames, getServiceGuide, plainSeoText, compactSeoTitle, sectionSeoTitles } from '../src/data/servicePresentation.js';
 import { siteDateModified } from '../src/data/buildDate.js';
-import { getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
+import { getCatalogServiceFacts, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
+import { isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
 import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
 import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
@@ -62,6 +63,16 @@ const languages = [
 const indexLanguages = languages.filter(({ code }) => code === 'ru' || code === 'en');
 const { OFFERS, OFFER_DESCRIPTION_TRANSLATIONS } = await loadOffers();
 const home = getHomeSelections(OFFERS);
+const englishCatalog = OFFERS.filter(offer => isCatalogOfferVisible(offer, 'en'));
+const englishHome = getHomeSelections(englishCatalog, 'en');
+const hiddenEnglishNames = new Set(OFFERS.filter(offer => !isCatalogOfferVisible(offer, 'en')).map(offer => offer.name));
+const catalogFor = language => language.code === 'en' ? englishCatalog : OFFERS;
+const homeFor = language => language.code === 'en' ? englishHome : home;
+const collectionItems = (section, language) => {
+  const items = Array.isArray(section.items) ? section.items : section.items?.[language.code] || section.items?.en || [];
+  if (language.code !== 'en') return items;
+  return isCatalogRouteVisible(section.route, 'en') ? items.filter(name => !hiddenEnglishNames.has(name)) : [];
+};
 const accountFarmContent = createAccountFarmContent(OFFERS);
 const linkedGuideContent = {
   [vpn4gArticle.id]: createVpn4gContent(OFFERS),
@@ -370,7 +381,7 @@ const sections = [
     changefreq: 'weekly',
     title: {
       ru: 'SMS-активаторы и виртуальные номера для регистрации | Hopscup Tools',
-      en: 'SMS activators and virtual numbers for registrations | Hopscup Tools',
+      en: 'SMS activators and virtual numbers | Hopscup',
       es: 'Activadores SMS y números virtuales para registros | Hopscup Tools',
       zh: '注册用短信接码和虚拟号码 | Hopscup Tools',
       ko: '가입용 SMS 인증 및 가상 번호 | Hopscup Tools',
@@ -420,7 +431,7 @@ const sections = [
     },
     description: {
       ru: 'Подборка VDS/VPS хостингов для ботов, скриптов, парсинга, нод и удаленной работы: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-      en: 'VDS/VPS hosting for bots, scripts, scraping, nodes, and remote work: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
+      en: 'VDS/VPS hosting for bots, scripts, scraping, nodes and remote work: Xorek, VDSina, SpaceCore and AEZA.',
       es: 'Hosting VDS/VPS para bots, scripts, scraping, nodos y trabajo remoto: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
       zh: '用于机器人、脚本、采集、节点和远程工作的 VDS/VPS 主机：MaCloud、Xorek、VDSina、SpaceCore、AEZA。',
       ko: '봇, 스크립트, 스크래핑, 노드, 원격 작업용 VDS/VPS 호스팅: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
@@ -1690,12 +1701,13 @@ const escapeJson = (value) => JSON.stringify(value, (_, item) => typeof item ===
 const alternateLinks = (section, language) => getIndexAlternates(localizedPath(section, language))
   .map(item => `<link rel="alternate" hreflang="${item.language}" href="${absoluteIndexUrl(item.path, siteUrl)}" />`).join('\n    ');
 
-const internalLinks = (language) =>
+const internalLinks = (language, visibility = language.code) =>
   Object.entries(serviceCategoryRoutes)
+    .filter(([category]) => isCatalogCategoryVisible(category, visibility))
     .map(([category, route]) => `<a href="${language.prefix}${route}">${escapeHtml(serviceCategoryNames[category][language.code === 'ru' ? 0 : 1])}</a>`)
     .join('\n        ');
 
-const renderLandingLinks = language => `<nav data-landing-links aria-label="${language.code === 'ru' ? 'Подборки сервисов' : 'Service collections'}">${seoLandingPages.map(page => renderLink({ href: `${language.prefix}${page.route}`, label: getLanguage(page.heading, language) })).join(' ')}</nav>`;
+const renderLandingLinks = language => `<nav data-landing-links aria-label="${language.code === 'ru' ? 'Подборки сервисов' : 'Service collections'}">${seoLandingPages.filter(page => isCatalogRouteVisible(page.route, language.code)).map(page => renderLink({ href: `${language.prefix}${page.route}`, label: getLanguage(page.heading, language) })).join(' ')}</nav>`;
 
 const renderLink = ({ href, label }) => {
   const rel = getExternalLinkRel(href);
@@ -1849,7 +1861,7 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
   const introductionParagraphs = splitServiceParagraphs(introduction);
   const paragraphs = getServiceParagraphs(offer, language.code, metaDescription).filter(text => !getPartnerIntroduction(offer, language.code) || !introductionParagraphs.includes(text));
   const groups = getServiceTextGroups(offer, language.code);
-  const alternatives = getServiceAlternatives(offer, OFFERS);
+  const alternatives = getServiceAlternatives(offer, catalogFor(language));
   const guide = getServiceGuide(offer);
   const richText = text => renderServiceRichText(text, offer, language);
   return `<div data-service-content="${escapeHtml(offer.id)}">
@@ -1870,16 +1882,16 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
     ${(offer.editorial?.links || []).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
     <p data-service-cta>${renderLink({ href: offer.url, label: ru ? 'Перейти на сайт сервиса' : 'Visit the service' })}</p>
     ${offer.webUrl ? `<p>${renderLink({ href: offer.webUrl, label: value(offer.webLabel) || (ru ? 'Сайт сервиса' : 'Service website') })}</p>` : ''}
-    <section data-service-alternatives>${heading(ru ? 'Альтернативы' : 'Alternatives')}<ul>${alternatives.map(item => `<li>${renderLink({ href: `${language.prefix}${serviceCategoryRoutes[item.category]}/${item.slug}`, label: item.name })}<p>${escapeHtml(getOfferDescription(item, language))}</p></li>`).join('')}</ul>
+    ${alternatives.length ? `<section data-service-alternatives>${heading(ru ? 'Альтернативы' : 'Alternatives')}<ul>${alternatives.map(item => `<li>${renderLink({ href: `${language.prefix}${serviceCategoryRoutes[item.category]}/${item.slug}`, label: item.name })}<p>${escapeHtml(getOfferDescription(item, language))}</p></li>`).join('')}</ul>
       <p>${renderLink({ href: `${language.prefix}${guide.href}`, label: value(guide.label) })}</p>
-    </section>
+    </section>` : ''}
   </div>`;
 };
 
 const renderSectionOffers = (section, language) => {
   const category = section.category || Object.keys(serviceCategoryRoutes).find(key => serviceCategoryRoutes[key] === section.route);
   if (!category || category === 'Guides') return '';
-  const offers = OFFERS.filter(offer => offer.category === category && (category === 'AI'
+  const offers = catalogFor(language).filter(offer => offer.category === category && (category === 'AI'
     ? matchesCatalogFilter(offer, section.subFilter)
     : (!section.subFilter || section.subFilter === 'None' || offer.subCategory === section.subFilter || offer.subCategories?.includes(section.subFilter))));
   const orderedOffers = category === 'Antidetect' && (!section.subFilter || section.subFilter === 'None') ? orderAntidetectAllOffers(offers)
@@ -1903,37 +1915,41 @@ const renderHomeStatic = language => {
   const text = value => value[code];
   const link = (href, label) => renderLink({ href: homeLink(href, code), label });
   const youtube = code === 'ru' ? 'https://www.youtube.com/@hopscup' : 'https://www.youtube.com/@Hopscup_eng';
-  const stats = homeStats(OFFERS, home.guideCount);
+  const offers = catalogFor(language);
+  const selection = homeFor(language);
+  const stats = homeStats(offers, selection.guideCount);
+  const statistics = code === 'en' ? [stats.services, stats.guides, '100%'] : [stats.services, stats.rub, stats.guides, '100%'];
+  const heroTasks = homeHeroCopy.tasks.filter(task => offers.some(offer => offer.id === task.offerId));
   return `<article class="seo-fallback" data-home-hub aria-label="${escapeHtml(text(homeSeo.title))}">
     <nav data-language-switcher aria-label="Language"><a href="/" lang="ru">RU</a> <a href="/en" lang="en">EN</a></nav>
     <header class="fallback-hero"><p>${escapeHtml(text(homeHeroCopy.eyebrow))}</p>
       <h1>${escapeHtml(homeHeroCopy.wordmark)} <span>${escapeHtml(text(homeHeroCopy.subtitle))}</span></h1><p>${escapeHtml(text(homeHeroCopy.lead))}</p>
       <p>${renderLink({href:'#home-tasks',label:text(homeHeroCopy.choose)})} ${renderLink({href:youtube,label:text(homeHeroCopy.youtube)})}</p>
-      <section data-home-hero-preview><h2>${escapeHtml(text(homeHeroCopy.previewTitle))}</h2><p>${homeHeroCopy.tasks.length} ${escapeHtml(text(homeHeroCopy.taskLabel))}</p><ul>
-        ${homeHeroCopy.tasks.map(task=>{
-          const offer=OFFERS.find(item=>item.id===task.offerId);
+      <section data-home-hero-preview><h2>${escapeHtml(text(homeHeroCopy.previewTitle))}</h2><p>${heroTasks.length} ${escapeHtml(text(homeHeroCopy.taskLabel))}</p><ul>
+        ${heroTasks.map(task=>{
+          const offer=offers.find(item=>item.id===task.offerId);
           return `<li>${link(`${serviceCategoryRoutes[offer.category]}/${offer.slug}`,text(task.title))} <span>${escapeHtml(offer.name)}</span>${offer.promoDiscount?` <em>${escapeHtml(localizedServiceValue(offer.promoDiscount,code))}</em>`:''}</li>`;
         }).join('')}
       </ul><p>${escapeHtml(text(homeHeroCopy.promo))} <code>hopscup</code> ${escapeHtml(text(homeHeroCopy.discount))}</p></section>
     </header>
-    <dl>${[stats.services,stats.rub,stats.guides,'100%'].map((value,index)=>`<dt>${escapeHtml(text(homeHeroCopy.statsLabels)[index])}</dt><dd>${value}</dd>`).join('')}</dl>
+    <dl>${statistics.map((value,index)=>`<dt>${escapeHtml(text(homeHeroCopy.statsLabels)[index])}</dt><dd>${value}</dd>`).join('')}</dl>
     <section id="home-tasks"><h2>${escapeHtml(text(homeCopy.tasksTitle))}</h2><p>${escapeHtml(text(homeCopy.tasksSubtitle))}</p>
-      ${homeCopy.tasks.map(task=>`<section data-home-task="${task.id}"><h3>${escapeHtml(text(task.title))}</h3><p>${escapeHtml(text(task.text))}</p>${task.links.map(item=>`<p>${link(item.href,text(item.label))}</p>`).join('')}</section>`).join('')}
+      ${getHomeTasks(code).map(task=>`<section data-home-task="${task.id}"><h3>${escapeHtml(text(task.title))}</h3><p>${escapeHtml(text(task.text))}</p>${task.links.map(item=>`<p>${link(item.href,text(item.label))}</p>`).join('')}</section>`).join('')}
     </section>
     <section data-home-featured><h2>${escapeHtml(text(homeCopy.featuredTitle))}</h2><p>${escapeHtml(text(homeCopy.featuredSubtitle))}</p>
-      ${home.featured.map(offer=>{
-        const facts=getServiceFacts(offer,code),vpn=offer.subCategory==='VPN' ? vpnTerms[offer.slug] : undefined;
+      ${selection.featured.map(offer=>{
+        const facts=getCatalogServiceFacts(offer,code),vpn=offer.subCategory==='VPN' ? vpnTerms[offer.slug] : undefined;
         if(vpn)facts.unshift({label:code==='ru'?'Бесплатно':'Free trial',value:localizedServiceValue(vpn.free,code)},{label:code==='ru'?'Цена':'Price',value:localizedServiceValue(vpn.price,code)});
         return `<section data-service-summary="${offer.id}"><h3>${escapeHtml(offer.name)}</h3><dl>${facts.map(fact=>`<dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd>`).join('')}</dl>
           ${offer.promoCode?`<p>${code==='ru'?'Промокод':'Promo code'}: <code>${escapeHtml(offer.promoCode)}</code> ${escapeHtml(localizedServiceValue(offer.promoDiscount,code)||'')}</p>`:''}
           <p>${link(`${serviceCategoryRoutes[offer.category]}/${offer.slug}`,code==='ru'?'Подробнее':'Details')}</p></section>`;
       }).join('')}
     </section>
-    <section data-home-guides><h2>${escapeHtml(text(homeCopy.guidesTitle))}</h2>${home.guides.map(guide=>{
+    <section data-home-guides><h2>${escapeHtml(text(homeCopy.guidesTitle))}</h2>${selection.guides.map(guide=>{
       const adapted=code==='en'?homeGuideEnglish[guide.id]:undefined;
       const cover=guide.cover;
       const meta=guideCardMeta[guide.id]||{topic:'accounts',minutes:6};
-      return `<section><p>${escapeHtml(guideTopicLabels[meta.topic][code])}</p><h3>${renderLink({href:guide.route,label:adapted?.title||getLanguage(guide.title,language)})}</h3>${cover?`<img src="${escapeHtml(cover.previewSrc||cover.src)}" alt="${escapeHtml(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="lazy" />`:''}<p>${escapeHtml(adapted?.description||getLanguage(guide.description,language))}</p><p>${meta.minutes} ${code==='ru'?'мин чтения':'min read'}</p></section>`;
+      return `<section><p>${escapeHtml(guideTopicLabels[meta.topic][code])}</p><h3>${renderLink({href:homeGuideLink(guide, code),label:adapted?.title||getLanguage(guide.title,language)})}</h3>${cover?`<img src="${escapeHtml(cover.previewSrc||cover.src)}" alt="${escapeHtml(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="lazy" />`:''}<p>${escapeHtml(adapted?.description||getLanguage(guide.description,language))}</p><p>${meta.minutes} ${code==='ru'?'мин чтения':'min read'}</p></section>`;
     }).join('')}<p>${link('/guides',text(homeCopy.allGuides))}</p></section>
     <section><h2>${escapeHtml(text(homeCopy.selectionTitle))}</h2><p>${escapeHtml(text(homeCopy.selectionText))}</p><ul>${text(homeCopy.selectionPoints).map(point=>`<li>${escapeHtml(point)}</li>`).join('')}</ul></section>
     <nav aria-label="${escapeHtml(fallbackLabels[code].nav)}">${internalLinks(language)}</nav>
@@ -1950,7 +1966,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
   const heroTitle = getHeadPageLabel(title, section.heroHeading && getLanguage(section.heroHeading, language));
   const heroIntro = offer ? getPartnerIntroduction(offer, language.code) || getOfferDescription(offer, language) : article?.intro || (section.heroIntro ? getLanguage(section.heroIntro, language) : intro);
   const points = getLanguage(section.points, language);
-  const items = Array.isArray(section.items) ? section.items : getLanguage(section.items, language);
+  const items = collectionItems(section, language);
   const labels = fallbackLabels[language.code] || fallbackLabels.en;
   const pointsHeading = section.pointsHeading ? getLanguage(section.pointsHeading, language) : labels.includes;
   const itemsHeading = section.itemsHeading ? getLanguage(section.itemsHeading, language) : labels.services;
@@ -1960,14 +1976,14 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
     return `<a href="${language.prefix}${serviceRoute}">${escapeHtml(item)}</a>`;
   };
   const guideItems = section.id === 'guides'
-    ? indexableGuideCatalog.map((guide) => `<li>${renderLink({ href: `${language.prefix}${guide.route}`, label: getLanguage(guide.title, language) })}<p>${escapeHtml(getLanguage(guide.description, language))}</p></li>`).join('\n            ')
+    ? indexableGuideCatalog.filter(guide => isCatalogOfferVisible(guide, language.code)).map((guide) => `<li>${renderLink({ href: `${language.prefix}${guide.route}`, label: getLanguage(guide.title, language) })}<p>${escapeHtml(getLanguage(guide.description, language))}</p></li>`).join('\n            ')
     : undefined;
   const sectionOffers = section.type !== 'service' && section.type !== 'article' ? renderSectionOffers(section, language) : '';
 
   return `
       <article class="seo-fallback"${article ? ` data-static-article="${escapeHtml(section.id)}"` : ''} aria-label="${escapeHtml(title)}">
         <nav data-language-switcher aria-label="Language"><a href="${getLanguageSwitchPath(localizedPath(section, pageLanguage), 'ru')}" lang="ru">RU</a> <a href="${getLanguageSwitchPath(localizedPath(section, pageLanguage), 'en')}" lang="en">EN</a></nav>
-        ${section.id === 'guide-mobile-ip' ? `<nav aria-label="${escapeHtml(labels.nav)}">${internalLinks(language)}</nav>` : ''}
+        ${section.id === 'guide-mobile-ip' ? `<nav aria-label="${escapeHtml(labels.nav)}">${internalLinks(language, pageLanguage.code)}</nav>` : ''}
         ${article ? `<div class="fallback-topbar"><div><a href="/"><img src="/logo.webp" alt="Hopscup" width="40" height="40" /></a><a href="${escapeHtml(article.returnHref)}">${escapeHtml(article.returnLabel)}</a></div></div>` : ''}
         <header class="fallback-hero">
           ${article ? `<p class="fallback-badge">${escapeHtml(article.badge)}</p>` : ''}
@@ -1995,17 +2011,17 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
           <h2>${escapeHtml(pointsHeading)}</h2>
           <ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join('\n            ')}</ul>
         </section>`}
-        ${sectionOffers || `<section>
+        ${sectionOffers || (language.code === 'en' && !items.length && !guideItems ? '' : `<section>
           <h2>${escapeHtml(itemsHeading)}</h2>
           <ul>
             ${guideItems ?? items.map((item) => `<li>${renderItem(item)}</li>`).join('\n            ')}
           </ul>
-        </section>`}
+        </section>`)}
           ${section.id === 'ai' ? renderGuideBlocks(getLanguage(aiSection.blocks, language)) : ''}
           ${language.code === 'ru' && section.article ? section.article.map((part) => `<section><h2>${escapeHtml(part.heading)}</h2>${part.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}${(part.links || []).map(renderLink).join(' ')}</section>`).join('') : ''}
         `}
         ${section.id !== 'guide-mobile-ip' ? `<nav aria-label="${escapeHtml(labels.nav)}">
-          ${internalLinks(language)}
+          ${internalLinks(language, pageLanguage.code)}
         </nav>` : ''}
         ${section.type !== 'service' && section.type !== 'article' ? renderLandingLinks(language) : ''}
         ${section.type === 'article' ? renderArticleSocialFooter(['guide-best-proxies', 'guide-mobile-ip', 'guide-otc-kyc'].includes(section.id)) : ''}
@@ -2016,7 +2032,7 @@ const collectionSchema = (section, language) => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   dateModified: siteDateModified,
-  name: getLanguage(section.title, language),
+  name: localizePageTitle(getLanguage(section.title, language), language.code),
   description: getLanguage(section.description, language),
   url: absoluteUrl(section, language),
   inLanguage: language.htmlLang,
@@ -2028,8 +2044,8 @@ const collectionSchema = (section, language) => ({
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: (section.id === 'home' && ['ru','en'].includes(language.code)
-      ? [...home.featured.map(offer=>offer.name),...home.guides.map(guide=>language.code==='en'&&homeGuideEnglish[guide.id] ? homeGuideEnglish[guide.id].title : getLanguage(guide.title,language))]
-      : section.items).map((name, index) => ({
+      ? [...homeFor(language).featured.map(offer=>offer.name),...homeFor(language).guides.map(guide=>language.code==='en'&&homeGuideEnglish[guide.id] ? homeGuideEnglish[guide.id].title : getLanguage(guide.title,language))]
+      : language.code === 'en' ? collectionItems(section, language) : section.items).map((name, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name,
@@ -2041,7 +2057,7 @@ const serviceSchema = (section, language) => ({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   dateModified: section.dateModified || siteDateModified,
-  name: getLanguage(section.title, language),
+  name: localizePageTitle(getLanguage(section.title, language), language.code),
   description: getLanguage(section.description, language),
   url: absoluteUrl(section, language),
   inLanguage: language.htmlLang,
@@ -2062,7 +2078,7 @@ const serviceSchema = (section, language) => ({
 const articleSchema = (section, language) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: getLanguage(section.title, section.russianOnly ? languages[0] : language),
+  headline: localizePageTitle(getLanguage(section.title, section.russianOnly ? languages[0] : language), language.code),
   description: getLanguage(section.description, section.russianOnly ? languages[0] : language),
   url: canonicalUrl(section, language),
   inLanguage: section.russianOnly ? 'ru-RU' : language.htmlLang,
@@ -2104,7 +2120,7 @@ const replaceHead = (html, section, language) => {
   const contentLanguage = section.russianOnly ? languages[0] : language;
   const baseMetadata = { title: getLanguage(section.title, contentLanguage), description: getLanguage(section.description, contentLanguage) };
   const metadata = language.code === 'ru' ? getRuHeadMetadata(section.route, baseMetadata) : baseMetadata;
-  const title = escapeHtml(metadata.title);
+  const title = escapeHtml(localizePageTitle(metadata.title, language.code));
   const description = escapeHtml(metadata.description);
   const keywords = escapeHtml(getLanguage(section.keywords, contentLanguage));
   const url = canonicalUrl(section, language);

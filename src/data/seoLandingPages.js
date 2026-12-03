@@ -54,7 +54,7 @@ export const seoLandingPages = [
     },
     intro: {
       ru: 'Для Gmail, Twitter, Discord, Telegram, Яндекса и большинства обычных задач я бы начинал с IPv4. Если площадка строже смотрит на источник IP, тогда уже есть смысл переходить на ISP, Residential или Mobile.',
-      en: 'For Gmail, Twitter, Discord, Telegram, Yandex, and most everyday tasks, I would start with IPv4. If a platform is stricter about the IP source, then it makes sense to move to ISP, residential, or mobile proxies.',
+      en: 'For Gmail, Twitter, Discord, Telegram, Reddit, and most everyday tasks, I would start with IPv4. If a platform is stricter about the IP source, then it makes sense to move to ISP, residential, or mobile proxies.',
       es: 'Para Gmail, Twitter, Discord, Telegram, Yandex y la mayoría de tareas normales, empezaría con IPv4. Si la plataforma controla más el origen de la IP, entonces tiene sentido pasar a ISP, residential o mobile.',
       zh: '对于 Gmail、Twitter、Discord、Telegram、Yandex 和大多数常规任务，我会先从 IPv4 开始。如果平台对 IP 来源更严格，再考虑 ISP、住宅或移动代理。',
       ko: 'Gmail, Twitter, Discord, Telegram, Yandex 및 대부분의 일반 작업이라면 IPv4부터 시작하겠습니다. 플랫폼이 IP 출처를 더 엄격하게 본다면 ISP, residential 또는 mobile 프록시로 넘어갈 만합니다.',
@@ -600,7 +600,7 @@ export const seoLandingPages = [
     },
     intro: {
       ru: 'Если баланс нужен сразу, проще пополнить Steam по логину. В РФ это можно сделать через поиск в Сбербанке или Ozon Банке, обычно с комиссией около 10%. Если готовы подождать продажу предмета, LIS-SKINS, CS.MONEY, AIM.market и TF2Lavka иногда позволяют получить больше баланса, чем потратили.',
-      en: 'If you need the balance immediately, topping up by Steam login is the simplest option. In Russia, Sberbank and Ozon Bank usually charge around 10%. If you can wait for an item to sell, LIS-SKINS, CS.MONEY, AIM.market, and TF2Lavka may add more Steam balance than you spent.',
+      en: 'If your Steam account is from Russia or the CIS, topping up by login is the simplest option. If you can wait for an item to sell, LIS-SKINS, CS.MONEY, AIM.market and TF2Lavka may add more Steam balance than you spent.',
       es: 'Si necesitas el saldo de inmediato, lo más sencillo es recargar por login de Steam. En Rusia, Sberbank y Ozon Bank suelen cobrar cerca del 10%. Si puedes esperar a vender un objeto, LIS-SKINS, CS.MONEY, AIM.market y TF2Lavka pueden darte más saldo del que gastaste.',
       zh: '如果需要立即到账，直接通过 Steam 账号充值最简单。在俄罗斯，Sberbank 和 Ozon Bank 的手续费通常约为 10%。如果可以等待饰品售出，LIS-SKINS、CS.MONEY、AIM.market 和 TF2Lavka 有时能让到账余额高于实际花费。',
       ko: '잔액이 바로 필요하면 Steam 로그인으로 충전하는 방법이 가장 간단합니다. 러시아에서는 Sberbank와 Ozon Bank 수수료가 보통 약 10%입니다. 아이템 판매를 기다릴 수 있다면 LIS-SKINS, CS.MONEY, AIM.market, TF2Lavka를 통해 지출한 금액보다 더 많은 Steam 잔액을 얻을 수도 있습니다.',
@@ -974,7 +974,7 @@ export const seoLandingPages = [
     },
     description: {
       ru: 'Сравнение VDS/VPS для ботов, сайтов, парсеров и скриптов. Личный опыт с MaCloud и Xorek, выбор ресурсов, локации и бэкапов.',
-      en: 'VDS/VPS comparison for bots, websites, scrapers, and scripts, including personal experience with MaCloud and Xorek.',
+      en: 'VDS/VPS comparison for bots, websites, scrapers and scripts, with my own experience with Xorek and the other hosts on the list.',
       es: 'Comparación VDS/VPS para bots, sitios, parsers y scripts, con experiencia personal de MaCloud y Xorek.',
       zh: '用于机器人、网站、采集程序和脚本的 VDS/VPS 对比，包括 MaCloud 与 Xorek 的个人使用体验。',
       ko: '봇, 웹사이트, 스크래퍼와 스크립트용 VDS/VPS 비교 및 MaCloud, Xorek 사용 경험.',
@@ -1002,7 +1002,7 @@ export const seoLandingPages = [
     },
     intro: {
       ru: 'Для постоянной работы я чаще использовал MaCloud. Он дороже части вариантов, зато у меня с ним всё работало спокойно. Xorek дешевле, но иногда сервер приходилось поднимать заново, поэтому важные данные там лучше держать с отдельным бэкапом.',
-      en: 'For permanent workloads, I used MaCloud most often. It costs more than some options, but it worked reliably for me. Xorek is cheaper, though I occasionally had to recreate a server, so important data needs a separate backup.',
+      en: "Xorek is the cheapest host I've used, though I occasionally had to recreate a server, so keep backups of important data. For stable long-running workloads, compare SpaceCore and VDSina.",
       es: 'Para trabajo permanente usé sobre todo MaCloud. Cuesta más, pero me funcionó de forma estable. Xorek es más barato, aunque alguna vez tuve que recrear el servidor, así que los datos importantes necesitan una copia aparte.',
       zh: '长期任务我更常使用 MaCloud。它比部分方案贵，但按我的经验运行更省心。Xorek 更便宜，不过服务器偶尔需要重新搭建，因此重要数据应单独备份。',
       ko: '상시 작업에는 MaCloud를 가장 자주 사용했습니다. 일부 옵션보다 비싸지만 안정적으로 작동했습니다. Xorek는 더 저렴하지만 가끔 서버를 다시 만들어야 했으므로 중요한 데이터는 별도 백업이 필요합니다.',

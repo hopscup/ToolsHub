@@ -49,10 +49,10 @@ test('XML parser reads only sitemap loc values, not hreflang links, and rejects 
   for(const body of ['<!DOCTYPE foo><urlset/>','<urlset><url></urlset>','<html/>','<urlset><url/></urlset>'])assert.throws(()=>parseSitemap(body));
 });
 
-test('local production sitemap contains exactly the 93 eligible URLs and no closed pages',async()=>{
+test('local production sitemap contains exactly the 90 eligible URLs and no closed pages',async()=>{
   const urls=await collectSitemapUrls({origin,sitemapDir:'dist',fetchImpl:()=>{throw Error('Offline test must not fetch');}});
   assert.deepEqual(urls.map(url=>new URL(url).pathname).sort(),[...indexablePaths].sort());
-  assert.equal(urls.length,93);
+  assert.equal(urls.length,90);
   assert.ok(urls.includes(origin+'/proxy-vpn/quattro-vpn'));
   assert.ok(!urls.includes(origin+'/proxy-vpn/taynik-vpn'));
 });
@@ -119,9 +119,9 @@ test('CLI rejects unknown flags and permits local sitemap only in dry-run mode',
   assert.throws(()=>validateConfig({...config,maxUrlsPerRequest:10001}));
 });
 
-test('offline all dry-run selects 93 URLs and never makes an HTTP request',()=>temporaryLogs(async logDir=>{
+test('offline all dry-run selects 90 URLs and never makes an HTTP request',()=>temporaryLogs(async logDir=>{
   const result=await runIndexNow({all:true,dryRun:true,sitemapDir:'dist'},{logDir,log:quiet,fetchImpl:()=>{throw Error('No network allowed');}});
-  assert.equal(result.exitCode,0);assert.equal(result.record.urlList.length,93);assert.deepEqual(result.record.results,[]);
+  assert.equal(result.exitCode,0);assert.equal(result.record.urlList.length,90);assert.deepEqual(result.record.results,[]);
   assert.equal(JSON.parse(await readFile(result.logFile,'utf8')).dryRun,true);
 }));
 

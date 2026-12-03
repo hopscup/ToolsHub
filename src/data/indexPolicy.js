@@ -34,9 +34,9 @@ export const indexableUrlWhitelist = {
     '/sms-activators/sms-fast', '/sms-activators/herosms', '/account-shop/lachuga-skamera', '/account-shop/apel0sin',
   ],
   en: [
-    '/en', '/en/proxy-vpn', '/en/antidetect', '/en/account-shop', '/en/sms-activators', '/en/foreign-cards',
+    '/en', '/en/proxy-vpn', '/en/antidetect', '/en/account-shop', '/en/sms-activators',
     '/en/proxy-vpn/mobileproxy', '/en/proxy-vpn/proxywing', '/en/proxy-vpn/proxy-seller',
-    '/en/proxy-vpn/proxyshard', '/en/account-shop/darkstore', '/en/foreign-cards/pgon', '/en/foreign-cards/zarub',
+    '/en/proxy-vpn/proxyshard', '/en/account-shop/darkstore',
   ],
 };
 

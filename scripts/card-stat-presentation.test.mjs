@@ -92,7 +92,7 @@ test('PGON QR payments use the shared card-stat list without a standalone types 
   }
 });
 
-test('built noscript includes card commissions in direct pages and section summaries', async () => {
+test('built noscript includes card commissions in direct pages and the RU catalog', async () => {
   for (const language of ['ru', 'en']) {
     const prefix = language === 'ru' ? '' : '/en';
     const section = (await readFile(`dist${prefix}/foreign-cards/index.html`, 'utf8')).match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
@@ -102,11 +102,12 @@ test('built noscript includes card commissions in direct pages and section summa
       const label = language === 'ru' ? 'Комиссия' : 'Commission';
       assert.ok(page?.includes(`<dt>${label}</dt><dd>${commission}</dd>`), `${card.id}/${language}: page`);
       const summary = section?.match(new RegExp(`<section data-service-summary="${card.id}">([\\s\\S]*?)</section>`))?.[1];
-      assert.ok(summary?.includes(`<dt>${label}</dt><dd>${commission}</dd>`), `${card.id}/${language}: summary`);
+      if (language === 'ru') assert.ok(summary?.includes(`<dt>${label}</dt><dd>${commission}</dd>`), `${card.id}/${language}: summary`);
+      else assert.equal(summary, undefined, `${card.id}/${language}: removed from catalog`);
       if (card.id === 'pgon') {
         const label = language === 'ru' ? 'QR-оплата' : 'QR payments';
         assert.ok(page.includes(`<dt>${label}</dt><dd>${card.cardStats.qrPayments[language]}</dd>`));
-        assert.ok(summary.includes(`<dt>${label}</dt><dd>${card.cardStats.qrPayments[language]}</dd>`));
+        if (language === 'ru') assert.ok(summary.includes(`<dt>${label}</dt><dd>${card.cardStats.qrPayments[language]}</dd>`));
         assert.ok(!page.includes(`<dt>${language === 'ru' ? 'Типы' : 'Types'}</dt>`));
       }
     }

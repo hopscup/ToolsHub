@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { Zap, Youtube, Globe, Monitor, ShoppingBag, Smartphone, CreditCard, ChevronRight, Copy, Check } from 'lucide-react';
+import { homeHeroCopy } from '../data/homePage.js';
 import './home-hero.css';
 
 /**
@@ -77,6 +78,7 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, onOpenOffer, onCopyP
   const tiltRef = useTilt<HTMLDivElement>();
   const ru = lang === 'ru';
   const copied = copiedPromoId === PROMO_SOURCE;
+  const tasks = TASKS.filter(({ offerId }) => offers.some(offer => offer.id === offerId));
 
   return (
     <section className="home-hero" data-home-hero aria-labelledby="hero-title">
@@ -90,7 +92,7 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, onOpenOffer, onCopyP
           <p className="home-hero-lead">
             {ru
               ? 'Всё, чем пользуюсь сам: прокси, антидетекты, аккаунты, номера и зарубежные карты. В каждой карточке собрал всё, что нужно знать до покупки: цены, оплату, промокоды и все нюансы.'
-              : 'Everything I use myself: proxies, antidetect browsers, accounts, numbers and foreign cards. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.'}
+              : homeHeroCopy.lead.en}
           </p>
           <div className="home-hero-ctas">
             <button type="button" className="home-hero-btn home-hero-btn--primary" onClick={onPickTask}>
@@ -107,10 +109,10 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, onOpenOffer, onCopyP
             <div className="home-hero-glare" aria-hidden="true" />
             <div className="home-hero-preview-head">
               <h2>{ru ? 'Что нужно сделать?' : 'What do you need?'}</h2>
-              <span>{ru ? `${TASKS.length} задач` : `${TASKS.length} tasks`}</span>
+              <span>{ru ? `${tasks.length} задач` : `${tasks.length} tasks`}</span>
             </div>
             <ul className="home-hero-tasks">
-              {TASKS.map(({ offerId, icon: Icon, title }) => {
+              {tasks.map(({ offerId, icon: Icon, title }) => {
                 const offer = offers.find(o => o.id === offerId);
                 if (!offer) return null;
                 const discount = offer.promoDiscount?.[lang] || offer.promoDiscount?.ru;
@@ -138,9 +140,9 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, onOpenOffer, onCopyP
         </div>
       </div>
 
-      <dl className="home-hero-stats">
+      <dl className={ru ? 'home-hero-stats' : 'home-hero-stats home-hero-stats--three'}>
         <div><dt>{ru ? 'сервисов на сайте' : 'services listed'}</dt><dd>{stats.services}</dd></div>
-        <div><dt>{ru ? 'принимают рубли или СБП' : 'accept rubles or SBP'}</dt><dd>{stats.rub}</dd></div>
+        {ru && <div><dt>принимают рубли или СБП</dt><dd>{stats.rub}</dd></div>}
         <div><dt>{ru ? 'пошаговых гайдов' : 'step-by-step guides'}</dt><dd>{stats.guides}</dd></div>
         <div><dt>{ru ? 'проверено лично мной' : 'personally tested'}</dt><dd>100%</dd></div>
       </dl>
