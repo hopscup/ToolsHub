@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadOffers} from './load-offers.mjs';
 import {partnerEditorialById, partnerMetadataById, getPartnerIntroduction} from '../src/data/partnerCardRefresh.js';
-import {localizedServiceValue} from '../src/data/servicePresentation.js';
+import {getServiceEditorialLinks,localizedServiceValue} from '../src/data/servicePresentation.js';
 import {foreignCardPages} from '../src/data/foreignCardPages.js';
 import {guidePages} from '../src/data/guidePages.js';
 import {pgonQrAbroad, withPgonQrAbroad} from '../src/data/pgonQrAbroad.js';
@@ -23,7 +23,7 @@ const snapshot = {
     "zarub": "cd55b328810de4f5cbca2a2c6db9cc94b892d339227dee60910c7bc1e819c24f",
     "pgon": "1fff9af45d0c161fb2253ad02346d08432cd6949f40677482dabae6aad4b41b6"
   },
-  "others": "b5da75d85a94ad052fb9779d236a1ece55a0aed60730a810180b636344e2e262",
+  "others": "4d05893fbe1a763cfb6285e450df15564ed75aaae6c8ca8d2a8dddffa248eb69",
   "guideDates": "86f881dafdb81dec5c51492aff4c5a60fbb2ffdd835e11dda09e3610a41d6d35",
   "headings": [
     {
@@ -152,12 +152,13 @@ test('static cards render complete author copy, exact SEO, unchanged H1 and inte
       const heading = snapshot.headings.find(item => item.route === prefix + page.route).h1;
       assert.ok(content.includes('<h1>' + escape(heading) + '</h1>'));
     }
+    const offer = OFFERS.find(offer => offer.id === page.id);
     for (const key of Object.keys(fields)) {
-      const value = partnerEditorialById[page.id][key][language];
+      const value = offer.editorial[key][language];
       for (const text of Array.isArray(value) ? value : [value]) assert.ok(visibleText.includes(escape(normalizeCopy(text))), page.id + ': ' + prefix + ' ' + key);
     }
     assert.equal(visibleText.split(escape(normalizeCopy(partnerEditorialById[page.id].description[language]))).length - 1, 1);
-    for (const link of partnerEditorialById[page.id].links) {
+    for (const link of getServiceEditorialLinks(offer, language)) {
       const anchor = '<a href="' + prefix + link.href + '">' + escape(link.label[language]) + '</a>';
       assert.ok(content.includes(anchor), anchor);
     }

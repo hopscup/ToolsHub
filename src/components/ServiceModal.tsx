@@ -1,6 +1,6 @@
 import {ExternalLink,Info,Star,Zap} from 'lucide-react';
 import type {ServiceModalProps} from './ServiceModalFrame';
-import { getLocalizedEditorialLinks } from '../data/servicePresentation.js';
+import { getLocalizedEditorialLinks, getServiceEditorialLinks } from '../data/servicePresentation.js';
 
 export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLocalizedOfferRoute,ServiceEditorialSections,ServiceRichText,ServiceParagraphs,getServiceContextualGuideLinks,getPartnerIntroduction,getServiceGuide,lang,selectedOffer,l,lList,offerTitle,offerDescription,t,handleOfferOpen,selectedEditorialNotes,selectedAlternatives,part}:ServiceModalProps & {part:'description'|'editorial'}) {
   if (!selectedOffer) return null;
@@ -66,7 +66,7 @@ export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLo
                         </h3>
                         <ServiceParagraphs text={l(selectedOffer.editorial.verdict)} offer={selectedOffer} language={lang} className="text-sm font-medium leading-relaxed text-white/75" />
                       </section>}
-                      {(localizedLinks || selectedOffer.editorial.links)?.map(item => <p key={item.href} className="text-sm leading-7">
+                      {getServiceEditorialLinks(selectedOffer, lang).map(item => <p key={item.href} className="text-sm leading-7">
                         <a href={`${localizedLinks ? '/en' : LANGUAGE_PREFIXES[lang]}${item.href}`} className="font-bold text-brand-purple underline underline-offset-4 hover:text-white">{l(item.label)}</a>
                       </p>)}
                     </div>

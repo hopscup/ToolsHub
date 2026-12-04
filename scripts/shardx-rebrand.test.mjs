@@ -21,7 +21,7 @@ test('ShardX proxy rebrand preserves the published route and sponsored referral'
  assert.equal(proxy.logoUrl,'/shardx-proxy.webp');
  assert.ok((await stat('public'+proxy.logoUrl)).size<20000);
  assert.equal(partnerMetadataById.p1.title.ru,'ShardX (ProxyShard): отзыв, прокси с UDP | Hopscup');
- assert.equal(partnerMetadataById.p1.title.en,'ShardX (ProxyShard) review: UDP proxies | Hopscup');
+ assert.equal(partnerMetadataById.p1.title.en,'ShardX proxies review: SOCKS5 with UDP, promo code | Hopscup');
  assert.equal(pageHeadings['/proxy-vpn/proxyshard'].ru,'ShardX (бывший ProxyShard): разные типы прокси в одном сервисе');
  assert.equal(pageHeadings['/proxy-vpn/proxyshard'].en,'ShardX (formerly ProxyShard): multiple proxy types in one service');
  assert.ok(proxy.editorial.description.ru.startsWith('ShardX, бывший ProxyShard: сервис недавно переименовали'));
@@ -29,7 +29,7 @@ test('ShardX proxy rebrand preserves the published route and sponsored referral'
 });
 test('rebrand leaves all remaining author sections and the antidetect GitHub link untouched',()=>{
  const keys=['capabilities','pricing','considerations','gettingStarted','verdict','links','setupGuide'];
- const expected={p1:'af5e3ccd390ff273d5c7a85b80c4794c2e813f043e6555d1c6d6d482fdb4f0d0','ant-shardx':'e79d068a73e16dfcf185c9bd8be32693f9df550162559cdce88bf56c6aa47a93'};
+ const expected={p1:'9e44db9c63d1240920ca0419447722390e3698fa76bda3e041df1f0fea32181d','ant-shardx':'e79d068a73e16dfcf185c9bd8be32693f9df550162559cdce88bf56c6aa47a93'};
  for(const offer of [proxy,antidetect])assert.equal(hash(keys.map(key=>[key,offer.editorial[key]])),expected[offer.id]);
  assert.equal(antidetect.url,'https://github.com/ProxyShard/ShardBrowser');
  assert.equal(antidetect.logoUrl,'/proxyshard.webp');

@@ -1,6 +1,7 @@
 import { partnerMetadata6, partnerEditorial6 } from './partnerCardRefresh6.js';
 import { partnerMetadata7, partnerEditorial7 } from './partnerCardRefresh7.js';
 import { withAntidetectEnglishMetadata } from './antidetectEnglish.js';
+import { withProxyEnglishMetadata } from './proxyEnglish.js';
 
 const l = (ru, en) => ({ ru, en });
 const enFallback = (ru, en) => ({ ru, en, es: en, zh: en, ko: en });
@@ -101,7 +102,7 @@ const partnerMetadata = {
 };
 
 export const partnerMetadataById = Object.fromEntries(
-  Object.entries(partnerMetadata).map(([id, metadata]) => [id, withAntidetectEnglishMetadata(metadata, id)]),
+  Object.entries(partnerMetadata).map(([id, metadata]) => [id, withProxyEnglishMetadata(withAntidetectEnglishMetadata(metadata, id), id)]),
 );
 
 export const darkShoppingMetadata = {
@@ -1191,6 +1192,6 @@ export const withPartnerEditorial = (editorial, id) => {
 
 export const getPartnerIntroduction = (offer, language) => partnerMetadataById[offer.id]
   ? offer.editorial?.description?.[language] || offer.editorial?.description?.en
-  : ['ru', 'en'].includes(language) && partnerEditorialById[offer.id]
-  ? offer.editorial?.description?.[language]
+  : (language !== 'ru' && offer.category === 'Proxy' && offer.editorial?.linksByLanguage || ['ru', 'en'].includes(language) && partnerEditorialById[offer.id])
+  ? offer.editorial?.description?.[language] || (language !== 'ru' ? offer.editorial?.description?.en : undefined)
   : undefined;

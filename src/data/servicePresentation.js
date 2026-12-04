@@ -76,6 +76,12 @@ export const localizedServiceValue = (value, language) => {
 export const getLocalizedEditorialLinks = (offer, language) => language === 'ru'
   ? undefined : localizedServiceValue(offer.editorial?.linksByLanguage, language) || undefined;
 
+export const getServiceEditorialLinks = (offer, language) => {
+  const links = getLocalizedEditorialLinks(offer, language) || offer.editorial?.links || [];
+  return language !== 'ru' && offer.subCategory === 'Proxy'
+    ? links.filter(({ href }) => !/^\/foreign-cards(?:\/|$)/.test(href)) : links;
+};
+
 export const getServiceEditorialSections = (offer, language) => [
   ['capabilities', 'Что умеет', 'Features'], ['pricing', 'Цены', 'Pricing'],
   ['payment', 'Оплата', 'Payment'], ['gettingStarted', 'Как начать', 'Getting started'],

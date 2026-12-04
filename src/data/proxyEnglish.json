@@ -1,0 +1,154 @@
+{
+  "p6": {
+    "title": "MobileProxy review: mobile proxies and promo code | Hopscup",
+    "description": "My MobileProxy review after 3+ years: real mobile IPs in 50+ countries, IP change by button, unlimited traffic, a free 3-hour trial and promo code hopscup."
+  },
+  "p4": {
+    "title": "Proxy-Seller review: coupon code, prices, ISP | Hopscup",
+    "description": "My Proxy-Seller review: IPv4, ISP, residential and mobile proxies in 220+ locations, PayPal, cards and crypto, refunds within 24 hours and coupon code hopscup."
+  },
+  "p3": {
+    "title": "ProxyWing review: discount code, ISP, residential | Hopscup",
+    "description": "My ProxyWing review: datacenter IPv4 from under $1, ISP, residential from $1 per GB and mobile proxies with UDP. Cards, Apple Pay and crypto. Code hopscup."
+  },
+  "p1": {
+    "title": "ShardX proxies review: SOCKS5 with UDP, promo code | Hopscup",
+    "description": "My ShardX (ProxyShard) review: datacenter, ISP, residential and mobile proxies with SOCKS5 UDP on every type, $5 minimum deposit, Visa, PayPal and crypto."
+  },
+  "p7": {
+    "title": "Proxys.io (Proxys World) review and coupon code | Hopscup",
+    "description": "Proxys World (formerly Proxys.io) review: IPv4 from $1.47, IPv6, ISP, residential from $1.5 per GB and mobile proxies. Promo code HOPSCUP.",
+    "editorial": {
+      "description": "Proxys World, formerly Proxys.io, is a big proxy catalog: datacenter IPv4 and IPv6, static ISP, residential and mobile proxies in 240+ countries. One balance covers all types.\n\nI mark it as a quality pick, and it is easy to pay: cards, crypto and 50+ other methods.",
+      "capabilities": [
+        "Datacenter IPv4, shared IPv4, IPv6, premium IPv4, static ISP, residential and mobile proxies.",
+        "240+ countries.",
+        "HTTP(S) and SOCKS5, login and password or IP authorization.",
+        "Proxies are delivered automatically after payment.",
+        "50+ payment methods, including Visa, Mastercard and crypto."
+      ],
+      "pricing": [
+        "Datacenter IPv4 from $1.47 per IP for 30 days, cheaper in bulk.",
+        "Shared IPv4 from $0.67, IPv6 from $0.13.",
+        "Static ISP from $3 per IP, premium IPv4 from $3.6.",
+        "Residential from $1.5 per GB, mobile from about $57 a month.",
+        "Code HOPSCUP: 10% off datacenter proxies. Code HOPSCUPREZ: 35% off residential traffic."
+      ],
+      "bestFor": [
+        "Projects that need different proxy types under one account.",
+        "Cheap datacenter IPv4 for accounts and antidetect profiles.",
+        "Residential traffic at a discount with HOPSCUPREZ."
+      ],
+      "considerations": [
+        "The main site is in Russian, so use browser translation if you need it.",
+        "There is no standard free trial: first-time buyers can ask support for a test.",
+        "Refunds are possible within 24 hours of purchase.",
+        "Buy IPv6 only if your target site supports it."
+      ],
+      "gettingStarted": [
+        "Register through the link and top up by card or crypto.",
+        "Pick the proxy type and country, apply HOPSCUP or HOPSCUPREZ for residential.",
+        "Add the proxy to your antidetect profile with SOCKS5 and check the IP."
+      ],
+      "verdict": "A flexible catalog with almost every proxy type and good discounts through my codes. The 35% off residential traffic is one of the better deals I have.",
+      "links": [
+        {
+          "href": "/proxy-vpn/luchshie-proksi",
+          "label": "Which proxies to choose for your task"
+        },
+        {
+          "href": "/proxy-vpn/luchshie-mobilnye-proksi",
+          "label": "Mobile proxies compared"
+        }
+      ]
+    }
+  },
+  "p2": {
+    "title": "Proxyline review: coupon code and cheap IPv4 | Hopscup",
+    "description": "My Proxyline review: dedicated IPv4 from $1.5 per month, shared IPv4 and IPv6, rental from 5 days, API and browser extension, 48-hour refund and code hopscup.",
+    "editorial": {
+      "description": "Proxyline sells cheap dedicated datacenter proxies: individual IPv4, shared IPv4, IPv6 and MTProto for Telegram. For simple account work I end up buying here most of the time.\n\nIndividual IPv4 costs about $1.5 per IP a month, and you can rent even one IP for just 5 days.",
+      "capabilities": [
+        "Individual IPv4, shared IPv4, IPv6 and MTProto.",
+        "Rental for 5, 30, 90 or 360 days.",
+        "HTTP and SOCKS5 in one order, IP binding, auto-renewal.",
+        "API, plus a free ProxyLine extension and apps for Windows, Chrome, Firefox, Android and Linux."
+      ],
+      "pricing": [
+        "Individual IPv4: about $1.77 per IP for 30 days, $1.5 in bulk.",
+        "Shared IPv4 from $0.99 a month, IPv6 from about $0.5 a month.",
+        "Code hopscup: 10% off.",
+        "Cards and crypto (BTC, ETH, LTC, USDT)."
+      ],
+      "bestFor": [
+        "YouTube, Gmail, Discord and other routine accounts: one account, one IPv4.",
+        "Scraping and automation with many IPs.",
+        "Short tests: rent an IP for 5 days."
+      ],
+      "considerations": [
+        "A European IP sometimes shows up as US in geo checkers. Support replaces it quickly.",
+        "These are datacenter IPs, so checkers may flag them as proxy or VPN. That is normal for basic tasks.",
+        "Refunds or replacements within 48 hours.",
+        "For strict platforms you will need ISP, residential or mobile proxies from another provider."
+      ],
+      "gettingStarted": [
+        "Register through the link and top up by card or crypto.",
+        "Choose individual IPv4, the country and the period, apply hopscup.",
+        "Add the proxy to your antidetect profile and check the IP and geo."
+      ],
+      "verdict": "My go-to for cheap dedicated IPv4. Simple, predictable and fine for most everyday account work.",
+      "links": [
+        {
+          "href": "/proxy-vpn/luchshie-proksi",
+          "label": "Which proxies to choose for your task"
+        },
+        {
+          "href": "/guides/kak-nastroit-antidetect-brauzer",
+          "label": "How to set up an antidetect profile without leaks"
+        }
+      ]
+    }
+  },
+  "p5": {
+    "title": "Proxy6 review: discount coupon, IPv4 and IPv6 | Hopscup",
+    "description": "Proxy6 review: dedicated IPv4 for $1.5 a month, shared IPv4 and cheap IPv6, MTProto for Telegram, a free proxy checker and coupon hopscup for 5% off.",
+    "editorial": {
+      "description": "Proxy6 is one of the best-known cheap proxy shops: dedicated IPv4, shared IPv4, IPv6 and MTProto proxies for Telegram. Prices are low and proxies are issued automatically right after payment.\n\nIt also has a handy set of free tools: a proxy checker, IP lookup, anonymity check and blacklist check.",
+      "capabilities": [
+        "Dedicated IPv4 («in one hand»), shared IPv4 for up to 3 users, IPv6, MTProto.",
+        "HTTPS and SOCKS5.",
+        "Rental from 3 days for IPv6 and from 1 week for IPv4.",
+        "Free proxy checker and IP tools, API, Telegram bot and Android app."
+      ],
+      "pricing": [
+        "Dedicated IPv4: $1.5 per IP a month, about $1.24 at 100+.",
+        "Shared IPv4: about $0.41 a month.",
+        "IPv6: about $0.26 a month, much less in bulk.",
+        "MTProto: about $1.13 a month.",
+        "Coupon hopscup: 5% off."
+      ],
+      "bestFor": [
+        "Many cheap IPs for automation and simple accounts.",
+        "Telegram through MTProto.",
+        "Quick tests with short rental periods."
+      ],
+      "considerations": [
+        "Shared IPv4 is used by up to 3 customers, not for important accounts.",
+        "Buy IPv6 only if your target service supports it.",
+        "Datacenter IPs can be flagged as proxy or VPN by checkers."
+      ],
+      "gettingStarted": [
+        "Register through the link and top up your balance.",
+        "Choose the proxy type, country and period, apply hopscup.",
+        "Check the proxy with their free checker, then add it to your profile."
+      ],
+      "verdict": "A cheap and simple option for volume. For important accounts take dedicated IPv4, not shared.",
+      "links": [
+        {
+          "href": "/proxy-vpn/luchshie-proksi",
+          "label": "Which proxies to choose for your task"
+        }
+      ]
+    }
+  }
+}

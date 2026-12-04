@@ -16,6 +16,7 @@ import { indexableGuideCatalog, guideCardMeta, guideTopicLabels } from '../src/d
 import { getExternalLinkRel } from '../src/lib/externalLinks.js';
 import { proxyGuideMeta, proxyGuideBlocks, proxyProviders, proxyTypes, proxyCopy, proxyChecklist } from '../src/data/proxyGuideContent.js';
 import { proxysWorld, proxyWingSeoDescription } from '../src/data/proxyPartnerUpdates.js';
+import { withProxyEnglishMetadata } from '../src/data/proxyEnglish.js';
 import { mobileIpGuideBlocks, mobileIpChecklist, mobileIpProvider } from '../src/data/mobileIpGuideContent.js';
 import { antidetectSetupCopy, antidetectSetupAdditions, antidetectVideoUrl, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
 import { articleSocialLinks, articleSocialBanner, withoutArticleSocialFooter } from '../src/data/articleSocialFooter.js';
@@ -38,7 +39,7 @@ import { getServiceContextualGuideLinks, getSectionContextualGuideLinks } from '
 import { createGuideRefreshContent } from '../src/data/guideRefreshContent.js';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, serviceCategoryNames, getServiceGuide, plainSeoText, compactSeoTitle, sectionSeoTitles } from '../src/data/servicePresentation.js';
 import { siteDateModified } from '../src/data/buildDate.js';
-import { getCatalogServiceFacts, getLocalizedEditorialLinks, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
+import { getCatalogServiceFacts, getLocalizedEditorialLinks, getServiceEditorialLinks, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
 import { isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
 import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
@@ -1655,6 +1656,8 @@ for (const page of indexablePages) {
     page.description = metadata.description;
     page.dateModified = metadata.dateModified;
   }
+  const proxyMetadata = withProxyEnglishMetadata(page, offersByRoute.get(page.route)?.id);
+  if (proxyMetadata !== page) Object.assign(page, proxyMetadata);
 }
 const vpnServiceRoutes = new Set([
   '/proxy-vpn/all-vpn',
@@ -1880,7 +1883,7 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
     ${getServiceContextualGuideLinks(offer).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
     ${offer.details?.targetAudience && !isServiceMetaDescription(value(offer.details.targetAudience), metaDescription) ? `<section>${heading(ru ? 'Для кого' : 'Who it is for')}<p>${escapeHtml(value(offer.details.targetAudience))}</p></section>` : ''}
     ${value(offer.editorial?.verdict) && !isServiceMetaDescription(value(offer.editorial.verdict), metaDescription) ? `<section>${heading(ru ? 'Если коротко' : localizedLinks ? 'Verdict' : 'In short')}${splitServiceParagraphs(value(offer.editorial.verdict)).map(text => `<p>${richText(text)}</p>`).join('')}</section>` : ''}
-    ${(localizedLinks || offer.editorial?.links || []).map(item => `<p>${renderLink({ href: `${localizedLinks ? '/en' : language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
+    ${getServiceEditorialLinks(offer, language.code).map(item => `<p>${renderLink({ href: `${localizedLinks ? '/en' : language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
     <p data-service-cta>${renderLink({ href: offer.url, label: ru ? 'Перейти на сайт сервиса' : 'Visit the service' })}</p>
     ${offer.webUrl ? `<p>${renderLink({ href: offer.webUrl, label: value(offer.webLabel) || (ru ? 'Сайт сервиса' : 'Service website') })}</p>` : ''}
     ${alternatives.length ? `<section data-service-alternatives>${heading(ru ? 'Альтернативы' : 'Alternatives')}<ul>${alternatives.map(item => `<li>${renderLink({ href: `${language.prefix}${serviceCategoryRoutes[item.category]}/${item.slug}`, label: item.name })}<p>${escapeHtml(getOfferDescription(item, language))}</p></li>`).join('')}</ul>

@@ -79,6 +79,7 @@ import { guideCatalogById, guideCardMeta, guideTopicLabels } from './data/guideC
 import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedOffers.js';
 import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
+import { withProxyEnglish } from './data/proxyEnglish.js';
 import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide } from './data/servicePresentation.js';
 import { catalogPaymentText, isCatalogCategoryVisible, isCatalogFilterVisible, isCatalogOfferVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
@@ -1960,7 +1961,7 @@ const GUIDE_PAGE_BY_ID = Object.fromEntries(
   editorial: NonNullable<Offer['editorial']>;
 }>;
 
-const OFFERS: Offer[] = [
+const OFFERS: Offer[] = ([
   ...aiOffers as Offer[],
   {
     id: a6apiArticle.id,
@@ -2324,7 +2325,7 @@ const OFFERS: Offer[] = [
     promoDiscount: { ru: '−10%', en: '−10%', es: '−10%', zh: '−10%', ko: '−10%' },
     details: {
       geo: { ru: '100+ стран', en: '100+ countries', es: 'Más de 100 países', zh: '100 多个国家', ko: '100개 이상의 국가' },
-      types: { ru: 'IPv4, IPv6', en: 'IPv4, IPv6', es: 'IPv4, IPv6', zh: 'IPv4、IPv6', ko: 'IPv4, IPv6' },
+      types: { ru: 'IPv4, IPv6, общие IPv4, MTProto', en: 'IPv4, IPv6, Shared IPv4, MTProto', es: 'IPv4, IPv6, IPv4 compartida, MTProto', zh: 'IPv4、IPv6、共享 IPv4、MTProto', ko: 'IPv4, IPv6, 공유 IPv4, MTProto' },
       paymentMethods: { ru: 'Visa/Mastercard, СБП, Мир, Криптовалюта', en: 'Visa/Mastercard, SBP, Mir, Crypto', es: 'Visa/Mastercard, SBP, Mir, cripto', zh: 'Visa/Mastercard、SBP、Mir、加密货币', ko: 'Visa/Mastercard, SBP, Mir, 암호화폐' }
     },
     editorial: {
@@ -2420,8 +2421,8 @@ const OFFERS: Offer[] = [
     promoCode: 'hopscup',
     promoDiscount: { ru: '−10%', en: '−10%', es: '−10%', zh: '−10%', ko: '−10%' },
     details: {
-      geo: { ru: '200+ стран', en: '200+ countries', es: 'Más de 200 países', zh: '200 多个国家', ko: '200개 이상의 국가' },
-      types: { ru: 'IPv4, ISP, Residential', en: 'IPv4, ISP, Residential', es: 'IPv4, ISP, Residential', zh: 'IPv4、ISP、Residential', ko: 'IPv4, ISP, Residential' },
+      geo: { ru: '190+ стран', en: '190+ countries', es: 'Más de 190 países', zh: '190 多个国家', ko: '190개 이상의 국가' },
+      types: { ru: 'IPv4, ISP, Residential, Mobile', en: 'IPv4, ISP, Residential, Mobile', es: 'IPv4, ISP, Residential, Mobile', zh: 'IPv4、ISP、Residential、Mobile', ko: 'IPv4, ISP, Residential, Mobile' },
       paymentMethods: proxyWingPaymentMethods,
     },
     editorial: withPartnerEditorial({
@@ -2633,7 +2634,7 @@ const OFFERS: Offer[] = [
       price: { ru: 'от 30-50$ в месяц, безлимит', en: 'from $30-50/month, unlimited traffic' },
       freeTrial: { ru: '3 часа', en: '3 hours' },
       ipRotation: { ru: 'по кнопке раз в 10 секунд, гео раз в 10 минут', en: 'IP change by button every 10 seconds, location change every 10 minutes' },
-      geo: { ru: '20+ стран', en: '20+ countries', es: 'Más de 20 países', zh: '20 多个国家', ko: '20개 이상의 국가' },
+      geo: { ru: '50+ стран', en: '50+ countries', es: 'Más de 50 países', zh: '50 多个国家', ko: '50개 이상의 국가' },
       types: { ru: mobileProxyTypes, en: mobileProxyTypes, es: mobileProxyTypes, zh: mobileProxyTypes, ko: mobileProxyTypes },
       paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта', en: 'Visa/Mastercard, SBP/Mir, Crypto', es: 'Visa/Mastercard, SBP/Mir, cripto', zh: 'Visa/Mastercard、SBP/Mir、加密货币', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐' }
     },
@@ -4890,7 +4891,7 @@ const OFFERS: Offer[] = [
       }
     }
   }
-];
+] satisfies Offer[]).map(withProxyEnglish);
 
 const HOME_STATS = homeStats(OFFERS,getHomeSelections(OFFERS).guideCount);
 

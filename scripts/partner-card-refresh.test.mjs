@@ -14,11 +14,11 @@ const fields = ['description', 'capabilities', 'pricing', 'bestFor', 'considerat
 const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const expected = {
   'st-dark': {route: '/account-shop/darkstore', copy: 'f0e5f7a39ed88166971a0970a0200f136e3f80c325688db384a2c2b42571c263', facts: '0e2920c105b65dd61444e86f568833058525f274f6bca156d92195b5dc2c3245'},
-  p6: {route: '/proxy-vpn/mobileproxy', copy: 'fcf73024f979aa001ed5a18636da9fd2d64f6041f68b760b5a6d2175a67d4e00', facts: '96b73e394d654639dad3b4f776565cd112d0719a50055434b47de9f869679da2'},
-  p3: {route: '/proxy-vpn/proxywing', copy: 'b93560cacbba64605fd1eab4a3e846db9636b10ba36439cbdef0fff4c79ee1ca', facts: '0d01480dc9371e3eb6ba41373f45751e234588bd456173ddd4b1fdd70a56b6d3'},
+  p6: {route: '/proxy-vpn/mobileproxy', copy: 'fcf73024f979aa001ed5a18636da9fd2d64f6041f68b760b5a6d2175a67d4e00', facts: '8c4e94fa18929d0f48003aa3b64b0e7a3e081e8243d26d7ebb6cbedcd765d200'},
+  p3: {route: '/proxy-vpn/proxywing', copy: 'b93560cacbba64605fd1eab4a3e846db9636b10ba36439cbdef0fff4c79ee1ca', facts: 'eb910e6d59c44dfd92ce846edf629b0fba0bed6231bea45a632b9cc57ec9341e'},
 };
 
-test('three partner cards preserve the exact approved Russian editorial and original facts', () => {
+test('three partner cards preserve the exact approved Russian editorial and current approved facts', () => {
   for (const [id, snapshot] of Object.entries(expected)) {
     const offer = OFFERS.find(offer => offer.id === id);
     assert.equal(hash(fields.map(key => [key, normalizeCopy(offer.editorial[key].ru)])), snapshot.copy, id);
@@ -30,7 +30,7 @@ test('three partner cards preserve the exact approved Russian editorial and orig
   }
 });
 
-test('only DarkShopping changes SEO metadata while proxy descriptions stay independent', () => {
+test('DarkShopping keeps its SEO and proxy descriptions stay independent from SEO', () => {
   const dark = accountShopPages.find(page => page.id === 'st-dark');
   assert.equal(dark.title.ru, 'DarkShopping: отзыв, аккаунты и почты, как покупать | Hopscup');
   assert.deepEqual(dark.title.en, darkShoppingMetadata.title.en);
@@ -39,7 +39,7 @@ test('only DarkShopping changes SEO metadata while proxy descriptions stay indep
   for (const id of ['p3', 'p6']) {
     const offer = OFFERS.find(offer => offer.id === id);
     assert.ok(offer.editorial.seoDescription.ru.startsWith('Обзор ' + offer.name));
-    assert.ok(offer.editorial.seoDescription.en.startsWith(offer.name + ' review'));
+    assert.ok(offer.editorial.seoDescription.en.startsWith('My ' + offer.name + ' review'));
     assert.notEqual(offer.editorial.seoDescription.ru, offer.editorial.description.ru);
   }
   assert.equal(getPartnerIntroduction(OFFERS.find(offer => offer.id === 'p2'), 'ru'), undefined);
@@ -52,7 +52,7 @@ test('partner capabilities, pricing and numbered getting started use common edit
     const sections = getServiceEditorialSections(offer, language);
     for (const key of ['capabilities', 'pricing', 'gettingStarted']) {
       const section = sections.find(section => section.key === key);
-      assert.deepEqual(section.items, partnerEditorialById[id][key][language]);
+      assert.deepEqual(section.items, offer.editorial[key][language]);
       assert.equal(section.ordered, key === 'gettingStarted');
     }
     assert.equal(getPartnerIntroduction(offer, language), offer.editorial.description[language]);
@@ -70,7 +70,7 @@ test('partner card static RU and EN include the author blocks and requested guid
     const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     assert.equal(visibleText.split(escape(normalizeCopy(intro))).length - 1, 1, snapshot.route);
     for (const key of fields) {
-      const value = partnerEditorialById[id][key][language];
+      const value = OFFERS.find(offer => offer.id === id).editorial[key][language];
       for (const text of Array.isArray(value) ? value : [value]) assert.ok(visibleText.includes(escape(normalizeCopy(text))), `${id}: ${key}`);
     }
     for (const link of partnerEditorialById[id].links) {

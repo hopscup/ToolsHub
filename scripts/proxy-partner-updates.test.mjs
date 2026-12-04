@@ -15,7 +15,7 @@ const world=OFFERS.find(({id})=>id==='p7'),wing=OFFERS.find(({id})=>id==='p3');
 const readDist=route=>readFile(new URL('../dist'+route+'/index.html',import.meta.url),'utf8');
 const expectedOrder=['p6','p7','p3','p4','p2','p1','p5'];
 
-test('Proxys World keeps its slug, logo, H1 and non-indexable status and uses the new sponsored URL',()=>{
+test('Proxys World keeps its slug, logo, H1, tiles, non-indexable status and sponsored URL',()=>{
   assert.equal(world.slug,'proxys-io');
   assert.equal(world.name,'Proxys World');
   assert.equal(world.logoUrl,'/proxys-io.webp');
@@ -29,10 +29,11 @@ test('Proxys World keeps its slug, logo, H1 and non-indexable status and uses th
   assert.equal(proxyProviders.find(({id})=>id==='p7').types,world.details.types.ru);
   assert.ok(Object.values(world.editorial.title).every(title=>title.length<=60));
   assert.equal(proxyProviders.find(({id})=>id==='p7').url,world.url);
-  assert.doesNotMatch(JSON.stringify(world),/HOPSCUPREZ|бывший|formerly|Shared IPv4|Alipay|для серверных прокси|[\u2013\u2014]/);
+  const { editorial, ...tile } = world;
+  assert.doesNotMatch(JSON.stringify(tile),/HOPSCUPREZ|бывший|formerly|Shared IPv4|Alipay|для серверных прокси|[\u2013\u2014]/);
 });
 
-test('ProxyWing uses only foreign card or crypto; only editorial text links to foreign cards',()=>{
+test('ProxyWing retains its payment facts and links to foreign cards only in the RU editorial',()=>{
   assert.deepEqual(wing.details.paymentMethods,proxyWingPaymentMethods);
   assert.equal(wing.details.paymentMethods.ru,'Visa/Mastercard, Криптовалюта');
   const serialized=JSON.stringify(wing);
@@ -40,7 +41,7 @@ test('ProxyWing uses only foreign card or crypto; only editorial text links to f
   for(const language of ['ru','en','es','zh','ko']){
     const text=wing.editorial.capabilities[language]?.at(-1)??wing.editorial.capabilities.en.at(-1);
     const linked=splitServiceText(text,wing,language).filter(part=>part.href);
-    assert.deepEqual(linked,[{text:language==='ru'?'зарубежной картой':'foreign card',href:'/foreign-cards'}]);
+    assert.deepEqual(linked,language==='ru'?[{text:'зарубежной картой',href:'/foreign-cards'}]:[]);
     assert.ok(splitServiceText(wing.details.paymentMethods[language],wing,language).every(part=>!part.href));
   }
 });
