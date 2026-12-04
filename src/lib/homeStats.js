@@ -1,5 +1,5 @@
 // Цифры для полосы на главной. Считаются из данных, без хардкода.
-const RUB_PAYMENT = /СБП|SBP|Мир|Mir|RU кар|карт[аы]? РФ|Russian (bank )?card|рубл|RUB/i;
+const RUB_PAYMENT = /СБП|SBP|Мир|Mir|RU кар|карт[аы]? РФ|Russian (bank )?card|рубл|RUB|\bSberPay\b/i;
 
 const ruText = value => {
   if (!value) return '';

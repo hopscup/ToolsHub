@@ -73,6 +73,9 @@ export const localizedServiceValue = (value, language) => {
   return typeof value === 'object' && !Array.isArray(value) ? value[language] ?? value.en ?? value.ru ?? '' : value;
 };
 
+export const getLocalizedEditorialLinks = (offer, language) => language === 'ru'
+  ? undefined : localizedServiceValue(offer.editorial?.linksByLanguage, language) || undefined;
+
 export const getServiceEditorialSections = (offer, language) => [
   ['capabilities', 'Что умеет', 'Features'], ['pricing', 'Цены', 'Pricing'],
   ['payment', 'Оплата', 'Payment'], ['gettingStarted', 'Как начать', 'Getting started'],
@@ -169,7 +172,7 @@ export const getServiceSummaryFacts = (offer, language, { vpnPrice, qr = false }
   const facts = getCatalogServiceFacts(offer, language);
   if (vpnPrice) facts.push({ key: 'price', label: serviceFactLabels.price[language === 'ru' ? 0 : 1], value: vpnPrice });
   const keys = qr ? ['countries', 'fee', 'kyc'] : offer.subCategory === 'VPN' ? ['price', 'allowlist', 'geo'] : offer.cardStats ? ['issuance', 'topup', 'maintenance']
-    : offer.category === 'Antidetect' ? ['freeProfiles', 'tariffStartPrice', 'profiles100Price', 'control', 'format', 'trial']
+    : offer.category === 'Antidetect' ? ['freeProfiles', 'freeTrial', 'tariffStartPrice', 'profiles100Price', 'control', 'format', 'trial']
     : ['geo', 'types', 'models', 'price', 'tariffStartPrice', 'main', 'rate', 'paymentMethods', 'platforms'];
   const visibleKeys = offer.category === 'Stores' && offer.subCategory === 'Bot' ? keys.filter(key => key !== 'types') : keys;
   return visibleKeys.map(key => facts.find(fact => fact.key === key)).filter(Boolean).slice(0, 3);

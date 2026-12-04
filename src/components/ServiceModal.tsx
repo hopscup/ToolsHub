@@ -1,9 +1,12 @@
 import {ExternalLink,Info,Star,Zap} from 'lucide-react';
 import type {ServiceModalProps} from './ServiceModalFrame';
+import { getLocalizedEditorialLinks } from '../data/servicePresentation.js';
 
 export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLocalizedOfferRoute,ServiceEditorialSections,ServiceRichText,ServiceParagraphs,getServiceContextualGuideLinks,getPartnerIntroduction,getServiceGuide,lang,selectedOffer,l,lList,offerTitle,offerDescription,t,handleOfferOpen,selectedEditorialNotes,selectedAlternatives,part}:ServiceModalProps & {part:'description'|'editorial'}) {
   if (!selectedOffer) return null;
   if (part === 'description') return <div className="service-editorial-reveal"><ServiceParagraphs text={getPartnerIntroduction(selectedOffer, lang) || offerDescription(selectedOffer)} offer={selectedOffer} language={lang} className="text-white/80 leading-relaxed text-base font-medium" /></div>;
+  const localizedLinks = getLocalizedEditorialLinks(selectedOffer, lang);
+  const comparisonGuide = getServiceGuide(selectedOffer);
   return <div className="service-editorial-reveal space-y-6">{selectedOffer.editorial && (
                     <div className="space-y-6">
                       <ServiceEditorialSections offer={selectedOffer} language={lang} />
@@ -28,7 +31,7 @@ export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLo
                       {selectedOffer.id !== 'pgon-exchange' && selectedEditorialNotes.length > 0 && <section className="space-y-4">
                         <h3 className="flex items-center gap-2 text-[11px] uppercase font-black text-brand-orange tracking-[0.2em]">
                           <Info className="w-4 h-4" />
-                          {t.nuances}
+                          {localizedLinks ? 'What to consider' : t.nuances}
                         </h3>
                         <ul className="space-y-3">
                           {selectedEditorialNotes.map((item, index) => (
@@ -40,7 +43,7 @@ export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLo
                         </ul>
                       </section>}
 
-                      {selectedOffer.editorial.setupGuide && <p className="text-sm leading-relaxed text-white/70">
+                      {!localizedLinks && selectedOffer.editorial.setupGuide && <p className="text-sm leading-relaxed text-white/70">
                         <a href={`${LANGUAGE_PREFIXES[lang]}${selectedOffer.editorial.setupGuide.href}`} className="text-brand-purple hover:underline">{l(selectedOffer.editorial.setupGuide.label)}</a>
                       </p>}
 
@@ -59,12 +62,12 @@ export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLo
                       {l(selectedOffer.editorial.verdict) && <section className="rounded-2xl border border-brand-purple/20 bg-brand-purple/[0.07] p-5">
                         <h3 className="mb-3 flex items-center gap-2 text-[11px] uppercase font-black text-brand-purple tracking-[0.2em]">
                           <Star className="w-4 h-4" />
-                          {t.editorialVerdict}
+                          {localizedLinks ? 'Verdict' : t.editorialVerdict}
                         </h3>
                         <ServiceParagraphs text={l(selectedOffer.editorial.verdict)} offer={selectedOffer} language={lang} className="text-sm font-medium leading-relaxed text-white/75" />
                       </section>}
-                      {selectedOffer.editorial.links?.map(item => <p key={item.href} className="text-sm leading-7">
-                        <a href={`${LANGUAGE_PREFIXES[lang]}${item.href}`} className="font-bold text-brand-purple underline underline-offset-4 hover:text-white">{l(item.label)}</a>
+                      {(localizedLinks || selectedOffer.editorial.links)?.map(item => <p key={item.href} className="text-sm leading-7">
+                        <a href={`${localizedLinks ? '/en' : LANGUAGE_PREFIXES[lang]}${item.href}`} className="font-bold text-brand-purple underline underline-offset-4 hover:text-white">{l(item.label)}</a>
                       </p>)}
                     </div>
                   )}
@@ -85,8 +88,9 @@ export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLo
                         <span className="mt-1 block truncate text-xs text-white/55">{offerDescription(offer)}</span>
                       </a>)}
                     </div>
-                    <a className="inline-block text-sm font-bold text-brand-purple hover:underline" href={`${LANGUAGE_PREFIXES[lang]}${getServiceGuide(selectedOffer).href}`}>
-                      {l(getServiceGuide(selectedOffer).label)}
-                    </a>
+                    {!localizedLinks?.some(item => item.href === comparisonGuide.href) &&
+                      <a className="inline-block text-sm font-bold text-brand-purple hover:underline" href={`${LANGUAGE_PREFIXES[lang]}${comparisonGuide.href}`}>
+                        {l(comparisonGuide.label)}
+                      </a>}
                   </section>}</div>;
 }

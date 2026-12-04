@@ -338,6 +338,7 @@ export interface Offer {
   tariffStartPrice?: Localized;
   profiles100Price?: Localized;
   profilesPriceLabel?: Localized;
+  catalogExtraFacts?: string[];
   mobileDetails?: {
     control: Localized;
     format: Localized;
@@ -401,6 +402,7 @@ export interface Offer {
     telegramFallback?: Localized<string[]>;
     inlineLinks?: Localized<{ text: string; href: string; wholeWord?: boolean; precededBy?: string }[]>;
     links?: { href: string; label: Localized }[];
+    linksByLanguage?: Localized<{ href: string; label: Localized }[]>;
     video?: { id: string; url: string; caption: Localized };
   };
 }
@@ -3019,10 +3021,12 @@ const OFFERS: Offer[] = [
     url: 'https://incogniton.com/aff/1873747/',
     logoUrl: '/incogniton.webp',
     freeProfiles: { ru: '3 (10 первые 2 месяца)', en: '3 (10 for first 2 months)' },
-    tariffStartPrice: { ru: 'от ≈ $13/мес', en: 'from ≈ $13/mo', es: 'desde ≈ $13/mes', zh: '约 $13/月起', ko: '약 $13/월부터' },
-    profiles100Price: { ru: '≈ $40-50/мес', en: '≈ $40-50/mo', es: '≈ $40-50/mes', zh: '约 $40-50/月', ko: '약 $40-50/월' },
+    tariffStartPrice: { ru: 'от $19.99/мес', en: 'from $19.99/mo', es: 'desde $19.99/mes', zh: '$19.99/月起', ko: '$19.99/월부터' },
+    profiles100Price: { ru: '$79.99/мес', en: '$79.99/mo', es: '$79.99/mes', zh: '$79.99/月', ko: '$79.99/월' },
+    profilesPriceLabel: { ru: '150 профилей', en: '150 profiles', es: '150 perfiles', zh: '150 个配置文件', ko: '프로필 150개' },
+    catalogExtraFacts: ['profiles100Price'],
     platforms: ['Windows', 'macOS'],
-    details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } }
+    details: { paymentMethods: { ru: 'Visa/MC, PayPal, Крипта', en: 'Visa/MC, PayPal, Crypto', es: 'Visa/MC, PayPal, cripto', zh: 'Visa/MC、PayPal、加密货币', ko: 'Visa/MC, PayPal, 암호화폐' } }
   },
   {
     id: 'ant-vision',
@@ -3035,7 +3039,7 @@ const OFFERS: Offer[] = [
     url: 'https://browser.vision/r/5b695838-2bf1-4da8-9b56-2997cdd5b612',
     logoUrl: '/vision.webp',
     isBestChoice: true,
-    freeProfiles: { ru: '0', en: '0' },
+    catalogExtraFacts: ['freeTrial'],
     tariffStartPrice: { ru: '$29 за 50 профилей', en: '$29 for 50 profiles', es: '$29 por 50 perfiles', zh: '$29 / 50 个配置文件', ko: '$29 / 프로필 50개' },
     profiles100Price: { ru: '$79 за 150 профилей', en: '$79 for 150 profiles', es: '$79 por 150 perfiles', zh: '$79 / 150 个配置文件', ko: '$79 / 프로필 150개' },
     profilesPriceLabel: {
@@ -3046,7 +3050,10 @@ const OFFERS: Offer[] = [
       ko: '프로필 150개',
     },
     platforms: ['Windows', 'macOS', 'Linux'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    details: {
+      freeTrial: { ru: 'пробный период 4 дня', en: '4-day free trial', es: 'Prueba gratis de 4 días', zh: '4 天免费试用', ko: '4일 무료 체험' },
+      paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' },
+    },
   },
   {
     id: 'ant-afina',
@@ -3059,10 +3066,11 @@ const OFFERS: Offer[] = [
     url: 'https://afina.io/en/plan?aff=3UQNPJEN',
     logoUrl: '/afina.webp',
     freeProfiles: { ru: '0', en: '0' },
-    tariffStartPrice: { ru: 'от ≈ $30/мес', en: 'from ≈ $30/mo', es: 'desde ≈ $30/mes', zh: '约 $30/月起', ko: '약 $30/월부터' },
-    profiles100Price: { ru: '≈ $30/мес', en: '≈ $30/mo', es: '≈ $30/mes', zh: '约 $30/月', ko: '약 $30/월' },
-    platforms: ['Windows', 'macOS', 'Linux'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    tariffStartPrice: { ru: 'от $11/мес', en: 'from $11/mo', es: 'desde $11/mes', zh: '$11/月起', ko: '$11/월부터' },
+    profiles100Price: { ru: '$34/мес', en: '$34/mo', es: '$34/mes', zh: '$34/月', ko: '$34/월' },
+    catalogExtraFacts: ['profiles100Price'],
+    platforms: ['Windows', 'macOS'],
+    details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } }
   },
   {
     id: 'ant-gologin',
@@ -3091,10 +3099,9 @@ const OFFERS: Offer[] = [
     url: 'https://www.morelogin.com/?from=AA8n0exLQF5U',
     logoUrl: '/morelogin.webp',
     freeProfiles: { ru: '2', en: '2' },
-    tariffStartPrice: { ru: 'от ≈ $9/мес', en: 'from ≈ $9/mo', es: 'desde ≈ $9/mes', zh: '约 $9/月起', ko: '약 $9/월부터' },
-    profiles100Price: { ru: '≈ $39-49/мес', en: '≈ $39-49/mo', es: '≈ $39-49/mes', zh: '约 $39-49/月', ko: '약 $39-49/월' },
-    platforms: ['Windows', 'macOS'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    tariffStartPrice: { ru: 'от $9/мес', en: 'from $9/mo', es: 'desde $9/mes', zh: '$9/月起', ko: '$9/월부터' },
+    platforms: ['Windows', 'macOS', 'Linux'],
+    details: { paymentMethods: { ru: 'Visa/MC, PayPal, Крипта', en: 'Visa/MC, PayPal, Crypto', es: 'Visa/MC, PayPal, cripto', zh: 'Visa/MC、PayPal、加密货币', ko: 'Visa/MC, PayPal, 암호화폐' } }
   },
   {
     id: 'ant-octo-mobile',
@@ -3140,12 +3147,13 @@ const OFFERS: Offer[] = [
     description: ANTIDETECT_PAGE_BY_ID['ant-morelogin-mobile'].editorial.description,
     url: 'https://www.morelogin.com/?from=AA8n0exLQF5U',
     logoUrl: '/morelogin.webp',
+    catalogExtraFacts: ['paymentMethods'],
     mobileDetails: {
       control: { ru: 'С ПК', en: 'From a computer', es: 'Desde PC', zh: '通过电脑', ko: 'PC에서' },
       format: { ru: 'Облачный Android с приложениями', en: 'Cloud Android with apps', es: 'Android en la nube con aplicaciones', zh: '可安装应用的云端 Android', ko: '앱 설치가 가능한 클라우드 Android' },
-      trial: { ru: '100 минут облачного телефона', en: '100 cloud phone minutes', es: '100 minutos de teléfono en la nube', zh: '100 分钟云手机时长', ko: '클라우드 폰 100분' },
+      trial: { ru: '100 бесплатных минут облачного телефона', en: '100 free cloud phone minutes', es: '100 minutos gratis de teléfono en la nube', zh: '100 分钟免费云手机时长', ko: '클라우드 폰 무료 100분' },
     },
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } },
+    details: { paymentMethods: { ru: 'Visa/MC, PayPal, Крипта', en: 'Visa/MC, PayPal, Crypto', es: 'Visa/MC, PayPal, cripto', zh: 'Visa/MC、PayPal、加密货币', ko: 'Visa/MC, PayPal, 암호화폐' } },
   },
   {
     id: 'ant-geelark',
@@ -3220,11 +3228,12 @@ const OFFERS: Offer[] = [
     description: ANTIDETECT_PAGE_BY_ID['ant-multilogin'].editorial.description,
     url: 'https://app.multilogin.com/',
     logoUrl: '/multilogin.webp',
-    freeProfiles: { ru: '0', en: '0' },
-    tariffStartPrice: { ru: 'от ≈ €29/мес', en: 'from ≈ €29/mo', es: 'desde ≈ €29/mes', zh: '约 €29/月起', ko: '약 €29/월부터' },
-    profiles100Price: { ru: '≈ €79-99/мес', en: '≈ €79-99/mo', es: '≈ €79-99/mes', zh: '约 €79-99/月', ko: '약 €79-99/월' },
+    freeProfiles: { ru: '5', en: '5' },
+    tariffStartPrice: { ru: 'от $11/мес', en: 'from $11/mo', es: 'desde $11/mes', zh: '$11/月起', ko: '$11/월부터' },
+    profiles100Price: { ru: '$40/мес', en: '$40/mo', es: '$40/mes', zh: '$40/月', ko: '$40/월' },
+    catalogExtraFacts: ['profiles100Price'],
     platforms: ['Windows', 'macOS', 'Linux'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    details: { paymentMethods: { ru: 'Visa/MC, SberPay, ЮMoney, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } }
   },
   {
     id: 'ant-bitbrowser',
@@ -3239,10 +3248,11 @@ const OFFERS: Offer[] = [
     freeProfiles: { ru: '10', en: '10', es: '10', zh: '10', ko: '10' },
     tariffStartPrice: { ru: '$10 за 50 профилей', en: '$10 for 50 profiles', es: '$10 por 50 perfiles', zh: '$10 / 50 个配置文件', ko: '$10 / 프로필 50개' },
     profiles100Price: { ru: '$15/мес', en: '$15/mo', es: '$15/mes', zh: '$15/月', ko: '$15/월' },
+    catalogExtraFacts: ['profiles100Price'],
     platforms: ['Windows', 'macOS'],
     details: {
       types: { ru: 'HTTP/HTTPS, SOCKS5, SSH, API/RPA', en: 'HTTP/HTTPS, SOCKS5, SSH, API/RPA', es: 'HTTP/HTTPS, SOCKS5, SSH, API/RPA', zh: 'HTTP/HTTPS、SOCKS5、SSH、API/RPA', ko: 'HTTP/HTTPS, SOCKS5, SSH, API/RPA' },
-      paymentMethods: { ru: 'Visa/MC, СБП, ЮMoney и другие', en: 'Visa/MC, SBP, YooMoney, and more', es: 'Visa/MC, SBP, YooMoney y otros', zh: 'Visa/MC、SBP、YooMoney 等', ko: 'Visa/MC, SBP, YooMoney 등' },
+      paymentMethods: { ru: 'Visa/MC, PayPal, СБП, YooMoney', en: 'Visa/MC, PayPal, local wallets', es: 'Visa/MC, PayPal, monederos locales', zh: 'Visa/MC、PayPal、本地钱包', ko: 'Visa/MC, PayPal, 현지 지갑' },
     },
   },
   {
@@ -6619,7 +6629,7 @@ export default function App() {
                             {offer.id === 'ant-vmos-cloud' && (
                               <InfoRow icon={CreditCard} label={t.tariffStart} value={l(offer.tariffStartPrice)} />
                             )}
-                            {(offer.id === 'ant-octo-mobile' || offer.id === 'ant-gologin-mobile') && (
+                            {(offer.id === 'ant-octo-mobile' || offer.id === 'ant-gologin-mobile' || offer.catalogExtraFacts?.includes('paymentMethods')) && (
                               <InfoRow icon={Coins} label={t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
                             )}
                           </>
@@ -6633,9 +6643,12 @@ export default function App() {
                               </>
                             )}
                             <InfoRow icon={Users} label={t.freeProfiles} value={l(offer.freeProfiles)} />
+                            {offer.catalogExtraFacts?.includes('freeTrial') && (
+                              <InfoRow icon={Clock} label={t.trial} value={l(offer.details?.freeTrial)} />
+                            )}
                             <InfoRow icon={CreditCard} label={t.tariffStart} value={l(offer.tariffStartPrice)} />
-                            {offer.id === 'ant-dolphin' && (
-                              <InfoRow icon={CreditCard} label={tx({ ru: 'Цена за 100 профилей', en: 'Price for 100 profiles' })} value={l(offer.profiles100Price)} />
+                            {(offer.id === 'ant-dolphin' || offer.catalogExtraFacts?.includes('profiles100Price')) && (
+                              <InfoRow icon={CreditCard} label={l(offer.profilesPriceLabel) || tx({ ru: 'Цена за 100 профилей', en: 'Price for 100 profiles' })} value={l(offer.profiles100Price)} />
                             )}
                             <InfoRow icon={Percent} label={t.rate} value={l(offer.details?.rate)} />
                             <InfoRow

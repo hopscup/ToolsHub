@@ -1,0 +1,577 @@
+{
+  "ant-adspower": {
+    "title": "AdsPower review: 2 free profiles and pricing | Hopscup",
+    "description": "My AdsPower review: 2 free profiles forever, Chrome and Firefox cores, synchronizer and RPA. What 100 profiles cost and when a paid plan makes sense."
+  },
+  "ant-dolphin": {
+    "title": "Dolphin Anty review: free profiles and pricing | Hopscup",
+    "description": "My Dolphin Anty review: 3 free profiles forever, plans from $10, API and MCP for AI agents. What changed in the free plan and which alternatives to compare."
+  },
+  "ant-octo": {
+    "title": "Octo Browser review: pricing, Android and iOS apps | Hopscup",
+    "description": "Octo Browser review: paid antidetect with real-device fingerprints, plans from €10, API, teams, and iPhone and Android apps in the same subscription."
+  },
+  "ant-octo-mobile": {
+    "title": "Octo Browser for Android and iPhone: review | Hopscup",
+    "description": "My Octo Browser Mobile review: separate antidetect profiles on iPhone, iPad and Android with their own proxies and fingerprints. Setup and limits."
+  },
+  "ant-gologin-mobile": {
+    "title": "GoLogin for Android: mobile antidetect review | Hopscup",
+    "description": "My GoLogin Mobile review: an antidetect browser right on your Android phone. 3 free profiles, a trial week, profile setup and changing IP without a PC."
+  },
+  "ant-vmos-cloud": {
+    "title": "VMOS Cloud review: Android cloud phone pricing | Hopscup",
+    "description": "My VMOS Cloud review: a cloud Android phone for real apps, from your PC or phone. From $4.99 per 30 days, per-minute billing, free test and the downsides."
+  },
+  "ant-shardx": {
+    "title": "ShardX browser: free open-source antidetect | Hopscup",
+    "description": "My ShardX review: a free antidetect browser from GitHub with unlimited local profiles, no sign-up, leak tests, API and MCP. Downsides and how to start."
+  },
+  "ant-linken-sphere": {
+    "title": "Linken Sphere review: free plan and promo code | Hopscup",
+    "description": "Linken Sphere review: 5 free sessions with no time limit, plans from $30, built-in proxies, Android emulation and API. Promo code hopscup."
+  },
+  "ant-multilogin": {
+    "title": "Multilogin review: free plan, pricing, cloud phone | Hopscup",
+    "description": "Multilogin review: 5 free profiles forever, Pro from $11, 100 profiles for $40 a month, built-in proxy traffic, cloud phones and API. Who it is for.",
+    "editorial": {
+      "description": "Multilogin is one of the oldest antidetect browsers, built for platforms with strict antifraud where profile quality matters more than price.\n\nIt now has a free plan with 5 profiles and one cloud phone, so you can test it before paying. Paid plans include proxy traffic and cloud phone minutes.",
+      "capabilities": [
+        "Local and cloud browser profiles.",
+        "Cloud Android phones (Android 10 to 16) next to browser profiles.",
+        "Premium proxy traffic included on paid plans: 1 GB on Pro 10, up to 5 GB on Business.",
+        "API, CLI and hardened Playwright, Selenium and Puppeteer on paid plans.",
+        "Team seats from Pro 20, unlimited on Business."
+      ],
+      "pricing": [
+        "Free: 5 profiles, 1 cloud phone, 30 mobile minutes once, no card needed. No API and no proxy traffic.",
+        "Pro: $11 a month for 10 profiles, $19 for 20, $29 for 50.",
+        "Business: 100 profiles for $40 a month, scaling up to 10,000.",
+        "30% off with yearly billing. Cards and crypto (USDT and 10+ coins) are accepted."
+      ],
+      "bestFor": [
+        "Ad accounts, payments and other platforms with strict antifraud.",
+        "Teams that need many profiles plus cloud phones in one place.",
+        "Automation through API with headless browsers."
+      ],
+      "considerations": [
+        "The free plan has no API and no proxy traffic, so it is only for testing.",
+        "For 10-30 simple accounts it is overkill: Dolphin, AdsPower or the free ShardX will do.",
+        "Proxy traffic on paid plans is limited, for heavy use bring your own proxies."
+      ],
+      "gettingStarted": [
+        "Sign up for the free plan, no card required.",
+        "Create a profile, add your proxy and check the IP.",
+        "If it works for your platform, move to Pro or Business and save 30% on a yearly plan."
+      ],
+      "verdict": "A serious, premium antidetect for strict platforms. The free plan finally lets you test it, and at 100 profiles for $40 it is cheaper than it used to be.",
+      "links": [
+        {
+          "href": "/antidetect/dolphin-anty",
+          "label": "Dolphin"
+        },
+        {
+          "href": "/antidetect/adspower",
+          "label": "AdsPower"
+        },
+        {
+          "href": "/antidetect/shardx",
+          "label": "ShardX"
+        },
+        {
+          "href": "/guides/kak-nastroit-antidetect-brauzer",
+          "label": "How to set up an antidetect profile without leaks"
+        }
+      ]
+    }
+  },
+  "ant-gologin": {
+    "title": "GoLogin review: free profiles, Android and iOS app | Hopscup",
+    "description": "GoLogin review: an antidetect browser for desktop with Android and iPhone apps, 3 free profiles, a 7-day trial and cloud profiles. When it is worth paying.",
+    "editorial": {
+      "description": "GoLogin is an antidetect browser for desktop with mobile apps for Android and iPhone. Profiles are stored in the cloud, so you can open the same account setup from different devices.\n\nOn Android I tested it myself: right now it is the most convenient antidetect you can use directly from a phone.",
+      "capabilities": [
+        "Browser profiles with their own fingerprint, cookies and proxy.",
+        "Desktop app plus apps for Android and iPhone.",
+        "Cloud profiles, plus separate Cloud Browser and Cloud Android products.",
+        "Timezone, WebRTC, geolocation and language set automatically from the IP."
+      ],
+      "pricing": [
+        "3 free profiles.",
+        "A 7-day trial of paid features for new accounts.",
+        "Paid plans come in packs of 10, 50, 100 profiles and more. Check the current price on the site, it changes often."
+      ],
+      "bestFor": [
+        "People who work from both a PC and a phone.",
+        "Email, Google, ad accounts and web versions of social networks.",
+        "Small setups where 3 free profiles are enough to start."
+      ],
+      "considerations": [
+        "These are browser profiles: you cannot install separate Android apps inside them. For real apps look at cloud phones like GeeLark or MoreLogin.",
+        "GoLogin has plenty of negative reviews, so test your own workflow during the trial.",
+        "Every profile still needs its own proxy or a fresh mobile IP."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and start the 7-day trial.",
+        "Create a profile, choose the OS, add a proxy and let GoLogin set the rest from the IP.",
+        "Install the Android or iPhone app if you want to continue from your phone."
+      ],
+      "verdict": "A solid choice if you want one antidetect for desktop and phone. Use the trial week to check it on your platforms before you pay.",
+      "links": [
+        {
+          "href": "/antidetect/gologin-mobile",
+          "label": "GoLogin on Android, my test"
+        },
+        {
+          "href": "/antidetect/geelark",
+          "label": "GeeLark"
+        },
+        {
+          "href": "/antidetect/morelogin",
+          "label": "MoreLogin"
+        }
+      ]
+    }
+  },
+  "ant-morelogin": {
+    "title": "MoreLogin review: free plan, pricing, cloud phones | Hopscup",
+    "description": "MoreLogin review: 2 free profiles forever, plans from $9, synchronizer, RPA and API, plus cloud Android phones from $0.006 a minute. Who it suits.",
+    "editorial": {
+      "description": "MoreLogin combines an antidetect browser with cloud Android phones in one account. You get browser profiles for websites and real Android phones for apps, all controlled from your computer.\n\nI've tested its cloud phones more than VMOS Cloud, and it handles real apps well.",
+      "capabilities": [
+        "Browser profiles on Chromium and Firefox cores.",
+        "Cloud Android phones (Android 12 to 17) with app installs and a proxy per phone.",
+        "Synchronizer, no-code RPA, local API, Selenium and Puppeteer.",
+        "Team permissions, batch create, import and launch of profiles."
+      ],
+      "pricing": [
+        "Free forever: 2 profiles, 2 users, API and synchronizer included.",
+        "Base: from $9 a month for 10 profiles, more profiles can be added.",
+        "Pro: from $10 a month with 1,200 cloud phone minutes included.",
+        "Cloud phones: $0.006 a minute capped at $1.5 a day, or $23-25 per 30 days.",
+        "New accounts get 100 minutes of cloud phone time. 30% off yearly. PayPal, cards and crypto via Coinbase."
+      ],
+      "bestFor": [
+        "Workflows that need both websites and real Android apps.",
+        "TikTok, Instagram and other app-first platforms.",
+        "Teams managing many accounts from one dashboard."
+      ],
+      "considerations": [
+        "Cloud phones are controlled from a computer, not from your phone.",
+        "An idle cloud phone costs $0.03 a day after 7 days, free on Pro.",
+        "Each phone still needs its own proxy."
+      ],
+      "gettingStarted": [
+        "Sign up through the link: you get 2 free profiles and 100 cloud phone minutes.",
+        "Create a browser profile or a cloud phone and add a proxy.",
+        "If you need more, take Pro for the included minutes."
+      ],
+      "verdict": "A good all-in-one option when you need browser profiles and real Android apps in the same place. The free minutes are enough for a real test.",
+      "links": [
+        {
+          "href": "/antidetect/morelogin-mobile",
+          "label": "MoreLogin cloud phones in detail"
+        },
+        {
+          "href": "/antidetect/geelark",
+          "label": "GeeLark"
+        },
+        {
+          "href": "/antidetect/kakoy-vybrat",
+          "label": "Cloud phones compared"
+        }
+      ]
+    }
+  },
+  "ant-morelogin-mobile": {
+    "title": "MoreLogin cloud phone: pricing and free minutes | Hopscup",
+    "description": "MoreLogin cloud phones: real Android 12-17 phones in the cloud for apps, from $0.006 a minute or $23 a month, 100 free minutes for new accounts.",
+    "editorial": {
+      "description": "MoreLogin cloud phones are real Android phones running on a server. You open them from your computer, install original apps and give every phone its own proxy.\n\nThis is what you need when browser profiles are not enough and the platform only really works in its app.",
+      "capabilities": [
+        "Android 12 to 17 cloud phones.",
+        "Original apps and APK installs.",
+        "A separate proxy for each phone.",
+        "Synchronizer and RPA for repeated actions across phones."
+      ],
+      "pricing": [
+        "$0.006 a minute, capped at $1.5 a day per phone.",
+        "Or $23-25 per phone for 30 days.",
+        "The Pro plan from $10 a month includes 1,200 minutes.",
+        "100 free minutes for new accounts."
+      ],
+      "bestFor": [
+        "TikTok, Instagram and other app-first accounts.",
+        "Several isolated phones instead of buying real devices.",
+        "Managing mobile accounts from a computer."
+      ],
+      "considerations": [
+        "You control the phones from a PC, not from your own phone.",
+        "Idle phones cost $0.03 a day after 7 days unless you are on Pro.",
+        "For 3-5 long-living accounts, a few cheap used Android phones can be cheaper."
+      ],
+      "gettingStarted": [
+        "Sign up and use the 100 free minutes.",
+        "Create a cloud phone, set a proxy and install your app.",
+        "For daily use, compare per-minute billing with the 30-day price."
+      ],
+      "verdict": "One of the better cloud phone options if you already work from a PC. Use the free minutes to see how your app behaves before paying.",
+      "links": [
+        {
+          "href": "/antidetect/morelogin",
+          "label": "MoreLogin antidetect browser"
+        },
+        {
+          "href": "/antidetect/geelark",
+          "label": "GeeLark"
+        },
+        {
+          "href": "/antidetect/duoplus",
+          "label": "DuoPlus"
+        },
+        {
+          "href": "/antidetect/vmos-cloud",
+          "label": "VMOS Cloud"
+        }
+      ]
+    }
+  },
+  "ant-geelark": {
+    "title": "GeeLark review: cloud phones for TikTok, Instagram | Hopscup",
+    "description": "My GeeLark review: cloud Android phones for TikTok, Instagram and other apps, controlled from your PC, with automation, a synchronizer and team access.",
+    "editorial": {
+      "description": "GeeLark is a cloud phone service built for social media accounts. Every profile is a separate Android phone in the cloud where you install real apps, not just websites.\n\nI've tested it more than VMOS Cloud, and it is a solid option for app-based accounts.",
+      "capabilities": [
+        "Separate cloud Android phones with app and APK installs.",
+        "A proxy per phone.",
+        "Automation, a synchronizer, API and team collaboration.",
+        "A multi-account browser next to the cloud phones.",
+        "Ready tools for TikTok, Instagram, YouTube, Reddit, Facebook and X."
+      ],
+      "pricing": [
+        "There is a free plan for a first test.",
+        "Paid plans depend on the number of profiles and cloud phone runtime.",
+        "Yearly billing is cheaper. Check the current prices on the site, they change often."
+      ],
+      "bestFor": [
+        "TikTok and Instagram farms where the app matters.",
+        "Several isolated phones without buying hardware.",
+        "Teams working with mobile accounts from a PC."
+      ],
+      "considerations": [
+        "Control is from a computer, not directly from your phone.",
+        "Runtime is billed, so idle phones that you forget to stop cost money.",
+        "For browser-only work a mobile antidetect like GoLogin or Octo is simpler and cheaper."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and start the free plan.",
+        "Create a cloud phone, set a proxy and install your app.",
+        "Scale up only after a few days of stable work."
+      ],
+      "verdict": "A strong option for app-based social accounts from a PC. If you only need websites, a browser antidetect is enough.",
+      "links": [
+        {
+          "href": "/antidetect/gologin-mobile",
+          "label": "GoLogin"
+        },
+        {
+          "href": "/antidetect/octo-browser-mobile",
+          "label": "Octo"
+        },
+        {
+          "href": "/antidetect/kakoy-vybrat",
+          "label": "Cloud phones compared"
+        }
+      ]
+    }
+  },
+  "ant-duoplus": {
+    "title": "DuoPlus review: Android 15 cloud phone, free trial | Hopscup",
+    "description": "DuoPlus review: Android 15 cloud phones that open in any browser on PC or phone, a free phone for 30 days, runtime from $0.0042 a minute, RPA and API.",
+    "editorial": {
+      "description": "DuoPlus gives you cloud Android phones that open right in a browser, on a computer or on your phone. No client app is needed, which is rare for cloud phones.\n\nIt is a good way to get real Android apps without being tied to a PC.",
+      "capabilities": [
+        "Android 15 cloud phones.",
+        "Access from desktop and mobile browsers.",
+        "Bulk install, uninstall and launch of apps.",
+        "Proxy management, RPA, API, ADB access and team collaboration."
+      ],
+      "pricing": [
+        "Free trial: 1 cloud phone for 30 days with 30 minutes of runtime.",
+        "Runtime is billed separately from $0.0042 a minute, or as a monthly startup plan from about $17.",
+        "15% off with yearly billing."
+      ],
+      "bestFor": [
+        "Real Android apps when you work from a phone.",
+        "Testing cloud phones cheaply before scaling.",
+        "Small app farms that need per-phone proxies."
+      ],
+      "considerations": [
+        "Each phone needs its own proxy.",
+        "Phone fee and runtime are billed separately, so watch the total.",
+        "Android only, no iOS phones."
+      ],
+      "gettingStarted": [
+        "Sign up and claim the free phone for 30 days.",
+        "Open it in your browser, set a proxy and install the app.",
+        "Buy runtime minutes only after the test works."
+      ],
+      "verdict": "The easiest cloud phone to open from a phone. Use the 30-day free phone to check your app first.",
+      "links": [
+        {
+          "href": "/antidetect/vmos-cloud",
+          "label": "VMOS Cloud"
+        },
+        {
+          "href": "/antidetect/geelark",
+          "label": "GeeLark"
+        },
+        {
+          "href": "/antidetect/morelogin",
+          "label": "MoreLogin"
+        }
+      ]
+    }
+  },
+  "ant-bitbrowser": {
+    "title": "BitBrowser review: 10 free profiles and pricing | Hopscup",
+    "description": "BitBrowser review: 10 free profiles forever, 100 profiles for $15 a month, local API and RPA. The daily launch limit on the free plan and who it suits.",
+    "editorial": {
+      "description": "BitBrowser gives you 10 free profiles with no time limit, which is one of the most generous free plans among antidetects.\n\nPaid plans are cheap too: 100 profiles cost about the same as a lunch.",
+      "capabilities": [
+        "10 free profiles forever.",
+        "HTTP, HTTPS, SOCKS5 and SSH proxies.",
+        "Local API and RPA automation, even on the free plan.",
+        "Team management and shared profiles on paid plans."
+      ],
+      "pricing": [
+        "Free: 10 profiles, 1 member, up to 50 profile launches a day.",
+        "50 profiles for $10 a month, 100 for $15, 200 for $25.",
+        "Up to 30% off with yearly billing.",
+        "Cards, PayPal and local wallets. No crypto."
+      ],
+      "bestFor": [
+        "Up to 10 accounts with no subscription.",
+        "Cheap scaling to 100-200 profiles.",
+        "Simple automation through the local API."
+      ],
+      "considerations": [
+        "The free plan allows 50 launches a day, enough for most, but not for heavy rotation.",
+        "The app is for Windows and macOS only.",
+        "It is less known in the West, so test your platforms before moving a big farm."
+      ],
+      "gettingStarted": [
+        "Download BitBrowser and sign up.",
+        "Create up to 10 profiles with your own proxies.",
+        "If you need more, the 100-profile plan is $15 a month."
+      ],
+      "verdict": "Probably the best free plan among classic antidetects, and cheap to scale. A good first step before paying for Dolphin or AdsPower.",
+      "links": [
+        {
+          "href": "/antidetect/dolphin-anty",
+          "label": "Dolphin"
+        },
+        {
+          "href": "/antidetect/adspower",
+          "label": "AdsPower"
+        },
+        {
+          "href": "/guides/besplatnye-antidetekt-brauzery",
+          "label": "Free antidetect browsers compared"
+        }
+      ]
+    }
+  },
+  "ant-incogniton": {
+    "title": "Incogniton review: free profiles and pricing | Hopscup",
+    "description": "My Incogniton review: 10 free profiles for 2 months, then 3 forever. Plans for 10, 50 and 150 profiles, synchronizer and API from the Entrepreneur plan.",
+    "editorial": {
+      "description": "Incogniton is a classic antidetect browser for everyday multi-accounting. I used its free profiles myself, next to Dolphin and AdsPower.\n\nNew accounts get 10 free profiles for 2 months, then the plan drops to 3 free profiles forever.",
+      "capabilities": [
+        "Browser profiles with free built-in proxies and a proxy shop.",
+        "Cookie collector, synchronizer and REST API from the Entrepreneur plan.",
+        "«Paste as human typing» for more natural input.",
+        "Team roles from the Professional plan."
+      ],
+      "pricing": [
+        "Free: 10 profiles for the first 2 months, then 3.",
+        "Starter Plus: 10 profiles, $19.99 a month.",
+        "Entrepreneur: 50 profiles, $29.99 a month.",
+        "Professional: 150 profiles and 3 team seats, $79.99 a month.",
+        "30% off for 6 months, 40% off yearly. Cards, PayPal and crypto via Coinbase."
+      ],
+      "bestFor": [
+        "Basic and medium multi-accounting.",
+        "Testing a farm on 10 free profiles for two months.",
+        "Teams that need roles and a synchronizer."
+      ],
+      "considerations": [
+        "The cheapest plan has no synchronizer and no API.",
+        "There is no 100-profile tier: you jump from 50 to 150.",
+        "Windows and macOS only."
+      ],
+      "gettingStarted": [
+        "Sign up through the link, no card needed.",
+        "Use the 10 free profiles for two months.",
+        "If you need the API or a synchronizer, start from Entrepreneur."
+      ],
+      "verdict": "A decent everyday antidetect with a useful two-month free start. Compare it with Dolphin and AdsPower on price at your profile count.",
+      "links": [
+        {
+          "href": "/antidetect/dolphin-anty",
+          "label": "Dolphin"
+        },
+        {
+          "href": "/antidetect/adspower",
+          "label": "AdsPower"
+        },
+        {
+          "href": "/guides/kak-nastroit-antidetect-brauzer",
+          "label": "How to set up an antidetect profile without leaks"
+        }
+      ]
+    }
+  },
+  "ant-vision": {
+    "title": "Vision antidetect review: pricing and free trial | Hopscup",
+    "description": "Vision antidetect review: a 4-day free trial, plans from 50 profiles, Chrome and Safari cores, Android fingerprints, SOCKS5 with UDP and a synchronizer.",
+    "editorial": {
+      "description": "Vision is a stronger antidetect for platforms with serious antifraud: betting, exchanges, payments. When I need something heavier than Dolphin or AdsPower, Vision is my first choice.\n\nThere is no free plan, but you get a 4-day trial with every feature.",
+      "capabilities": [
+        "Chrome and Safari browser cores.",
+        "Android mobile fingerprints.",
+        "SOCKS5 with UDP, plus HTTP, HTTPS and SSH proxies.",
+        "Synchronizer, human-like typing, webcam spoofing, autofill and 2FA codes.",
+        "Data caching that saves up to 80% of proxy traffic."
+      ],
+      "pricing": [
+        "4-day free trial.",
+        "Micro: 50 profiles, $29 a month.",
+        "Base: 150 profiles, $79 a month.",
+        "Bigger plans go up to 1,500 profiles and beyond.",
+        "20% off for 6 months, 30% off yearly. Discounts are often running, check the site."
+      ],
+      "bestFor": [
+        "Betting, exchanges and payment platforms with strict antifraud.",
+        "Work where the network fingerprint and UDP matter.",
+        "Teams with shared profiles and permissions."
+      ],
+      "considerations": [
+        "No free plan, only the trial.",
+        "Overkill for simple Gmail or Discord accounts.",
+        "Profile transfers are limited during the trial."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and activate the 4-day trial in your account.",
+        "Create a profile, add a SOCKS5 proxy and check the fingerprint.",
+        "If it passes your platform, start with the 50-profile plan."
+      ],
+      "verdict": "My first choice when I need a heavier antidetect. Use the trial on the exact platform you plan to work with.",
+      "links": [
+        {
+          "href": "/antidetect/dolphin-anty",
+          "label": "Dolphin"
+        },
+        {
+          "href": "/antidetect/adspower",
+          "label": "AdsPower"
+        },
+        {
+          "href": "/guides/kak-nastroit-antidetect-brauzer",
+          "label": "How to set up an antidetect profile without leaks"
+        }
+      ]
+    }
+  },
+  "ant-donut": {
+    "title": "Donut Browser review: free open-source antidetect | Hopscup",
+    "description": "Donut Browser review: a free open-source antidetect from GitHub with unlimited local profiles, no account, proxies, WireGuard and VLESS, API and MCP.",
+    "editorial": {
+      "description": "Donut Browser is a free, open-source antidetect: unlimited local profiles, no account, no subscription. Download it from GitHub or the site and start working.\n\nTogether with ShardX it is one of the two free antidetects I recommend when you need more profiles than paid tools give for free.",
+      "capabilities": [
+        "Unlimited local profiles for free.",
+        "HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, WireGuard files and VLESS, VMess, Trojan and Hysteria2 links per profile.",
+        "A check that blocks launch if timezone or language does not match the IP.",
+        "Local API and MCP, Playwright, Puppeteer and Selenium.",
+        "Around 4.5k stars on GitHub."
+      ],
+      "pricing": [
+        "Free forever: unlimited local profiles and the profile API.",
+        "Solo $29 a month: cloud backups, a cookie bot and remote MCP.",
+        "Pro $99: browser control API, fingerprints for other systems and a synchronizer.",
+        "Team $199: cloud sync and profile sharing."
+      ],
+      "bestFor": [
+        "Many local profiles with no subscription.",
+        "Solo work with a separate proxy or VPN per profile.",
+        "Automation with AI agents through MCP."
+      ],
+      "considerations": [
+        "Profiles live on your disk and take space.",
+        "On the free plan profiles use your own OS fingerprint, other systems need Pro.",
+        "It is a young project, test important workflows first."
+      ],
+      "gettingStarted": [
+        "Download Donut from the site or GitHub, no sign-up.",
+        "Create a profile and attach a proxy or a WireGuard file.",
+        "Check the fingerprint on Pixelscan before using real accounts."
+      ],
+      "verdict": "A great free option for many profiles. If you need team features or cloud sync, look at paid plans or a classic antidetect.",
+      "links": [
+        {
+          "href": "/antidetect/shardx",
+          "label": "ShardX"
+        },
+        {
+          "href": "/guides/besplatnye-antidetekt-brauzery",
+          "label": "Free antidetect browsers compared"
+        }
+      ]
+    }
+  },
+  "ant-afina": {
+    "title": "Afina antidetect review: pricing for 100 profiles | Hopscup",
+    "description": "Afina antidetect review: 100 profiles for $34 a month, API on every plan, UDP proxies, team mode from Base, cards and crypto. Who it suits.",
+    "editorial": {
+      "description": "Afina is a budget antidetect browser for people who need many profiles at a low price. There is no free plan, but 100 profiles cost less than at most competitors.",
+      "capabilities": [
+        "API access on every plan.",
+        "HTTP, HTTPS and SOCKS5 proxies with UDP.",
+        "Team mode from the Base plan."
+      ],
+      "pricing": [
+        "Lite: up to 20 profiles, $11 a month.",
+        "Starter: up to 50 profiles, $20 a month.",
+        "Base: up to 100 profiles and 2 users, $34 a month.",
+        "Standard: up to 300 profiles, $69. Max: up to 1,000 profiles, $139.",
+        "Up to 30% off yearly. Cards, Apple Pay, Google Pay and crypto."
+      ],
+      "bestFor": [
+        "Farms that need 100+ basic profiles cheaply.",
+        "Automation through API without paying extra.",
+        "Small teams on the Base plan."
+      ],
+      "considerations": [
+        "No free plan and no trial mentioned on the site.",
+        "Windows and macOS only.",
+        "Less known than Dolphin or AdsPower, test on your platforms first."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and take Lite to test.",
+        "Create profiles and add your proxies.",
+        "Move to Base when you need 100 profiles."
+      ],
+      "verdict": "One of the cheapest ways to run 100 profiles with API included. Fine for volume, but test it before moving important accounts.",
+      "links": [
+        {
+          "href": "/antidetect/dolphin-anty",
+          "label": "Dolphin"
+        },
+        {
+          "href": "/antidetect/adspower",
+          "label": "AdsPower"
+        }
+      ]
+    }
+  }
+}

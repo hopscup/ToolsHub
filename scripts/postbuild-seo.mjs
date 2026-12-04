@@ -38,7 +38,7 @@ import { getServiceContextualGuideLinks, getSectionContextualGuideLinks } from '
 import { createGuideRefreshContent } from '../src/data/guideRefreshContent.js';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, serviceCategoryNames, getServiceGuide, plainSeoText, compactSeoTitle, sectionSeoTitles } from '../src/data/servicePresentation.js';
 import { siteDateModified } from '../src/data/buildDate.js';
-import { getCatalogServiceFacts, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
+import { getCatalogServiceFacts, getLocalizedEditorialLinks, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
 import { isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
 import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
@@ -1863,6 +1863,7 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
   const groups = getServiceTextGroups(offer, language.code);
   const alternatives = getServiceAlternatives(offer, catalogFor(language));
   const guide = getServiceGuide(offer);
+  const localizedLinks = getLocalizedEditorialLinks(offer, language.code);
   const richText = text => renderServiceRichText(text, offer, language);
   return `<div data-service-content="${escapeHtml(offer.id)}">
     ${offer.category === 'AI' ? splitServiceParagraphs(value(offer.description)).map(text => `<p>${richText(text)}</p>`).join('') : ''}
@@ -1875,15 +1876,15 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
       return `<section data-editorial-section="${section.key}">${heading(section.heading)}${section.intro ? `<p>${richText(section.intro)}</p>` : ''}<${list}>${section.items.map(text => `<li>${richText(text)}</li>`).join('')}</${list}>${section.outro ? `<p>${richText(section.outro)}</p>` : ''}</section>`;
     }).join('')}
     ${groups.map(group => `<section data-service-group="${group.key}">${heading(group.heading)}<ul>${group.items.map(text => `<li>${richText(text)}</li>`).join('')}</ul></section>`).join('')}
-    ${offer.editorial?.setupGuide ? `<p data-setup-guide>${renderLink({ href: `${language.prefix}${offer.editorial.setupGuide.href}`, label: value(offer.editorial.setupGuide.label) })}</p>` : ''}
+    ${!localizedLinks && offer.editorial?.setupGuide ? `<p data-setup-guide>${renderLink({ href: `${language.prefix}${offer.editorial.setupGuide.href}`, label: value(offer.editorial.setupGuide.label) })}</p>` : ''}
     ${getServiceContextualGuideLinks(offer).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
     ${offer.details?.targetAudience && !isServiceMetaDescription(value(offer.details.targetAudience), metaDescription) ? `<section>${heading(ru ? 'Для кого' : 'Who it is for')}<p>${escapeHtml(value(offer.details.targetAudience))}</p></section>` : ''}
-    ${value(offer.editorial?.verdict) && !isServiceMetaDescription(value(offer.editorial.verdict), metaDescription) ? `<section>${heading(ru ? 'Если коротко' : 'In short')}${splitServiceParagraphs(value(offer.editorial.verdict)).map(text => `<p>${richText(text)}</p>`).join('')}</section>` : ''}
-    ${(offer.editorial?.links || []).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
+    ${value(offer.editorial?.verdict) && !isServiceMetaDescription(value(offer.editorial.verdict), metaDescription) ? `<section>${heading(ru ? 'Если коротко' : localizedLinks ? 'Verdict' : 'In short')}${splitServiceParagraphs(value(offer.editorial.verdict)).map(text => `<p>${richText(text)}</p>`).join('')}</section>` : ''}
+    ${(localizedLinks || offer.editorial?.links || []).map(item => `<p>${renderLink({ href: `${localizedLinks ? '/en' : language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
     <p data-service-cta>${renderLink({ href: offer.url, label: ru ? 'Перейти на сайт сервиса' : 'Visit the service' })}</p>
     ${offer.webUrl ? `<p>${renderLink({ href: offer.webUrl, label: value(offer.webLabel) || (ru ? 'Сайт сервиса' : 'Service website') })}</p>` : ''}
     ${alternatives.length ? `<section data-service-alternatives>${heading(ru ? 'Альтернативы' : 'Alternatives')}<ul>${alternatives.map(item => `<li>${renderLink({ href: `${language.prefix}${serviceCategoryRoutes[item.category]}/${item.slug}`, label: item.name })}<p>${escapeHtml(getOfferDescription(item, language))}</p></li>`).join('')}</ul>
-      <p>${renderLink({ href: `${language.prefix}${guide.href}`, label: value(guide.label) })}</p>
+      ${localizedLinks?.some(item => item.href === guide.href) ? '' : `<p>${renderLink({ href: `${language.prefix}${guide.href}`, label: value(guide.label) })}</p>`}
     </section>` : ''}
   </div>`;
 };

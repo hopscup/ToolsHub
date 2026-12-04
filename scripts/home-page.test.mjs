@@ -70,13 +70,14 @@ test('hero markup, styles and stats retain the approved locale-specific layout',
  assert.equal(hash(await readFile('src/components/home-hero.css','utf8')),'0252951a7ea3b9c77d71f6a08a1d58ba993e5e6dff57ffaf58cbdf8745009d86');
  assert.ok(!hero.includes('prefers-reduced-motion'));
  const hashes={
-  'src/lib/homeStats.js':'0c6810fd85f3adb26312de1c5bbc4f1a0106453fc37004517d724a8ad32cdd6d',
+  'src/lib/homeStats.js':'41b65dba94c72a2f51d2895e51f894387a928c17554112e1690c6c54be3e16e4',
  };
  for(const [file,expected]of Object.entries(hashes))assert.equal(createHash('sha256').update((await readFile(file,'utf8')).replaceAll('\r\n','\n')).digest('hex'),expected,file);
 });
 
 test('supplied stats count actual services, ruble payments and published indexable guides',()=>{
- assert.deepEqual(homeStats(OFFERS,home.guideCount),{services:110,rub:70,guides:21});
+ assert.deepEqual(homeStats(OFFERS,home.guideCount),{services:110,rub:67,guides:21});
+ assert.equal(homeStats([{category:'Antidetect',details:{paymentMethods:{ru:'SberPay',en:'Crypto'}}}],0).rub,1);
  assert.deepEqual(homeStats([{category:'Guides'},{category:'Proxy',details:{paymentMethods:{ru:'СБП'}}},{category:'Cards',cardStats:{topup:{en:'Russian card'}}},{category:'AI',details:{paymentMethods:{ru:'USDT'}}}],7),{services:3,rub:2,guides:7});
 });
 

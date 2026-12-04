@@ -1,10 +1,11 @@
 import { partnerMetadata6, partnerEditorial6 } from './partnerCardRefresh6.js';
 import { partnerMetadata7, partnerEditorial7 } from './partnerCardRefresh7.js';
+import { withAntidetectEnglishMetadata } from './antidetectEnglish.js';
 
 const l = (ru, en) => ({ ru, en });
 const enFallback = (ru, en) => ({ ru, en, es: en, zh: en, ko: en });
 
-export const partnerMetadataById = {
+const partnerMetadata = {
   ...partnerMetadata6,
   ...partnerMetadata7,
   'vpn-giga-dollar': {
@@ -98,6 +99,10 @@ export const partnerMetadataById = {
     dateModified: '2026-11-19',
   },
 };
+
+export const partnerMetadataById = Object.fromEntries(
+  Object.entries(partnerMetadata).map(([id, metadata]) => [id, withAntidetectEnglishMetadata(metadata, id)]),
+);
 
 export const darkShoppingMetadata = {
   title: l('DarkShopping: отзыв, аккаунты и почты, как покупать | Hopscup', 'DarkShopping review: accounts, email and buying | Hopscup'),

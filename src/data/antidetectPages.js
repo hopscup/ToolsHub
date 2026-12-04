@@ -1,5 +1,6 @@
 import { linkenSpherePages } from './botAndLinkenPages.js';
 import { partnerMetadataById, withPartnerEditorial } from './partnerCardRefresh.js';
+import { withAntidetectEnglish } from './antidetectEnglish.js';
 
 const pageTitle = (name) => ({
   ru: `${name}: обзор антидетект-браузера и тарифов | Hopscup Tools`,
@@ -918,4 +919,4 @@ export const antidetectPages = [
       label: { ru: 'Как настроить профиль без утечек, разобрал в гайде', en: 'I covered profile setup without leaks in the guide' },
     },
   } };
-});
+}).map(withAntidetectEnglish);
