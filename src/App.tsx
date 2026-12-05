@@ -2992,6 +2992,7 @@ const OFFERS: Offer[] = ([
     freeProfiles: { ru: '2', en: '2' },
     tariffStartPrice: { ru: 'от ≈ $9.9/мес', en: 'from ≈ $9.9/mo', es: 'desde ≈ $9.9/mes', zh: '约 $9.9/月起', ko: '약 $9.9/월부터' },
     profiles100Price: { ru: '≈ $36-45/мес', en: '≈ $36-45/mo', es: '≈ $36-45/mes', zh: '约 $36-45/月', ko: '약 $36-45/월' },
+    catalogExtraFacts: ['profiles100Price'],
     platforms: ['Windows', 'macOS', 'Linux'],
     details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, Crypto', zh: 'Visa/MC, Crypto', ko: 'Visa/MC, Crypto' } }
   },
@@ -3008,6 +3009,7 @@ const OFFERS: Offer[] = ([
     freeProfiles: { ru: '0', en: '0', es: '0', zh: '0', ko: '0' },
     tariffStartPrice: { ru: 'от ≈ €10/мес', en: 'from ≈ €10/mo', es: 'desde ≈ €10/mes', zh: '约 €10/月起', ko: '약 €10/월부터' },
     profiles100Price: { ru: '≈ €79/мес', en: '≈ €79/mo', es: '≈ €79/mes', zh: '约 €79/月', ko: '약 €79/월' },
+    catalogExtraFacts: ['profiles100Price'],
     platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'],
     details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } }
   },

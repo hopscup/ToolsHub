@@ -100,3 +100,17 @@ test('antidetect catalogue facts keep the intended scope', () => {
   assert.ok(!getServiceFacts(offers['ant-vision'],'en').some(fact=>fact.key==='freeProfiles'));
   assert.ok(!getServiceFacts(offers['ant-morelogin'],'en').some(fact=>fact.key==='profiles100Price'));
 });
+
+test('AdsPower and desktop Octo Browser display the existing 100-profile prices on their tiles', () => {
+  for (const [id, ru, en] of [
+    ['ant-adspower', '≈ $36-45/мес', '≈ $36-45/mo'],
+    ['ant-octo', '≈ €79/мес', '≈ €79/mo'],
+  ]) {
+    const offer = offers[id];
+    assert.ok(offer.catalogExtraFacts.includes('profiles100Price'), id);
+    for (const [language, price] of [['ru', ru], ['en', en]]) {
+      assert.equal(getCatalogServiceFacts(offer, language).find(fact => fact.key === 'profiles100Price').value, price, id);
+    }
+  }
+  assert.ok(!offers['ant-octo-mobile'].catalogExtraFacts?.includes('profiles100Price'));
+});
