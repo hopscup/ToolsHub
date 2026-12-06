@@ -1,6 +1,7 @@
 import { foreignCardArticle } from './foreignCardArticle.js';
 import { discordTokenArticle, discordTokenStaticArticle } from './discordTokenArticle.js';
 import { claudeGuideArticle, claudeGuideHeadingIds } from './claudeGuideArticle.js';
+import { claudeDesktopMeta } from './claudeDesktopMeta.js';
 import { mobileIpGuideMeta } from './mobileIpGuideContent.js';
 import { claudeRecoveryArticle } from './claudeRecoveryArticle.js';
 import { antidetectSetupMeta } from './antidetectSetupContent.js';
@@ -26,6 +27,22 @@ const guideTitle = (title) => ({
 });
 
 export const guidePages = [
+  {
+    ...claudeDesktopMeta,
+    indexable: false,
+    name: { ru: claudeDesktopMeta.title, en: claudeDesktopMeta.title },
+    title: { ru: claudeDesktopMeta.seoTitle, en: claudeDesktopMeta.seoTitle },
+    heading: { ru: claudeDesktopMeta.title, en: claudeDesktopMeta.title },
+    intro: { ru: claudeDesktopMeta.intro, en: claudeDesktopMeta.intro },
+    description: { ru: claudeDesktopMeta.description, en: claudeDesktopMeta.description },
+    keywords: { ru: 'Claude Desktop, Windows 11, Claude Code, SOCKS5, Sandboxie Plus, sing-box' },
+    editorial: {
+      description: { ru: claudeDesktopMeta.description, en: claudeDesktopMeta.description },
+      bestFor: { ru: [], en: [] },
+      considerations: { ru: [], en: [] },
+      verdict: { ru: '', en: '' },
+    },
+  },
   ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle].map(article => ({
     id: article.id,
     indexable: true,

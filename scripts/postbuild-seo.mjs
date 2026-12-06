@@ -4,6 +4,8 @@ import { accountShopPages } from '../src/data/accountShopPages.js';
 import { getPartnerIntroduction, partnerMetadataById } from '../src/data/partnerCardRefresh.js';
 import { aiPages, aiSection } from '../src/data/aiPages.js';
 import { a6apiArticle, createA6apiContent } from '../src/data/a6apiContent.js';
+import { claudeDesktopToc, createClaudeDesktopContent } from '../src/data/claudeDesktopContent.js';
+import { claudeDesktopMeta } from '../src/data/claudeDesktopMeta.js';
 import { getServiceEditorialSections, splitServiceText } from '../src/data/servicePresentation.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
 import { antidetectPages } from '../src/data/antidetectPages.js';
@@ -76,6 +78,7 @@ const collectionItems = (section, language) => {
 };
 const accountFarmContent = createAccountFarmContent(OFFERS);
 const linkedGuideContent = {
+  [claudeDesktopMeta.id]: createClaudeDesktopContent(OFFERS),
   [vpn4gArticle.id]: createVpn4gContent(OFFERS),
   [happRoutingArticle.id]: createHappRoutingContent(OFFERS),
   [a6apiArticle.id]: createA6apiContent(OFFERS),
@@ -1624,7 +1627,8 @@ const servicePages = [
     articleVideo: page.articleVideo,
     articleVideoPoster: page.articleVideoPoster,
     cover: page.cover,
-    articleHeadingIds: refreshedGuideContent[page.id]?.headingIds || page.articleHeadingIds,
+    articleHeadingIds: page.id === claudeDesktopMeta.id ? linkedGuideContent[page.id].article.headingIds : refreshedGuideContent[page.id]?.headingIds || page.articleHeadingIds,
+    articleToc: page.id === claudeDesktopMeta.id ? claudeDesktopToc : undefined,
     indexable: page.indexable,
     datePublished: page.datePublished,
     dateModified: page.dateModified,
@@ -1733,6 +1737,12 @@ const renderGuideBlocks = (blocks, headingIds = {}) => {
   return withoutArticleSocialFooter(blocks).map((block) => {
     if (block.type === 'quote') return `<blockquote>${inline(block.content)}</blockquote>`;
     if (block.type === 'code') return `<div data-article-code><p><strong>${escapeHtml(block.label)}</strong></p><pre class="whitespace-pre-wrap break-words rounded-lg border border-white/10 p-4 text-sm [overflow-wrap:anywhere]"><code>${escapeHtml(block.text)}</code></pre></div>`;
+    if (block.type === 'attachment') return `<p data-article-attachment><a href="${escapeHtml(block.href)}" download>${escapeHtml(block.label)} (.md)</a></p>`;
+    if (block.type === 'video') {
+      const { video, poster } = block;
+      const thumbnail = poster ? `<a href="${escapeHtml(video.url)}" rel="noopener noreferrer"><img src="${escapeHtml(poster.src)}" alt="${escapeHtml(poster.alt)}" width="${poster.width}" height="${poster.height}" loading="lazy" /></a>` : '';
+      return `<figure data-article-video>${thumbnail}<figcaption>${renderLink({ href: video.url, label: video.caption })}</figcaption></figure>`;
+    }
     if (block.type === 'table') return `<div style="overflow-x:auto"><table class="w-full border-collapse text-left text-sm leading-6"><thead><tr>${block.headers.map(cell => `<th scope="col" class="border-b border-white/10 px-4 py-3">${inline(cell)}</th>`).join('')}</tr></thead><tbody>${block.rows.map(row => `<tr>${row.map(cell => `<td class="border-b border-white/10 px-4 py-3 align-top">${inline(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     if (block.type === 'heading') {
       const tag = block.level === 3 ? 'h3' : 'h2';
@@ -2005,6 +2015,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         ${section.id === 'ai-less-restricted' ? `<section data-ai-less-restricted-disclaimer>${getLanguage(lessRestrictedDisclaimer, language).map(text => `<p>${escapeHtml(text)}</p>`).join('')}</section>` : ''}
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
+        ${section.articleToc ? `<nav aria-label="Содержание статьи"><ul>${Object.entries(section.articleToc).map(([label, id]) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
         ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody()}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route)}</div>` : `
         ${section.heroHeading ? `
         <section>

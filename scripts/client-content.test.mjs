@@ -23,7 +23,7 @@ test('language projection loads one explicit translation and preserves existing 
 test('every article component is lazy and shell has no motion runtime dependency',async()=>{
  const app=await readFile('src/App.tsx','utf8');
  const articles=[...app.matchAll(/const (\w+Article) = lazy\(\(\) => importWithRecovery\(\(\) => import\('([^']+)'\)/g)];
- assert.equal(articles.length,22);
+ assert.equal(articles.length,23);
  assert.ok(!/import \{ \w+Article \} from '\.\/components\//.test(app));
  for(const file of ['src/App.tsx','src/components/HomeHub.tsx','src/components/RecommendedBadge.tsx','src/components/CryptoSubtitle.tsx'])assert.ok(!(await readFile(file,'utf8')).includes("from 'motion/react'"),file);
  const pkg=JSON.parse(await readFile('package.json','utf8'));assert.equal(pkg.dependencies.motion,undefined);

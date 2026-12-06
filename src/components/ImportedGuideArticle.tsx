@@ -1,5 +1,5 @@
 import { ArticleToc } from './ArticleToc';
-import { ArrowLeft, BookOpen, Check, Copy, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, Copy, Download, Moon, Sun } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { ComponentProps } from 'react';
 import { BackgroundParticles } from './BackgroundParticles';
@@ -32,6 +32,8 @@ export type ArticleBlock =
   | { type: 'callout'; level: number; text: string; items?: InlineSegment[][]; footer?: string; warning?: boolean }
   | { type: 'list'; ordered: boolean; items: InlineSegment[][]; start?: number }
   | { type: 'code'; label: string; text: string }
+  | { type: 'attachment'; label: string; href: string }
+  | ({ type: 'video' } & Pick<ComponentProps<typeof ArticleVideo>, 'video' | 'poster'>)
   | { type: 'table'; headers: InlineSegment[][]; rows: InlineSegment[][][] }
   | { type: 'image'; src: string; alt: string; caption: string; width?: number; height?: number; maxWidth?: number };
 
@@ -154,6 +156,43 @@ const ImportedCode = ({ label, text }: { key?: string; label: string; text: stri
   </div>;
 };
 
+const ArticleAttachment = ({ label, href }: { key?: string; label: string; href: string }) => {
+  const [status, setStatus] = useState<'idle' | 'copying' | 'copied' | 'error'>('idle');
+  const copy = async () => {
+    setStatus('copying');
+    try {
+      const readText = async () => {
+        const response = await fetch(href);
+        if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw new Error('Missing attachment');
+        return response.text();
+      };
+      if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+        const blob = readText().then(text => new Blob([text], { type: 'text/plain' }));
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+      } else {
+        await navigator.clipboard.writeText(await readText());
+      }
+      setStatus('copied');
+    } catch {
+      setStatus('error');
+    }
+  };
+  const actionClass = 'inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-sm font-bold text-brand-purple transition-colors hover:border-brand-purple/40';
+  return <div data-article-attachment className="my-6 rounded-lg border border-white/10 bg-white/[0.025] p-4">
+    <p className="mb-3 text-sm font-bold text-white">{label}</p>
+    <div className="flex flex-wrap gap-2">
+      <button type="button" className={actionClass} onClick={copy} disabled={status === 'copying'}>
+        {status === 'copied' ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
+        Скопировать
+      </button>
+      <a href={href} download className={actionClass}><Download aria-hidden="true" size={16} />Скачать .md</a>
+    </div>
+    <div role="status" className="mt-2 min-h-5 text-xs text-white/60">
+      {status === 'copied' ? 'Промпт скопирован' : status === 'error' ? 'Не удалось скопировать. Скачайте файл.' : ''}
+    </div>
+  </div>;
+};
+
 export const ImportedGuideArticle = ({
   data,
   title,
@@ -253,6 +292,8 @@ export const ImportedGuideArticle = ({
                 <p><InlineContent content={block.content} sourceAnchors={sourceAnchors} /></p>
               </blockquote>;
               if (block.type === 'code') return <ImportedCode key={`code-${blockIndex}`} label={block.label} text={block.text} />;
+              if (block.type === 'attachment') return <ArticleAttachment key={`attachment-${blockIndex}`} label={block.label} href={block.href} />;
+              if (block.type === 'video') return <ArticleVideo key={`video-${blockIndex}`} video={block.video} poster={block.poster} lazyPoster />;
               if (block.type === 'table') return <div key={`table-${blockIndex}`} className="my-7 overflow-x-auto rounded-lg border border-white/10">
                 <table className="w-full border-collapse text-left text-sm leading-6 text-white/65">
                   <thead className="bg-white/[0.04] text-white/85"><tr>{block.headers.map((cell, index) => <th key={index} scope="col" className="border-b border-white/10 px-4 py-3 font-bold"><InlineContent content={cell} sourceAnchors={sourceAnchors} /></th>)}</tr></thead>
