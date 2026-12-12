@@ -61,9 +61,15 @@ const ForeignCardGuideArticle = lazy(() => importWithRecovery(() => import('./co
 const DiscordTokenGuideArticle = lazy(() => importWithRecovery(() => import('./components/DiscordTokenGuideArticle')).then(module => ({default: module.DiscordTokenGuideArticle})));
 const ClaudeGuideArticle = lazy(() => importWithRecovery(() => import('./components/ClaudeGuideArticle')).then(module => ({default: module.ClaudeGuideArticle})));
 const ClaudeDesktopGuideArticle = lazy(() => importWithRecovery(() => import('./components/ClaudeDesktopGuideArticle')).then(module => ({default: module.ClaudeDesktopGuideArticle})));
+const AntigravityGuideArticle = lazy(() => importWithRecovery(() => import('./components/AntigravityGuideArticle')).then(module => ({default: module.AntigravityGuideArticle})));
 const ClaudeRecoveryGuideArticle = lazy(() => importWithRecovery(() => import('./components/ClaudeRecoveryGuideArticle')).then(module => ({default: module.ClaudeRecoveryGuideArticle})));
 import { claudeGuideArticle } from './data/claudeGuideArticle.js';
 import { claudeDesktopMeta } from './data/claudeDesktopMeta.js';
+import { antigravityMeta } from './data/antigravityMeta.js';
+const desktopGuides = [
+  { meta: claudeDesktopMeta, Article: ClaudeDesktopGuideArticle },
+  { meta: antigravityMeta, Article: AntigravityGuideArticle },
+];
 import { claudeRecoveryArticle } from './data/claudeRecoveryArticle.js';
 import { proxyGuideMeta } from './data/proxyGuideContent.js';
 import { mobileProxyMeta } from './data/articleFallbackContent.js';
@@ -2122,15 +2128,15 @@ const OFFERS: Offer[] = ([
     description: GUIDE_PAGE_BY_ID[claudeRecoveryArticle.id].editorial.description,
     url: claudeRecoveryArticle.sourceUrl,
   },
-  {
-    id: claudeDesktopMeta.id,
-    category: 'Guides',
-    name: claudeDesktopMeta.title,
-    slug: claudeDesktopMeta.slug,
-    editorial: GUIDE_PAGE_BY_ID[claudeDesktopMeta.id].editorial,
-    description: GUIDE_PAGE_BY_ID[claudeDesktopMeta.id].editorial.description,
-    url: `/guides/${claudeDesktopMeta.slug}`,
-  },
+  ...[antigravityMeta, claudeDesktopMeta].map(article => ({
+    id: article.id,
+    category: 'Guides' as const,
+    name: article.title,
+    slug: article.slug,
+    editorial: GUIDE_PAGE_BY_ID[article.id].editorial,
+    description: GUIDE_PAGE_BY_ID[article.id].editorial.description,
+    url: `/guides/${article.slug}`,
+  })),
   {
     id: claudeGuideArticle.id,
     category: 'Guides',
@@ -6359,7 +6365,7 @@ export default function App() {
       || stripLanguagePrefix(window.location.pathname) === `/guides/${aiSubscriptionsArticle.slug}`
       || stripLanguagePrefix(window.location.pathname) === `/guides/${a6apiArticle.slug}`
       || stripLanguagePrefix(window.location.pathname) === `/guides/${mobileAntidetectArticle.slug}`
-      || stripLanguagePrefix(window.location.pathname) === `/guides/${claudeDesktopMeta.slug}`
+      || desktopGuides.some(({ meta }) => stripLanguagePrefix(window.location.pathname) === `/guides/${meta.slug}`)
     ) {
       document.body.style.removeProperty('overflow');
       document.body.style.setProperty('overflow-y', 'auto');
@@ -6813,16 +6819,18 @@ export default function App() {
   if (stripLanguagePrefix(window.location.pathname) === `/guides/${claudeGuideArticle.slug}`) {
     return <ClaudeGuideArticle />;
   }
-  if (stripLanguagePrefix(window.location.pathname) === `/guides/${claudeDesktopMeta.slug}`) {
+  const desktopGuide = desktopGuides.find(({ meta }) => stripLanguagePrefix(window.location.pathname) === `/guides/${meta.slug}`);
+  if (desktopGuide) {
+    const { meta, Article } = desktopGuide;
     return <Suspense fallback={
       <main className="proxy-guide-article min-h-screen bg-bg-dark px-5 pt-20 text-white" aria-busy="true">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="font-display text-3xl font-black md:text-5xl">{claudeDesktopMeta.title}</h1>
-          <p className="mt-6 text-base leading-relaxed text-white/55 md:text-lg">{claudeDesktopMeta.intro}</p>
+          <h1 className="font-display text-3xl font-black md:text-5xl">{meta.title}</h1>
+          <p className="mt-6 text-base leading-relaxed text-white/55 md:text-lg">{meta.intro}</p>
           <div className="mt-8"><EditorialSkeleton /></div>
         </div>
       </main>
-    }><ClaudeDesktopGuideArticle offers={OFFERS} /></Suspense>;
+    }><Article offers={OFFERS} /></Suspense>;
   }
   if (stripLanguagePrefix(window.location.pathname) === `/guides/${claudeRecoveryArticle.slug}`) {
     return <ClaudeRecoveryGuideArticle />;
@@ -6886,7 +6894,7 @@ export default function App() {
           || offer.id === 'guide-mobile-ip'
           || offer.id === 'guide-claude-recovery'
           || offer.id === 'guide-claude-russia'
-          || offer.id === claudeDesktopMeta.id
+          || desktopGuides.some(({ meta }) => offer.id === meta.id)
           || offer.id === 'guide-discord-token'
           || offer.id === 'guide-foreign-cards'
           || offer.id === 'guide-gmail-forwarding'

@@ -2,6 +2,7 @@ import { foreignCardArticle } from './foreignCardArticle.js';
 import { discordTokenArticle, discordTokenStaticArticle } from './discordTokenArticle.js';
 import { claudeGuideArticle, claudeGuideHeadingIds } from './claudeGuideArticle.js';
 import { claudeDesktopMeta } from './claudeDesktopMeta.js';
+import { antigravityMeta } from './antigravityMeta.js';
 import { mobileIpGuideMeta } from './mobileIpGuideContent.js';
 import { claudeRecoveryArticle } from './claudeRecoveryArticle.js';
 import { antidetectSetupMeta } from './antidetectSetupContent.js';
@@ -27,22 +28,24 @@ const guideTitle = (title) => ({
 });
 
 export const guidePages = [
-  {
-    ...claudeDesktopMeta,
+  ...[antigravityMeta, claudeDesktopMeta].map(article => ({
+    ...article,
     indexable: false,
-    name: { ru: claudeDesktopMeta.title, en: claudeDesktopMeta.title },
-    title: { ru: claudeDesktopMeta.seoTitle, en: claudeDesktopMeta.seoTitle },
-    heading: { ru: claudeDesktopMeta.title, en: claudeDesktopMeta.title },
-    intro: { ru: claudeDesktopMeta.intro, en: claudeDesktopMeta.intro },
-    description: { ru: claudeDesktopMeta.description, en: claudeDesktopMeta.description },
-    keywords: { ru: 'Claude Desktop, Windows 11, Claude Code, SOCKS5, Sandboxie Plus, sing-box' },
+    name: { ru: article.title, en: article.title },
+    title: { ru: article.seoTitle, en: article.seoTitle },
+    heading: { ru: article.title, en: article.title },
+    intro: { ru: article.intro, en: article.intro },
+    description: { ru: article.description, en: article.description },
+    keywords: { ru: article.id === antigravityMeta.id
+      ? 'Google Antigravity, Windows, Google AI Pro, Gemini, Google AI Studio'
+      : 'Claude Desktop, Windows 11, Claude Code, SOCKS5, Sandboxie Plus, sing-box' },
     editorial: {
-      description: { ru: claudeDesktopMeta.description, en: claudeDesktopMeta.description },
+      description: { ru: article.description, en: article.description },
       bestFor: { ru: [], en: [] },
       considerations: { ru: [], en: [] },
       verdict: { ru: '', en: '' },
     },
-  },
+  })),
   ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle].map(article => ({
     id: article.id,
     indexable: true,

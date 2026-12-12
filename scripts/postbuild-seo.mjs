@@ -6,6 +6,8 @@ import { aiPages, aiSection } from '../src/data/aiPages.js';
 import { a6apiArticle, createA6apiContent } from '../src/data/a6apiContent.js';
 import { claudeDesktopToc, createClaudeDesktopContent } from '../src/data/claudeDesktopContent.js';
 import { claudeDesktopMeta } from '../src/data/claudeDesktopMeta.js';
+import { antigravityMeta } from '../src/data/antigravityMeta.js';
+import antigravityArticle from '../src/data/antigravityArticle.json' with { type: 'json' };
 import { getServiceEditorialSections, splitServiceText } from '../src/data/servicePresentation.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
 import { antidetectPages } from '../src/data/antidetectPages.js';
@@ -79,6 +81,7 @@ const collectionItems = (section, language) => {
 const accountFarmContent = createAccountFarmContent(OFFERS);
 const linkedGuideContent = {
   [claudeDesktopMeta.id]: createClaudeDesktopContent(OFFERS),
+  [antigravityMeta.id]: { article: antigravityArticle },
   [vpn4gArticle.id]: createVpn4gContent(OFFERS),
   [happRoutingArticle.id]: createHappRoutingContent(OFFERS),
   [a6apiArticle.id]: createA6apiContent(OFFERS),
@@ -88,6 +91,10 @@ const linkedGuideContent = {
   [youtubeFarmArticle.id]: createYoutubeFarmContent(OFFERS),
   [aiSubscriptionsArticle.id]: createAiSubscriptionsContent(OFFERS),
   [mobileAntidetectArticle.id]: createMobileAntidetectContent(OFFERS),
+};
+const guideTocById = {
+  [claudeDesktopMeta.id]: Object.entries(claudeDesktopToc).map(([label, id]) => ({ id, label })),
+  [antigravityMeta.id]: antigravityArticle.tocItems,
 };
 const refreshedGuideContent = createGuideRefreshContent(OFFERS);
 const offersByRoute = new Map(OFFERS.filter(offer => offer.slug && offer.category !== 'Guides').map(offer => [`${serviceCategoryRoutes[offer.category]}/${offer.slug}`, offer]));
@@ -1627,8 +1634,8 @@ const servicePages = [
     articleVideo: page.articleVideo,
     articleVideoPoster: page.articleVideoPoster,
     cover: page.cover,
-    articleHeadingIds: page.id === claudeDesktopMeta.id ? linkedGuideContent[page.id].article.headingIds : refreshedGuideContent[page.id]?.headingIds || page.articleHeadingIds,
-    articleToc: page.id === claudeDesktopMeta.id ? claudeDesktopToc : undefined,
+    articleHeadingIds: guideTocById[page.id] ? linkedGuideContent[page.id].article.headingIds : refreshedGuideContent[page.id]?.headingIds || page.articleHeadingIds,
+    articleToc: guideTocById[page.id],
     indexable: page.indexable,
     datePublished: page.datePublished,
     dateModified: page.dateModified,
@@ -2015,7 +2022,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         ${section.id === 'ai-less-restricted' ? `<section data-ai-less-restricted-disclaimer>${getLanguage(lessRestrictedDisclaimer, language).map(text => `<p>${escapeHtml(text)}</p>`).join('')}</section>` : ''}
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
-        ${section.articleToc ? `<nav aria-label="Содержание статьи"><ul>${Object.entries(section.articleToc).map(([label, id]) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
+        ${section.articleToc ? `<nav aria-label="Содержание статьи"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
         ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody()}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route)}</div>` : `
         ${section.heroHeading ? `
         <section>

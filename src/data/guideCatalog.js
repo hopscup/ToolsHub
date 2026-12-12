@@ -79,6 +79,7 @@ export const guideCatalogById = Object.fromEntries(guideCatalog.map((guide) => [
 export const indexableGuideCatalog = guideCatalog.filter(guide => guide.indexable !== false);
 
 export const guideCardMeta = {
+  'guide-antigravity-windows': { topic: 'ai', minutes: 7 },
   'guide-claude-desktop-proxy': { topic: 'ai', minutes: 5 },
   'guide-happ-routing': { topic: 'proxy', minutes: 5 },
   'guide-vpn-4g': { topic: 'proxy', minutes: 7 },

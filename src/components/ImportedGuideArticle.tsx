@@ -42,6 +42,7 @@ export type ArticleData = {
   sourceUrl: string;
   introParagraphs?: (string | InlineSegment[])[];
   introCallout?: { text: string; warning?: boolean };
+  tocItems?: { id: string; label: string }[];
   video?: { id: string; url: string; caption: string };
   videoPoster?: { src: string; alt: string; width: number; height: number };
   cover?: { src: string; alt: string; width: number; height: number };
@@ -215,14 +216,14 @@ export const ImportedGuideArticle = ({
   }, [theme]);
 
   const toc = useMemo(
-    () => [...data.blocks
+    () => [...(data.tocItems ?? data.blocks
       .filter((block): block is Extract<ArticleBlock, { type: 'heading' }> => block.type === 'heading' && block.level === 2)
       .filter((block) => block.text !== 'Оглавление')
       .map((block) => ({ id: headingIds[block.text], label: block.text }))
-      .filter((item) => Boolean(item.id)),
+      .filter((item) => Boolean(item.id))),
       ...(checklist ? [{ id: 'start', label: checklist.heading || 'Коротко: что делать' }] : []),
     ],
-    [data.blocks, headingIds, checklist],
+    [data.blocks, data.tocItems, headingIds, checklist],
   );
 
   const isLight = theme === 'light';

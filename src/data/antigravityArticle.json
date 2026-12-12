@@ -1,0 +1,1493 @@
+{
+  "intro": "Google Antigravity - это приложение, где ИИ-агент работает с вашими файлами и кодом, примерно как Claude Code. Пока многие воюют с блокировками Claude, я проверил, можно ли пересесть на него.",
+  "introParagraphs": [
+    "На Windows он у меня запустился, но сначала Google дважды проверял аккаунт. Потом я оформил Google AI Pro через Gemini на айфоне и открыл модели Neon и Carbon.",
+    "Ниже всё по шагам: как проверить аккаунт, поставить приложение, разобрать ошибки входа и не промахнуться с оплатой. Скрины мои, из реального теста."
+  ],
+  "headingIds": {
+    "Шаг 0. Проверьте Google-аккаунт": "account",
+    "Шаг 1. Установите Antigravity и войдите": "install",
+    "Шаг 2. Прокси для Antigravity": "proxy",
+    "Способ 1. Proxifier": "proxifier",
+    "Способ 2. Sandboxie": "sandboxie",
+    "Шаг 3. Ошибки входа и проверки Google": "verification",
+    "«Sorry, this account is ineligible to use Antigravity»": "sorry-this-account-is-ineligible-to-use-antigravity",
+    "Патчер если регион не меняется": "patcher",
+    "«There was an unexpected issue setting up your account»": "there-was-an-unexpected-issue-setting-up-your-account",
+    "«Further action is required to use Antigravity»": "further-action-is-required-to-use-antigravity",
+    "Шаг 4. Сколько стоит Google AI Pro и как я оплатил": "payment",
+    "Что стало с готовыми подписками на 3 месяца": "section-2",
+    "Шаг 5. Проверьте модели на ПК и в браузере": "models",
+    "Если ПК слабый или не хочется ничего ставить": "browser",
+    "Коротко: что делать": "summary",
+    "Где брать": "where-to-get"
+  },
+  "tocItems": [
+    {
+      "id": "account",
+      "label": "Проверьте Google-аккаунт"
+    },
+    {
+      "id": "install",
+      "label": "Установите Antigravity и войдите"
+    },
+    {
+      "id": "proxy",
+      "label": "Прокси для Antigravity"
+    },
+    {
+      "id": "verification",
+      "label": "Ошибки входа и проверки Google"
+    },
+    {
+      "id": "payment",
+      "label": "Сколько стоит Google AI Pro"
+    },
+    {
+      "id": "models",
+      "label": "Модели на ПК и в браузере"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Шаг 0. Проверьте Google-аккаунт"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Для обычного входа нужен личный аккаунт Google из страны, где Antigravity доступен. Минимальный возраст по правилам Google - 18 лет."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "У рабочих аккаунтов и Google Workspace свои условия. "
+        },
+        {
+          "text": "Требования и список стран в FAQ Antigravity",
+          "href": "https://antigravity.google/docs/faq/"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Мой совет: берите отдельный аккаунт для теста, без важной почты и документов. За изменение приложения, например патчем, Google может закрыть доступ к Antigravity. По "
+        },
+        {
+          "text": "справке Google",
+          "href": "https://antigravity.google/docs/faq/"
+        },
+        {
+          "text": ", это не блокировка всего Google-аккаунта. Если заблокировали именно аккаунт, при входе через браузер можно "
+        },
+        {
+          "text": "подать апелляцию",
+          "href": "https://support.google.com/accounts/answer/40695"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Как проверить страну аккаунта:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Войдите в тот аккаунт, с которым будете запускать приложение."
+          }
+        ],
+        [
+          {
+            "text": "Откройте "
+          },
+          {
+            "text": "условия Google",
+            "href": "https://policies.google.com/terms"
+          },
+          {
+            "text": " и найдите строку "
+          },
+          {
+            "text": "Country version",
+            "strong": true
+          },
+          {
+            "text": ". Проверьте, что в браузере выбран нужный аккаунт."
+          }
+        ],
+        [
+          {
+            "text": "Сверьте страну с официальным списком."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/google-account-region.webp",
+      "alt": "Страна Spain на странице Google Privacy & Terms",
+      "caption": "Страна Spain на странице Google Privacy & Terms",
+      "width": 1230,
+      "height": 532
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "У меня там отображалась Испания."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Если страна определена неверно, можно отправить запрос на исправление через "
+        },
+        {
+          "text": "форму Google",
+          "href": "https://policies.google.com/country-association-form"
+        },
+        {
+          "text": ". Решает это только сам Google. Сеть и регион платёжного профиля страну аккаунта не меняют."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Если по официальному списку Antigravity в вашей стране недоступен, проверьте "
+        },
+        {
+          "text": "FAQ о географической доступности",
+          "href": "https://antigravity.google/docs/faq/#what-is-google-antigravitys-geographical-availability"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Шаг 1. Установите Antigravity и войдите"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Откройте "
+          },
+          {
+            "text": "страницу загрузки",
+            "href": "https://antigravity.google/download/"
+          },
+          {
+            "text": ", выберите "
+          },
+          {
+            "text": "Windows",
+            "strong": true
+          },
+          {
+            "text": ", затем "
+          },
+          {
+            "text": "Antigravity App",
+            "strong": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Выберите "
+          },
+          {
+            "text": "x64",
+            "strong": true
+          },
+          {
+            "text": " или "
+          },
+          {
+            "text": "ARM64",
+            "strong": true
+          },
+          {
+            "text": ". Тип системы смотрите в "
+          },
+          {
+            "text": "Параметры → Система → О системе",
+            "strong": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Запустите установщик, откройте приложение и нажмите "
+          },
+          {
+            "text": "Continue with Google",
+            "strong": true
+          },
+          {
+            "text": "."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/antigravity-download-windows.webp",
+      "alt": "Официальная страница загрузки Antigravity с выбранной Windows",
+      "caption": "Официальная страница загрузки Antigravity с выбранной Windows",
+      "width": 1480,
+      "height": 502
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Дальше откроется браузер. Если он открылся не в том профиле, вернитесь в приложение и нажмите "
+        },
+        {
+          "text": "Copy sign-in link",
+          "strong": true
+        },
+        {
+          "text": ", если кнопка есть. Откройте ссылку в нужном профиле и завершите вход."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "После входа вернитесь в приложение. На первом запуске оно может предложить выбрать сценарий работы. У меня потом открылся интерфейс с моделью "
+        },
+        {
+          "text": "Gemini 4 Hydrogen",
+          "strong": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Официальное руководство по первому запуску",
+          "href": "https://antigravity.google/docs/getting-started/"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/antigravity-hydrogen.webp",
+      "alt": "Первый запуск Antigravity с открытым меню моделей",
+      "caption": "Первый запуск Antigravity с открытым меню моделей",
+      "width": 1280,
+      "height": 682
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Для первого теста хватит бесплатного доступа, если он есть у вашего аккаунта. Сначала добейтесь, чтобы приложение вошло в аккаунт и ответило на тестовый запрос. Pro нужен только после этого. "
+        },
+        {
+          "text": "Тарифы Antigravity",
+          "href": "https://antigravity.google/pricing/"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Шаг 2. Прокси для Antigravity"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Для схемы из ролика нужен статичный ISP-прокси с SOCKS5.",
+          "strong": true
+        },
+        {
+          "text": " Если платите рублями, смотрите "
+        },
+        {
+          "text": "Proxys World",
+          "href": "/proxy-vpn/proxys-io"
+        },
+        {
+          "text": " (Мир/СБП). Если платите криптой или зарубежной картой, подойдут "
+        },
+        {
+          "text": "ProxyWing",
+          "href": "/proxy-vpn/proxywing"
+        },
+        {
+          "text": " и "
+        },
+        {
+          "text": "ShardX Proxy",
+          "href": "/proxy-vpn/proxyshard"
+        },
+        {
+          "text": ". Другие варианты есть в "
+        },
+        {
+          "text": "разделе «Прокси и VPN»",
+          "href": "/proxy-vpn"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Добавьте прокси в отдельный профиль браузера: я показываю, куда нажать, в "
+        },
+        {
+          "text": "гайде по настройке антидетекта",
+          "href": "/guides/kak-nastroit-antidetect-brauzer"
+        },
+        {
+          "text": ". Для самого приложения выберите один из двух способов ниже: Proxifier или Sandboxie. Оба настраивать не нужно."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Способ 1. Proxifier",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Если программы ещё нет, "
+        },
+        {
+          "text": "скачайте Proxifier для Windows",
+          "href": "https://www.proxifier.com/download/"
+        },
+        {
+          "text": " и откройте его. Вариант ниже меняет маршрут только для приложения, указанного в правиле."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Proxifier направляет через прокси конкретное приложение, остальные программы работают как раньше."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Откройте "
+          },
+          {
+            "text": "Profile → Proxy Servers → Add",
+            "strong": true
+          },
+          {
+            "text": ". Введите адрес и порт, выберите "
+          },
+          {
+            "text": "SOCKS5",
+            "strong": true
+          },
+          {
+            "text": ". Если нужен логин и пароль, включите "
+          },
+          {
+            "text": "Enable Authentication",
+            "strong": true
+          },
+          {
+            "text": " и введите их у себя на ПК."
+          }
+        ],
+        [
+          {
+            "text": "Нажмите "
+          },
+          {
+            "text": "Check",
+            "strong": true
+          },
+          {
+            "text": ", затем "
+          },
+          {
+            "text": "OK",
+            "strong": true
+          },
+          {
+            "text": ". Если Proxifier спросит, делать ли этот сервер прокси по умолчанию для всех приложений, ответьте "
+          },
+          {
+            "text": "No",
+            "strong": true
+          },
+          {
+            "text": ". "
+          },
+          {
+            "text": "Справка Proxifier о серверах",
+            "href": "https://proxifier.com/docs/win-v4/proxy.html"
+          }
+        ],
+        [
+          {
+            "text": "Откройте "
+          },
+          {
+            "text": "Profile → Proxification Rules → Add",
+            "strong": true
+          },
+          {
+            "text": ". В "
+          },
+          {
+            "text": "Applications",
+            "strong": true
+          },
+          {
+            "text": " укажите путь к исполняемому файлу Antigravity. В "
+          },
+          {
+            "text": "Action",
+            "strong": true
+          },
+          {
+            "text": " выберите добавленный SOCKS5."
+          }
+        ],
+        [
+          {
+            "text": "Оставьте правило "
+          },
+          {
+            "text": "Localhost → Direct",
+            "strong": true
+          },
+          {
+            "text": " выше правила Antigravity и "
+          },
+          {
+            "text": "Default → Direct",
+            "strong": true
+          },
+          {
+            "text": " внизу. Proxifier читает правила сверху вниз. "
+          },
+          {
+            "text": "Справка о порядке правил",
+            "href": "https://proxifier.com/docs/win-v4/rules.html"
+          }
+        ],
+        [
+          {
+            "text": "Полностью закройте Antigravity и откройте снова. Отправьте короткий запрос и найдите его соединения в журнале Proxifier."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "У дочерних процессов приложения пути могут отличаться от версии к версии. Ориентируйтесь на журнал: какие процессы реально подключаются, те и добавляйте."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Такая проверка показывает маршрут тех соединений, которые вы увидели в журнале. Весь трафик приложения и Windows она не гарантирует."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/proxifier-add-socks5.webp",
+      "alt": "Диалог добавления SOCKS5 в Proxifier с закрытыми реквизитами",
+      "caption": "Диалог добавления SOCKS5 в Proxifier с закрытыми реквизитами",
+      "width": 390,
+      "height": 411,
+      "maxWidth": 360
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/proxifier-rules.webp",
+      "alt": "Мои правила Proxifier: Localhost, правило SOCKS5 для Antigravity и Default",
+      "caption": "Мои правила Proxifier: Localhost, правило SOCKS5 для Antigravity и Default",
+      "width": 730,
+      "height": 440
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Если хотите разобрать журнал вместе с Codex или другим агентом, возьмите "
+        },
+        {
+          "text": "промпт для диагностики подключения",
+          "href": "/article/antigravity/prompt-for-agent.md"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "attachment",
+      "label": "Промпт для диагностики подключения",
+      "href": "/article/antigravity/prompt-for-agent.md"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Способ 2. Sandboxie",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Это отдельный способ, не продолжение настроек Proxifier.",
+          "strong": true
+        },
+        {
+          "text": " Если выбираете песочницу, конфигурировать Proxifier для неё не нужно."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Мне удобнее песочница, поэтому в итоге я запускал Antigravity так."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Отдельный ярлык "
+        },
+        {
+          "text": "Antigravity Sandboxie",
+          "strong": true
+        },
+        {
+          "text": " запускает локальный HTTP-мост sing-box. Мост соединяется с моим SOCKS5. Потом приложение открывается в песочнице "
+        },
+        {
+          "text": "AntigravityOnly",
+          "strong": true
+        },
+        {
+          "text": ". Proxifier в это время выключен."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "В моём тесте сетевые процессы Antigravity подключались к мосту по TCP. IPv6 и UDP отдельно я не проверял. "
+        },
+        {
+          "text": "Sandboxie Plus",
+          "href": "https://sandboxie-plus.com/sandboxie/"
+        },
+        {
+          "text": " · "
+        },
+        {
+          "text": "Настройка SOCKS в sing-box",
+          "href": "https://sing-box.sagernet.org/configuration/outbound/socks/"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Настройку можно отдать агенту: "
+        },
+        {
+          "text": "промпт для настройки через Sandboxie",
+          "href": "/article/antigravity/prompt-sandboxie-antigravity.md"
+        },
+        {
+          "text": ". Нужен агент с доступом к вашему ПК, например Codex."
+        }
+      ]
+    },
+    {
+      "type": "attachment",
+      "label": "Промпт для настройки Antigravity через Sandboxie",
+      "href": "/article/antigravity/prompt-sandboxie-antigravity.md"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Нажмите «Скопировать» и вставьте промпт в Codex с доступом к Windows. Или скачайте .md и приложите его к задаче. Реквизиты прокси вводите на ПК, вход в Google завершайте сами. Если агент не может установить программы, скачайте "
+        },
+        {
+          "text": "Sandboxie Plus",
+          "href": "https://sandboxie-plus.com/downloads/"
+        },
+        {
+          "text": " и "
+        },
+        {
+          "text": "sing-box для Windows",
+          "href": "https://github.com/SagerNet/sing-box/releases"
+        },
+        {
+          "text": ", установите Sandboxie Plus, распакуйте sing-box и укажите агенту, где лежат программы."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Как проверить ярлык.",
+          "strong": true
+        },
+        {
+          "text": " Закройте обычное окно Antigravity и запустите «Antigravity Sandboxie». Убедитесь в Sandboxie Plus, что приложение появилось в песочнице AntigravityOnly. Войдите в Google и отправьте в пустой папке короткий запрос."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Затем остановите только мост sing-box и отправьте новый запрос. Если ответ всё равно приходит, проверьте, не пошёл ли запрос напрямую или через другой прокси. Запустите ярлык снова, чтобы вернуть обычный для песочницы маршрут."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Шаг 3. Ошибки входа и проверки Google"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "У меня экраны шли по очереди: сначала недоступность, потом возраст, потом проверка, что я живой человек. Если у вас вход сработал сразу, ничего проходить заранее не надо."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "«Sorry, this account is ineligible to use Antigravity»",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Приложение прямо пишет, что в текущей локации оно недоступно. Если видите такую же фразу, проверьте страну аккаунта и список стран из шага 0. "
+        },
+        {
+          "text": "Что такое патчер и меняет ли он регион",
+          "href": "#patcher"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Патчер если регион не меняется",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Патчер это сторонняя программа, которая меняет файлы Antigravity. Страну Google-аккаунта он не меняет. В ролике я показываю, как выглядит такой инструмент, но в моём тесте он для запуска не понадобился. После обновления приложения изменения могут перестать работать. Google запрещает модификацию клиента и может закрыть доступ к Antigravity. "
+        },
+        {
+          "text": "Что об этом пишет Google",
+          "href": "https://antigravity.google/docs/faq/"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Если в строке Country version указана неверная страна, отправьте "
+        },
+        {
+          "text": "официальный запрос на исправление",
+          "href": "https://policies.google.com/country-association-form"
+        },
+        {
+          "text": ". Как посмотреть эту строку, показал в "
+        },
+        {
+          "text": "шаге 0",
+          "href": "#account"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/error-region.webp",
+      "alt": "Сообщение Antigravity о недоступности в текущей локации",
+      "caption": "Сообщение Antigravity о недоступности в текущей локации",
+      "width": 1280,
+      "height": 704
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "«There was an unexpected issue setting up your account»",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Сообщение общее, по одной этой фразе причину не определить. У меня следующим шагом оказалось подтверждение возраста."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Если Google просит возраст, откройте "
+        },
+        {
+          "text": "страницу проверки",
+          "href": "https://myaccount.google.com/age-verification"
+        },
+        {
+          "text": " под нужным аккаунтом и выберите доступный способ. У меня прошла проверка с телефона. "
+        },
+        {
+          "text": "Что может запросить Google",
+          "href": "https://support.google.com/accounts/answer/10071085"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/error-account-setup.webp",
+      "alt": "Общее сообщение Antigravity об ошибке настройки аккаунта",
+      "caption": "Общее сообщение Antigravity об ошибке настройки аккаунта",
+      "width": 1480,
+      "height": 281
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/google-age-verified.webp",
+      "alt": "Экран Google с подтверждённым возрастом",
+      "caption": "Экран Google с подтверждённым возрастом",
+      "width": 586,
+      "height": 489
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "«Further action is required to use Antigravity»",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Вот тут я завис. Нажимал "
+        },
+        {
+          "text": "Verify",
+          "strong": true
+        },
+        {
+          "text": ", в браузере писало "
+        },
+        {
+          "text": "Authentication successful",
+          "strong": true
+        },
+        {
+          "text": ", а в Antigravity всё равно оставался экран Verify. Если у вас так же, войдите в тот же Google-аккаунт на телефоне и снова нажмите «Войти» на ПК. У меня только после этого появилась отдельная проверка, что я человек."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "На этом этапе у меня была только видеопроверка, документы не понадобились. Что сделать:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Войдите в тот же Google-аккаунт на телефоне."
+          }
+        ],
+        [
+          {
+            "text": "На ПК повторите вход в Antigravity. Если снова видите экран проверки, нажмите "
+          },
+          {
+            "text": "Verify",
+            "strong": true
+          },
+          {
+            "text": ". У меня в браузере появился QR-код для продолжения на телефоне."
+          }
+        ],
+        [
+          {
+            "text": "Отсканируйте свой QR-код или откройте ссылку со страницы проверки. Пройдите видеопроверку по подсказкам."
+          }
+        ],
+        [
+          {
+            "text": "Вернитесь в приложение и нажмите "
+          },
+          {
+            "text": "Sign in again",
+            "strong": true
+          },
+          {
+            "text": "."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "У меня после этого всё заработало. Способы проверки у разных аккаунтов могут отличаться."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/error-verify.webp",
+      "alt": "Окно Antigravity с кнопками Verify и Sign in again",
+      "caption": "Окно Antigravity с кнопками Verify и Sign in again",
+      "width": 974,
+      "height": 712
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/google-auth-success.webp",
+      "alt": "Сообщение Authentication successful в браузере",
+      "caption": "Сообщение Authentication successful в браузере",
+      "width": 1280,
+      "height": 673
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/google-verify-phone.webp",
+      "alt": "Экран переноса проверки на телефон с закрытым QR-кодом",
+      "caption": "Экран переноса проверки на телефон с закрытым QR-кодом",
+      "width": 1000,
+      "height": 875
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Шаг 4. Сколько стоит Google AI Pro и как я оплатил"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Я оформлял Pro через приложение "
+        },
+        {
+          "text": "Gemini на айфоне",
+          "strong": true
+        },
+        {
+          "text": ". В Apple Account у меня была привязана виртуальная карта "
+        },
+        {
+          "text": "Zarub",
+          "href": "/foreign-cards/zarub"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "В окне оплаты Google показал "
+        },
+        {
+          "text": "2,98 SGD за первый месяц",
+          "strong": true
+        },
+        {
+          "text": ", дальше "
+        },
+        {
+          "text": "28,90 SGD в месяц",
+          "strong": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Это промо-цена, которую показали именно моему аккаунту в декабре. У вас цена может быть другой, и гарантировать её я не могу."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/google-one-first-month.webp",
+      "alt": "Моё предложение Google One: 2,98 SGD за первый месяц и 28,90 SGD при продлении",
+      "caption": "Моё предложение Google One: 2,98 SGD за первый месяц и 28,90 SGD при продлении",
+      "width": 591,
+      "height": 1280,
+      "maxWidth": 360
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Если нужна зарубежная карта, у меня есть "
+        },
+        {
+          "text": "подборка виртуальных карт",
+          "href": "/foreign-cards"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Порядок такой:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Откройте Gemini под тем же аккаунтом и найдите предложение Pro. Через браузер то же самое делается в "
+          },
+          {
+            "text": "Google One",
+            "href": "https://one.google.com/about/google-ai-plans/"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Перед оплатой проверьте валюту, цену первого платежа, сумму продления и дату следующего списания."
+          }
+        ],
+        [
+          {
+            "text": "На iPhone: Настройки → ваше имя → Оплата и доставка.",
+            "strong": true
+          },
+          {
+            "text": " Проверьте карту или добавьте её. Вернитесь в Gemini, откройте предложение Pro, сверьте сумму в окне Apple и подтвердите покупку."
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "Где добавить способ оплаты",
+            "href": "https://support.apple.com/en-us/118429"
+          }
+        ],
+        [
+          {
+            "text": "После оплаты откройте Google One и проверьте статус подписки. "
+          },
+          {
+            "text": "Что входит в Google AI Pro",
+            "href": "https://support.google.com/googleone/answer/14534406"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Главное: первый месяц дешёвый, а продление почти в десять раз дороже. Если покупали через iPhone и не хотите продлевать, откройте "
+        },
+        {
+          "text": "Настройки → ваше имя → Подписки",
+          "strong": true
+        },
+        {
+          "text": ", выберите подписку и нажмите «Отменить подписку». Не ждите дня списания. "
+        },
+        {
+          "text": "Инструкция Apple по отмене",
+          "href": "https://support.apple.com/en-us/118428"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Что стало с готовыми подписками на 3 месяца",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "В ролике я показывал готовые аккаунты с Pro на 3 месяца. Пока я монтировал видео, эти предложения пропали и с маркетплейсов, и из Telegram-ботов. Но они периодически возвращаются. Проверяйте наличие в "
+        },
+        {
+          "text": "разделе «Аккаунт Shop»",
+          "href": "/account-shop"
+        },
+        {
+          "text": ", например у "
+        },
+        {
+          "text": "Лачуги",
+          "href": "/account-shop/lachuga-skamera"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Шаг 5. Проверьте модели на ПК и в браузере"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "После оплаты в меню Antigravity у меня появились "
+        },
+        {
+          "text": "Gemini 4 Neon",
+          "strong": true
+        },
+        {
+          "text": " и "
+        },
+        {
+          "text": "Gemini 4 Carbon",
+          "strong": true
+        },
+        {
+          "text": ". На скрине обе видны."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Набор моделей и лимиты зависят от тарифа и условий пробного периода. Смотрите меню своего аккаунта и "
+        },
+        {
+          "text": "таблицу Google",
+          "href": "https://antigravity.google/pricing/"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/antigravity-pro-models.webp",
+      "alt": "Меню моделей Antigravity после покупки Pro: Gemini 4 Neon и Gemini 4 Carbon",
+      "caption": "Меню моделей Antigravity после покупки Pro: Gemini 4 Neon и Gemini 4 Carbon",
+      "width": 607,
+      "height": 403
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Для первого запроса откройте отдельную пустую папку и напишите агенту:"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "Первый запрос в Antigravity",
+      "text": "Покажи имя рабочей папки и перечисли до трёх файлов в корне. Ничего не создавай и не меняй."
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Я ещё проверил доступ к своей RTX 3070. Это полезно, если хотите понять, потянет ли агент локальные инструменты, например рендер."
+        },
+        {
+          "text": " Видеокарта в этом примере нужна для локальных задач агента. Сама модель Gemini от этого не запускается на вашем ПК."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/antigravity-local-test.webp",
+      "alt": "Мой тестовый запрос в Antigravity и результат проверки RTX 3070",
+      "caption": "Мой тестовый запрос в Antigravity и результат проверки RTX 3070",
+      "width": 1280,
+      "height": 688
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Если ПК слабый или не хочется ничего ставить",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Откройте "
+        },
+        {
+          "text": "Google AI Studio",
+          "href": "https://aistudio.google.com/"
+        },
+        {
+          "text": " и выберите модель в "
+        },
+        {
+          "text": "Playground",
+          "strong": true
+        },
+        {
+          "text": ". У меня там ответила "
+        },
+        {
+          "text": "Gemini 4 Neon",
+          "strong": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Все вычисления идут на стороне Google, видеокарта не нужна. Работает примерно как Claude в браузере. У AI Studio свои лимиты и свой "
+        },
+        {
+          "text": "список регионов",
+          "href": "https://aistudio.google.com/docs/available-regions"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Ещё там есть раздел "
+        },
+        {
+          "text": "Build → New app",
+          "strong": true
+        },
+        {
+          "text": ", где агент собирает приложение. Для теста попросите страницу со списком задач, фильтром и сохранением в браузере. В превью проверьте, что задача добавляется и не пропадает после перезагрузки. "
+        },
+        {
+          "text": "Документация по Build",
+          "href": "https://aistudio.google.com/docs/aistudio-build-mode"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/antigravity/google-ai-studio-build.webp",
+      "alt": "Раздел Build в Google AI Studio с полем для первого промпта",
+      "caption": "Раздел Build в Google AI Studio с полем для первого промпта",
+      "width": 1480,
+      "height": 732
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Коротко: что делать"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Установите антидетект-браузер",
+            "href": "/antidetect"
+          },
+          {
+            "text": ": например, "
+          },
+          {
+            "text": "ShardX",
+            "href": "/antidetect/shardx"
+          },
+          {
+            "text": " или "
+          },
+          {
+            "text": "AdsPower",
+            "href": "/antidetect/adspower"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Возьмите ISP-прокси",
+            "href": "#proxy"
+          },
+          {
+            "text": " и "
+          },
+          {
+            "text": "подключите его в профиле антидетекта",
+            "href": "/guides/kak-nastroit-antidetect-brauzer"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Выберите, как запускать Antigravity: через "
+          },
+          {
+            "text": "Proxifier",
+            "href": "#proxifier"
+          },
+          {
+            "text": " или через "
+          },
+          {
+            "text": "песочницу Sandboxie",
+            "href": "#sandboxie"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Войдите в Antigravity. Если Google попросит, "
+          },
+          {
+            "text": "пройдите проверку",
+            "href": "#verification"
+          },
+          {
+            "text": ". Сначала запустите Gemini 4 Hydrogen и убедитесь, что модель отвечает. Потом можно оплачивать Pro."
+          }
+        ],
+        [
+          {
+            "text": "Оплатите Pro через App Store",
+            "href": "#payment"
+          },
+          {
+            "text": " в приложении Gemini или через "
+          },
+          {
+            "text": "Google One",
+            "href": "https://one.google.com/about/google-ai-plans/"
+          },
+          {
+            "text": " напрямую в профиле антидетекта. Вот "
+          },
+          {
+            "text": "подборка виртуальных карт с пополнением рублями или криптой",
+            "href": "/foreign-cards"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Если приложение на ПК не запускается или компьютер слабый, откройте "
+          },
+          {
+            "text": "Google AI Studio в браузере",
+            "href": "#browser"
+          },
+          {
+            "text": " и выберите нужную модель Gemini из доступных в меню."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Где брать"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Виртуальная зарубежная карта для оплаты: "
+          },
+          {
+            "text": "подборка карт",
+            "href": "/foreign-cards"
+          }
+        ],
+        [
+          {
+            "text": "Цены на подписки нейросетей: "
+          },
+          {
+            "text": "дешёвые подписки ChatGPT, Claude и Gemini",
+            "href": "/guides/deshevye-podpiski-chatgpt-claude-gemini"
+          }
+        ],
+        [
+          {
+            "text": "Другие нейросети: раздел "
+          },
+          {
+            "text": "/ai",
+            "href": "/ai"
+          }
+        ],
+        [
+          {
+            "text": "Если страдаете от блокировки Claude: "
+          },
+          {
+            "text": "Claude из России без бана",
+            "href": "/guides/claude-iz-rossii-bez-bana"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Вывод простой.",
+          "strong": true
+        },
+        {
+          "text": " За пару долларов в первый месяц я проверил полноценный Pro, и мне было интересно. Дальше смотрите на цену продления и на то, что реально нужно в работе."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Полное видео будет на "
+        },
+        {
+          "text": "YouTube-канале Hopscup",
+          "href": "https://www.youtube.com/@hopscup"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "А вы на чём сидите сейчас: Claude, Codex или Antigravity? Напишите в комментариях к ролику."
+        }
+      ]
+    }
+  ]
+}
