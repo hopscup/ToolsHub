@@ -1,4 +1,6 @@
 import { cryptoQrLanding } from './antarcticWallet.js';
+import { englishFallback } from './englishFallback.js';
+import { steamHubEnglish } from './steamPages.js';
 import { lessRestrictedLanding } from './aiLessRestrictedSection.js';
 import { proxysWorld } from './proxyPartnerUpdates.js';
 
@@ -598,40 +600,19 @@ export const seoLandingPages = [
       zh: '这里收集了我工作中常用的实用服务',
       ko: '업무에 사용하는 유용한 서비스들을 모아두었습니다',
     },
-    intro: {
-      ru: 'Если баланс нужен сразу, проще пополнить Steam по логину. В РФ это можно сделать через поиск в Сбербанке или Ozon Банке, обычно с комиссией около 10%. Если готовы подождать продажу предмета, LIS-SKINS, CS.MONEY, AIM.market и TF2Lavka иногда позволяют получить больше баланса, чем потратили.',
-      en: 'If your Steam account is from Russia or the CIS, topping up by login is the simplest option. If you can wait for an item to sell, LIS-SKINS, CS.MONEY, AIM.market and TF2Lavka may add more Steam balance than you spent.',
-      es: 'Si necesitas el saldo de inmediato, lo más sencillo es recargar por login de Steam. En Rusia, Sberbank y Ozon Bank suelen cobrar cerca del 10%. Si puedes esperar a vender un objeto, LIS-SKINS, CS.MONEY, AIM.market y TF2Lavka pueden darte más saldo del que gastaste.',
-      zh: '如果需要立即到账，直接通过 Steam 账号充值最简单。在俄罗斯，Sberbank 和 Ozon Bank 的手续费通常约为 10%。如果可以等待饰品售出，LIS-SKINS、CS.MONEY、AIM.market 和 TF2Lavka 有时能让到账余额高于实际花费。',
-      ko: '잔액이 바로 필요하면 Steam 로그인으로 충전하는 방법이 가장 간단합니다. 러시아에서는 Sberbank와 Ozon Bank 수수료가 보통 약 10%입니다. 아이템 판매를 기다릴 수 있다면 LIS-SKINS, CS.MONEY, AIM.market, TF2Lavka를 통해 지출한 금액보다 더 많은 Steam 잔액을 얻을 수도 있습니다.',
-    },
-    points: {
-      ru: [
-        'Я чаще использую LIS-SKINS, потому что там сразу видно разницу цены со Steam.',
-        'Перед покупкой предмета сверяйте цену со Steam Market и смотрите ликвидность.',
-        'Для быстрого пополнения сравните итоговую комиссию GGsel, Playerok, Сбербанка и Ozon Банка.',
-      ],
-      en: [
-        'I use LIS-SKINS most often because it shows the price difference against Steam directly.',
-        'Before buying an item, compare its Steam Market price and check liquidity.',
-        'For a quick top-up, compare the final fee on GGsel, Playerok, Sberbank, and Ozon Bank.',
-      ],
-      es: [
-        'Yo uso más LIS-SKINS porque muestra directamente la diferencia de precio con Steam.',
-        'Antes de comprar un objeto, compara su precio en Steam Market y revisa la liquidez.',
-        'Para una recarga rápida, compara la comisión final de GGsel, Playerok, Sberbank y Ozon Bank.',
-      ],
-      zh: [
-        '我最常使用 LIS-SKINS，因为它会直接显示与 Steam 的价格差。',
-        '购买饰品前要对比 Steam Market 价格并查看流动性。',
-        '快速充值时，对比 GGsel、Playerok、Sberbank 和 Ozon Bank 的最终手续费。',
-      ],
-      ko: [
-        '저는 Steam과의 가격 차이를 바로 보여주는 LIS-SKINS를 가장 자주 사용합니다.',
-        '아이템을 구매하기 전에 Steam Market 가격과 유동성을 확인하세요.',
-        '빠른 충전은 GGsel, Playerok, Sberbank, Ozon Bank의 최종 수수료를 비교하세요.',
-      ],
-    },
+    intro: englishFallback(
+      'Если баланс нужен сразу, проще пополнить Steam по логину. В РФ это можно сделать через поиск в Сбербанке или Ozon Банке, обычно с комиссией около 10%. Если готовы подождать продажу предмета, LIS-SKINS, CS.MONEY, AIM.market и TF2Lavka иногда позволяют получить больше баланса, чем потратили.',
+      steamHubEnglish.intro + ' If you can wait for an item to sell, LIS-SKINS, CS.MONEY, AIM.market and TF2Lavka may add more Steam balance than you spent.',
+    ),
+    points: englishFallback([
+      'Я чаще использую LIS-SKINS, потому что там сразу видно разницу цены со Steam.',
+      'Перед покупкой предмета сверяйте цену со Steam Market и смотрите ликвидность.',
+      'Для быстрого пополнения сравните итоговую комиссию GGsel, Playerok, Сбербанка и Ozon Банка.',
+    ], [
+      'I use LIS-SKINS most often because it shows the price difference against Steam directly.',
+      'Before buying an item, compare its Steam Market price and check liquidity.',
+      steamHubEnglish.comparison,
+    ]),
     keywords: {
       ru: 'как пополнить Steam, пополнить Steam по логину, пополнение Steam без комиссии, пополнить Steam предметами, пополнение Steam в плюс, купить баланс Steam',
       en: 'how to top up Steam, Steam login top up, top up Steam with items, Steam balance top up, cheap Steam top up',
@@ -668,20 +649,14 @@ export const seoLandingPages = [
       zh: '加密货币 AML 检查',
       ko: '암호화폐 AML 검사',
     },
-    title: {
-      ru: 'AML-проверка кошелька и транзакции онлайн | Hopscup Tools',
-      en: 'Online AML check for wallets and transactions | Hopscup Tools',
-      es: 'Comprobación AML online de billeteras y transacciones | Hopscup Tools',
-      zh: '在线检查钱包和交易的 AML 风险 | Hopscup Tools',
-      ko: '지갑과 거래 온라인 AML 검사 | Hopscup Tools',
-    },
-    description: {
-      ru: 'Сервисы AMLBot, BitOK и GetBlock для проверки криптовалютного адреса или хеша транзакции и оценки риска.',
-      en: 'AMLBot, BitOK, and GetBlock services for checking a crypto address or transaction hash and assessing risk.',
-      es: 'Servicios AMLBot, BitOK y GetBlock para comprobar una dirección o hash de transacción y evaluar el riesgo.',
-      zh: '使用 AMLBot、BitOK 和 GetBlock 检查加密货币地址或交易哈希并评估风险。',
-      ko: 'AMLBot, BitOK, GetBlock으로 암호화폐 주소나 거래 해시를 확인하고 위험도를 평가합니다.',
-    },
+    title: englishFallback(
+      'AML-проверка кошелька и транзакции онлайн | Hopscup Tools',
+      "USDT AML check: how to check a wallet | Hopscup",
+    ),
+    description: englishFallback(
+      'Сервисы AMLBot, BitOK и GetBlock для проверки криптовалютного адреса или хеша транзакции и оценки риска.',
+      "Check a USDT wallet or transaction for AML risk before you send or receive crypto. AMLBot, BitOK and GetBlock compared, prices and what the score means.",
+    ),
     heading: {
       ru: 'AML-проверка криптовалютного адреса и транзакции',
       en: 'AML check for crypto addresses and transactions',
@@ -689,54 +664,33 @@ export const seoLandingPages = [
       zh: '加密货币地址和交易 AML 检查',
       ko: '암호화폐 주소와 거래 AML 검사',
     },
-    heroHeading: {
-      ru: 'AML-проверка криптовалюты',
-      en: 'Crypto AML check',
-      es: 'Comprobación AML de cripto',
-      zh: '加密货币 AML 检查',
-      ko: '암호화폐 AML 검사',
-    },
-    heroIntro: {
-      ru: 'Проверка публичного адреса кошелька или хеша транзакции перед переводом криптовалюты',
-      en: 'Check a public wallet address or transaction hash before transferring crypto',
-      es: 'Comprueba una dirección pública o hash de transacción antes de transferir cripto',
-      zh: '转账加密货币前检查公开钱包地址或交易哈希',
-      ko: '암호화폐 전송 전 공개 지갑 주소나 거래 해시를 확인하세요',
-    },
-    intro: {
-      ru: 'Вставляй только публичный адрес кошелька или хеш транзакции. Сид-фраза и приватный ключ для AML-проверки не нужны.',
-      en: 'Only paste a public wallet address or transaction hash. An AML check never needs your seed phrase or private key.',
-      es: 'Introduce solo una dirección pública o el hash de la transacción. Una comprobación AML no necesita tu frase semilla ni clave privada.',
-      zh: '只需粘贴公开钱包地址或交易哈希。AML 检查不需要助记词或私钥。',
-      ko: '공개 지갑 주소나 거래 해시만 입력하세요. AML 검사에 시드 문구나 개인 키는 필요하지 않습니다.',
-    },
-    points: {
-      ru: [
-        'Проверяй сеть и вставляй именно публичный адрес или хеш нужной транзакции.',
-        'Не передавай сервису сид-фразу, приватный ключ или пароль от кошелька.',
-        'Результаты разных сервисов могут отличаться из-за разных баз и алгоритмов оценки.',
-      ],
-      en: [
-        'Check the network and paste the correct public address or transaction hash.',
-        'Never provide a seed phrase, private key, or wallet password.',
-        'Results may differ because services use different data and scoring models.',
-      ],
-      es: [
-        'Comprueba la red e introduce la dirección pública o hash correcto.',
-        'No compartas tu frase semilla, clave privada ni contraseña.',
-        'Los resultados pueden variar según la base y el modelo de evaluación.',
-      ],
-      zh: [
-        '检查网络并粘贴正确的公开地址或交易哈希。',
-        '不要提供助记词、私钥或钱包密码。',
-        '不同服务的数据和评分模型不同，结果可能存在差异。',
-      ],
-      ko: [
-        '네트워크를 확인하고 정확한 공개 주소나 거래 해시를 입력하세요.',
-        '시드 문구, 개인 키 또는 지갑 비밀번호를 제공하지 마세요.',
-        '서비스마다 데이터와 평가 방식이 달라 결과가 다를 수 있습니다.',
-      ],
-    },
+    heroHeading: englishFallback(
+      'AML-проверка криптовалюты',
+      "USDT AML check: how to check a wallet or transaction",
+    ),
+    heroIntro: englishFallback(
+      'Проверка публичного адреса кошелька или хеша транзакции перед переводом криптовалюты',
+      "Before you send USDT to a stranger, or accept it from one, check the address for AML risk.",
+    ),
+    intro: englishFallback(
+      'Вставляй только публичный адрес кошелька или хеш транзакции. Сид-фраза и приватный ключ для AML-проверки не нужны.',
+      "If the coins passed through a hacked wallet, a scam or a sanctioned service, an exchange can freeze them on deposit. A check takes a minute and costs from a few cents to $1.\n\nYou only paste a public address or a transaction hash. An AML check never needs your seed phrase or private key.",
+    ),
+    points: englishFallback([
+      'Проверяй сеть и вставляй именно публичный адрес или хеш нужной транзакции.',
+      'Не передавай сервису сид-фразу, приватный ключ или пароль от кошелька.',
+      'Результаты разных сервисов могут отличаться из-за разных баз и алгоритмов оценки.',
+    ], [
+      'Copy the public wallet address or the transaction hash (TXID).',
+      'Pick the right network: TRC20, ERC20, BEP20 and so on. The same address format can exist in several networks.',
+      'Paste it into one of the services below and read the risk score and the categories behind it.',
+    ]),
+    resultPoints: [
+      'Low risk: the coins have no notable links to bad sources. Fine to go.',
+      'Medium risk: look at the categories. Links to big exchanges or mixers are common and not always a problem.',
+      'High risk: links to scams, hacks, darknet or sanctions. Do not accept these coins, and do not send yours to this address.',
+      'Different services use different data, so the scores can differ. For a big amount, check in two of them.',
+    ],
     keywords: {
       ru: 'AML проверка криптовалюты, проверить кошелек AML, проверка транзакции, AMLBot, BitOK, GetBlock',
       en: 'crypto AML check, wallet AML check, transaction check, AMLBot, BitOK, GetBlock',
@@ -965,13 +919,10 @@ export const seoLandingPages = [
       zh: '选择 VDS/VPS',
       ko: 'VDS/VPS 선택',
     },
-    title: {
-      ru: 'Какой VDS/VPS выбрать для бота, сайта или скрипта | Hopscup Tools',
-      en: 'Which VDS/VPS to choose for a bot, website, or script | Hopscup Tools',
-      es: 'Qué VDS/VPS elegir para un bot, sitio o script | Hopscup Tools',
-      zh: '机器人、网站或脚本应选择哪种 VDS/VPS | Hopscup Tools',
-      ko: '봇, 웹사이트 또는 스크립트용 VDS/VPS 선택 | Hopscup Tools',
-    },
+    title: englishFallback(
+      'Какой VDS/VPS выбрать для бота, сайта или скрипта | Hopscup Tools',
+      'Which VPS to choose for a bot, website, or script | Hopscup',
+    ),
     description: {
       ru: 'Сравнение VDS/VPS для ботов, сайтов, парсеров и скриптов. Личный опыт с MaCloud и Xorek, выбор ресурсов, локации и бэкапов.',
       en: 'VDS/VPS comparison for bots, websites, scrapers and scripts, with my own experience with Xorek and the other hosts on the list.',

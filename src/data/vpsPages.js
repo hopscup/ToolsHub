@@ -1,3 +1,9 @@
+import { englishFallback } from './englishFallback.js';
+export const vpsHubEnglish = {
+  title: 'VPS with crypto payment: Aeza, SpaceCore, VDSina | Hopscup',
+  description: 'VPS for bots, scripts, scraping and remote work, paid with crypto or card: Aeza, SpaceCore, VDSina and Xorek compared, with prices and my experience.',
+};
+
 const vpsTitle = (name) => ({
   ru: `${name}: обзор VDS/VPS серверов и хостинга | Hopscup Tools`,
   en: `${name} review: VDS/VPS servers and hosting | Hopscup Tools`,
@@ -70,13 +76,10 @@ export const vpsPages = [
     slug: 'xorek',
     name: 'Xorek',
     logo: '/xorek.png',
-    title: {
-      ru: 'Xorek: обзор недорогого VDS/VPS для ботов и тестов | Hopscup Tools',
-      en: 'Xorek review: affordable VDS/VPS for bots and testing | Hopscup Tools',
-      es: 'Xorek: VDS/VPS económico para bots y pruebas | Hopscup Tools',
-      zh: 'Xorek 评测：适合机器人与测试的低价 VDS/VPS | Hopscup Tools',
-      ko: 'Xorek 리뷰: 봇과 테스트용 저렴한 VDS/VPS | Hopscup Tools',
-    },
+    title: englishFallback(
+      'Xorek: обзор недорогого VDS/VPS для ботов и тестов | Hopscup Tools',
+      'Xorek review: affordable VPS for bots and testing | Hopscup',
+    ),
     description: {
       ru: 'Обзор Xorek на основе личного опыта: недорогие VDS/VPS для тестов, ботов, временных задач и проектов, где редкий простой не критичен.',
       en: 'Xorek review based on personal use, covering affordable VDS/VPS for testing, bots, temporary workloads, and non-critical projects.',
@@ -99,6 +102,8 @@ export const vpsPages = [
       ko: 'Xorek 리뷰, Xorek VDS, Xorek VPS, 저렴한 VPS, 테스트 서버, 봇 VPS',
     },
     editorial: {
+      pricing: englishFallback([], ['Plans start at 149 rubles a month (about $2). Prices are in rubles even on the English site, your card converts them.']),
+      inlineLinks: englishFallback([], [{ text: 'Aeza', href: '/vps/aeza' }]),
       description: {
         ru: 'Xorek привлекает низкой ценой. Я использовал его для простых задач, но иногда сервер слетал и его приходилось поднимать заново. Поэтому важные проекты без бэкапа я бы сюда не переносил.',
         en: 'Xorek is attractive because of its low price. I used it for simple tasks, but the server occasionally failed and had to be recreated, so I would not place an important project here without backups.',
@@ -120,13 +125,10 @@ export const vpsPages = [
         zh: ['按我的经验，服务器偶尔需要重新搭建。', '配置和重要数据必须单独保存。', '关键项目应选择更稳定的方案。'],
         ko: ['제 경험상 가끔 서버를 다시 만들어야 했습니다.', '설정과 중요한 데이터는 별도로 저장하세요.', '중요한 프로젝트는 더 안정적인 옵션을 사용하세요.'],
       },
-      verdict: {
-        ru: 'Xorek я бы брал ради цены под тесты и простые задачи. Для постоянного важного сервера лично мне спокойнее доплатить за MaCloud.',
-        en: 'I would use Xorek for its price when testing or running simple workloads. For an important permanent server, I would personally pay more for MaCloud.',
-        es: 'Usaría Xorek por su precio para pruebas y tareas simples. Para un servidor permanente importante, prefiero pagar más por MaCloud.',
-        zh: '我会因为价格选择 Xorek 来做测试和简单任务。如果是重要的长期服务器，我个人更愿意多付一些选择 MaCloud。',
-        ko: '테스트와 간단한 작업은 가격 때문에 Xorek를 선택할 수 있습니다. 중요한 상시 서버라면 개인적으로 MaCloud에 더 지불하는 편이 편합니다.',
-      },
+      verdict: englishFallback(
+        'Xorek я бы брал ради цены под тесты и простые задачи. Для постоянного важного сервера лично мне спокойнее доплатить за MaCloud.',
+        "I would use Xorek for its price when testing or running simple workloads. For an important permanent server, pay more for a more stable provider such as Aeza.",
+      ),
     },
   },
   {
@@ -157,6 +159,7 @@ export const vpsPages = [
       ko: 'VDSina 리뷰, VDSina VDS, VDSina VPS, VDS 임대, 봇 VPS, 웹사이트 서버',
     },
     editorial: {
+      pricing: englishFallback([], ['Standard VPS from $2.10 a month on the international site vdsina.com.']),
       description: {
         ru: 'VDSina можно рассматривать как универсальный вариант под типовые задачи. Здесь важнее не название хостинга, а правильно выбранные ресурсы, система и локация под конкретный бот, сайт или скрипт.',
         en: 'VDSina can be considered as a general-purpose option for common workloads. The selected resources, operating system, and location matter more than the provider name.',
@@ -178,13 +181,10 @@ export const vpsPages = [
         zh: ['先估算所需 CPU、内存和磁盘。', '选择靠近目标服务或用户的地区。', '确认套餐是否包含备份和额外 IP。'],
         ko: ['필요한 CPU, RAM과 저장 공간을 먼저 계산하세요.', '서비스나 사용자와 가까운 지역을 선택하세요.', '백업과 추가 IP 포함 여부를 확인하세요.'],
       },
-      verdict: {
-        ru: 'VDSina подойдёт как обычный универсальный VPS. Перед заказом я бы сравнил итоговую цену нужной конфигурации с MaCloud, Xorek и остальными вариантами.',
-        en: 'VDSina works as a general-purpose VPS. Compare the final price of the required configuration with MaCloud, Xorek, and other options before ordering.',
-        es: 'VDSina sirve como VPS universal. Compara el precio final de la configuración necesaria con MaCloud, Xorek y otras opciones.',
-        zh: 'VDSina 适合作为通用 VPS。下单前可以把所需配置的最终价格与 MaCloud、Xorek 和其他方案进行比较。',
-        ko: 'VDSina는 범용 VPS로 적합합니다. 주문 전 필요한 구성의 최종 가격을 MaCloud, Xorek와 다른 옵션과 비교하세요.',
-      },
+      verdict: englishFallback(
+        'VDSina подойдёт как обычный универсальный VPS. Перед заказом я бы сравнил итоговую цену нужной конфигурации с MaCloud, Xorek и остальными вариантами.',
+        "VDSina works as a general-purpose VPS. Compare the final price of the required configuration with Aeza, Xorek and SpaceCore before ordering.",
+      ),
     },
   },
   {
@@ -192,14 +192,11 @@ export const vpsPages = [
     slug: 'spacecore',
     name: 'SpaceCore',
     logo: '/spacecore.png',
-    title: vpsTitle('SpaceCore'),
-    description: {
-      ru: 'Обзор SpaceCore: аренда VDS/VPS, серверные конфигурации и локации для ботов, скриптов, сайтов и других рабочих задач.',
-      en: 'SpaceCore review covering VDS/VPS rental, server configurations, and locations for bots, scripts, websites, and other workloads.',
-      es: 'Análisis de SpaceCore: alquiler VDS/VPS, configuraciones y ubicaciones para bots, scripts, sitios y otras tareas.',
-      zh: 'SpaceCore 评测：用于机器人、脚本、网站和其他任务的 VDS/VPS 租用、配置与地区。',
-      ko: 'SpaceCore 리뷰: 봇, 스크립트, 웹사이트와 기타 작업용 VDS/VPS 임대, 구성과 지역.',
-    },
+    title: englishFallback(vpsTitle('SpaceCore').ru, "SpaceCore review: VPS with crypto payment | Hopscup"),
+    description: englishFallback(
+      'Обзор SpaceCore: аренда VDS/VPS, серверные конфигурации и локации для ботов, скриптов, сайтов и других рабочих задач.',
+      "SpaceCore review: VPS and dedicated servers in Europe, the US and Asia, crypto payment, 24/7 support, Hetzner and OVH resale and ready-made VPN servers.",
+    ),
     heading: {
       ru: 'SpaceCore как ещё один вариант VDS/VPS',
       en: 'SpaceCore as another VDS/VPS option',
@@ -215,6 +212,10 @@ export const vpsPages = [
       ko: 'SpaceCore 리뷰, SpaceCore VDS, SpaceCore VPS, VPS 임대, 봇 서버, 서버 호스팅',
     },
     editorial: {
+      capabilities: englishFallback([], [
+        'Crypto payment and automatic activation in a couple of minutes.',
+        'Also resells Hetzner, OVH and Contabo servers, so you can pay for them with crypto.',
+      ]),
       description: {
         ru: 'SpaceCore имеет смысл добавить в сравнение, если в других сервисах не подошла цена, локация или готовая конфигурация. Я бы выбирал его не по названию, а по конкретному тарифу под задачу.',
         en: 'SpaceCore is worth adding to the comparison when another provider lacks the right price, location, or configuration. Choose it based on the exact plan required.',
@@ -250,21 +251,15 @@ export const vpsPages = [
     slug: 'aeza',
     name: 'AEZA',
     logo: '/aeza.png',
-    title: vpsTitle('AEZA'),
-    description: {
-      ru: 'Обзор AEZA: VDS/VPS, выделенные серверы, разные конфигурации и локации для ботов, сайтов, скриптов и более требовательных задач.',
-      en: 'AEZA review covering VDS/VPS, dedicated servers, configurations, and locations for bots, websites, scripts, and demanding workloads.',
-      es: 'Análisis de AEZA: VDS/VPS, servidores dedicados, configuraciones y ubicaciones para bots, sitios, scripts y tareas exigentes.',
-      zh: 'AEZA 评测：VDS/VPS、独立服务器以及用于机器人、网站、脚本和高负载任务的配置与地区。',
-      ko: 'AEZA 리뷰: VDS/VPS, 전용 서버, 봇, 웹사이트, 스크립트와 높은 요구 작업용 구성과 지역.',
-    },
-    heading: {
-      ru: 'AEZA для VPS и серверных конфигураций',
-      en: 'AEZA for VPS and server configurations',
-      es: 'AEZA para VPS y configuraciones de servidor',
-      zh: 'AEZA：VPS 与服务器配置',
-      ko: 'VPS와 서버 구성을 위한 AEZA',
-    },
+    title: englishFallback(vpsTitle('AEZA').ru, "Aeza VPS review: locations, prices, crypto payment | Hopscup"),
+    description: englishFallback(
+      'Обзор AEZA: VDS/VPS, выделенные серверы, разные конфигурации и локации для ботов, сайтов, скриптов и более требовательных задач.',
+      "Aeza VPS review: AMD Ryzen 9 servers in 11 locations across Europe and the US, NVMe, unlimited traffic, plans from about €6 a month, crypto payment.",
+    ),
+    heading: englishFallback(
+      'AEZA для VPS и серверных конфигураций',
+      "Aeza: fast VPS in Europe and the US with crypto payment",
+    ),
     keywords: {
       ru: 'AEZA обзор, AEZA VDS, AEZA VPS, AEZA серверы, выделенный сервер, VPS для сайта',
       en: 'AEZA review, AEZA VDS, AEZA VPS, AEZA servers, dedicated server, VPS for website',
@@ -273,34 +268,49 @@ export const vpsPages = [
       ko: 'AEZA 리뷰, AEZA VDS, AEZA VPS, AEZA 서버, 전용 서버, 웹사이트 VPS',
     },
     editorial: {
-      description: {
-        ru: 'В AEZA можно смотреть не только обычные VPS, но и другие серверные конфигурации. Это вариант для сравнения, когда минимального тарифа уже мало или нужна конкретная локация.',
-        en: 'AEZA offers more than basic VPS plans and can be compared when an entry-level server is no longer enough or a specific location is required.',
-        es: 'AEZA ofrece más que VPS básicos y sirve para comparar cuando un plan mínimo ya no basta o necesitas una ubicación concreta.',
-        zh: 'AEZA 不只提供基础 VPS。当入门配置已经不够，或需要特定地区时，可以把它作为比较选项。',
-        ko: 'AEZA는 기본 VPS 외의 서버 구성도 제공합니다. 최소 요금제로 부족하거나 특정 지역이 필요할 때 비교할 수 있는 옵션입니다.',
-      },
-      bestFor: {
-        ru: ['Более требовательные боты, сайты и серверные задачи.', 'Поиск конфигурации мощнее начального VPS.', 'Сравнение разных локаций и серверных продуктов.'],
-        en: ['More demanding bots, websites, and server workloads.', 'Finding a configuration stronger than an entry-level VPS.', 'Comparing locations and server products.'],
-        es: ['Bots, sitios y tareas más exigentes.', 'Buscar una configuración superior a un VPS básico.', 'Comparar ubicaciones y productos de servidor.'],
-        zh: ['要求更高的机器人、网站和服务器任务。', '寻找比入门 VPS 更强的配置。', '比较不同地区和服务器产品。'],
-        ko: ['더 높은 사양이 필요한 봇, 웹사이트와 서버 작업.', '입문 VPS보다 강한 구성 찾기.', '다양한 지역과 서버 제품 비교.'],
-      },
-      considerations: {
-        ru: ['Не переплачивай за ресурсы, которые задача не использует.', 'Проверь доступную локацию и итоговую цену продления.', 'Перед переносом важного проекта подготовь резервную копию и план отката.'],
-        en: ['Do not pay for resources the workload does not use.', 'Check the available location and renewal price.', 'Prepare a backup and rollback plan before moving an important project.'],
-        es: ['No pagues por recursos que no usarás.', 'Comprueba ubicación y precio de renovación.', 'Prepara copia y plan de vuelta antes de mover un proyecto importante.'],
-        zh: ['不要为任务用不到的资源付费。', '确认可用地区和续费总价。', '迁移重要项目前准备备份和回滚方案。'],
-        ko: ['작업에 필요 없는 자원에 비용을 지불하지 마세요.', '이용 가능한 지역과 갱신 가격을 확인하세요.', '중요한 프로젝트 이전 전 백업과 복구 계획을 준비하세요.'],
-      },
-      verdict: {
-        ru: 'AEZA имеет смысл сравнить, когда нужен VPS мощнее минимального или отдельный серверный продукт. Для простой задачи сначала всё равно посчитай, не хватит ли базовой конфигурации у более дешёвого сервиса.',
-        en: 'AEZA is worth comparing when you need more than an entry-level VPS or another server product. For simple tasks, first check whether a cheaper basic configuration is enough.',
-        es: 'AEZA merece comparación cuando necesitas más que un VPS básico u otro producto de servidor. Para tareas simples, comprueba primero una opción más barata.',
-        zh: '当你需要比入门 VPS 更强的配置或其他服务器产品时，可以比较 AEZA。简单任务应先确认更便宜的基础配置是否足够。',
-        ko: '입문 VPS보다 높은 사양이나 다른 서버 제품이 필요할 때 AEZA를 비교할 만합니다. 간단한 작업은 더 저렴한 기본 구성이 충분한지 먼저 확인하세요.',
-      },
+      capabilities: englishFallback([], [
+        "AMD Ryzen 9 9950X processors and NVMe disks on every server.",
+        "Unlimited traffic and up to 25 Gbit/s network.",
+        "Basic DDoS protection included.",
+        "Hourly billing and upgrades of CPU, RAM or disk without moving the server.",
+        "Linux and Windows Server images, or your own image.",
+      ]),
+      pricing: englishFallback([], [
+        "Entry plan: 1 core, 2 GB RAM, 30 GB NVMe for about €6 a month.",
+        "2 cores and 4 GB RAM: about €12 a month.",
+        "Dedicated servers from €130 a month.",
+        "Prices differ by location.",
+      ]),
+      gettingStarted: englishFallback([], [
+        "Sign up through the link.",
+        "Pick a location close to your users or the service you work with.",
+        "Start with the smallest plan and upgrade from the dashboard if you need more.",
+      ]),
+      linksByLanguage: { en: [{ href: '/vps/kakoy-vps-vybrat', label: { en: 'Which VPS to choose' } }] },
+      description: englishFallback(
+        'В AEZA можно смотреть не только обычные VPS, но и другие серверные конфигурации. Это вариант для сравнения, когда минимального тарифа уже мало или нужна конкретная локация.',
+        "Aeza is a hosting provider with fast VPS on AMD Ryzen 9 and NVMe disks.\n\nIt has 11 locations, including Frankfurt, Amsterdam, London, Paris, Warsaw, Helsinki, Stockholm, Vienna and Charlotte in the US.\n\nYou can pay with crypto, which is why it often comes up when people look for a VPS without a bank card.",
+      ),
+      bestFor: englishFallback(
+        ['Более требовательные боты, сайты и серверные задачи.', 'Поиск конфигурации мощнее начального VPS.', 'Сравнение разных локаций и серверных продуктов.'],
+        [
+          "Bots, scripts and small websites that need a fast CPU.",
+          "Projects that need a server in a specific European city.",
+          "Anyone who wants to pay for a VPS with crypto.",
+        ],
+      ),
+      considerations: englishFallback(
+        ['Не переплачивай за ресурсы, которые задача не использует.', 'Проверь доступную локацию и итоговую цену продления.', 'Перед переносом важного проекта подготовь резервную копию и план отката.'],
+        [
+          "Windows Server licence is not included.",
+          "Check the renewal price and location before you pay for a long period.",
+          "Keep backups of anything important: no provider replaces them.",
+        ],
+      ),
+      verdict: englishFallback(
+        'AEZA имеет смысл сравнить, когда нужен VPS мощнее минимального или отдельный серверный продукт. Для простой задачи сначала всё равно посчитай, не хватит ли базовой конфигурации у более дешёвого сервиса.',
+        "A fast, modern VPS with many European locations and crypto payment. A good pick when a basic server is not enough.",
+      ),
     },
   },
 ];

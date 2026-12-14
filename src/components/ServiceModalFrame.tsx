@@ -7,7 +7,10 @@ import type {Offer} from '../App';
 import {Globe,CreditCard,Coins,ExternalLink,Users,FileText,Star,Info,Copy,Check,Zap,X,Monitor,Smartphone,Layers,Cpu,ShieldCheck,ArrowLeftRight,Percent,Clock} from 'lucide-react';
 
 const residentPromoCode = 'HOPSCUPREZ';
-const englishVisitServiceIds = new Set(['ai-higgsfield', 'ai-a6api', 'ai-agentrouter', 'ai-lumean']);
+const englishVisitServiceIds = new Set([
+  'ai-higgsfield', 'ai-a6api', 'ai-agentrouter', 'ai-lumean',
+  'steam-lis-skins', 'steam-csmoney', 'steam-playerok', 'steam-ggsel', 'vps-aeza',
+]);
 
 function ModalPromoButton({code, discount, source, copied, promoLabel, copiedLabel, onCopy, label}: {
   code: string; discount?: string; source: string; copied: boolean; promoLabel: string;

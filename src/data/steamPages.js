@@ -1,4 +1,12 @@
+import { englishFallback } from './englishFallback.js';
 import { antarcticSteamPage } from './antarcticWallet.js';
+
+export const steamHubEnglish = {
+  title: 'Steam top-up: by login, with skins or crypto | Hopscup',
+  description: 'Ways to add Steam balance: top-up by login, cheap CS2 skins on LIS-SKINS and CS.MONEY, or USDT through Antarctic Wallet. Fees and what works where.',
+  intro: 'If your Steam account is from Russia or the CIS, topping up by login is the simplest option. For accounts from other regions, buy skins on LIS-SKINS or CS.MONEY, or top up through Antarctic Wallet.',
+  comparison: 'For a quick top-up, compare the final fee on GGsel and Playerok.',
+};
 
 const steamTitle = (name) => ({
   ru: `${name}: пополнение Steam и обзор сервиса | Hopscup Tools`,
@@ -15,21 +23,15 @@ export const steamPages = [
     slug: 'lis-skins',
     name: 'LIS-SKINS',
     logo: '/lis-skins.png',
-    title: steamTitle('LIS-SKINS'),
-    description: {
-      ru: 'Обзор LIS-SKINS для пополнения Steam через предметы: сравнение цен со Steam Market, ликвидность, комиссии и мой опыт.',
-      en: 'LIS-SKINS review for Steam top-ups through items, including Steam Market price comparison, liquidity, fees, and personal experience.',
-      es: 'Análisis de LIS-SKINS para recargar Steam con ítems: comparación con Steam Market, liquidez, comisiones y experiencia personal.',
-      zh: 'LIS-SKINS Steam 物品充值评测：Steam 市场价格对比、流动性、手续费和个人使用经验。',
-      ko: 'LIS-SKINS Steam 아이템 충전 리뷰: Steam 장터 가격 비교, 유동성, 수수료와 실제 사용 경험.',
-    },
-    heading: {
-      ru: 'LIS-SKINS для пополнения Steam через предметы',
-      en: 'LIS-SKINS for topping up Steam through items',
-      es: 'LIS-SKINS para recargar Steam con ítems',
-      zh: '通过 LIS-SKINS 物品充值 Steam',
-      ko: 'LIS-SKINS 아이템으로 Steam 충전',
-    },
+    title: englishFallback(steamTitle('LIS-SKINS').ru, "LIS-SKINS review: cheap CS2 skins, is it legit | Hopscup"),
+    description: englishFallback(
+      'Обзор LIS-SKINS для пополнения Steam через предметы: сравнение цен со Steam Market, ликвидность, комиссии и мой опыт.',
+      "LIS-SKINS review: buy CS2, Rust and TF2 items below Steam Market price, how to use it to add Steam balance and what to check before buying.",
+    ),
+    heading: englishFallback(
+      'LIS-SKINS для пополнения Steam через предметы',
+      "LIS-SKINS: cheap CS2 skins and Steam balance through items",
+    ),
     keywords: {
       ru: 'LIS-SKINS обзор, пополнение Steam предметами, пополнить Steam в плюс, скины Steam, Steam Market',
       en: 'LIS-SKINS review, Steam item top up, profitable Steam top up, Steam skins, Steam Market',
@@ -38,34 +40,44 @@ export const steamPages = [
       ko: 'LIS-SKINS 리뷰, Steam 아이템 충전, Steam 잔액, Steam 스킨, Steam 장터',
     },
     editorial: {
-      description: {
-        ru: 'LIS-SKINS я использую чаще всего. На витрине сразу показывается разница цены со Steam, поэтому удобно искать предметы для пополнения баланса в плюс. Покупаешь предмет, получаешь его в инвентарь и продаёшь на Steam Market.',
-        en: 'LIS-SKINS is the option I use most often. The storefront shows the price difference versus Steam, making it easier to find items for a better balance top-up. Buy an item, receive it in your inventory, and sell it on Steam Market.',
-        es: 'LIS-SKINS es la opción que más uso. La tienda muestra la diferencia de precio frente a Steam, así que resulta cómodo buscar ítems para conseguir más saldo. Compras el ítem, lo recibes en el inventario y lo vendes en Steam Market.',
-        zh: 'LIS-SKINS 是我最常使用的选择。商品页会直接显示与 Steam 的价格差，方便挑选能获得更多余额的物品。购买后将物品接收到库存，再到 Steam 市场出售。',
-        ko: 'LIS-SKINS는 제가 가장 자주 사용하는 선택입니다. 상점에서 Steam과의 가격 차이를 바로 보여줘 더 많은 잔액을 얻을 아이템을 찾기 편합니다. 아이템을 구매해 인벤토리로 받은 뒤 Steam 장터에서 판매합니다.',
-      },
-      bestFor: {
-        ru: ['Пополнение Steam через предметы.', 'Поиск предметов с выгодной разницей в цене.', 'Тех, кто готов немного подождать продажу на маркете.'],
-        en: ['Steam top-ups through items.', 'Finding items with a favorable price difference.', 'Users willing to wait for a market sale.'],
-        es: ['Recargar Steam mediante ítems.', 'Buscar ítems con una diferencia de precio favorable.', 'Quienes pueden esperar a que el ítem se venda.'],
-        zh: ['通过物品充值 Steam。', '寻找价格差更划算的物品。', '愿意等待市场出售的用户。'],
-        ko: ['아이템으로 Steam 충전.', '가격 차이가 유리한 아이템 찾기.', '장터 판매를 기다릴 수 있는 사용자.'],
-      },
-      considerations: {
-        ru: ['Сверяй цену с настоящим Steam Market перед покупкой.', 'Смотри количество продаж, а не только красивый процент.', 'Учитывай комиссию Steam и возможное ожидание перед продажей.'],
-        en: ['Compare the price with the actual Steam Market before buying.', 'Check sales volume, not only the displayed percentage.', 'Account for the Steam fee and possible waiting time before selling.'],
-        es: ['Compara el precio con Steam Market antes de comprar.', 'Mira el volumen de ventas, no solo el porcentaje.', 'Cuenta la comisión de Steam y la posible espera antes de vender.'],
-        zh: ['购买前与真实 Steam 市场价格核对。', '不要只看百分比，也要看成交量。', '计算 Steam 手续费和出售前可能的等待时间。'],
-        ko: ['구매 전 실제 Steam 장터 가격과 비교하세요.', '표시된 퍼센트뿐 아니라 판매량도 확인하세요.', 'Steam 수수료와 판매 전 대기 시간을 고려하세요.'],
-      },
-      verdict: {
-        ru: 'Это мой основной вариант, когда не нужно пополнять баланс моментально. Интерфейс удобный, но итоговый плюс всегда зависит от выбранного предмета и его ликвидности.',
-        en: 'This is my main option when I do not need an instant top-up. The interface is convenient, but the final result always depends on the chosen item and its liquidity.',
-        es: 'Es mi opción principal cuando no necesito una recarga inmediata. La interfaz es cómoda, pero el resultado depende del ítem y su liquidez.',
-        zh: '不需要立即充值时，这是我的主要选择。界面方便，但最终收益取决于所选物品及其流动性。',
-        ko: '즉시 충전이 필요하지 않을 때 제가 주로 쓰는 방법입니다. 인터페이스는 편하지만 최종 결과는 아이템과 유동성에 따라 달라집니다.',
-      },
+      capabilities: englishFallback([], [
+        "CS2, Rust and TF2 items delivered straight to your Steam inventory.",
+        "Each item shows its discount versus Steam Market.",
+        "Filters by game, price and discount.",
+      ]),
+      pricing: englishFallback([], [
+        "Items can be up to 30 percent below Steam Market.",
+        "Steam takes its own fee when you sell on the market, so count it in.",
+      ]),
+      gettingStarted: englishFallback([], [
+        "Sign in through Steam using the link.",
+        "Set your trade link in the profile.",
+        "Buy one cheap item first and check how fast it arrives and sells.",
+      ]),
+      linksByLanguage: { en: [{ href: '/steam-topup', label: { en: 'All Steam top-up options' } }] },
+      description: englishFallback(
+        'LIS-SKINS я использую чаще всего. На витрине сразу показывается разница цены со Steam, поэтому удобно искать предметы для пополнения баланса в плюс. Покупаешь предмет, получаешь его в инвентарь и продаёшь на Steam Market.',
+        "LIS-SKINS is a skin marketplace where items are often cheaper than on Steam Market.\n\nI use it most often. The storefront shows how much cheaper an item is than on Steam, so it is easy to spot good deals.\n\nYou can keep the skins, or resell them on Steam Market and end up with more Steam balance than you paid for.",
+      ),
+      bestFor: englishFallback(
+        ['Пополнение Steam через предметы.', 'Поиск предметов с выгодной разницей в цене.', 'Тех, кто готов немного подождать продажу на маркете.'],
+        [
+          "Buying CS2 skins cheaper than on Steam.",
+          "Adding Steam balance through items when you are not in a hurry.",
+        ],
+      ),
+      considerations: englishFallback(
+        ['Сверяй цену с настоящим Steam Market перед покупкой.', 'Смотри количество продаж, а не только красивый процент.', 'Учитывай комиссию Steam и возможное ожидание перед продажей.'],
+        [
+          "Compare the price with real Steam Market sales, not only the percentage on the site.",
+          "Pick liquid items: a big discount means nothing if the skin does not sell.",
+          "New items can have a trade hold before you can sell them on Steam.",
+        ],
+      ),
+      verdict: englishFallback(
+        'Это мой основной вариант, когда не нужно пополнять баланс моментально. Интерфейс удобный, но итоговый плюс всегда зависит от выбранного предмета и его ликвидности.',
+        "My main place for skins and Steam balance when I do not need it instantly. The result always depends on the item you pick.",
+      ),
     },
   },
   {
@@ -189,21 +201,15 @@ export const steamPages = [
     slug: 'cs-money',
     name: 'CS.MONEY',
     logo: '/cs-money.png',
-    title: steamTitle('CS.MONEY'),
-    description: {
-      ru: 'Обзор CS.MONEY для пополнения Steam через CS2-скины: сравнение цен, ликвидность и ограничения предметов.',
-      en: 'CS.MONEY review for Steam top-ups through CS2 skins, including price comparison, liquidity, and item restrictions.',
-      es: 'Análisis de CS.MONEY para recargar Steam con skins de CS2: precios, liquidez y restricciones.',
-      zh: 'CS.MONEY Steam 充值评测：通过 CS2 皮肤充值，关注价格、流动性和物品限制。',
-      ko: 'CS.MONEY Steam 충전 리뷰: CS2 스킨 가격 비교, 유동성, 아이템 제한과 Steam 장터 판매 전 확인 사항을 정리했습니다.',
-    },
-    heading: {
-      ru: 'CS.MONEY для пополнения Steam через CS2-скины',
-      en: 'CS.MONEY for topping up Steam through CS2 skins',
-      es: 'CS.MONEY para recargar Steam con skins de CS2',
-      zh: '通过 CS.MONEY 的 CS2 皮肤充值 Steam',
-      ko: 'CS.MONEY CS2 스킨으로 Steam 충전',
-    },
+    title: englishFallback(steamTitle('CS.MONEY').ru, "CS.MONEY review: buy, sell and trade CS2 skins | Hopscup"),
+    description: englishFallback(
+      'Обзор CS.MONEY для пополнения Steam через CS2-скины: сравнение цен, ликвидность и ограничения предметов.',
+      "CS.MONEY review: buy, sell and trade CS2 skins, how it compares with Steam Market, fees, trade holds and how to use skins to add Steam balance.",
+    ),
+    heading: englishFallback(
+      'CS.MONEY для пополнения Steam через CS2-скины',
+      "CS.MONEY: buy, sell and trade CS2 skins",
+    ),
     keywords: {
       ru: 'CS MONEY обзор, пополнение Steam скинами, CS2 скины, пополнить Steam в плюс, Steam Market',
       en: 'CS MONEY review, Steam top up with skins, CS2 skins, Steam item top up, Steam Market',
@@ -212,34 +218,45 @@ export const steamPages = [
       ko: 'CS MONEY 리뷰, Steam 스킨 충전, CS2 스킨, Steam 잔액, Steam 장터',
     },
     editorial: {
-      description: {
-        ru: 'CS.MONEY можно использовать для пополнения Steam через CS2-скины. Смысл тот же: выбираешь предмет дешевле его цены в Steam, получаешь в инвентарь и продаёшь на маркете. Здесь особенно важно понимать ликвидность скинов.',
-        en: 'CS.MONEY can be used to top up Steam through CS2 skins. The idea is the same: buy an item below its Steam price, receive it in your inventory, and sell it on the market. Skin liquidity matters a lot here.',
-        es: 'CS.MONEY permite recargar Steam mediante skins de CS2. La idea es comprar un ítem por debajo de su precio en Steam, recibirlo y venderlo en el mercado. La liquidez es especialmente importante.',
-        zh: 'CS.MONEY 可通过 CS2 皮肤为 Steam 充值。方法是以低于 Steam 市场的价格购买物品，接收到库存后再出售。这里尤其需要关注皮肤的流动性。',
-        ko: 'CS.MONEY는 CS2 스킨으로 Steam을 충전할 수 있습니다. Steam 가격보다 저렴하게 아이템을 구매해 인벤토리로 받은 뒤 장터에서 판매하는 방식입니다. 스킨 유동성이 특히 중요합니다.',
-      },
-      bestFor: {
-        ru: ['Пополнение через CS2-скины.', 'Тех, кто уже понимает рынок предметов.', 'Сравнение цен с другими площадками.'],
-        en: ['Top-ups through CS2 skins.', 'Users who understand the item market.', 'Comparing prices with other marketplaces.'],
-        es: ['Recarga mediante skins de CS2.', 'Usuarios que conocen el mercado de ítems.', 'Comparar precios con otros mercados.'],
-        zh: ['通过 CS2 皮肤充值。', '了解物品市场的用户。', '与其他平台比较价格。'],
-        ko: ['CS2 스킨으로 충전.', '아이템 시장을 이해하는 사용자.', '다른 마켓과 가격 비교.'],
-      },
-      considerations: {
-        ru: ['У CS2-предметов могут быть ограничения перед передачей или продажей.', 'Смотри реальные продажи и комиссию Steam.', 'Красивый процент ничего не значит, если предмет долго не покупают.'],
-        en: ['CS2 items may have transfer or sale restrictions.', 'Check real sales and the Steam fee.', 'A high percentage means little if the item does not sell.'],
-        es: ['Los ítems de CS2 pueden tener restricciones antes de venderse.', 'Mira ventas reales y comisión de Steam.', 'Un porcentaje alto no sirve si el ítem tarda en venderse.'],
-        zh: ['CS2 物品可能存在转移或出售限制。', '检查真实成交和 Steam 手续费。', '如果物品长期卖不出，高百分比也没有意义。'],
-        ko: ['CS2 아이템에는 전송이나 판매 제한이 있을 수 있습니다.', '실제 판매량과 Steam 수수료를 확인하세요.', '아이템이 팔리지 않으면 높은 퍼센트도 의미가 없습니다.'],
-      },
-      verdict: {
-        ru: 'CS.MONEY подойдёт тем, кто понимает скины или готов внимательно сверять рынок. Если не хочется разбираться в предметах, пополнение по логину будет проще.',
-        en: 'CS.MONEY suits users who understand skins or are ready to compare the market carefully. Login top-up is simpler if you do not want to deal with items.',
-        es: 'CS.MONEY sirve para quienes entienden de skins o pueden comparar el mercado. Si no quieres tratar con ítems, la recarga por login es más simple.',
-        zh: 'CS.MONEY 适合了解皮肤市场或愿意仔细比价的用户。如果不想研究物品，登录名充值更简单。',
-        ko: 'CS.MONEY는 스킨을 이해하거나 시장을 꼼꼼히 비교할 사용자에게 맞습니다. 아이템을 다루기 싫다면 로그인 충전이 더 쉽습니다.',
-      },
+      capabilities: englishFallback([], [
+        "Buy, sell and instant trade for CS2 items.",
+        "Sell skins for withdrawal, not only for site balance.",
+      ]),
+      pricing: englishFallback([], [
+        "Prices are close to or below Steam Market. Compare before buying.",
+        "Selling and withdrawal have their own fees. Check them on the site before you sell.",
+      ]),
+      gettingStarted: englishFallback([], [
+        "Sign in through Steam using the link.",
+        "Add your trade link.",
+        "Compare the item price with Steam Market before you buy.",
+      ]),
+      inlineLinks: englishFallback([], [{ text: 'LIS-SKINS', href: '/steam-topup/lis-skins' }]),
+      linksByLanguage: { en: [{ href: '/steam-topup', label: { en: 'All Steam top-up options' } }] },
+      description: englishFallback(
+        'CS.MONEY можно использовать для пополнения Steam через CS2-скины. Смысл тот же: выбираешь предмет дешевле его цены в Steam, получаешь в инвентарь и продаёшь на маркете. Здесь особенно важно понимать ликвидность скинов.',
+        "CS.MONEY is one of the biggest CS2 skin marketplaces and trade bots.\n\nYou can buy a skin, sell one for real money, or trade one item for another without going through Steam Market.\n\nIt also works for Steam balance: buy an item below its Steam price and sell it on the market.",
+      ),
+      bestFor: englishFallback(
+        ['Пополнение через CS2-скины.', 'Тех, кто уже понимает рынок предметов.', 'Сравнение цен с другими площадками.'],
+        [
+          "Trading CS2 skins without Steam Market fees.",
+          "Selling skins for real money.",
+          "Players who already understand skin prices.",
+        ],
+      ),
+      considerations: englishFallback(
+        ['У CS2-предметов могут быть ограничения перед передачей или продажей.', 'Смотри реальные продажи и комиссию Steam.', 'Красивый процент ничего не значит, если предмет долго не покупают.'],
+        [
+          "CS2 items can have a trade hold after purchase.",
+          "Check real Steam Market sales before counting on a profit.",
+          "Instant trade is convenient, but the bot's price is usually lower than a sale to a person.",
+        ],
+      ),
+      verdict: englishFallback(
+        'CS.MONEY подойдёт тем, кто понимает скины или готов внимательно сверять рынок. Если не хочется разбираться в предметах, пополнение по логину будет проще.',
+        "A solid choice for buying, selling and trading CS2 skins. For the cheapest items, compare with LIS-SKINS.",
+      ),
     },
   },
   {
@@ -247,27 +264,18 @@ export const steamPages = [
     slug: 'ggsel',
     name: 'GGsel',
     logo: '/ggsel.png',
-    title: {
-      ru: 'GGsel: как пополнить Steam по логину и какая комиссия | Hopscup Tools',
-      en: 'GGsel Steam top-up by login: fees and payment methods | Hopscup Tools',
-      es: 'GGsel: recargar Steam por login, comisión y pagos | Hopscup Tools',
-      zh: 'GGsel Steam 登录名充值：手续费与付款方式 | Hopscup Tools',
-      ko: 'GGsel Steam 로그인 충전: 수수료와 결제 방법 | Hopscup Tools',
-    },
-    description: {
-      ru: 'Как пополнить Steam через GGsel по логину: примерная комиссия около 10%, способы оплаты, скорость зачисления и что проверить перед покупкой.',
-      en: 'How to top up Steam through GGsel by login: estimated fee, payment methods, delivery speed, and what to check before buying.',
-      es: 'Análisis de recarga Steam por login en GGsel: velocidad, comisión aproximada, pagos y revisión del vendedor.',
-      zh: 'GGsel Steam 登录名充值评测：速度、预计手续费、付款方式和卖家检查。',
-      ko: 'GGsel Steam 로그인 충전 리뷰: 충전 속도, 예상 수수료, 결제 방식과 안전한 거래를 위한 판매자 확인 방법을 정리했습니다.',
-    },
-    heading: {
-      ru: 'GGsel для быстрого пополнения Steam по логину',
-      en: 'GGsel for fast Steam top-up by login',
-      es: 'GGsel para recargar Steam rápido por login',
-      zh: '通过 GGsel 按登录名快速充值 Steam',
-      ko: 'GGsel로 Steam 로그인 빠른 충전',
-    },
+    title: englishFallback(
+      'GGsel: как пополнить Steam по логину и какая комиссия | Hopscup Tools',
+      "GGsel Steam top-up review: fees and safety | Hopscup",
+    ),
+    description: englishFallback(
+      'Как пополнить Steam через GGsel по логину: примерная комиссия около 10%, способы оплаты, скорость зачисления и что проверить перед покупкой.',
+      "GGsel review: Steam top-up by login with card payments from any country, fees around 8%, which accounts it works for and what to check first.",
+    ),
+    heading: englishFallback(
+      'GGsel для быстрого пополнения Steam по логину',
+      "GGsel: Steam top-up by login",
+    ),
     keywords: {
       ru: 'GGsel пополнение Steam, Steam по логину, пополнить Steam из России, GGsel обзор, Steam СБП',
       en: 'GGsel Steam top up, Steam login top up, GGsel review, fast Steam balance, Steam payment',
@@ -276,34 +284,44 @@ export const steamPages = [
       ko: 'GGsel Steam 충전, Steam 로그인 충전, GGsel 리뷰, Steam 빠른 충전, Steam 결제',
     },
     editorial: {
-      description: {
-        ru: 'GGsel подходит, когда нужно быстро пополнить Steam по логину и не хочется связываться с предметами. Выбираешь предложение, указываешь логин и получаешь деньги на баланс. Комиссия обычно выше, чем потенциальная выгода от предметов, зато всё проще.',
-        en: 'GGsel is useful when you need a fast Steam login top-up without dealing with items. Choose an offer, enter the login, and receive the balance. The fee is usually higher than the potential value from items, but the process is simpler.',
-        es: 'GGsel sirve cuando necesitas recargar Steam por login sin tratar con ítems. Eliges una oferta, indicas el login y recibes el saldo. La comisión suele ser mayor que la posible ventaja de los ítems, pero es más simple.',
-        zh: 'GGsel 适合需要通过登录名快速充值 Steam，又不想处理物品的情况。选择报价、填写登录名即可到账。手续费通常高于物品充值的潜在收益，但流程更简单。',
-        ko: 'GGsel은 아이템을 다루지 않고 Steam 로그인으로 빠르게 충전할 때 유용합니다. 제안을 고르고 로그인명을 입력하면 잔액을 받습니다. 아이템 방식보다 수수료가 높을 수 있지만 과정은 더 쉽습니다.',
-      },
-      bestFor: {
-        ru: ['Быстрое пополнение по логину Steam.', 'Пополнение без покупки и продажи предметов.', 'Небольшие суммы, когда важнее удобство.'],
-        en: ['Fast Steam login top-ups.', 'Top-up without buying and selling items.', 'Smaller amounts where convenience matters more.'],
-        es: ['Recarga rápida por login de Steam.', 'Recarga sin comprar ni vender ítems.', 'Importes pequeños donde importa la comodidad.'],
-        zh: ['通过 Steam 登录名快速充值。', '无需买卖物品。', '更看重方便的小额充值。'],
-        ko: ['Steam 로그인 빠른 충전.', '아이템 구매와 판매 없이 충전.', '편의성이 중요한 소액 충전.'],
-      },
-      considerations: {
-        ru: ['Проверяй рейтинг продавца и свежие отзывы.', 'Сравни итоговую сумму со Сбербанком и OZON Банком.', 'Для крупной суммы сначала сделай небольшое пополнение.'],
-        en: ['Check the seller rating and recent reviews.', 'Compare the final amount with Sberbank and OZON Bank.', 'Test a small top-up before sending a large amount.'],
-        es: ['Revisa la valoración y opiniones recientes del vendedor.', 'Compara el importe final con Sberbank y OZON Bank.', 'Haz una recarga pequeña antes de una suma grande.'],
-        zh: ['检查卖家评分和近期评价。', '将最终到账金额与 Sberbank 和 OZON Bank 进行比较。', '大额充值前先测试小额。'],
-        ko: ['판매자 평점과 최근 리뷰를 확인하세요.', '최종 금액을 Sberbank 및 OZON Bank와 비교하세요.', '큰 금액 전에 소액 충전을 테스트하세요.'],
-      },
-      verdict: {
-        ru: 'GGsel проще предметов и подходит для быстрого пополнения. Перед оплатой смотри не только заявленный процент, но и сколько рублей реально придёт на баланс.',
-        en: 'GGsel is simpler than item top-ups and works for quick balance additions. Check the actual amount reaching Steam, not only the advertised percentage.',
-        es: 'GGsel es más simple que usar ítems y sirve para recargas rápidas. Revisa cuánto llegará realmente al saldo, no solo el porcentaje anunciado.',
-        zh: 'GGsel 比物品充值简单，适合快速到账。付款前不要只看标注百分比，也要看实际进入 Steam 余额的金额。',
-        ko: 'GGsel은 아이템 충전보다 간단하고 빠른 충전에 적합합니다. 표시된 퍼센트뿐 아니라 실제 Steam 잔액에 들어오는 금액을 확인하세요.',
-      },
+      capabilities: englishFallback([], [
+        "Steam top-up by login.",
+        "Card payments from any country.",
+        "Seller ratings and reviews on every offer.",
+      ]),
+      pricing: englishFallback([], [
+        "The fee is usually around 8 percent. Simpler than items, but you pay for convenience.",
+      ]),
+      gettingStarted: englishFallback([], [
+        "Open the link and search for Steam top-up.",
+        "Pick an offer with good reviews.",
+        "Enter your Steam login and pay.",
+      ]),
+      inlineLinks: englishFallback([], [{ text: 'Antarctic Wallet', href: '/steam-topup/antarctic-wallet' }]),
+      linksByLanguage: { en: [{ href: '/steam-topup', label: { en: 'All Steam top-up options' } }] },
+      description: englishFallback(
+        'GGsel подходит, когда нужно быстро пополнить Steam по логину и не хочется связываться с предметами. Выбираешь предложение, указываешь логин и получаешь деньги на баланс. Комиссия обычно выше, чем потенциальная выгода от предметов, зато всё проще.',
+        "GGsel is a digital marketplace where you can top up Steam by login without dealing with items.\n\nYou choose an offer, enter your login and get the balance. You can pay by card from any country.\n\nImportant: top-up by login works only for Steam accounts from Russia and the CIS. For other regions use skins or Antarctic Wallet.",
+      ),
+      bestFor: englishFallback(
+        ['Быстрое пополнение по логину Steam.', 'Пополнение без покупки и продажи предметов.', 'Небольшие суммы, когда важнее удобство.'],
+        [
+          "Fast top-ups for Russian and CIS Steam accounts.",
+          "Small amounts where convenience matters more than the fee.",
+        ],
+      ),
+      considerations: englishFallback(
+        ['Проверяй рейтинг продавца и свежие отзывы.', 'Сравни итоговую сумму со Сбербанком и OZON Банком.', 'Для крупной суммы сначала сделай небольшое пополнение.'],
+        [
+          "Check the seller rating and recent reviews.",
+          "Look at the final amount that reaches Steam, not the advertised percentage.",
+          "Test with a small top-up before sending a big one.",
+        ],
+      ),
+      verdict: englishFallback(
+        'GGsel проще предметов и подходит для быстрого пополнения. Перед оплатой смотри не только заявленный процент, но и сколько рублей реально придёт на баланс.',
+        "The simplest login top-up with card payment from abroad. For non-CIS accounts, go with skins or Antarctic Wallet.",
+      ),
     },
   },
   {
@@ -311,21 +329,15 @@ export const steamPages = [
     slug: 'playerok',
     name: 'Playerok',
     logo: '/playerok.png',
-    title: steamTitle('Playerok'),
-    description: {
-      ru: 'Обзор пополнения Steam через Playerok по логину: предложения продавцов, примерная комиссия, отзывы и безопасность сделки.',
-      en: 'Playerok Steam login top-up review covering seller offers, estimated fees, reviews, and transaction safety.',
-      es: 'Análisis de recarga Steam por login en Playerok: ofertas, comisión aproximada, opiniones y seguridad.',
-      zh: 'Playerok Steam 登录名充值评测：卖家报价、预计手续费、评价和交易安全。',
-      ko: 'Playerok Steam 로그인 충전 리뷰: 판매자 제안, 예상 수수료, 리뷰와 거래 안전.',
-    },
-    heading: {
-      ru: 'Playerok для пополнения Steam по логину',
-      en: 'Playerok for Steam top-up by login',
-      es: 'Playerok para recargar Steam por login',
-      zh: '通过 Playerok 按登录名充值 Steam',
-      ko: 'Playerok Steam 로그인 충전',
-    },
+    title: englishFallback(steamTitle('Playerok').ru, "Playerok Steam top-up review: fees and safety | Hopscup"),
+    description: englishFallback(
+      'Обзор пополнения Steam через Playerok по логину: предложения продавцов, примерная комиссия, отзывы и безопасность сделки.',
+      "Playerok review: fast Steam top-up by login from individual sellers, fees around 5%, which accounts it works for and how to pick a safe seller.",
+    ),
+    heading: englishFallback(
+      'Playerok для пополнения Steam по логину',
+      "Playerok: Steam top-up by login",
+    ),
     keywords: {
       ru: 'Playerok пополнение Steam, Steam по логину, пополнить Steam из РФ, Playerok обзор, баланс Steam',
       en: 'Playerok Steam top up, Steam login top up, Playerok review, Steam balance, fast top up',
@@ -334,34 +346,43 @@ export const steamPages = [
       ko: 'Playerok Steam 충전, Steam 로그인 충전, Playerok 리뷰, Steam 잔액, 빠른 충전',
     },
     editorial: {
-      description: {
-        ru: 'На Playerok пополнение Steam продают отдельные продавцы. Обычно всё делается по логину и занимает немного времени. Иногда предложения выглядят выгоднее других быстрых способов, но условия зависят от конкретного продавца.',
-        en: 'On Playerok, Steam top-ups are offered by individual sellers. The process usually uses your login and takes little time. Some offers may be better than other fast methods, but terms depend on the seller.',
-        es: 'En Playerok, vendedores individuales ofrecen recargas de Steam. Normalmente se hace por login y tarda poco. Algunas ofertas pueden ser mejores que otros métodos rápidos, pero las condiciones dependen del vendedor.',
-        zh: 'Playerok 上的 Steam 充值由不同卖家提供。通常按登录名操作，耗时不长。有些报价可能比其他快速方式更划算，但条件取决于具体卖家。',
-        ko: 'Playerok에서는 개별 판매자가 Steam 충전을 제공합니다. 보통 로그인명으로 진행하며 오래 걸리지 않습니다. 다른 빠른 방식보다 좋은 제안이 있을 수 있지만 조건은 판매자마다 다릅니다.',
-      },
-      bestFor: {
-        ru: ['Быстрое пополнение по логину.', 'Сравнение предложений разных продавцов.', 'Тех, кто не хочет ждать продажу предметов.'],
-        en: ['Fast login top-ups.', 'Comparing offers from different sellers.', 'Users who do not want to wait for item sales.'],
-        es: ['Recarga rápida por login.', 'Comparar ofertas de distintos vendedores.', 'Quienes no quieren esperar la venta de ítems.'],
-        zh: ['通过登录名快速充值。', '比较不同卖家的报价。', '不想等待物品出售的用户。'],
-        ko: ['로그인 빠른 충전.', '여러 판매자 제안 비교.', '아이템 판매를 기다리고 싶지 않은 사용자.'],
-      },
-      considerations: {
-        ru: ['Выбирай продавца с нормальным рейтингом и свежими отзывами.', 'Сравни комиссию со Сбербанком, OZON Банком и GGsel.', 'Первое пополнение лучше сделать на небольшую сумму.'],
-        en: ['Choose a seller with a solid rating and recent reviews.', 'Compare the fee with Sberbank, OZON Bank, and GGsel.', 'Make the first top-up with a small amount.'],
-        es: ['Elige un vendedor con buena valoración y opiniones recientes.', 'Compara la comisión con Sberbank, OZON Bank y GGsel.', 'Haz la primera recarga con un importe pequeño.'],
-        zh: ['选择评分良好且有近期评价的卖家。', '将手续费与 Sberbank、OZON Bank 和 GGsel 进行比较。', '第一次先进行小额充值。'],
-        ko: ['평점이 좋고 최근 리뷰가 있는 판매자를 고르세요.', '수수료를 Sberbank, OZON Bank, GGsel과 비교하세요.', '첫 충전은 소액으로 진행하세요.'],
-      },
-      verdict: {
-        ru: 'Playerok удобен для быстрого пополнения и сравнения продавцов. Я бы выбирал не самую низкую цену, а предложение с понятными условиями и нормальными отзывами.',
-        en: 'Playerok is convenient for quick top-ups and seller comparison. Choose clear terms and reliable reviews instead of only the lowest price.',
-        es: 'Playerok es cómodo para recargas rápidas y comparar vendedores. Es mejor elegir condiciones claras y buenas opiniones que solo el precio más bajo.',
-        zh: 'Playerok 适合快速充值和比较卖家。不要只选最低价，更应选择条件清楚且评价可靠的报价。',
-        ko: 'Playerok은 빠른 충전과 판매자 비교에 편합니다. 가장 낮은 가격보다 조건이 명확하고 리뷰가 좋은 제안을 고르세요.',
-      },
+      capabilities: englishFallback([], [
+        "Steam top-up by login, usually in a few minutes.",
+        "Many sellers with ratings and reviews.",
+      ]),
+      pricing: englishFallback([], [
+        "The fee is usually around 5 percent and depends on the seller.",
+      ]),
+      gettingStarted: englishFallback([], [
+        "Open the link and find Steam top-up.",
+        "Pick a seller with a good rating.",
+        "Enter your Steam login, pay and wait for the balance.",
+      ]),
+      inlineLinks: englishFallback([], [{ text: 'Antarctic Wallet', href: '/steam-topup/antarctic-wallet' }]),
+      linksByLanguage: { en: [{ href: '/steam-topup', label: { en: 'All Steam top-up options' } }] },
+      description: englishFallback(
+        'На Playerok пополнение Steam продают отдельные продавцы. Обычно всё делается по логину и занимает немного времени. Иногда предложения выглядят выгоднее других быстрых способов, но условия зависят от конкретного продавца.',
+        "Playerok is a marketplace where individual sellers top up your Steam balance by login.\n\nYou enter your Steam login, pay and get the balance in minutes. No items to buy or sell.\n\nImportant: top-up by login works only for Steam accounts from Russia and the CIS. For other regions use skins or Antarctic Wallet.",
+      ),
+      bestFor: englishFallback(
+        ['Быстрое пополнение по логину.', 'Сравнение предложений разных продавцов.', 'Тех, кто не хочет ждать продажу предметов.'],
+        [
+          "Fast top-ups for Russian and CIS Steam accounts.",
+          "Comparing offers from different sellers.",
+        ],
+      ),
+      considerations: englishFallback(
+        ['Выбирай продавца с нормальным рейтингом и свежими отзывами.', 'Сравни комиссию со Сбербанком, OZON Банком и GGsel.', 'Первое пополнение лучше сделать на небольшую сумму.'],
+        [
+          "Choose a seller with a high rating and recent reviews.",
+          "Make the first top-up a small one.",
+          "Steam accounts outside Russia and the CIS are not supported by login top-up.",
+        ],
+      ),
+      verdict: englishFallback(
+        'Playerok удобен для быстрого пополнения и сравнения продавцов. Я бы выбирал не самую низкую цену, а предложение с понятными условиями и нормальными отзывами.',
+        "Convenient for quick top-ups if your Steam account is from Russia or the CIS. Pick reliable sellers, not just the lowest price.",
+      ),
     },
   },
 ];

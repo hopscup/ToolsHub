@@ -18,7 +18,7 @@ import { legacyIndexedRoutes } from '../src/data/legacyIndexedRoutes.js';
 import { isIndexablePath, indexablePaths, getCanonicalPath, getIndexAlternates, getLanguageSwitchPath, absoluteIndexUrl } from '../src/data/indexPolicy.js';
 import { loadOffers } from './load-offers.mjs';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, plainSeoText, normalizeServiceText } from '../src/data/servicePresentation.js';
-import { getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible } from '../src/lib/catalogLanguagePolicy.js';
+import { getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible, localizeOffer } from '../src/lib/catalogLanguagePolicy.js';
 import { siteDateModified } from '../src/data/buildDate.js';
 import { proxyGuideMeta } from '../src/data/proxyGuideContent.js';
 import { mobileIpGuideMeta } from '../src/data/mobileIpGuideContent.js';
@@ -163,7 +163,7 @@ const checkServiceContent = (html, offer, language, route) => {
     errors.push(`Unexpected or repeated meta-description paragraph: ${route}`);
   }
   if (offer.promoCode && !content.includes(`<code>${escapeHtml(offer.promoCode)}</code>`)) errors.push(`Missing service promo: ${route}`);
-  if (!content.includes(`href="${escapeHtml(offer.url)}"`)) errors.push(`Missing service CTA: ${route}`);
+  if (!content.includes(`href="${escapeHtml(localizeOffer(offer, code).url)}"`)) errors.push(`Missing service CTA: ${route}`);
   const alternatives = getServiceAlternatives(offer, getVisibleCatalogOffers(OFFERS, code));
   if (alternatives.length !== (isCatalogCategoryVisible(offer.category, code) ? 3 : 0)) errors.push(`Unexpected alternative count for ${route}`);
   for (const item of alternatives) if (!content.includes(`href="${language.prefix}${serviceCategoryRoutes[item.category]}/${item.slug}"`)) errors.push(`Missing alternative ${item.id}: ${route}`);
@@ -185,7 +185,7 @@ const checkSectionSummaries = (html, language, route) => {
     if (!offer) { errors.push(`Unexpected service summary: ${route}: ${id}`); continue; }
     if (/data-service-(?:content|alternatives|group|cta)|href="https?:\/\//.test(summary)) errors.push(`Section summary contains full or external service content: ${route}: ${id}`);
     const facts = summary.match(/<p data-summary-facts>([\s\S]*?)<\/p>/)?.[1] || '';
-    const limit = category === 'AI' && localizedServiceValue(offer.details?.price, language.hrefLang) ? 4 : 3;
+    const limit = (category === 'AI' || id === 'vps-aeza') && localizedServiceValue(offer.details?.price, language.hrefLang) ? 4 : 3;
     if (matches(facts, /<span>/g).length > limit) errors.push(`Too many service summary facts: ${route}: ${id}`);
     const description = escapeHtml(localizedServiceValue(offer.description, language.hrefLang));
     if (category === 'AI' && summary.includes(description)) errors.push(`AI preview contains editorial introduction: ${route}: ${id}`);

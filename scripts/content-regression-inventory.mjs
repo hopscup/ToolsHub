@@ -3,6 +3,7 @@ import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadOffers } from './load-offers.mjs';
+import { localizeOffer } from '../src/lib/catalogLanguagePolicy.js';
 import { isAffiliateUrl } from '../src/lib/externalLinks.js';
 import { localizedServiceValue, serviceCategoryRoutes, serviceFactLabels, plainSeoText } from '../src/data/servicePresentation.js';
 import { getPartnerIntroduction } from '../src/data/partnerCardRefresh.js';
@@ -147,7 +148,7 @@ export async function createInventory({ root = process.cwd(), dist = path.join(r
         reason: 'Editorial metadata is not selected as the author introduction', editorialDescription: editorial, selectedSource: authorReact.source,
         sameAsAuthor: normalizeText(editorial) === normalizeText(authorReact.text) });
       const item = { id: offer.id, category: offer.category, language, route,
-        links: linkExpectations(offer),
+        links: linkExpectations(localizeOffer(offer, language)),
         staticFields: fieldExpectations(offer, language, localizedServiceValue, { author: authorReact, staticCopy: true }),
         // App's documented language fallback can translate a missing EN value.
         // This helper does not select which fields the UI renders.

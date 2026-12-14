@@ -89,15 +89,16 @@ import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { withProxyEnglish } from './data/proxyEnglish.js';
 import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide, modelFactLabel } from './data/servicePresentation.js';
-import { catalogPaymentText, getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
+import { catalogPaymentText, getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { enSectionMenuNames, getEnBreadcrumbs } from './lib/breadcrumbs.js';
 import { siteDateModified } from './data/buildDate.js';
 import { seoLandingPages } from './data/seoLandingPages.js';
+import { englishFallback } from './data/englishFallback.js';
 import { smsPages } from './data/smsPages.js';
 import { socialPages } from './data/socialPages.js';
-import { steamPages } from './data/steamPages.js';
-import { vpsPages } from './data/vpsPages.js';
+import { steamPages, steamHubEnglish } from './data/steamPages.js';
+import { vpsPages, vpsHubEnglish } from './data/vpsPages.js';
 import { pageHeadings } from './data/pageHeadings.js';
 import { HomeHub } from './components/HomeHub';
 import { HomeHero } from './components/HomeHero';
@@ -331,6 +332,7 @@ export interface Offer {
   name: string;
   description: Localized;
   url: string;
+  enUrl?: string;
   webUrl?: string;
   webLabel?: Localized;
   logoUrl?: string;
@@ -432,6 +434,7 @@ interface SeoLandingPage {
   heroIntro: Localized;
   intro: Localized;
   points: Localized<string[]>;
+  resultPoints?: string[];
   keywords: Localized;
   linkLabel: Localized;
   items: string[];
@@ -936,14 +939,14 @@ const SECTION_SEO: Record<CategoryType, {
   },
   VPS: {
     route: CATEGORY_ROUTES.VPS,
-    title: {
-      ru: 'VDS и VPS серверы для ботов и рабочих задач | Hopscup Tools',
-      en: 'VDS and VPS servers for bots and work tasks | Hopscup Tools',
-    },
-    description: {
-      ru: 'Подборка VDS/VPS хостингов для ботов, скриптов, парсинга, нод и удаленной работы: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-      en: 'VDS/VPS hosting for bots, scripts, scraping, nodes and remote work: Xorek, VDSina, SpaceCore and AEZA.',
-    },
+    title: englishFallback(
+      'VDS и VPS серверы для ботов и рабочих задач | Hopscup Tools',
+      vpsHubEnglish.title,
+    ),
+    description: englishFallback(
+      'Подборка VDS/VPS хостингов для ботов, скриптов, парсинга, нод и удаленной работы: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
+      vpsHubEnglish.description,
+    ),
     heading: {
       ru: 'VDS/VPS серверы для постоянной работы',
       en: 'VDS/VPS servers for continuous work',
@@ -954,7 +957,7 @@ const SECTION_SEO: Record<CategoryType, {
     },
     points: {
       ru: ['MaCloud дороже, но обычно спокойнее по стабильности.', 'Xorek дешевле и подходит для простых задач.', 'Перед оплатой смотри локацию, ресурсы, бэкапы и способы оплаты.'],
-      en: ['MaCloud is pricier but usually calmer for stability.', 'Xorek is cheaper and suitable for simpler tasks.', 'Check location, resources, backups, and payment methods before paying.'],
+      en: ['Xorek is cheaper and suitable for simpler tasks.', 'Check location, resources, backups, and payment methods before paying.'],
     },
   },
   Social: {
@@ -982,26 +985,26 @@ const SECTION_SEO: Record<CategoryType, {
   },
   Steam: {
     route: CATEGORY_ROUTES.Steam,
-    title: {
-      ru: 'Пополнение Steam из РФ и через предметы | Hopscup Tools',
-      en: 'Steam top-up via login and items | Hopscup Tools',
-    },
-    description: {
-      ru: 'Способы пополнения Steam: по логину, через предметы CS/TF/Rust, пополнение из РФ, быстрые варианты и пополнение в плюс до 30%.',
-      en: 'Steam top-up methods: by login, CS/TF/Rust items, local top-ups, fast options, and item-based top-ups with potential upside.',
-    },
+    title: englishFallback(
+      'Пополнение Steam из РФ и через предметы | Hopscup Tools',
+      steamHubEnglish.title,
+    ),
+    description: englishFallback(
+      'Способы пополнения Steam: по логину, через предметы CS/TF/Rust, пополнение из РФ, быстрые варианты и пополнение в плюс до 30%.',
+      steamHubEnglish.description,
+    ),
     heading: {
       ru: 'Пополнение Steam быстро или через предметы',
       en: 'Steam top-up by login or through items',
     },
-    intro: {
-      ru: 'Можно пополнять Steam быстро по логину с комиссией или через предметы, если готов сверять цены и ждать продажи на маркете.',
-      en: 'Steam can be topped up quickly by login with a fee or through items if you are ready to compare prices and wait for market sales.',
-    },
-    points: {
-      ru: ['Через логин проще и быстрее, но обычно с комиссией.', 'Через предметы можно выйти в плюс, но нужно сверять ликвидность и цену в Steam.', 'Для РФ также встречается пополнение через банки вроде Сбера и Ozon с комиссией.'],
-      en: ['Login top-up is simpler and faster but usually has a fee.', 'Item-based top-ups can be profitable, but liquidity and Steam prices must be checked.', 'Local bank top-ups may also be available with a commission.'],
-    },
+    intro: englishFallback(
+      'Можно пополнять Steam быстро по логину с комиссией или через предметы, если готов сверять цены и ждать продажи на маркете.',
+      steamHubEnglish.intro,
+    ),
+    points: englishFallback(
+      ['Через логин проще и быстрее, но обычно с комиссией.', 'Через предметы можно выйти в плюс, но нужно сверять ликвидность и цену в Steam.', 'Для РФ также встречается пополнение через банки вроде Сбера и Ozon с комиссией.'],
+      ['Login top-up is simpler and faster but usually has a fee.', 'Item-based top-ups can be profitable, but liquidity and Steam prices must be checked.', steamHubEnglish.comparison],
+    ),
   },
   Guides: {
     route: CATEGORY_ROUTES.Guides,
@@ -1122,20 +1125,6 @@ const RUNTIME_SEO_TRANSLATIONS: Partial<Record<CategoryType, Partial<Record<Lang
       description: '계정 등록용 SMS 인증 및 가상 번호: 지역, 결제, 암호화폐, 카드, 러시아 충전 방법.',
     },
   },
-  VPS: {
-    es: {
-      title: 'Servidores VDS y VPS para bots y trabajo | Hopscup Tools',
-      description: 'Hosting VDS/VPS para bots, scripts, scraping, nodos y trabajo remoto: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-    },
-    zh: {
-      title: '机器人和工作任务用 VDS/VPS 服务器 | Hopscup Tools',
-      description: '用于机器人、脚本、采集、节点和远程工作的 VDS/VPS 主机：MaCloud、Xorek、VDSina、SpaceCore、AEZA。',
-    },
-    ko: {
-      title: '봇과 작업용 VDS/VPS 서버 | Hopscup Tools',
-      description: '봇, 스크립트, 스크래핑, 노드, 원격 작업용 VDS/VPS 호스팅: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-    },
-  },
   Social: {
     es: {
       title: 'Boost social y bolsas de tareas para referidos | Hopscup Tools',
@@ -1148,20 +1137,6 @@ const RUNTIME_SEO_TRANSLATIONS: Partial<Record<CategoryType, Partial<Record<Lang
     ko: {
       title: '추천인과 작업용 소셜 부스트 및 태스크 플랫폼 | Hopscup Tools',
       description: '추천인, 가입, 소셜 액션, Telegram 작업을 위한 부스트 사이트와 태스크 거래소. 카드 및 암호화폐 결제 지원.',
-    },
-  },
-  Steam: {
-    es: {
-      title: 'Recarga de Steam desde Rusia y con ítems | Hopscup Tools',
-      description: 'Métodos de recarga de Steam: por login, con ítems CS/TF/Rust, opciones para Rusia, recargas rápidas y hasta +30% con ítems.',
-    },
-    zh: {
-      title: '俄罗斯 Steam 充值与物品充值 | Hopscup Tools',
-      description: 'Steam 充值方式：通过登录名、CS/TF/Rust 物品、适合俄罗斯的快速充值，以及最高 +30% 的物品充值。',
-    },
-    ko: {
-      title: '러시아 Steam 충전 및 아이템 충전 | Hopscup Tools',
-      description: 'Steam 충전 방법: 로그인 충전, CS/TF/Rust 아이템 충전, 러시아 친화 옵션, 빠른 충전, 아이템으로 최대 +30%.',
     },
   },
   Guides: {
@@ -3684,10 +3659,10 @@ const OFFERS: Offer[] = ([
     category: 'Crypto',
     subCategory: 'AML',
     name: 'AMLBot',
-    description: {
-      ru: 'Проверяет адрес или транзакцию и показывает общий риск и категории, которые на него влияют.',
-      en: 'Checks an address or transaction and shows the overall risk and contributing categories.'
-    },
+    description: englishFallback(
+      'Проверяет адрес или транзакцию и показывает общий риск и категории, которые на него влияют.',
+      'Checks an address or transaction and shows the overall risk and the categories behind it. For personal use you buy credits with no subscription: one check costs from $1, or $0.30 in the 100-check pack.',
+    ),
     url: 'https://amlbot.com/',
     logoUrl: '/amlbot.png',
     details: {
@@ -3700,10 +3675,10 @@ const OFFERS: Offer[] = ([
     category: 'Crypto',
     subCategory: 'AML',
     name: 'BitOK',
-    description: {
-      ru: 'Проверяет кошельки и транзакции, показывает риск, связи и формирует отчёт по результату.',
-      en: 'Checks wallets and transactions, shows risk and connections, and produces a report.'
-    },
+    description: englishFallback(
+      'Проверяет кошельки и транзакции, показывает риск, связи и формирует отчёт по результату.',
+      'Checks wallets and transactions through a Telegram bot, shows the risk, links between addresses and a report you can save.',
+    ),
     url: 'https://bitok.org/ru/aml-checks',
     logoUrl: '/bitok.png',
     details: {
@@ -3716,10 +3691,10 @@ const OFFERS: Offer[] = ([
     category: 'Crypto',
     subCategory: 'AML',
     name: 'GetBlock',
-    description: {
-      ru: 'AML-сервис для проверки криптовалютного адреса или хеша транзакции с отчётом о рисках.',
-      en: 'AML service for checking a crypto address or transaction hash with a risk report.'
-    },
+    description: englishFallback(
+      'AML-сервис для проверки криптовалютного адреса или хеша транзакции с отчётом о рисках.',
+      'AML check for a crypto address or transaction hash with a risk report. A quick second opinion next to AMLBot or BitOK.',
+    ),
     url: 'https://getblock.net/',
     logoUrl: '/getblock.png',
     details: {
@@ -4105,13 +4080,7 @@ const OFFERS: Offer[] = ([
         zh: 'CS/TF/Rust 物品',
         ko: 'CS/TF/Rust 아이템'
       },
-      paymentMethods: {
-        ru: 'Мир/СБП, карты, крипта',
-        en: 'Mir/SBP, cards, crypto',
-        es: 'Mir/SBP, tarjetas, cripto',
-        zh: 'Mir/SBP、银行卡、加密货币',
-        ko: 'Mir/SBP, 카드, 암호화폐'
-      }
+      paymentMethods: englishFallback('Мир/СБП, карты, крипта', 'Cards, crypto')
     }
   },
   {
@@ -4139,13 +4108,7 @@ const OFFERS: Offer[] = ([
         zh: 'TF/Rust 物品',
         ko: 'TF/Rust 아이템'
       },
-      paymentMethods: {
-        ru: 'Мир/СБП, карты, крипта',
-        en: 'Mir/SBP, cards, crypto',
-        es: 'Mir/SBP, tarjetas, cripto',
-        zh: 'Mir/SBP、银行卡、加密货币',
-        ko: 'Mir/SBP, 카드, 암호화폐'
-      }
+      paymentMethods: englishFallback('Мир/СБП, карты, крипта', 'Cards, crypto')
     }
   },
   {
@@ -4167,13 +4130,7 @@ const OFFERS: Offer[] = ([
         zh: 'CS/TF/Rust 物品',
         ko: 'CS/TF/Rust 아이템'
       },
-      paymentMethods: {
-        ru: 'Мир/СБП, карты, крипта',
-        en: 'Mir/SBP, cards, crypto',
-        es: 'Mir/SBP, tarjetas, cripto',
-        zh: 'Mir/SBP、银行卡、加密货币',
-        ko: 'Mir/SBP, 카드, 암호화폐'
-      }
+      paymentMethods: englishFallback('Мир/СБП, карты, крипта', 'Cards, crypto')
     }
   },
   {
@@ -4195,13 +4152,7 @@ const OFFERS: Offer[] = ([
         zh: 'CS2 物品',
         ko: 'CS2 아이템'
       },
-      paymentMethods: {
-        ru: 'Мир/СБП, карты, крипта',
-        en: 'Mir/SBP, cards, crypto',
-        es: 'Mir/SBP, tarjetas, cripto',
-        zh: 'Mir/SBP、银行卡、加密货币',
-        ko: 'Mir/SBP, 카드, 암호화폐'
-      }
+      paymentMethods: englishFallback('Мир/СБП, карты, крипта', 'Cards, crypto')
     }
   },
   {
@@ -4223,13 +4174,7 @@ const OFFERS: Offer[] = ([
         zh: '通过 Steam 登录名',
         ko: 'Steam 로그인으로'
       },
-      paymentMethods: {
-        ru: 'Мир/СБП, карты, крипта',
-        en: 'Mir/SBP, cards, crypto',
-        es: 'Mir/SBP, tarjetas, cripto',
-        zh: 'Mir/SBP、银行卡、加密货币',
-        ko: 'Mir/SBP, 카드, 암호화폐'
-      }
+      paymentMethods: englishFallback('Мир/СБП, карты, крипта', 'Cards, crypto')
     }
   },
   {
@@ -4251,13 +4196,7 @@ const OFFERS: Offer[] = ([
         zh: '通过 Steam 登录名',
         ko: 'Steam 로그인으로'
       },
-      paymentMethods: {
-        ru: 'Мир/СБП, карты, крипта',
-        en: 'Mir/SBP, cards, crypto',
-        es: 'Mir/SBP, tarjetas, cripto',
-        zh: 'Mir/SBP、银行卡、加密货币',
-        ko: 'Mir/SBP, 카드, 암호화폐'
-      }
+      paymentMethods: englishFallback('Мир/СБП, карты, крипта', 'Cards, crypto')
     }
   },
   {
@@ -4644,7 +4583,7 @@ const OFFERS: Offer[] = ([
     details: {
       geo: { ru: 'Несколько локаций', en: 'Multiple locations' },
       types: { ru: 'VDS/VPS, Linux, бюджетные конфигурации', en: 'VDS/VPS, Linux, budget configs' },
-      paymentMethods: { ru: 'СБП/Мир, Visa/MC, Крипта', en: 'SBP/Mir, Visa/MC, Crypto' }
+      paymentMethods: englishFallback('СБП/Мир, Visa/MC, Крипта', 'Cards, crypto')
     }
   },
   {
@@ -4655,11 +4594,12 @@ const OFFERS: Offer[] = ([
     name: 'VDSina',
     description: VPS_PAGE_BY_ID['vps-vdsina'].editorial.description,
     url: 'https://vdsina.ru/?partner=fd6mvbusbj46',
+    enUrl: 'https://vdsina.com/',
     logoUrl: '/vdsina.webp',
     details: {
-      geo: { ru: 'РФ и зарубежные локации', en: 'RU and foreign locations' },
+      geo: englishFallback('РФ и зарубежные локации', 'EU data centers'),
       types: { ru: 'VDS/VPS, Linux, Windows, быстрый запуск', en: 'VDS/VPS, Linux, Windows, quick launch' },
-      paymentMethods: { ru: 'СБП/Мир, Visa/MC, Крипта', en: 'SBP/Mir, Visa/MC, Crypto' }
+      paymentMethods: englishFallback('СБП/Мир, Visa/MC, Крипта', 'Cards, crypto')
     }
   },
   {
@@ -4672,9 +4612,9 @@ const OFFERS: Offer[] = ([
     url: 'https://billing.spacecore.pro/billmgr?from=59744',
     logoUrl: '/spacecore.webp',
     details: {
-      geo: { ru: 'Разные локации', en: 'Different locations' },
+      geo: englishFallback('Разные локации', 'Europe, US, Asia'),
       types: { ru: 'VPS/VDS, серверная инфраструктура', en: 'VPS/VDS, server infrastructure' },
-      paymentMethods: { ru: 'СБП/Мир, Visa/MC, Крипта', en: 'SBP/Mir, Visa/MC, Crypto' }
+      paymentMethods: englishFallback('СБП/Мир, Visa/MC, Крипта', 'Cards, crypto')
     }
   },
   {
@@ -4687,9 +4627,10 @@ const OFFERS: Offer[] = ([
     url: 'https://aeza.net/?ref=887153',
     logoUrl: '/aeza.webp',
     details: {
-      geo: { ru: 'Разные страны и дата-центры', en: 'Different countries and data centers' },
-      types: { ru: 'VPS/VDS, выделенные серверы, инфраструктура', en: 'VPS/VDS, dedicated servers, infrastructure' },
-      paymentMethods: { ru: 'СБП/Мир, Visa/MC, Крипта', en: 'SBP/Mir, Visa/MC, Crypto' }
+      geo: englishFallback('Разные страны и дата-центры', '11 locations: Europe, US, Russia'),
+      types: englishFallback('VPS/VDS, выделенные серверы, инфраструктура', 'VPS, dedicated servers'),
+      paymentMethods: englishFallback('СБП/Мир, Visa/MC, Крипта', 'Cards, crypto'),
+      price: englishFallback('', 'from about €6 a month')
     }
   },
   // SOCIAL BOOST
@@ -5138,11 +5079,6 @@ const OFFER_DESCRIPTION_TRANSLATIONS: Partial<Record<string, Partial<Record<Lang
     ko: '여러 방향과 RU/CIS 사용자에게 편한 결제 방식을 제공하는 가상 번호 서비스입니다.',
   },
 
-  'steam-lis-skins': {
-    es: 'Marketplace de skins cómodo para recargar Steam mediante ítems. Muestra la diferencia con Steam, lo que ayuda a buscar recargas en plus.',
-    zh: '用于通过物品充值 Steam 的皮肤市场。会显示与 Steam 的价格差，便于寻找“正收益”充值机会。',
-    ko: '아이템으로 Steam을 충전할 때 편한 스킨 마켓입니다. Steam과의 가격 차이를 보여줘 플러스 충전 기회를 찾기 쉽습니다.',
-  },
   'steam-tf2lavka': {
     es: 'Opción práctica para recargar mediante llaves y objetos TF/Rust. Algunos ítems pueden venderse sin trade ban, por eso es cómoda cuando no quieres esperar.',
     zh: '通过 TF/Rust 钥匙和物品充值的实用选项。部分物品没有交易冷却，因此不想等待时很方便。',
@@ -5152,21 +5088,6 @@ const OFFER_DESCRIPTION_TRANSLATIONS: Partial<Record<string, Partial<Record<Lang
     es: 'Tiene recarga directa por login y opción de recarga mediante ítems. Para plus conviene comparar precios con la tabla y Steam Market.',
     zh: '支持通过登录名直接充值，也支持通过物品充值。想获得正收益时，需要结合表格和 Steam 市场价格比较。',
     ko: '로그인 직접 충전과 아이템 충전을 모두 지원합니다. 플러스 충전을 노릴 때는 표와 Steam Market 가격 비교가 필요합니다.',
-  },
-  'steam-csmoney': {
-    es: 'Marketplace grande de skins CS2. Puede servir para recargar Steam mediante ítems si sabes elegir skins líquidos y revisar comisiones.',
-    zh: '大型 CS2 皮肤市场。如果会选择流动性好的皮肤并核对手续费，可用于通过物品充值 Steam。',
-    ko: '큰 CS2 스킨 마켓입니다. 유동성 있는 스킨을 고르고 수수료를 확인할 수 있다면 아이템으로 Steam 충전에 활용할 수 있습니다.',
-  },
-  'steam-ggsel': {
-    es: 'Recarga rápida de Steam por login. Buena cuando quieres saldo sin comerciar ítems, pero normalmente con comisión cercana al 10%.',
-    zh: '通过 Steam 登录名快速充值。适合不想处理物品交易、只想快速到账的情况，但通常有约 10% 手续费。',
-    ko: 'Steam 로그인으로 빠르게 충전하는 옵션입니다. 아이템 거래 없이 잔액이 필요할 때 좋지만 보통 약 10% 수수료가 있습니다.',
-  },
-  'steam-playerok': {
-    es: 'Recarga rápida por login a través de vendedores del marketplace. Cómoda para resultado inmediato; revisa siempre rating y reseñas.',
-    zh: '通过市场卖家按登录名快速充值。适合需要立即到账的情况，但务必查看卖家评分和评价。',
-    ko: '마켓플레이스 판매자를 통한 로그인 빠른 충전입니다. 즉시 결과가 필요할 때 편하며, 판매자 평점과 리뷰를 꼭 확인하세요.',
   },
 
   zarub: {
@@ -5209,11 +5130,6 @@ const OFFER_DESCRIPTION_TRANSLATIONS: Partial<Record<string, Partial<Record<Lang
     es: 'Hosting para VPS/VDS e infraestructura. Puede ser alternativa si necesitas otras ubicaciones, configuraciones o precios.',
     zh: 'VPS/VDS 和服务器基础设施服务商。如果需要其他地区、配置或价格，可以作为备选。',
     ko: 'VPS/VDS와 서버 인프라용 호스팅입니다. 다른 위치, 구성, 가격이 필요할 때 대안으로 볼 수 있습니다.',
-  },
-  'vps-aeza': {
-    es: 'Proveedor conocido con muchas soluciones de infraestructura. Interesante cuando necesitas configuraciones potentes o ubicaciones distintas.',
-    zh: '知名服务器和 VPS/VDS 提供商，基础设施产品较多。适合需要更强配置或不同地区的情况。',
-    ko: '다양한 인프라 제품을 제공하는 잘 알려진 서버/VPS 제공업체입니다. 강한 구성이나 다양한 위치가 필요할 때 볼 만합니다.',
   },
 
   'boost-twiboost': {
@@ -6388,6 +6304,7 @@ export default function App() {
     ? currentSeoLanding
     : SECTION_SEO[activeCategory];
   const SectionHeading = selectedOffer ? 'h2' : 'h1';
+  const amlGuide = lang !== 'ru' && currentSeoLanding?.resultPoints ? currentSeoLanding : undefined;
   const sectionHeading = currentSeoLanding?.heading
     || pageHeadings[isHomeRoute ? '/' : CATEGORY_ROUTES[activeCategory]]
     || currentSectionSeo.heading;
@@ -6661,7 +6578,7 @@ export default function App() {
                             <InfoRow
                               icon={offer.subCategory === 'AML' ? Monitor : offer.subCategory === 'Wallet' ? Layers : Globe}
                               label={offer.subCategory === 'AML'
-                                ? tx({ ru: 'Формат', en: 'Format', es: 'Formato', zh: '使用方式', ko: '이용 방식' })
+                                ? tx({ ru: 'Формат', en: 'Access' })
                                 : offer.subCategory === 'Wallet'
                                   ? tx({ ru: 'Сети', en: 'Networks', es: 'Redes', zh: '网络', ko: '네트워크' })
                                   : t.geo}
@@ -6680,8 +6597,8 @@ export default function App() {
                             )}
                             <InfoRow icon={Cpu} label={modelFactLabel(offer, lang)} value={l(offer.details?.models)} />
                             <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms?.join(', ')} />
-                            <InfoRow icon={Coins} label={l(offer.details?.models) ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
-                            {offer.category === 'AI' && <InfoRow icon={CreditCard} label={tx({ru:'Цена',en:'Price'})} value={l(offer.details?.price)} />}
+                            <InfoRow icon={Coins} label={l(offer.details?.models) ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang, offer.id)} />
+                            {(offer.category === 'AI' || offer.id === 'vps-aeza' && lang !== 'ru') && <InfoRow icon={CreditCard} label={tx({ru:'Цена',en:'Price'})} value={l(offer.details?.price)} />}
                           </>
                         )}
                       </div>
@@ -6928,7 +6845,7 @@ export default function App() {
   });
 
   const OfferContent=initialServiceModal || ServiceModal;
-  const serviceModalProps = {PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLocalizedOfferRoute,OfferModalHeading,ServiceEditorialSections,ServiceRichText,ServiceParagraphs,ArticleVideo,getServiceContextualGuideLinks,getPartnerIntroduction,getExternalLinkRel,isTelegramUrl,getServiceGuide,trackAnalyticsEvent,lang,selectedOffer,copiedPromoId,l,lList,tx,offerTitle,offerDescription,t,copyToClipboard,handleOfferOpen,handleOfferClose,selectedOfferHeading,isSelectedOfferMobileAntidetect,selectedVpnTerms,selectedEditorialNotes,selectedAlternatives,InfoRow};
+  const serviceModalProps = {PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLocalizedOfferRoute,OfferModalHeading,ServiceEditorialSections,ServiceRichText,ServiceParagraphs,ArticleVideo,getServiceContextualGuideLinks,getPartnerIntroduction,getExternalLinkRel,isTelegramUrl,getServiceGuide,trackAnalyticsEvent,lang,selectedOffer:localizeOffer(selectedOffer, lang),copiedPromoId,l,lList,tx,offerTitle,offerDescription,t,copyToClipboard,handleOfferOpen,handleOfferClose,selectedOfferHeading,isSelectedOfferMobileAntidetect,selectedVpnTerms,selectedEditorialNotes,selectedAlternatives,InfoRow};
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -7030,7 +6947,10 @@ export default function App() {
             {t.heroTitle}
             <span className="site-wordmark-glint" aria-hidden="true"><span>{t.heroTitle}</span></span>
           </p>
-          {activeCategory === 'Crypto' ? <CryptoSubtitle filter={subFilter} language={lang} /> : <p className="text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+          {amlGuide ? <div className="mx-auto mb-10 max-w-3xl">
+            <SectionHeading className="mb-3 font-display text-2xl font-black md:text-3xl">{l(amlGuide.heroHeading)}</SectionHeading>
+            <p className="text-lg leading-relaxed text-white/60">{l(amlGuide.heroIntro)}</p>
+          </div> : activeCategory === 'Crypto' ? <CryptoSubtitle filter={subFilter} language={lang} /> : <p className="text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-light">
             {t.heroSub}
           </p>}
 
@@ -7376,17 +7296,27 @@ export default function App() {
                 {lList<string>(lessRestrictedDisclaimer).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               </section>
             )}
-            {activeCategory === 'Crypto' && subFilter === 'AML' && (
+            {amlGuide ? (
+              <section className="mb-7 space-y-4 rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-sm leading-relaxed text-white/75 md:text-base">
+                {l(amlGuide.intro)?.split('\n\n').map(text => <p key={text}>{text}</p>)}
+                <div className="grid gap-6 md:grid-cols-2">
+                  <div>
+                    <h2 className="mb-3 font-display text-xl font-bold text-white">How to check</h2>
+                    <ol className="list-decimal space-y-2 pl-5 marker:text-brand-purple">
+                      {lList(amlGuide.points).map(step => <li key={step}>{step}</li>)}
+                    </ol>
+                  </div>
+                  <div>
+                    <h2 className="mb-3 font-display text-xl font-bold text-white">What the result means</h2>
+                    <ul className="list-disc space-y-2 pl-5 marker:text-brand-purple">
+                      {amlGuide.resultPoints?.map(point => <li key={point}>{point}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            ) : activeCategory === 'Crypto' && subFilter === 'AML' && (
               <section className="mb-7 rounded-2xl border border-brand-purple/20 bg-brand-purple/[0.07] px-5 py-4 text-sm font-medium leading-relaxed text-white/60">
-                <p>
-                  {tx({
-                    ru: 'Вставляй только публичный адрес кошелька или хеш транзакции. Сид-фраза и приватный ключ для AML-проверки не нужны. Результаты сервисов могут отличаться, потому что у них разные базы и алгоритмы оценки.',
-                    en: 'Only paste a public wallet address or transaction hash. An AML check never needs your seed phrase or private key. Results may differ because services use different data and scoring models.',
-                    es: 'Introduce solo una dirección pública o el hash de la transacción. Una comprobación AML no necesita tu frase semilla ni clave privada. Los resultados pueden variar según la base y el modelo.',
-                    zh: '只需粘贴公开钱包地址或交易哈希。AML 检查不需要助记词或私钥。不同服务使用的数据和评分模型不同，结果可能有差异。',
-                    ko: '공개 지갑 주소나 거래 해시만 입력하세요. AML 검사에 시드 문구나 개인 키는 필요하지 않습니다. 서비스마다 데이터와 평가 방식이 달라 결과가 다를 수 있습니다.'
-                  })}
-                </p>
+                <p>Вставляй только публичный адрес кошелька или хеш транзакции. Сид-фраза и приватный ключ для AML-проверки не нужны. Результаты сервисов могут отличаться, потому что у них разные базы и алгоритмы оценки.</p>
               </section>
             )}
             <div className="space-y-14">
@@ -7420,7 +7350,7 @@ export default function App() {
       </main>
 
       {/* SEO Section Intro */}
-      {!isHomeHub && (activeCategory === 'AI' ? <section className="relative z-10 mx-auto mt-16 max-w-6xl px-6" data-ai-section>
+      {!isHomeHub && !amlGuide && (activeCategory === 'AI' ? <section className="relative z-10 mx-auto mt-16 max-w-6xl px-6" data-ai-section>
         <SectionHeading className="mb-6 font-display text-2xl font-black text-white md:text-3xl">{l(aiSection.heading)}</SectionHeading>
         <AiSectionContent blocks={l(aiSection.blocks as Localized<ArticleBlock[]>)} />
       </section> : <section className="max-w-6xl mx-auto px-6 mt-16 relative z-10">
@@ -7473,7 +7403,7 @@ export default function App() {
           </a>
         </div>
       )}
-      {currentSeoLanding && (
+      {currentSeoLanding && !amlGuide && (
         <section className="max-w-4xl mx-auto px-6 mt-5 relative z-10">
           <details className="group">
             <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1.5 text-[10px] font-bold text-white/15 transition-colors hover:text-white/35 [&::-webkit-details-marker]:hidden">

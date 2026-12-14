@@ -106,7 +106,7 @@ export const antarcticExchangePage = {
 export const antarcticSteamDetails = {
   rate: localized('комиссия 0,5$', '$0.50 fee'),
   types: localized('По логину Steam', 'By Steam login'),
-  paymentMethods: localized('USDT или рубли по СБП через баланс кошелька', 'USDT or RUB via SBP through the wallet balance'),
+  paymentMethods: localized('USDT или рубли по СБП через баланс кошелька', 'USDT through the wallet balance'),
   nuances: localized([
     'Курс 1 USD = 1$, комиссия 0,5$ за пополнение (по данным приложения на 30.10.2026).',
     'Деньги зачисляются по внутреннему курсу вашего региона Steam.',
@@ -124,11 +124,11 @@ export const antarcticSteamPage = {
   slug: 'antarctic-wallet',
   title: localized('Antarctic Wallet: пополнение Steam по логину с USDT | Hopscup Tools', 'Antarctic Wallet: Steam top-up by login with USDT | Hopscup Tools'),
   heading: localized('Пополнение Steam через Antarctic Wallet', 'Steam top-up through Antarctic Wallet'),
-  description: localized('Пополнение Steam по логину аккаунта прямо в кошельке Antarctic Wallet: с баланса USD по курсу 1 к 1 и фиксированной комиссией 0,5$. Баланс кошелька пополняется USDT или рублями по СБП.', 'Top up Steam by account login inside Antarctic Wallet from a USD balance at a 1:1 rate with a fixed $0.50 fee. Fund the wallet with USDT or RUB via SBP.'),
-  keywords: localized('Antarctic Wallet Steam, пополнение Steam по логину, Steam за USDT, Steam по СБП', 'Antarctic Wallet Steam, Steam top-up by login, Steam with USDT, Steam SBP'),
+  description: localized('Пополнение Steam по логину аккаунта прямо в кошельке Antarctic Wallet: с баланса USD по курсу 1 к 1 и фиксированной комиссией 0,5$. Баланс кошелька пополняется USDT или рублями по СБП.', 'Top up Steam by account login inside Antarctic Wallet from a USD balance at a 1:1 rate with a fixed $0.50 fee. Fund the wallet with USDT.'),
+  keywords: localized('Antarctic Wallet Steam, пополнение Steam по логину, Steam за USDT, Steam по СБП', 'Antarctic Wallet Steam, Steam top-up by login, Steam with USDT'),
   editorial: {
-    description: localized('Пополнение Steam по логину аккаунта прямо в кошельке Antarctic Wallet: с баланса USD по курсу 1 к 1 и фиксированной комиссией 0,5$. Баланс кошелька пополняется USDT или рублями по СБП.', 'Top up Steam by account login inside Antarctic Wallet from a USD balance at a 1:1 rate with a fixed $0.50 fee. Fund the wallet with USDT or RUB via SBP.'),
-    bestFor: localized(['Пополнение Steam по логину без покупки и продажи предметов.', 'Оплата с баланса кошелька, пополненного USDT или рублями по СБП.'], ['Top up Steam by login without buying or selling items.', 'Pay from a wallet balance funded with USDT or RUB via SBP.']),
+    description: localized('Пополнение Steam по логину аккаунта прямо в кошельке Antarctic Wallet: с баланса USD по курсу 1 к 1 и фиксированной комиссией 0,5$. Баланс кошелька пополняется USDT или рублями по СБП.', 'Top up Steam by account login inside Antarctic Wallet from a USD balance at a 1:1 rate with a fixed $0.50 fee. Fund the wallet with USDT.'),
+    bestFor: localized(['Пополнение Steam по логину без покупки и продажи предметов.', 'Оплата с баланса кошелька, пополненного USDT или рублями по СБП.'], ['Top up Steam by login without buying or selling items.', 'Pay from a wallet balance funded with USDT.']),
     considerations: antarcticSteamDetails.nuances,
   },
 };

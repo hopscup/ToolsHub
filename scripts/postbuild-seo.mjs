@@ -45,14 +45,15 @@ import { createGuideRefreshContent } from '../src/data/guideRefreshContent.js';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, serviceCategoryNames, getServiceGuide, plainSeoText, compactSeoTitle, sectionSeoTitles } from '../src/data/servicePresentation.js';
 import { siteDateModified } from '../src/data/buildDate.js';
 import { getCatalogServiceFacts, getLocalizedEditorialLinks, getServiceEditorialLinks, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
-import { getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
+import { getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
 import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
 import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
 import { smsPages } from '../src/data/smsPages.js';
 import { socialPages } from '../src/data/socialPages.js';
-import { steamPages } from '../src/data/steamPages.js';
-import { vpsPages } from '../src/data/vpsPages.js';
+import { steamPages, steamHubEnglish } from '../src/data/steamPages.js';
+import { englishFallback } from '../src/data/englishFallback.js';
+import { vpsPages, vpsHubEnglish } from '../src/data/vpsPages.js';
 import { allVpnConsiderations, allVpnPros, allVpnSummary, impVpnPage, vpnTerms } from '../src/data/vpnDetails.js';
 import { newVpnPages } from '../src/data/vpnUpdates.js';
 
@@ -78,6 +79,7 @@ const collectionItems = (section, language) => {
   const items = Array.isArray(section.items) ? section.items : section.items?.[language.code] || section.items?.en || [];
   if (language.code !== 'en') return items;
   if (section.route === '/account-shop') return englishCatalog.filter(offer => offer.category === 'Stores').map(offer => offer.name);
+  if (section.route === '/vps') return englishCatalog.filter(offer => offer.category === 'VPS').map(offer => offer.name);
   return isCatalogRouteVisible(section.route, 'en') ? items.filter(name => !hiddenEnglishNames.has(name)) : [];
 };
 const accountFarmContent = createAccountFarmContent(OFFERS);
@@ -435,20 +437,14 @@ const sections = [
     route: '/vps',
     priority: '0.85',
     changefreq: 'weekly',
-    title: {
-      ru: 'VDS и VPS серверы для ботов, скриптов и работы | Hopscup Tools',
-      en: 'VDS and VPS servers for bots, scripts, and work | Hopscup Tools',
-      es: 'Servidores VDS/VPS para bots, scripts y trabajo | Hopscup Tools',
-      zh: '机器人、脚本和工作用 VDS/VPS 服务器 | Hopscup Tools',
-      ko: '봇, 스크립트, 작업용 VDS/VPS 서버 | Hopscup Tools',
-    },
-    description: {
-      ru: 'Подборка VDS/VPS хостингов для ботов, скриптов, парсинга, нод и удаленной работы: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-      en: 'VDS/VPS hosting for bots, scripts, scraping, nodes and remote work: Xorek, VDSina, SpaceCore and AEZA.',
-      es: 'Hosting VDS/VPS para bots, scripts, scraping, nodos y trabajo remoto: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-      zh: '用于机器人、脚本、采集、节点和远程工作的 VDS/VPS 主机：MaCloud、Xorek、VDSina、SpaceCore、AEZA。',
-      ko: '봇, 스크립트, 스크래핑, 노드, 원격 작업용 VDS/VPS 호스팅: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
-    },
+    title: englishFallback(
+      'VDS и VPS серверы для ботов, скриптов и работы | Hopscup Tools',
+      vpsHubEnglish.title,
+    ),
+    description: englishFallback(
+      'Подборка VDS/VPS хостингов для ботов, скриптов, парсинга, нод и удаленной работы: MaCloud, Xorek, VDSina, SpaceCore, AEZA.',
+      vpsHubEnglish.description,
+    ),
     heading: pageHeadings['/vps'],
     intro: {
       ru: 'Серверы пригодятся, когда бот, скрипт, парсер, нода или рабочая среда должны стабильно работать независимо от домашнего ПК.',
@@ -459,7 +455,7 @@ const sections = [
     },
     keywords: {
       ru: 'vps сервер, vds сервер, сервер для бота, хостинг для парсинга, сервер для ноды, macloud, xorek, vdsina',
-      en: 'vps server, vds server, server for bot, scraping hosting, node server, MaCloud, Xorek, VDSina',
+      en: 'vps server, vds server, server for bot, scraping hosting, node server, Aeza, SpaceCore, VDSina, Xorek',
       es: 'servidor vps, servidor vds, servidor para bot, hosting scraping',
       zh: 'VPS 服务器, VDS 服务器, 机器人服务器, 采集主机',
       ko: 'VPS 서버, VDS 서버, 봇 서버, 스크래핑 호스팅',
@@ -521,28 +517,19 @@ const sections = [
     route: '/steam-topup',
     priority: '0.85',
     changefreq: 'weekly',
-    title: {
-      ru: 'Пополнение Steam из РФ по логину и через предметы | Hopscup Tools',
-      en: 'Steam top-up by login and through items | Hopscup Tools',
-      es: 'Recarga de Steam por login y con ítems | Hopscup Tools',
-      zh: 'Steam 登录名充值与物品充值 | Hopscup Tools',
-      ko: 'Steam 로그인 충전 및 아이템 충전 | Hopscup Tools',
-    },
-    description: {
-      ru: 'Способы пополнения Steam: по логину, через предметы CS/TF/Rust, пополнение из РФ, быстрые варианты и пополнение в плюс до 30%.',
-      en: 'Steam top-up methods: by login, CS/TF/Rust items, local top-ups, fast options, and item-based top-ups with potential upside.',
-      es: 'Métodos de recarga de Steam: por login, con ítems CS/TF/Rust, opciones rápidas y recarga con ítems.',
-      zh: 'Steam 充值方式：通过登录名、CS/TF/Rust 物品、本地快速充值和物品充值。',
-      ko: 'Steam 충전 방법: 로그인 충전, CS/TF/Rust 아이템 충전, 현지 빠른 충전, 아이템 충전.',
-    },
+    title: englishFallback(
+      'Пополнение Steam из РФ по логину и через предметы | Hopscup Tools',
+      steamHubEnglish.title,
+    ),
+    description: englishFallback(
+      'Способы пополнения Steam: по логину, через предметы CS/TF/Rust, пополнение из РФ, быстрые варианты и пополнение в плюс до 30%.',
+      steamHubEnglish.description,
+    ),
     heading: pageHeadings['/steam-topup'],
-    intro: {
-      ru: 'Можно пополнять Steam быстро по логину с комиссией или через предметы, если готов сверять цены и ждать продажи на маркете.',
-      en: 'Steam can be topped up quickly by login with a fee or through items if you are ready to compare prices and wait for market sales.',
-      es: 'Puedes recargar Steam por login con comisión o mediante ítems si estás listo para comparar precios y esperar la venta.',
-      zh: 'Steam 可以通过登录名快速充值并支付手续费，也可以通过物品充值，但需要比价并等待市场出售。',
-      ko: 'Steam은 수수료를 내고 로그인으로 빠르게 충전하거나, 가격 비교와 판매 대기를 감수하고 아이템으로 충전할 수 있습니다.',
-    },
+    intro: englishFallback(
+      'Можно пополнять Steam быстро по логину с комиссией или через предметы, если готов сверять цены и ждать продажи на маркете.',
+      steamHubEnglish.intro,
+    ),
     keywords: {
       ru: 'пополнение steam, пополнить steam из россии, steam по логину, пополнение steam предметами, lis skins, tf2lavka, cs money',
       en: 'Steam top up, Steam login top up, Steam items top up, LIS-SKINS, TF2Lavka, CS.MONEY',
@@ -550,13 +537,10 @@ const sections = [
       zh: 'Steam 充值, Steam 登录名充值, Steam 物品充值',
       ko: 'Steam 충전, Steam 로그인 충전, Steam 아이템 충전',
     },
-    points: {
-      ru: ['Через логин проще и быстрее, но обычно с комиссией.', 'Через предметы можно выйти в плюс, но нужно сверять ликвидность и цену в Steam.', 'Для РФ также встречается пополнение через банки вроде Сбера и Ozon с комиссией.'],
-      en: ['Login top-up is simpler and faster but usually has a fee.', 'Item-based top-ups can be profitable, but liquidity and Steam prices must be checked.', 'Local bank top-ups may also be available with a commission.'],
-      es: ['Por login es más fácil y rápido, pero suele tener comisión.', 'Con ítems puede ser rentable, pero revisa liquidez y precio.', 'También puede haber opciones bancarias locales con comisión.'],
-      zh: ['登录名充值更简单更快，但通常有手续费。', '物品充值可能更划算，但必须检查流动性和 Steam 价格。', '本地银行充值也可能可用，但会有手续费。'],
-      ko: ['로그인 충전은 쉽고 빠르지만 보통 수수료가 있습니다.', '아이템 충전은 이득일 수 있지만 유동성과 Steam 가격을 확인해야 합니다.', '현지 은행 충전도 수수료와 함께 가능할 수 있습니다.'],
-    },
+    points: englishFallback(
+      ['Через логин проще и быстрее, но обычно с комиссией.', 'Через предметы можно выйти в плюс, но нужно сверять ликвидность и цену в Steam.', 'Для РФ также встречается пополнение через банки вроде Сбера и Ozon с комиссией.'],
+      ['Login top-up is simpler and faster but usually has a fee.', 'Item-based top-ups can be profitable, but liquidity and Steam prices must be checked.', 'For a quick top-up, compare the final fee on GGsel and Playerok.'],
+    ),
     items: ['LIS-SKINS', 'TF2Lavka', 'AIM.market', 'CS.MONEY', 'GGSel', 'Playerok', 'Antarctic Wallet'],
     serviceLinks: { 'Antarctic Wallet': '/steam-topup/antarctic-wallet' },
   },
@@ -1981,7 +1965,8 @@ const renderHomeStatic = language => {
 
 const renderStaticContent = (section, language, pageLanguage = language) => {
   if (section.id === 'home' && ['ru','en'].includes(language.code)) return renderHomeStatic(language);
-  const offer = offersByRoute.get(section.route);
+  const offer = localizeOffer(offersByRoute.get(section.route), language.code);
+  const amlResults = language.code !== 'ru' && section.resultPoints;
   const article = articleFallbackByRoute[section.route];
   const vpn = section.route.startsWith('/proxy-vpn/') ? vpnTerms[section.route.slice('/proxy-vpn/'.length)] : undefined;
   const title = article?.title || getLanguage(section.heading, language);
@@ -2011,7 +1996,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         <header class="fallback-hero">
           ${article ? `<p class="fallback-badge">${escapeHtml(article.badge)}</p>` : ''}
           <h1>${escapeHtml(heroTitle)}</h1>
-          ${section.id === 'ai' || offer?.category === 'AI' ? '' : (offer ? splitServiceParagraphs(heroIntro) : [heroIntro]).map(text => `<p>${escapeHtml(text)}</p>`).join('')}
+          ${section.id === 'ai' || offer?.category === 'AI' ? '' : (offer ? splitServiceParagraphs(heroIntro) : [heroIntro]).map(text => `<p>${offer && !article && language.code !== 'ru' && offer.editorial?.inlineLinks ? renderServiceRichText(text, offer, language) : escapeHtml(text)}</p>`).join('')}
           ${(section.articleIntroParagraphs || []).map(paragraph => typeof paragraph === 'string' ? `<p>${escapeHtml(paragraph)}</p>` : renderGuideBlocks([{ type: 'paragraph', content: paragraph }])).join('')}
           ${section.articleIntroCallout ? renderGuideBlocks([{ type: 'callout', level: 2, ...section.articleIntroCallout }]) : ''}
           ${section.articleVideo ? `<p>${renderLink({ href: section.articleVideo.url, label: section.articleVideo.caption })}</p>` : ''}
@@ -2026,12 +2011,15 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
         ${section.articleToc ? `<nav aria-label="Содержание статьи"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
         ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody()}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route)}</div>` : `
-        ${section.heroHeading ? `
+        ${amlResults ? `
+        ${splitServiceParagraphs(intro).map(text => `<p>${escapeHtml(text)}</p>`).join('')}
+        <section><h2>How to check</h2><ol>${points.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ol></section>
+        <section><h2>What the result means</h2><ul>${amlResults.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ul></section>` : section.heroHeading ? `
         <section>
           ${heroTitle !== title ? `<h2>${escapeHtml(title)}</h2>` : ''}
           <p>${escapeHtml(intro)}</p>
         </section>` : ''}
-        ${section.id === 'ai' ? '' : `<section>
+        ${section.id === 'ai' || amlResults ? '' : `<section>
           <h2>${escapeHtml(pointsHeading)}</h2>
           <ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join('\n            ')}</ul>
         </section>`}

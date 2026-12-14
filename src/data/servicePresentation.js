@@ -160,6 +160,7 @@ export const getServiceFacts = (offer, language) => {
   };
   const modelCardLabels = localizedServiceValue(offer.details?.models, language)
     ? {types: language === 'ru' ? 'Тип' : 'Type', models: modelFactLabel(offer, language), paymentMethods: language === 'ru' ? 'Оплата' : 'Payment'} : {};
+  if (offer.subCategory === 'AML' && language !== 'ru') modelCardLabels.geo = 'Access';
   for (const key of ['geo', 'types', 'models', 'price', 'freeTrial', 'ipRotation', 'paymentMethods', 'rate', 'fees', 'kyc', 'minTopup']) add(key, offer.details?.[key], modelCardLabels[key]);
   if (offer.subCategory === 'VPN') {
     add('allowlist', vpnTerms[offer.slug]?.allowlist);
@@ -174,13 +175,14 @@ export const getServiceFacts = (offer, language) => {
 };
 
 export const getCatalogServiceFacts = (offer, language) => getServiceFacts(offer, language)
-  .map(fact => fact.key === 'paymentMethods' ? { ...fact, value: catalogPaymentText(fact.value, language) } : fact)
+  .map(fact => fact.key === 'paymentMethods' ? { ...fact, value: catalogPaymentText(fact.value, language, offer.id) } : fact)
   .filter(fact => fact.value !== '');
 
 export const getServiceSummaryFacts = (offer, language, { vpnPrice, qr = false } = {}) => {
   const facts = getCatalogServiceFacts(offer, language);
-  if (offer.category === 'AI' && language !== 'ru' && facts.some(fact => fact.key === 'price')) {
-    return ['types', 'models', 'paymentMethods', 'price'].map(key => facts.find(fact => fact.key === key)).filter(Boolean);
+  if ((offer.category === 'AI' || offer.id === 'vps-aeza') && language !== 'ru' && facts.some(fact => fact.key === 'price')) {
+    const keys = offer.id === 'vps-aeza' ? ['geo', 'types', 'paymentMethods', 'price'] : ['types', 'models', 'paymentMethods', 'price'];
+    return keys.map(key => facts.find(fact => fact.key === key)).filter(Boolean);
   }
   if (vpnPrice) facts.push({ key: 'price', label: serviceFactLabels.price[language === 'ru' ? 0 : 1], value: vpnPrice });
   const keys = qr ? ['countries', 'fee', 'kyc'] : offer.subCategory === 'VPN' ? ['price', 'allowlist', 'geo'] : offer.cardStats ? ['issuance', 'topup', 'maintenance']
