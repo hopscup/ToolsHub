@@ -555,7 +555,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                       {tx({
                         ru: (
                         <>
-                          Хорошо подходят <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> и <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>. Оба сервиса поддерживают российские способы оплаты и в целом показывают стабильную работу. Для повседневных задач чаще всего используют <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> как основной вариант.
+                          Хорошо подходят <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> и <a href="https://365sms.cc/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>. Оба сервиса поддерживают российские способы оплаты и в целом показывают стабильную работу. Для повседневных задач чаще всего используют <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> как основной вариант.
                         </>
                         ),
                         en: (
@@ -565,17 +565,17 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                         ),
                         es: (
                         <>
-                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> y <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> son buenas opciones. Ambos aceptan métodos de pago rusos y suelen funcionar de forma estable.
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> y <a href="https://365sms.cc/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> son buenas opciones. Ambos aceptan métodos de pago rusos y suelen funcionar de forma estable.
                         </>
                         ),
                         zh: (
                         <>
-                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> 和 <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> 是不错的选择。两者都支持俄罗斯支付方式，整体比较稳定。
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a> 和 <a href="https://365sms.cc/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a> 是不错的选择。两者都支持俄罗斯支付方式，整体比较稳定。
                         </>
                         ),
                         ko: (
                         <>
-                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a>와 <a href="https://365sms.vip/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>가 좋은 선택입니다. 둘 다 러시아 결제 수단을 지원하고 전반적으로 안정적입니다.
+                          <a href="https://smsfast.vip/?ref=1100157" target="_blank" rel="sponsored noopener noreferrer" className="text-brand-purple hover:underline">SMS Fast</a>와 <a href="https://365sms.cc/?ref=37269" target="_blank" className="text-brand-purple hover:underline">365-SMS</a>가 좋은 선택입니다. 둘 다 러시아 결제 수단을 지원하고 전반적으로 안정적입니다.
                         </>
                         )
                       })}

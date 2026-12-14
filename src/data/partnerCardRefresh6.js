@@ -4,13 +4,13 @@ const fallback = (ru, en) => ({ ru, en, es: en, zh: en, ko: en });
 export const partnerMetadata6 = {
   'sms-hero': {
     route: '/sms-activators/herosms',
-    title: fallback("HeroSMS (ХироСМС): отзыв, виртуальные номера | Hopscup", "HeroSMS review: virtual numbers | Hopscup"),
-    description: fallback("Мой отзыв о HeroSMS: дешёвые виртуальные номера для регистрации Claude, ChatGPT, Discord и других сервисов. Как выбрать страну по доходимости и чем пополнять.", "My HeroSMS review: cheap virtual numbers for Claude, ChatGPT, Discord and more. How to pick a country by SMS delivery rates and fund your account."),
+    title: fallback("HeroSMS (ХироСМС): отзыв, виртуальные номера | Hopscup", "HeroSMS review: SMS-Activate alternative | Hopscup"),
+    description: fallback("Мой отзыв о HeroSMS: дешёвые виртуальные номера для регистрации Claude, ChatGPT, Discord и других сервисов. Как выбрать страну по доходимости и чем пополнять.", "My HeroSMS review: cheap virtual numbers for ChatGPT, Discord, Telegram and other signups. How to pick a country by delivery rate and how to top up."),
   },
   'sms-fast': {
     route: '/sms-activators/sms-fast',
     title: fallback("SMS-Fast: отзыв, виртуальные номера и аренда | Hopscup", "SMS-Fast review: virtual numbers and rentals | Hopscup"),
-    description: fallback("Мой отзыв о SMS-Fast: номера 190+ стран для регистрации от 11 ₽, прайс-лист с процентом доставки, аренда номера от суток до года, оплата по СБП, Мир и криптой.", "My SMS-Fast review: signup numbers from 190+ countries starting at RUB 11, delivery rates, day-to-year rentals, and SBP, Mir or crypto payments."),
+    description: fallback("Мой отзыв о SMS-Fast: номера 190+ стран для регистрации от 11 ₽, прайс-лист с процентом доставки, аренда номера от суток до года, оплата по СБП, Мир и криптой.", "SMS-Fast review: numbers from 190+ countries from about $0.12, a price list sorted by delivery rate, rentals from a day to a year, crypto payments."),
   },
   'ant-adspower': {
     route: '/antidetect/adspower',
@@ -26,7 +26,7 @@ export const partnerMetadata6 = {
 
 export const partnerEditorial6 = {
   'sms-hero': {
-    description: l("HeroSMS это сайт, где вы берёте виртуальный номер на пару минут, чтобы получить код из SMS при регистрации. Многие перешли сюда после закрытия SMS-Activate, и по брендовому запросу его ищут чаще остальных активаторов.\n\nЯ беру тут номера, когда нужна дешёвая регистрация: Claude, ChatGPT, Discord и всё в таком духе. Номера стоят от пары центов, а платите только за тот, на который код реально пришёл.", "HeroSMS lets you rent a virtual number for a few minutes to receive an SMS code during signup. It became a popular alternative after SMS-Activate closed and is one of the most searched-for brands in this category.\n\nI use it for inexpensive signups on Claude, ChatGPT, Discord and similar services. Numbers start at a couple of cents, and you only pay when a code actually arrives."),
+    description: l("HeroSMS это сайт, где вы берёте виртуальный номер на пару минут, чтобы получить код из SMS при регистрации. Многие перешли сюда после закрытия SMS-Activate, и по брендовому запросу его ищут чаще остальных активаторов.\n\nЯ беру тут номера, когда нужна дешёвая регистрация: Claude, ChatGPT, Discord и всё в таком духе. Номера стоят от пары центов, а платите только за тот, на который код реально пришёл.", "HeroSMS lets you rent a virtual number for a few minutes to receive an SMS code during signup. It became a popular alternative after SMS-Activate closed and is one of the most searched-for brands in this category.\n\nI use it for inexpensive signups on ChatGPT, Discord and similar services. Numbers start at a couple of cents, and you only pay when a code actually arrives."),
     capabilities: l([
       "Номера разных стран под сотни сервисов, от Claude и ChatGPT до Discord и Telegram.",
       "Кнопка «Топ 10 стран» с фильтром по успешным активациям за последние часы: сразу видно, какая страна сейчас реально принимает SMS.",
@@ -36,7 +36,7 @@ export const partnerEditorial6 = {
       "Numbers from multiple countries for hundreds of services, including Claude, ChatGPT, Discord and Telegram.",
       "The Top 10 Countries button filters successful activations from the past few hours, so you can see where codes are getting through.",
       "Cancel if no code arrives and the money goes back to your balance.",
-      "Top up in euros, dollars, rubles or crypto.",
+      "Top up in euros, dollars or crypto.",
     ]),
     pricing: l([
       "Номера от пары центов, точная цена зависит от сервиса и страны.",
@@ -64,7 +64,6 @@ export const partnerEditorial6 = {
     ], [
       "Look at the delivery rate, not just the lowest price. A cheap country can cost more in the end if codes never arrive.",
       "Buy a number only when you reach the code entry screen, so it does not expire while you fill in the form.",
-      "For Claude, choose the same country as your proxy or VPN IP.",
       "For an account you plan to keep for years, link your own number later or consider a longer rental.",
     ]),
     gettingStarted: l([
@@ -86,7 +85,7 @@ export const partnerEditorial6 = {
     ],
   },
   'sms-fast': {
-    description: l("SMS-Fast это сервис виртуальных номеров для регистрации и получения кодов из SMS. Номеров тут больше 190 стран, а главная фишка для меня это прайс-лист, где сразу видно процент доставки по каждой стране.\n\nЕго я держу как основной вариант на каждый день. Удобно платить из России, а если нужен номер не на один код, а надолго, его можно взять в аренду.", "SMS-Fast offers virtual phone numbers for signups and SMS codes. It covers 190+ countries, and the price list shows the delivery rate for each country.\n\nI keep it as my everyday option. It is easy to pay from Russia, and you can rent a number for longer if you need more than one code."),
+    description: l("SMS-Fast это сервис виртуальных номеров для регистрации и получения кодов из SMS. Номеров тут больше 190 стран, а главная фишка для меня это прайс-лист, где сразу видно процент доставки по каждой стране.\n\nЕго я держу как основной вариант на каждый день. Удобно платить из России, а если нужен номер не на один код, а надолго, его можно взять в аренду.", "SMS-Fast offers virtual phone numbers for signups and SMS codes. It covers 190+ countries, and the price list shows the delivery rate for each country.\n\nI keep it as my everyday option. It is easy to pay with crypto, and you can rent a number for longer if you need more than one code."),
     capabilities: l([
       "Номера 190+ стран под сотни сервисов.",
       "Раздел «Прайс-лист»: вбиваете сервис и сортируете страны по проценту доставки.",
@@ -107,16 +106,16 @@ export const partnerEditorial6 = {
       "Пополнение по СБП, картой Мир или криптой (BTC, USDT).",
       "За подписку на их Telegram-канал дают 25 ₽ на баланс.",
     ], [
-      "One-time numbers start at RUB 10-11, for example a US number for ChatGPT. Popular services such as Telegram or WhatsApp cost more.",
-      "Top up via SBP, Mir card or crypto (BTC or USDT).",
-      "Joining the Telegram channel adds RUB 25 to your balance.",
+      "One-time numbers start at about $0.12 (RUB 10-11), for example a US number for ChatGPT. Popular services such as Telegram or WhatsApp cost more.",
+      "Top up with crypto (BTC or USDT). Russian users can also pay by SBP or Mir card.",
+      "Joining their Telegram channel adds a small bonus to your balance.",
     ]),
     bestFor: l([
       "Повседневным регистрациям с оплатой рублями.",
       "Выбору страны по реальной статистике, а не наугад.",
       "Аккаунтам, где номер нужен дольше одного кода: тут поможет аренда.",
     ], [
-      "Everyday signups paid for in rubles.",
+      "Everyday signups paid with crypto.",
       "Choosing a country based on delivery data.",
       "Renting a number when an account needs more than one code.",
     ]),
@@ -140,7 +139,7 @@ export const partnerEditorial6 = {
       "Sort by delivery rate, then choose a country by price and reliability.",
       "Take a number when you reach the code entry screen. Cancel if the SMS does not arrive.",
     ]),
-    verdict: l("Удобный основной активатор для России: оплата рублями, большой выбор стран и честная статистика доставки. А если номер нужен надолго, тут же есть аренда.", "A convenient everyday option from Russia, with ruble payments, many countries and useful delivery stats. It also rents out numbers when you need one for longer."),
+    verdict: l("Удобный основной активатор для России: оплата рублями, большой выбор стран и честная статистика доставки. А если номер нужен надолго, тут же есть аренда.", "A convenient everyday option with crypto payments, many countries and honest delivery stats. It also rents out numbers when you need one for longer."),
     links: [
       { href: '/guides/virtualnyj-nomer-dlya-registracii', label: l("Как купить виртуальный номер и какую страну выбрать, разобрал по шагам", "How to buy a virtual number and choose a country, step by step") },
       { href: '/guides/mnogo-rf-nomerov', label: l("Где взять российские номера", "Where to get Russian phone numbers") },

@@ -102,7 +102,7 @@ test('Octo short descriptions appear in both static catalogs and in desktop alte
   }
 });
 
-test('Octo and GoLogin use Visa/MC and crypto only in all locales; SMS-Fast is unchanged', async () => {
+test('Octo and GoLogin use Visa/MC and crypto only; SMS-Fast keeps its Russian payment methods', async () => {
   const expected = { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' };
   for (const id of ['ant-octo', 'ant-octo-mobile', 'ant-gologin-mobile', 'ant-gologin']) {
     const offer = offerById(id);
@@ -116,6 +116,6 @@ test('Octo and GoLogin use Visa/MC and crypto only in all locales; SMS-Fast is u
   }
   assert.deepEqual(offerById('sms-fast').details.paymentMethods, {
     ru: 'Visa/Mastercard, Крипта, СБП/RU карты',
-    en: 'Visa/Mastercard, Crypto, SBP/RU cards',
+    en: 'Visa/Mastercard, Crypto',
   });
 });

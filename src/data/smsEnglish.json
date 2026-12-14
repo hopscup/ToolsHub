@@ -1,0 +1,232 @@
+{
+  "sms-pool": {
+    "title": "SMSPool review: non-VoIP numbers and rentals | Hopscup",
+    "description": "SMSPool review: non-VoIP numbers in 150+ countries, refunds when no SMS arrives, monthly rentals, cards, Apple Pay and crypto. Which services it blocks.",
+    "editorial": {
+      "description": "SMSPool is a Netherlands-based SMS verification service with non-VoIP numbers. That matters: many apps reject virtual VoIP numbers, while real carrier numbers pass much more often.\n\nIt is one of the most popular options for English-speaking users and has a clean dashboard, an API and monthly rentals.",
+      "capabilities": [
+        "Non-VoIP numbers in 150+ countries.",
+        "One-time numbers and monthly rentals.",
+        "Several number pools per country, with the lowest price shown first.",
+        "REST API for automation."
+      ],
+      "pricing": [
+        "Prices depend on the country, service and pool, often from a few tens of cents.",
+        "If no SMS arrives in time, the order is refunded to your balance.",
+        "Cards, Apple Pay, Google Pay and crypto. No PayPal."
+      ],
+      "bestFor": [
+        "Apps that reject VoIP numbers.",
+        "Paying with a card or crypto from anywhere.",
+        "Rentals when you need the same number for a month."
+      ],
+      "considerations": [
+        "SMSPool does not support Discord, Roblox, banks, crypto exchanges and government sites. For Discord look at HeroSMS or SMS-Fast.",
+        "After four successful resends on one order, they charge 50% extra.",
+        "One-time numbers usually live up to 24 hours, reuse is not guaranteed."
+      ],
+      "gettingStarted": [
+        "Sign up and top up your balance by card or crypto.",
+        "Choose the service and country, compare pools by price.",
+        "Enter the number, wait for the code; if it does not come, the money returns to your balance."
+      ],
+      "verdict": "A solid international option with real non-VoIP numbers and rentals. Just check that your service is not on their blocked list.",
+      "links": [
+        {
+          "label": "HeroSMS",
+          "href": "/sms-activators/herosms"
+        },
+        {
+          "label": "SMS-Fast",
+          "href": "/sms-activators/sms-fast"
+        },
+        {
+          "label": "SMS activators compared",
+          "href": "/sms-activators"
+        }
+      ]
+    }
+  },
+  "sms-grizzly": {
+    "title": "GrizzlySMS review: cheap SMS verification numbers | Hopscup",
+    "description": "GrizzlySMS review: virtual numbers for 2,300+ services in 180+ countries from about $0.04, own numbers instead of resale, API and an MCP server for AI agents.",
+    "editorial": {
+      "description": "GrizzlySMS is a long-running SMS activation service with numbers for 2,300+ services in 180+ countries. They say they do not resell other providers' numbers, which usually means more stable delivery.\n\nIt works well as a backup: when the main service has no number for the country you need, GrizzlySMS often does.",
+      "capabilities": [
+        "Numbers for 2,300+ services, 180+ countries.",
+        "Numbers are issued right after payment.",
+        "API, plus an MCP server for AI agents on GitHub.",
+        "Android app."
+      ],
+      "pricing": [
+        "Numbers from about $0.04, depending on country and service.",
+        "Cheap countries like Indonesia can be even lower, popular services cost more."
+      ],
+      "bestFor": [
+        "A backup when your main activator is out of numbers.",
+        "Cheap signups in bulk.",
+        "Automation through API or AI agents."
+      ],
+      "considerations": [
+        "Availability does not guarantee delivery: test 2-3 countries for your service first.",
+        "Check the refund rules in your account before buying in bulk.",
+        "For important accounts do not chase the lowest price."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and top up.",
+        "Choose the service and compare a few countries.",
+        "Buy one number as a test, then scale."
+      ],
+      "verdict": "A good backup with a huge catalog and low prices. Test delivery before buying in volume.",
+      "links": [
+        {
+          "label": "HeroSMS",
+          "href": "/sms-activators/herosms"
+        },
+        {
+          "label": "SMSPool",
+          "href": "/sms-activators/smspool"
+        },
+        {
+          "label": "SMS activators compared",
+          "href": "/sms-activators"
+        }
+      ]
+    }
+  },
+  "sms-tiger": {
+    "title": "Tiger SMS review: virtual numbers from 3 cents | Hopscup",
+    "description": "Tiger SMS review: numbers from 260+ countries for 200+ services from about 3 cents, refunds if no code arrives, free shared numbers, cards and crypto.",
+    "editorial": {
+      "description": "Tiger SMS is a budget SMS activation service: numbers from 260+ countries for Telegram, WhatsApp, Google, TikTok, Discord and 200+ other services, with prices starting at a few cents.\n\nThe main reason to use it is price and volume. For important accounts, price alone is a bad reason.",
+      "capabilities": [
+        "Numbers from 260+ countries, 200+ services.",
+        "Real operator SIM cards, not generated numbers.",
+        "Free public numbers for quick tests.",
+        "API for bulk purchases."
+      ],
+      "pricing": [
+        "From about 3 cents per number.",
+        "You pay only for a received code: if it does not arrive, cancel and the money returns instantly.",
+        "Cards, e-wallets and crypto."
+      ],
+      "bestFor": [
+        "High-volume signups where cost per number matters.",
+        "Test accounts and low-risk registrations.",
+        "Finding a country that still has numbers for your service."
+      ],
+      "considerations": [
+        "Free numbers are public: anyone can see the codes, and popular services often reject them. Never use them for real accounts.",
+        "Cheaper countries often deliver worse, test before buying in bulk.",
+        "Each number is for one activation, there are no long rentals."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and top up.",
+        "Pick the service and a country with good delivery.",
+        "Cancel and get a refund if the code does not come within a couple of minutes."
+      ],
+      "verdict": "Worth it when volume and price matter. For accounts you care about, pay a bit more for a reliable country.",
+      "links": [
+        {
+          "label": "HeroSMS",
+          "href": "/sms-activators/herosms"
+        },
+        {
+          "label": "GrizzlySMS",
+          "href": "/sms-activators/grizzlysms"
+        },
+        {
+          "label": "SMS activators compared",
+          "href": "/sms-activators"
+        }
+      ]
+    }
+  },
+  "sms-365": {
+    "title": "365-SMS review: virtual numbers for SMS codes | Hopscup",
+    "description": "365-SMS review: virtual numbers for activations, unlimited SMS for 20 minutes, money back if no code arrives, bulk discounts up to 80% and an API.",
+    "editorial": {
+      "description": "365-SMS is a long-running activation service. A number is yours for 20 minutes, and during that time it can receive any number of SMS for free.\n\nIt works as a second option next to SMS-Fast when the number you need is out of stock.",
+      "capabilities": [
+        "One-time numbers for popular services.",
+        "Unlimited SMS on the number for 20 minutes.",
+        "Loyalty program with bulk discounts up to 80%.",
+        "Public API."
+      ],
+      "pricing": [
+        "You pay only for a received message. If the number gets no SMS, the money returns to your balance.",
+        "Prices depend on country and service."
+      ],
+      "bestFor": [
+        "A backup when your main service has no number.",
+        "Services that send several codes in a row.",
+        "Bulk buyers who can use the loyalty discounts."
+      ],
+      "considerations": [
+        "The site is mainly in Russian, use browser translation.",
+        "The cheapest number is not the best value if the code never comes. Compare a few countries.",
+        "For high volume, compare prices with HeroSMS and Tiger SMS."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and top up.",
+        "Pick the service and country.",
+        "Use the number within 20 minutes; no SMS, no charge."
+      ],
+      "verdict": "A reliable second option with fair refunds. Keep it next to your main activator.",
+      "links": [
+        {
+          "label": "SMS-Fast",
+          "href": "/sms-activators/sms-fast"
+        },
+        {
+          "label": "HeroSMS",
+          "href": "/sms-activators/herosms"
+        },
+        {
+          "label": "Tiger SMS",
+          "href": "/sms-activators/tiger-sms"
+        }
+      ]
+    }
+  },
+  "sms-numera": {
+    "title": "NumeraSMS review: virtual numbers and rentals | Hopscup",
+    "description": "NumeraSMS review: numbers from 100+ countries for activations and longer rentals, a free replacement if no SMS arrives in 3 minutes, pay as you go and an API.",
+    "editorial": {
+      "description": "NumeraSMS offers virtual numbers from 100+ countries, both for one-time activations and for longer rentals. It is the one I suggest when you need a number for more than a single code.\n\nYou pay only for the numbers you use, there are no monthly fees.",
+      "capabilities": [
+        "Numbers from 100+ countries.",
+        "One-time activations and longer rentals.",
+        "Multi-SMS on some operators for repeat codes.",
+        "API for automation."
+      ],
+      "pricing": [
+        "Pay as you go, no subscription.",
+        "If no message arrives within 3 minutes, you can take a new number for free.",
+        "Payment by crypto or UPI."
+      ],
+      "bestFor": [
+        "Accounts that will need the same number again later.",
+        "Repeat SMS from operators marked Multi-SMS.",
+        "Automated purchases through the API."
+      ],
+      "considerations": [
+        "The rental period is shown at purchase; check it before paying.",
+        "Countries and operators change with live stock.",
+        "Risky categories are filtered, not every service is available."
+      ],
+      "gettingStarted": [
+        "Sign up through the link and top up with crypto or UPI.",
+        "Choose the country, service and rental period.",
+        "For repeat codes, pick an operator marked Multi-SMS."
+      ],
+      "verdict": "Use it when one code is not enough. For one-time signups, cheaper activators do the job.",
+      "links": [
+        {
+          "label": "SMS activators compared",
+          "href": "/sms-activators"
+        }
+      ]
+    }
+  }
+}

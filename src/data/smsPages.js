@@ -1,4 +1,5 @@
 import { partnerMetadataById, withPartnerEditorial } from './partnerCardRefresh.js';
+import { withSmsEnglish } from './smsEnglish.js';
 
 const smsTitle = (name) => ({
   ru: `${name}: обзор виртуальных номеров для SMS | Hopscup Tools`,
@@ -365,4 +366,4 @@ export const smsPages = [
       },
     },
   },
-];
+].map(withSmsEnglish);

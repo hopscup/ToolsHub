@@ -64,7 +64,8 @@ test('EN payment chips omit local methods without changing the open service fact
   const fast = OFFERS.find(offer => offer.id === 'sms-fast');
   const payment = facts => facts.find(fact => fact.key === 'paymentMethods').value;
   assert.equal(payment(getCatalogServiceFacts(fast, 'en')), 'Visa/Mastercard, Crypto');
-  assert.equal(payment(getServiceFacts(fast, 'en')), 'Visa/Mastercard, Crypto, SBP/RU cards');
+  assert.equal(payment(getServiceFacts(fast, 'en')), 'Visa/Mastercard, Crypto');
+  assert.equal(payment(getServiceFacts(fast, 'ru')), 'Visa/Mastercard, Крипта, СБП/RU карты');
 });
 
 test('EN title changes only the branding suffix', async () => {

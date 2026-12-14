@@ -3978,7 +3978,7 @@ const OFFERS: Offer[] = ([
     isBestChoice: true,
     details: { 
       geo: { ru: '180+ стран', en: '180+ countries' },
-      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
+      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto' }
     }
   },
   {
@@ -3992,7 +3992,7 @@ const OFFERS: Offer[] = ([
     logoUrl: '/sms-fast.webp',
     details: { 
       geo: { ru: '190+ стран', en: '190+ countries' }, 
-      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
+      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto' }
     }
   },
   {
@@ -4005,7 +4005,7 @@ const OFFERS: Offer[] = ([
     url: 'https://smspool.net/?r=AcN28TiKAr',
     logoUrl: '/sms-pool.webp',
     details: { 
-      geo: { ru: '50+ стран', en: '50+ countries' }, 
+      geo: { ru: '150+ стран', en: '150+ countries' },
       paymentMethods: { ru: 'Visa/Mastercard, Крипта', en: 'Visa/Mastercard, Crypto' }
     }
   },
@@ -4019,7 +4019,7 @@ const OFFERS: Offer[] = ([
     url: 'https://grizzlysms.com/ru/?r=1654440',
     logoUrl: '/grizzly-sms.webp',
     details: { 
-      geo: { ru: '30+ стран', en: '30+ countries' }, 
+      geo: { ru: '180+ стран', en: '180+ countries' },
       paymentMethods: { ru: 'Крипта, Visa/Mastercard', en: 'Crypto, Visa/Mastercard' }
     }
   },
@@ -4033,8 +4033,8 @@ const OFFERS: Offer[] = ([
     url: 'https://tiger-sms.com/?ref=672048',
     logoUrl: '/tiger-sms.webp',
     details: { 
-      geo: { ru: '35+ стран', en: '35+ countries' }, 
-      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
+      geo: { ru: '260+ стран', en: '260+ countries' },
+      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto' }
     }
   },
   {
@@ -4044,11 +4044,11 @@ const OFFERS: Offer[] = ([
     editorial: SMS_PAGE_BY_ID['sms-365'].editorial,
     name: '365-SMS',
     description: SMS_PAGE_BY_ID['sms-365'].editorial.description,
-    url: 'https://365sms.vip/?ref=37269',
+    url: 'https://365sms.cc/?ref=37269',
     logoUrl: '/365-sms.webp',
     details: { 
       geo: { ru: '25+ стран', en: '25+ countries' }, 
-      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
+      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto' }
     }
   },
   {
@@ -5136,26 +5136,6 @@ const OFFER_DESCRIPTION_TRANSLATIONS: Partial<Record<string, Partial<Record<Lang
     es: 'Servicio cómodo para números virtuales con muchas direcciones y métodos de pago aptos para usuarios RU/CIS.',
     zh: '方便的虚拟号码服务，方向较多，并支持适合 RU/CIS 用户的支付方式。',
     ko: '여러 방향과 RU/CIS 사용자에게 편한 결제 방식을 제공하는 가상 번호 서비스입니다.',
-  },
-  'sms-pool': {
-    es: 'Servicio internacional de números virtuales con buena selección de países. Útil si pagas con cripto o tarjeta no CIS.',
-    zh: '国际虚拟号码服务，国家选择较多。适合使用加密货币或非 CIS 银行卡支付的用户。',
-    ko: '국가 선택지가 좋은 국제 가상 번호 서비스입니다. 암호화폐나 비CIS 카드로 결제할 때 유용합니다.',
-  },
-  'sms-grizzly': {
-    es: 'Servicio de SMS para registros con selección de países y servicios populares. Buen respaldo para probar otras rutas.',
-    zh: '用于账号注册的短信接码服务，支持常见国家和平台。适合作为测试其他方向的备用选择。',
-    ko: '인기 국가와 서비스를 지원하는 SMS 인증 서비스입니다. 다른 방향을 테스트할 때 보조 옵션으로 좋습니다.',
-  },
-  'sms-tiger': {
-    es: 'Servicio de números virtuales con precios bajos. Útil para volumen y para comparar disponibilidad por país o plataforma.',
-    zh: '价格较低的虚拟号码服务。适合批量使用，也适合按国家或平台比较可用性。',
-    ko: '저렴한 가상 번호 서비스입니다. 대량 작업이나 국가/플랫폼별 가용성 비교에 좋습니다.',
-  },
-  'sms-365': {
-    es: 'Servicio de números virtuales con pagos cómodos para usuarios RU. Sirve como opción estable para tareas diarias.',
-    zh: '虚拟号码服务，支付方式对 RU 用户较方便。适合作为日常任务的稳定选择。',
-    ko: 'RU 사용자에게 편한 결제 방식을 갖춘 가상 번호 서비스입니다. 일상 작업용 안정적인 선택지로 좋습니다.',
   },
 
   'steam-lis-skins': {
