@@ -43,6 +43,7 @@ import { mobileAntidetectArticle, createMobileAntidetectContent } from '../src/d
 import { createGuideRefreshContent, guideRefreshMeta } from '../src/data/guideRefreshContent.js';
 import { antidetectSetupMeta, antidetectSetupCopy, antidetectSetupAdditions, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
 import { getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
+import { getEnBreadcrumbs } from '../src/lib/breadcrumbs.js';
 
 const distDir = path.resolve('dist');
 const siteUrl = 'https://hopscup.tools';
@@ -476,7 +477,8 @@ for (const language of languages) {
       const breadcrumbs = structuredData.filter(item => item['@type'] === 'BreadcrumbList');
       const heading = guidePages.find(page => `/guides/${page.slug}` === route)?.heading.ru
         || decodeHtml(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, ''));
-      const expectedBreadcrumbs = language.prefix ? [] : [getRuBreadcrumbs(route, heading, siteUrl)].filter(Boolean);
+      const expectedBreadcrumbs = [!language.prefix ? getRuBreadcrumbs(route, heading, siteUrl)
+        : language.prefix === '/en' && indexablePage && getEnBreadcrumbs(route, heading, siteUrl)].filter(Boolean);
       if (JSON.stringify(breadcrumbs) !== JSON.stringify(expectedBreadcrumbs)) errors.push(`Wrong breadcrumb schema: ${localizedRoute}`);
       const pageType = articleRoutes.has(route) ? 'Article' : serviceRoutes.includes(route) ? 'WebPage' : 'CollectionPage';
       for (const requiredType of ['WebSite', 'Organization', pageType]) {

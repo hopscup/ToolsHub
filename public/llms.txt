@@ -1,0 +1,32 @@
+# Hopscup's Tools Hub
+
+> Каталог прокси, VPN, антидетектов, нейросетей, виртуальных номеров и других сервисов с практическими гайдами на русском языке и подборками на английском.
+
+## Разделы на русском
+
+- [Прокси и VPN](https://hopscup.tools/proxy-vpn)
+- [Антидетекты](https://hopscup.tools/antidetect)
+- [Магазины аккаунтов](https://hopscup.tools/account-shop)
+- [Нейросети](https://hopscup.tools/ai)
+- [SMS-активаторы](https://hopscup.tools/sms-activators)
+- [Криптообменники](https://hopscup.tools/crypto-exchange)
+- [Все гайды](https://hopscup.tools/guides)
+
+## Основные гайды
+
+- [Почему VPN не работает на 4G](https://hopscup.tools/guides/vpn-ne-rabotaet-na-4g)
+- [Маршрутизация VPN в Happ](https://hopscup.tools/guides/happ-marshrutizaciya)
+- [Как настроить антидетект-браузер](https://hopscup.tools/guides/kak-nastroit-antidetect-brauzer)
+- [Бесплатные антидетект-браузеры](https://hopscup.tools/guides/besplatnye-antidetekt-brauzery)
+- [Антидетект на телефоне](https://hopscup.tools/guides/antidetekt-na-telefone)
+- [Где взять виртуальный номер для регистрации](https://hopscup.tools/guides/virtualnyj-nomer-dlya-registracii)
+- [YouTube-ферма](https://hopscup.tools/guides/youtube-ferma)
+- [Зарубежная карта с пополнением рублями](https://hopscup.tools/guides/zarubezhnaya-karta-s-popolneniem-rublyami)
+- [Подписки ChatGPT, Claude и Gemini](https://hopscup.tools/guides/deshevye-podpiski-chatgpt-claude-gemini)
+- [Реквизиты для перевода на криптобиржу](https://hopscup.tools/guides/exchange-uids-addresses)
+
+## English sections
+
+- [Home](https://hopscup.tools/en)
+- [Proxy / VPN](https://hopscup.tools/en/proxy-vpn)
+- [Antidetect](https://hopscup.tools/en/antidetect)

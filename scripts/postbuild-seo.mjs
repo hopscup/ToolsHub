@@ -10,6 +10,7 @@ import { antigravityMeta } from '../src/data/antigravityMeta.js';
 import antigravityArticle from '../src/data/antigravityArticle.json' with { type: 'json' };
 import { getServiceEditorialSections, splitServiceText } from '../src/data/servicePresentation.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
+import { getEnBreadcrumbs } from '../src/lib/breadcrumbs.js';
 import { antidetectPages } from '../src/data/antidetectPages.js';
 import { orderAntidetectAllOffers } from '../src/data/botAndLinkenPages.js';
 import { compareProxyOffers } from '../src/lib/offerOrdering.js';
@@ -2153,10 +2154,13 @@ const replaceHead = (html, section, language) => {
       : collectionSchema(section, language);
   const structuredData = [websiteSchema(contentLanguage), organizationSchema, pageSchema];
   const guideHeading = guidePages.find(page => `/guides/${page.slug}` === section.route)?.heading.ru;
-  const breadcrumbs = language.code === 'ru' && getRuBreadcrumbs(section.route, guideHeading || getHeadPageLabel(
+  const breadcrumbHeading = guideHeading || getHeadPageLabel(
     articleFallbackByRoute[section.route]?.title || getLanguage(section.heading, contentLanguage),
     section.heroHeading && getLanguage(section.heroHeading, contentLanguage),
-  ), siteUrl);
+  );
+  const breadcrumbs = language.code === 'ru' ? getRuBreadcrumbs(section.route, breadcrumbHeading, siteUrl)
+    : language.code === 'en' && isIndexablePath(localizedPath(section, language))
+      && getEnBreadcrumbs(section.route, breadcrumbHeading, siteUrl);
   if (breadcrumbs) structuredData.push(breadcrumbs);
 
   return html

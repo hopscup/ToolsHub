@@ -19,9 +19,10 @@ test('critical CSS retains matching selectors, global rules and both themes with
 test('cache rules are disjoint and HTML is never immutable',async()=>{
   const config=JSON.parse(await readFile('vercel.json','utf8'));
   const header=pathname=>{
-    const matches=config.headers.filter(rule=>new RegExp('^'+rule.source+'$').test(pathname));
+    const matches=config.headers.filter(rule=>new RegExp('^'+rule.source+'$').test(pathname))
+      .flatMap(rule=>rule.headers.filter(header=>header.key==='Cache-Control'));
     assert.equal(matches.length,1,pathname);
-    return matches[0].headers.find(header=>header.key==='Cache-Control').value;
+    return matches[0].value;
   };
   assert.equal(header('/assets/App-abc12345.js'),'public, max-age=31536000, immutable');
   assert.equal(header('/assets/index-abc12345.css'),'public, max-age=31536000, immutable');

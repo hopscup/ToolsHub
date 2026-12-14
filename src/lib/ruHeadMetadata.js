@@ -1,3 +1,5 @@
+import { buildBreadcrumbs } from './breadcrumbs.js';
+
 const overrides = {
   '/': {
     description: "Сервисы, которыми пользуюсь сам: VPN для 4G, прокси, антидетекты, номера для регистрации, зарубежные карты и нейросети из России. Промокоды и гайды.",
@@ -167,17 +169,5 @@ export const getRuHeadMetadata = (route, {title, description}) => ({
 export const getHeadPageLabel = (heading, heroHeading) =>
   heroHeading && heroHeading !== "Hopscup's Tools Hub" ? heroHeading : heading;
 
-export const getRuBreadcrumbs = (route, heading, origin) => {
-  const section = '/' + route.split('/')[1];
-  const name = ruSectionMenuNames[section];
-  if (!name || (route !== section && !heading)) return null;
-  const entries = [['Главная', ''], [name, section]];
-  if (route !== section) entries.push([heading.replace(/[\u2013\u2014]/g, '-'), route]);
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: entries.map(([name, path], index) => ({
-      '@type': 'ListItem', position: index + 1, name, item: origin + path,
-    })),
-  };
-};
+export const getRuBreadcrumbs = (route, heading, origin) =>
+  buildBreadcrumbs(route, heading, origin, ruSectionMenuNames, 'Главная', '');

@@ -35,7 +35,7 @@ test('the generated Russian head matches all 20 approved titles and 25 descripti
   assert.deepEqual(counts, {title: 20, description: 25});
 });
 
-test('BreadcrumbList adds section menu labels and leaves translated pages and the homepage without new schema', async () => {
+test('Russian BreadcrumbList retains its section menu labels and the root has no trail', async () => {
   const origin = 'https://hopscup.tools';
   const path = '/account-shop/darkstore';
   const labels = (await readHead(path)).schema.find(entity => entity['@type'] === 'BreadcrumbList').itemListElement;
@@ -46,7 +46,7 @@ test('BreadcrumbList adds section menu labels and leaves translated pages and th
   assert.equal(labels.length, 3);
   assert.equal(labels[2].item, origin + path);
   assert.equal(getRuBreadcrumbs('/guides', undefined, origin).itemListElement.length, 2);
-  for (const route of ['/', ...['en','es','zh','ko'].map(code => '/' + code + path)]) {
+  for (const route of ['/', ...['es','zh','ko'].map(code => '/' + code + path)]) {
     assert.ok((await readHead(route)).schema.every(entity => entity['@type'] !== 'BreadcrumbList'), route);
   }
 });
