@@ -58,10 +58,12 @@ test('title shortening is scoped to proxy and antidetect RU/EN pages', () => {
   assert.equal(sectionSeoTitles['/antidetect'].en + ' | Hopscup', 'Antidetect browsers: free and paid compared | Hopscup');
 });
 
-test('section summaries contain no more than three relevant facts', () => {
+test('section summaries allow a fourth price fact only for the two priced EN AI tiles', () => {
   for (const language of ['ru', 'en']) for (const offer of OFFERS) {
     const facts = getServiceSummaryFacts(offer, language);
-    assert.ok(facts.length <= 3);
+    if (language === 'en' && ['ai-higgsfield', 'ai-a6api'].includes(offer.id)) {
+      assert.deepEqual(facts.map(fact => fact.key), ['types', 'models', 'paymentMethods', 'price']);
+    } else assert.ok(facts.length <= 3);
     if (offer.cardStats) assert.deepEqual(facts.map(fact => fact.key), ['issuance', 'topup', 'maintenance']);
   }
   const mobile = OFFERS.find(offer => offer.id === 'p6');

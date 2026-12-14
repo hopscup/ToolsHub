@@ -185,7 +185,8 @@ const checkSectionSummaries = (html, language, route) => {
     if (!offer) { errors.push(`Unexpected service summary: ${route}: ${id}`); continue; }
     if (/data-service-(?:content|alternatives|group|cta)|href="https?:\/\//.test(summary)) errors.push(`Section summary contains full or external service content: ${route}: ${id}`);
     const facts = summary.match(/<p data-summary-facts>([\s\S]*?)<\/p>/)?.[1] || '';
-    if (matches(facts, /<span>/g).length > 3) errors.push(`Too many service summary facts: ${route}: ${id}`);
+    const limit = category === 'AI' && localizedServiceValue(offer.details?.price, language.hrefLang) ? 4 : 3;
+    if (matches(facts, /<span>/g).length > limit) errors.push(`Too many service summary facts: ${route}: ${id}`);
     const description = escapeHtml(localizedServiceValue(offer.description, language.hrefLang));
     if (category === 'AI' && summary.includes(description)) errors.push(`AI preview contains editorial introduction: ${route}: ${id}`);
     if (category !== 'AI' && !summary.includes(description)) errors.push(`Missing short service description: ${route}: ${id}`);

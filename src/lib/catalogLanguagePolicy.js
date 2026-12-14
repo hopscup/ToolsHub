@@ -1,7 +1,7 @@
 const hiddenEnglishCategories = new Set(['Cards', 'Social']);
-const hiddenEnglishOffers = new Set(['ai-syntx', 'ai-polza', 'vps-macloud', 'guide-rf-numbers', 'guide-foreign-cards']);
+const hiddenEnglishOffers = new Set(['ai-syntx', 'ai-polza', 'ai-omnirouter', 'vps-macloud', 'guide-rf-numbers', 'guide-foreign-cards']);
 const hiddenEnglishRoutes = /^\/(?:foreign-cards|social-boost)(?:\/|$)/;
-const hiddenEnglishShortcuts = new Set(['/ai/syntx', '/ai/polza-ai', '/vps/macloud', '/crypto-exchange/qr-sbp']);
+const hiddenEnglishShortcuts = new Set(['/ai/syntx', '/ai/polza-ai', '/ai/omnirouter', '/vps/macloud', '/crypto-exchange/qr-sbp']);
 const englishStoreOrder = ['st-dark', 'st1', 'st-ggsel', 'st-plati', 'st-lzt', 'st-funpay'];
 const englishStoreRank = new Map(englishStoreOrder.map((id, rank) => [id, rank]));
 

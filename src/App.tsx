@@ -88,7 +88,7 @@ import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedO
 import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { withProxyEnglish } from './data/proxyEnglish.js';
-import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide } from './data/servicePresentation.js';
+import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide, modelFactLabel } from './data/servicePresentation.js';
 import { catalogPaymentText, getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { enSectionMenuNames, getEnBreadcrumbs } from './lib/breadcrumbs.js';
@@ -6674,13 +6674,14 @@ export default function App() {
                                   ? tx({ ru: 'Что проверяет', en: 'Checks', es: 'Qué comprueba', zh: '检查内容', ko: '검사 항목' })
                                   : offer.subCategory === 'Wallet'
                                     ? tx({ ru: 'Монета для Gas', en: 'Gas coin', es: 'Moneda para gas', zh: 'Gas 代币', ko: '가스 코인' })
-                                    : offer.details?.models ? tx({ru:'Тип',en:'Type'}) : t.types}
+                                    : l(offer.details?.models) ? tx({ru:'Тип',en:'Type'}) : t.types}
                                 value={l(offer.details?.types)}
                               />
                             )}
-                            <InfoRow icon={Cpu} label={tx({ru:'Модели',en:'Models'})} value={l(offer.details?.models)} />
+                            <InfoRow icon={Cpu} label={modelFactLabel(offer, lang)} value={l(offer.details?.models)} />
                             <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms?.join(', ')} />
-                            <InfoRow icon={Coins} label={offer.details?.models ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
+                            <InfoRow icon={Coins} label={l(offer.details?.models) ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
+                            {offer.category === 'AI' && <InfoRow icon={CreditCard} label={tx({ru:'Цена',en:'Price'})} value={l(offer.details?.price)} />}
                           </>
                         )}
                       </div>

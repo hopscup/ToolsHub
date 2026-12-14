@@ -16,7 +16,7 @@ import { loadOffers } from './load-offers.mjs';
 const { OFFERS } = await loadOffers();
 const services = OFFERS.filter(offer => offer.category === 'AI');
 
-test('AI tile copy matches approved RU/EN facts without changing editorial text', () => {
+test('AI tile copy and editorial match approved RU/EN data', () => {
   const expected = {
   "ai-syntx": {
     "types": [
@@ -32,24 +32,24 @@ test('AI tile copy matches approved RU/EN facts without changing editorial text'
   "ai-higgsfield": {
     "types": [
       "Хайповые AI-видео: Seedance 2.5 в 4K, 35+ моделей, шаблоны трендов",
-      "Viral AI videos: Seedance 2.5 in 4K, 35+ models, trend templates"
+      "Video, images"
     ],
     "payment": [
       "Зарубежная карта, РФ не проходят",
-      "Foreign card, Russian cards not accepted"
+      "Card"
     ],
-    "editorialHash": "6fba9613d3d803e61c123e480077917028d12d103040d0fd1df1f3e6667b47b2"
+    "editorialHash": "23305228421ccf78bc3004a464a9809c93c746239b3d5d4b32b14aa680d99505"
   },
   "ai-lumean": {
     "types": [
       "Голоса ElevenLabs за копейки, 4200+ голосов, звуковые эффекты",
-      "ElevenLabs voices for pennies, 4,200+ voices, sound effects"
+      "Text to speech, sound effects"
     ],
     "payment": [
       "Рубли, крипта",
-      "Rubles, crypto"
+      "Crypto"
     ],
-    "editorialHash": "b1e869c4d89f83bebd4a7f5cda87c549ca25c9180d1c0b76f4c415f93c14df7d"
+    "editorialHash": "8bfa4c28700895eee713058d809c3d359709f627e5d7f70ecdf72ee7e8558c99"
   },
   "ai-polza": {
     "types": [
@@ -60,7 +60,7 @@ test('AI tile copy matches approved RU/EN facts without changing editorial text'
       "Карта РФ, СБП, счёт для юрлиц",
       "Russian card, SBP, invoice for companies"
     ],
-    "editorialHash": "a59ed8ef48b4a8854ddea00a147948341f61b87047b52c6aa51586d8babe0459"
+    "editorialHash": "184e3e976569acd62d02d18243ebe10f7ac15cd2fe85073c46e8ba2254d4d15d"
   },
   "ai-omnirouter": {
     "types": [
@@ -69,31 +69,31 @@ test('AI tile copy matches approved RU/EN facts without changing editorial text'
     ],
     "payment": [
       "Рубли, крипта",
-      "Rubles, crypto"
+      "Crypto"
     ],
-    "editorialHash": "c3189765d899ccaa5f3c212aee3b5d50c5a405919d2c88926a27e60eec7320ec"
+    "editorialHash": "ffa31fcf63e990257949be8dcbcd2b0a1fb78add3494893900cebe7a1be313bc"
   },
   "ai-agentrouter": {
     "types": [
       "Бесплатные кредиты на Claude Code через GitHub",
-      "Free Claude Code credits via GitHub"
+      "API for coding agents"
     ],
     "payment": [
       "Бесплатно на старте",
-      "Free to start"
+      "Free to start, GitHub sign-in"
     ],
-    "editorialHash": "6fe5bf0aab1e74a07300ace4532b1475a57bd548b6c5f200e17f98afce43eef9"
+    "editorialHash": "cff5f01bbe1b8215acca089de97ab4d1ada00d10e5a32ae314415aa42782a343"
   },
   "ai-a6api": {
     "types": [
       "GPT Image 2 за полцента, Gemini и Grok по API",
-      "GPT Image 2 for half a cent, Gemini and Grok via API"
+      "Image API"
     ],
     "payment": [
       "USDT",
       "USDT"
     ],
-    "editorialHash": "c36376288c23718f65ce1f9ed326dc274e3102fd02e1cb9a0ffdf2642a452756"
+    "editorialHash": "528d536428b72e8be07c10884ec6261649053802fe8abcf30a5039f5fb5e0b63"
   },
   "ai-ghostmetal": {
     "types": [
@@ -102,9 +102,9 @@ test('AI tile copy matches approved RU/EN facts without changing editorial text'
     ],
     "payment": [
       "Крипта, зарубежная карта",
-      "Crypto, foreign card"
+      "Crypto, card"
     ],
-    "editorialHash": "df7132f09c618947acfc0d1ba70a03248d63216112daa975fb51a766202129f9"
+    "editorialHash": "241f4ffde8da84aa0cc728f318e757faa5d35d8df5d3f2b5d078d59b10b41a98"
   }
 };
   for (const offer of services) {
@@ -157,12 +157,12 @@ test('AI preview hides introductions and keeps revised Lumean and OmniRouter fac
   for (const id of ['ai-lumean', 'ai-omnirouter']) {
     const offer = services.find(item => item.id === id);
     assert.equal(offer.details.paymentMethods.ru, 'Рубли, крипта');
-    for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(offer.details.paymentMethods[language], 'Rubles, crypto');
+    for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(offer.details.paymentMethods[language], 'Crypto');
     assert.ok(offer.editorial.description.ru.length > 0);
   }
   const lumean = services.find(item => item.id === 'ai-lumean');
   assert.equal(lumean.details.types.ru, 'Голоса ElevenLabs за копейки, 4200+ голосов, звуковые эффекты');
-  for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(lumean.details.types[language], 'ElevenLabs voices for pennies, 4,200+ voices, sound effects');
+  for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(lumean.details.types[language], 'Text to speech, sound effects');
   const rows = aiSection.blocks.ru.find(block => block.type === 'table').rows;
   const rowFor = name => rows.find(row => row[0].map(part => part.text).join('') === name);
   assert.equal(rowFor('Lumean')[1][0].text, 'Речь и звуковые эффекты, чат, картинки');

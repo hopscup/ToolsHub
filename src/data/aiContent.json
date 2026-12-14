@@ -239,7 +239,7 @@
               ],
               [
                 {
-                  "text": "От $15/мес"
+                  "text": "От $19/мес"
                 }
               ]
             ],
@@ -486,7 +486,7 @@
             ],
             [
               {
-                "text": "APIs and coding: OmniRouter, GhostMetal, AgentRouter and A6API."
+                "text": "APIs and coding: AgentRouter, A6API and Numes."
               }
             ]
           ]
@@ -522,7 +522,7 @@
             ],
             [
               {
-                "text": "APIs and coding: polza.ai, OmniRouter, GhostMetal, AgentRouter and A6API."
+                "text": "APIs and coding: AgentRouter, A6API and Numes."
               }
             ]
           ]
@@ -558,7 +558,7 @@
             ],
             [
               {
-                "text": "APIs and coding: polza.ai, OmniRouter, GhostMetal, AgentRouter and A6API."
+                "text": "APIs and coding: AgentRouter, A6API and Numes."
               }
             ]
           ]
@@ -594,7 +594,7 @@
             ],
             [
               {
-                "text": "APIs and coding: polza.ai, OmniRouter, GhostMetal, AgentRouter and A6API."
+                "text": "APIs and coding: AgentRouter, A6API and Numes."
               }
             ]
           ]
@@ -828,39 +828,39 @@
       "logo": "/ai-higgsfield.webp",
       "title": {
         "ru": "Higgsfield AI: генерация видео из России | Hopscup",
-        "en": "Higgsfield AI: video generation from Russia | Hopscup",
-        "es": "Higgsfield AI: video generation from Russia | Hopscup",
-        "zh": "Higgsfield AI: video generation from Russia | Hopscup",
-        "ko": "Higgsfield AI: video generation from Russia | Hopscup"
+        "en": "Higgsfield AI review: pricing, credits, models | Hopscup",
+        "es": "Higgsfield AI review: pricing, credits, models | Hopscup",
+        "zh": "Higgsfield AI review: pricing, credits, models | Hopscup",
+        "ko": "Higgsfield AI review: pricing, credits, models | Hopscup"
       },
       "heading": {
         "ru": "Higgsfield AI: где делают хайповые видео и как оплатить из России",
-        "en": "Higgsfield AI: video studios and payments from Russia",
-        "es": "Higgsfield AI: video studios and payments from Russia",
-        "zh": "Higgsfield AI: video studios and payments from Russia",
-        "ko": "Higgsfield AI: video studios and payments from Russia"
+        "en": "Higgsfield AI: the studio behind most viral AI videos",
+        "es": "Higgsfield AI: the studio behind most viral AI videos",
+        "zh": "Higgsfield AI: the studio behind most viral AI videos",
+        "ko": "Higgsfield AI: the studio behind most viral AI videos"
       },
       "description": {
-        "ru": "Обзор Higgsfield AI: Seedance, Cinema Studio и Shorts Studio, тарифы от $15 в месяц, почему не проходят карты РФ и чем я оплачиваю.",
-        "en": "AI video and photo studios with foreign-card payments and plans from $15/month.",
-        "es": "AI video and photo studios with foreign-card payments and plans from $15/month.",
-        "zh": "AI video and photo studios with foreign-card payments and plans from $15/month.",
-        "ko": "AI video and photo studios with foreign-card payments and plans from $15/month."
+        "ru": "Обзор Higgsfield AI: Seedance, Cinema Studio и Shorts Studio, тарифы от $19 в месяц, почему не проходят карты РФ и чем я оплачиваю.",
+        "en": "Higgsfield AI review: Kling, Seedance and Wan video, Cinema Studio, plans from $19 a month, how credits work and what to try first.",
+        "es": "Higgsfield AI review: Kling, Seedance and Wan video, Cinema Studio, plans from $19 a month, how credits work and what to try first.",
+        "zh": "Higgsfield AI review: Kling, Seedance and Wan video, Cinema Studio, plans from $19 a month, how credits work and what to try first.",
+        "ko": "Higgsfield AI review: Kling, Seedance and Wan video, Cinema Studio, plans from $19 a month, how credits work and what to try first."
       },
       "editorial": {
         "title": {
           "ru": "Higgsfield AI: генерация видео из России | Hopscup",
-          "en": "Higgsfield AI: video generation from Russia | Hopscup",
-          "es": "Higgsfield AI: video generation from Russia | Hopscup",
-          "zh": "Higgsfield AI: video generation from Russia | Hopscup",
-          "ko": "Higgsfield AI: video generation from Russia | Hopscup"
+          "en": "Higgsfield AI review: pricing, credits, models | Hopscup",
+          "es": "Higgsfield AI review: pricing, credits, models | Hopscup",
+          "zh": "Higgsfield AI review: pricing, credits, models | Hopscup",
+          "ko": "Higgsfield AI review: pricing, credits, models | Hopscup"
         },
         "description": {
           "ru": "Почти все хайповые AI-видео, которые вы видите в ленте, делаются в Higgsfield. Это студия генерации видео и фото с 35+ моделями и готовыми сценариями под рекламу, шортсы и кино. Российские карты не принимает, я оплачиваю картой Zarub.",
-          "en": "AI video and photo studios with foreign-card payments and plans from $15/month.",
-          "es": "AI video and photo studios with foreign-card payments and plans from $15/month.",
-          "zh": "AI video and photo studios with foreign-card payments and plans from $15/month.",
-          "ko": "AI video and photo studios with foreign-card payments and plans from $15/month."
+          "en": "Most of the viral AI videos you see in your feed are made in Higgsfield.\n\nIt is a studio for AI video and photos with dozens of top models and ready-made templates for ads, Shorts and cinematic scenes.\n\nYou do not need to pick a model and write a prompt from scratch: start from a template and swap in your own character.",
+          "es": "Most of the viral AI videos you see in your feed are made in Higgsfield.\n\nIt is a studio for AI video and photos with dozens of top models and ready-made templates for ads, Shorts and cinematic scenes.\n\nYou do not need to pick a model and write a prompt from scratch: start from a template and swap in your own character.",
+          "zh": "Most of the viral AI videos you see in your feed are made in Higgsfield.\n\nIt is a studio for AI video and photos with dozens of top models and ready-made templates for ads, Shorts and cinematic scenes.\n\nYou do not need to pick a model and write a prompt from scratch: start from a template and swap in your own character.",
+          "ko": "Most of the viral AI videos you see in your feed are made in Higgsfield.\n\nIt is a studio for AI video and photos with dozens of top models and ready-made templates for ads, Shorts and cinematic scenes.\n\nYou do not need to pick a model and write a prompt from scratch: start from a template and swap in your own character."
         },
         "bestFor": {
           "ru": [
@@ -869,16 +869,24 @@
             "Тем, кому нужны готовые студии, а не просто доступ к моделям."
           ],
           "en": [
-            "Social videos, advertising and creative production."
+            "Social videos that need to look like what is trending.",
+            "Product ads and creatives for paid traffic.",
+            "Creators who want ready-made studios, not just raw model access."
           ],
           "es": [
-            "Social videos, advertising and creative production."
+            "Social videos that need to look like what is trending.",
+            "Product ads and creatives for paid traffic.",
+            "Creators who want ready-made studios, not just raw model access."
           ],
           "zh": [
-            "Social videos, advertising and creative production."
+            "Social videos that need to look like what is trending.",
+            "Product ads and creatives for paid traffic.",
+            "Creators who want ready-made studios, not just raw model access."
           ],
           "ko": [
-            "Social videos, advertising and creative production."
+            "Social videos that need to look like what is trending.",
+            "Product ads and creatives for paid traffic.",
+            "Creators who want ready-made studios, not just raw model access."
           ]
         },
         "considerations": {
@@ -888,28 +896,32 @@
             "Если хочется то же самое за рубли и без заморочек с картой, многие эти модели есть в Syntx."
           ],
           "en": [
-            "A foreign card is required.",
-            "Unused monthly credits expire."
+            "Video eats credits fast: 270 credits on Starter go quicker than you expect.",
+            "Credits expire each month, so do not buy a big plan before you know your volume.",
+            "Promotions change often, such as unlimited generations on one model for a couple of weeks. Check the banner before you subscribe."
           ],
           "es": [
-            "A foreign card is required.",
-            "Unused monthly credits expire."
+            "Video eats credits fast: 270 credits on Starter go quicker than you expect.",
+            "Credits expire each month, so do not buy a big plan before you know your volume.",
+            "Promotions change often, such as unlimited generations on one model for a couple of weeks. Check the banner before you subscribe."
           ],
           "zh": [
-            "A foreign card is required.",
-            "Unused monthly credits expire."
+            "Video eats credits fast: 270 credits on Starter go quicker than you expect.",
+            "Credits expire each month, so do not buy a big plan before you know your volume.",
+            "Promotions change often, such as unlimited generations on one model for a couple of weeks. Check the banner before you subscribe."
           ],
           "ko": [
-            "A foreign card is required.",
-            "Unused monthly credits expire."
+            "Video eats credits fast: 270 credits on Starter go quicker than you expect.",
+            "Credits expire each month, so do not buy a big plan before you know your volume.",
+            "Promotions change often, such as unlimited generations on one model for a couple of weeks. Check the banner before you subscribe."
           ]
         },
         "verdict": {
           "ru": "Если делаете контент, который должен залетать, Higgsfield сейчас стандарт: здесь самые свежие модели и удобные студии. Главная сложность из России только в оплате, и она решается зарубежной картой.",
-          "en": "Video studios for creators who need current models and production tools.",
-          "es": "Video studios for creators who need current models and production tools.",
-          "zh": "Video studios for creators who need current models and production tools.",
-          "ko": "Video studios for creators who need current models and production tools."
+          "en": "The easiest way to make videos that look like the ones in your feed. Start with Starter and upgrade only when you run out of credits every month.",
+          "es": "The easiest way to make videos that look like the ones in your feed. Start with Starter and upgrade only when you run out of credits every month.",
+          "zh": "The easiest way to make videos that look like the ones in your feed. Start with Starter and upgrade only when you run out of credits every month.",
+          "ko": "The easiest way to make videos that look like the ones in your feed. Start with Starter and upgrade only when you run out of credits every month."
         },
         "inlineLinks": {
           "ru": [
@@ -922,56 +934,16 @@
               "href": "/ai/syntx"
             }
           ],
-          "en": [
-            {
-              "text": "Zarub",
-              "href": "/foreign-cards/zarub"
-            },
-            {
-              "text": "Syntx",
-              "href": "/ai/syntx"
-            }
-          ],
-          "es": [
-            {
-              "text": "Zarub",
-              "href": "/foreign-cards/zarub"
-            },
-            {
-              "text": "Syntx",
-              "href": "/ai/syntx"
-            }
-          ],
-          "zh": [
-            {
-              "text": "Zarub",
-              "href": "/foreign-cards/zarub"
-            },
-            {
-              "text": "Syntx",
-              "href": "/ai/syntx"
-            }
-          ],
-          "ko": [
-            {
-              "text": "Zarub",
-              "href": "/foreign-cards/zarub"
-            },
-            {
-              "text": "Syntx",
-              "href": "/ai/syntx"
-            }
-          ]
+          "en": [],
+          "es": [],
+          "zh": [],
+          "ko": []
         },
         "links": [
           {
             "href": "/guides/zarubezhnaya-karta-s-popolneniem-rublyami",
             "label": {
-              "ru": "Какую зарубежную карту выбрать, разобрал отдельно",
-              "en": "How to choose a foreign card",
-              "es": "How to choose a foreign card",
-              "zh": "How to choose a foreign card",
-              "ko": "How to choose a foreign card"
+              "ru": "Какую зарубежную карту выбрать, разобрал отдельно"
             }
           }
         ],
@@ -985,49 +957,81 @@
             "Агент, который ведёт производство ролика по задаче, и подключение к Claude через MCP."
           ],
           "en": [
-            "35+ models, Cinema Studio, Shorts Studio and Drama Ads."
+            "Video on Kling 4.5, Seedance 2.0 and 2.5, Wan 3.0 and other current models.",
+            "Photos on Nano Banana 3, GPT Image 2.6, Seedream 5.0 and Soul 2.0.",
+            "Cinema Studio: cinematic scenes with camera control and consistent characters.",
+            "Apps: one-click templates for trends, product ads and effects.",
+            "An agent that plans and produces a video from a single brief, plus an MCP connection for Claude."
           ],
           "es": [
-            "35+ models, Cinema Studio, Shorts Studio and Drama Ads."
+            "Video on Kling 4.5, Seedance 2.0 and 2.5, Wan 3.0 and other current models.",
+            "Photos on Nano Banana 3, GPT Image 2.6, Seedream 5.0 and Soul 2.0.",
+            "Cinema Studio: cinematic scenes with camera control and consistent characters.",
+            "Apps: one-click templates for trends, product ads and effects.",
+            "An agent that plans and produces a video from a single brief, plus an MCP connection for Claude."
           ],
           "zh": [
-            "35+ models, Cinema Studio, Shorts Studio and Drama Ads."
+            "Video on Kling 4.5, Seedance 2.0 and 2.5, Wan 3.0 and other current models.",
+            "Photos on Nano Banana 3, GPT Image 2.6, Seedream 5.0 and Soul 2.0.",
+            "Cinema Studio: cinematic scenes with camera control and consistent characters.",
+            "Apps: one-click templates for trends, product ads and effects.",
+            "An agent that plans and produces a video from a single brief, plus an MCP connection for Claude."
           ],
           "ko": [
-            "35+ models, Cinema Studio, Shorts Studio and Drama Ads."
+            "Video on Kling 4.5, Seedance 2.0 and 2.5, Wan 3.0 and other current models.",
+            "Photos on Nano Banana 3, GPT Image 2.6, Seedream 5.0 and Soul 2.0.",
+            "Cinema Studio: cinematic scenes with camera control and consistent characters.",
+            "Apps: one-click templates for trends, product ads and effects.",
+            "An agent that plans and produces a video from a single brief, plus an MCP connection for Claude."
           ]
         },
         "pricing": {
           "ru": [
-            "(официальный блог, октябрь 2026)",
-            "Starter: $15 в месяц, 200 кредитов.",
-            "Plus: $49 в месяц, 1000 кредитов.",
-            "Ultra: $129 в месяц, 3000 кредитов.",
+            "(официальная страница тарифов, декабрь 2026)",
+            "Starter: $19 в месяц, 270 кредитов.",
+            "Plus: $47 первый месяц, дальше $59 в месяц, 1200 кредитов.",
+            "Ultra: $79 первый месяц, дальше $129 в месяц, 3000 кредитов.",
             "Сколько кредитов уйдёт на генерацию, зависит от модели, длины и разрешения. Неиспользованные кредиты сгорают каждый месяц. Акции бывают постоянно, например безлимит на отдельные модели на пару недель."
           ],
           "en": [
-            "Starter: $15/month, 200 credits.",
-            "Plus: $49/month, 1,000 credits.",
-            "Ultra: $129/month, 3,000 credits.",
-            "Official blog, October 2026."
+            "(official pricing page, December 2026)",
+            "Free: an account with no credits, good for looking around.",
+            "Starter: $19 a month, 270 credits.",
+            "Plus: $47 for the first month, then $59 a month, 1,200 credits. Yearly billing is $30 a month.",
+            "Ultra: $79 for the first month, then $129 a month, 3,000 credits. Yearly billing is $45 a month.",
+            "Team: $55 per seat.",
+            "Unused credits do not roll over to the next month.",
+            "How many credits a generation costs depends on the model, length and resolution. Check the price before you press Generate."
           ],
           "es": [
-            "Starter: $15/month, 200 credits.",
-            "Plus: $49/month, 1,000 credits.",
-            "Ultra: $129/month, 3,000 credits.",
-            "Official blog, October 2026."
+            "(official pricing page, December 2026)",
+            "Free: an account with no credits, good for looking around.",
+            "Starter: $19 a month, 270 credits.",
+            "Plus: $47 for the first month, then $59 a month, 1,200 credits. Yearly billing is $30 a month.",
+            "Ultra: $79 for the first month, then $129 a month, 3,000 credits. Yearly billing is $45 a month.",
+            "Team: $55 per seat.",
+            "Unused credits do not roll over to the next month.",
+            "How many credits a generation costs depends on the model, length and resolution. Check the price before you press Generate."
           ],
           "zh": [
-            "Starter: $15/month, 200 credits.",
-            "Plus: $49/month, 1,000 credits.",
-            "Ultra: $129/month, 3,000 credits.",
-            "Official blog, October 2026."
+            "(official pricing page, December 2026)",
+            "Free: an account with no credits, good for looking around.",
+            "Starter: $19 a month, 270 credits.",
+            "Plus: $47 for the first month, then $59 a month, 1,200 credits. Yearly billing is $30 a month.",
+            "Ultra: $79 for the first month, then $129 a month, 3,000 credits. Yearly billing is $45 a month.",
+            "Team: $55 per seat.",
+            "Unused credits do not roll over to the next month.",
+            "How many credits a generation costs depends on the model, length and resolution. Check the price before you press Generate."
           ],
           "ko": [
-            "Starter: $15/month, 200 credits.",
-            "Plus: $49/month, 1,000 credits.",
-            "Ultra: $129/month, 3,000 credits.",
-            "Official blog, October 2026."
+            "(official pricing page, December 2026)",
+            "Free: an account with no credits, good for looking around.",
+            "Starter: $19 a month, 270 credits.",
+            "Plus: $47 for the first month, then $59 a month, 1,200 credits. Yearly billing is $30 a month.",
+            "Ultra: $79 for the first month, then $129 a month, 3,000 credits. Yearly billing is $45 a month.",
+            "Team: $55 per seat.",
+            "Unused credits do not roll over to the next month.",
+            "How many credits a generation costs depends on the model, length and resolution. Check the price before you press Generate."
           ]
         },
         "gettingStarted": {
@@ -1037,37 +1041,65 @@
             "Начинаете с готовых шаблонов, а не с пустого промпта."
           ],
           "en": [
-            "Get a foreign card and fund the chosen plan.",
-            "Start with a monthly Starter plan and a ready-made template."
+            "Sign up through the link.",
+            "Take Starter for one month.",
+            "Start with a template in Apps, not an empty prompt, and see how many credits a typical video costs you."
           ],
           "es": [
-            "Get a foreign card and fund the chosen plan.",
-            "Start with a monthly Starter plan and a ready-made template."
+            "Sign up through the link.",
+            "Take Starter for one month.",
+            "Start with a template in Apps, not an empty prompt, and see how many credits a typical video costs you."
           ],
           "zh": [
-            "Get a foreign card and fund the chosen plan.",
-            "Start with a monthly Starter plan and a ready-made template."
+            "Sign up through the link.",
+            "Take Starter for one month.",
+            "Start with a template in Apps, not an empty prompt, and see how many credits a typical video costs you."
           ],
           "ko": [
-            "Get a foreign card and fund the chosen plan.",
-            "Start with a monthly Starter plan and a ready-made template."
+            "Sign up through the link.",
+            "Take Starter for one month.",
+            "Start with a template in Apps, not an empty prompt, and see how many credits a typical video costs you."
+          ]
+        },
+        "linksByLanguage": {
+          "en": [
+            {
+              "href": "/ai",
+              "label": {
+                "en": "More AI tools"
+              }
+            }
           ]
         }
       },
       "details": {
         "paymentMethods": {
           "ru": "Зарубежная карта, РФ не проходят",
-          "en": "Foreign card, Russian cards not accepted",
-          "es": "Foreign card, Russian cards not accepted",
-          "zh": "Foreign card, Russian cards not accepted",
-          "ko": "Foreign card, Russian cards not accepted"
+          "en": "Card",
+          "es": "Card",
+          "zh": "Card",
+          "ko": "Card"
         },
         "types": {
           "ru": "Хайповые AI-видео: Seedance 2.5 в 4K, 35+ моделей, шаблоны трендов",
-          "en": "Viral AI videos: Seedance 2.5 in 4K, 35+ models, trend templates",
-          "es": "Viral AI videos: Seedance 2.5 in 4K, 35+ models, trend templates",
-          "zh": "Viral AI videos: Seedance 2.5 in 4K, 35+ models, trend templates",
-          "ko": "Viral AI videos: Seedance 2.5 in 4K, 35+ models, trend templates"
+          "en": "Video, images",
+          "es": "Video, images",
+          "zh": "Video, images",
+          "ko": "Video, images"
+        },
+        "models": {
+          "ru": "",
+          "en": "Kling, Seedance, Wan, Nano Banana and more",
+          "es": "Kling, Seedance, Wan, Nano Banana and more",
+          "zh": "Kling, Seedance, Wan, Nano Banana and more",
+          "ko": "Kling, Seedance, Wan, Nano Banana and more"
+        },
+        "price": {
+          "ru": "от $19",
+          "en": "from $19 a month",
+          "es": "from $19 a month",
+          "zh": "from $19 a month",
+          "ko": "from $19 a month"
         }
       }
     },
@@ -1081,39 +1113,39 @@
       "logo": "/ai-lumean.webp",
       "title": {
         "ru": "Lumean: озвучка голосами ElevenLabs за рубли | Hopscup",
-        "en": "Lumean: ElevenLabs voices with RUB payments | Hopscup",
-        "es": "Lumean: ElevenLabs voices with RUB payments | Hopscup",
-        "zh": "Lumean: ElevenLabs voices with RUB payments | Hopscup",
-        "ko": "Lumean: ElevenLabs voices with RUB payments | Hopscup"
+        "en": "Lumean review: cheap ElevenLabs alternative | Hopscup",
+        "es": "Lumean review: cheap ElevenLabs alternative | Hopscup",
+        "zh": "Lumean review: cheap ElevenLabs alternative | Hopscup",
+        "ko": "Lumean review: cheap ElevenLabs alternative | Hopscup"
       },
       "heading": {
         "ru": "Lumean: дешёвая озвучка голосами ElevenLabs для видео",
-        "en": "Lumean: affordable ElevenLabs-style voiceover for videos",
-        "es": "Lumean: affordable ElevenLabs-style voiceover for videos",
-        "zh": "Lumean: affordable ElevenLabs-style voiceover for videos",
-        "ko": "Lumean: affordable ElevenLabs-style voiceover for videos"
+        "en": "Lumean: cheap voiceover with ElevenLabs voices",
+        "es": "Lumean: cheap voiceover with ElevenLabs voices",
+        "zh": "Lumean: cheap voiceover with ElevenLabs voices",
+        "ko": "Lumean: cheap voiceover with ElevenLabs voices"
       },
       "description": {
         "ru": "Обзор Lumean Studio: 4200+ голосов ElevenLabs и других провайдеров, клонирование голоса, звуковые эффекты, чат с нейросетями и API. 100 ₽ хватает на десятки видео.",
-        "en": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API.",
-        "es": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API.",
-        "zh": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API.",
-        "ko": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API."
+        "en": "Lumean review: 4,200+ voices from ElevenLabs, Cartesia and Fish Audio in 32 languages, voice cloning and sound effects for a fraction of the price.",
+        "es": "Lumean review: 4,200+ voices from ElevenLabs, Cartesia and Fish Audio in 32 languages, voice cloning and sound effects for a fraction of the price.",
+        "zh": "Lumean review: 4,200+ voices from ElevenLabs, Cartesia and Fish Audio in 32 languages, voice cloning and sound effects for a fraction of the price.",
+        "ko": "Lumean review: 4,200+ voices from ElevenLabs, Cartesia and Fish Audio in 32 languages, voice cloning and sound effects for a fraction of the price."
       },
       "editorial": {
         "title": {
           "ru": "Lumean: озвучка голосами ElevenLabs за рубли | Hopscup",
-          "en": "Lumean: ElevenLabs voices with RUB payments | Hopscup",
-          "es": "Lumean: ElevenLabs voices with RUB payments | Hopscup",
-          "zh": "Lumean: ElevenLabs voices with RUB payments | Hopscup",
-          "ko": "Lumean: ElevenLabs voices with RUB payments | Hopscup"
+          "en": "Lumean review: cheap ElevenLabs alternative | Hopscup",
+          "es": "Lumean review: cheap ElevenLabs alternative | Hopscup",
+          "zh": "Lumean review: cheap ElevenLabs alternative | Hopscup",
+          "ko": "Lumean review: cheap ElevenLabs alternative | Hopscup"
         },
         "description": {
           "ru": "Сервис с копеечной озвучкой: если у вас есть хотя бы 100 рублей, их хватит на десятки видео, а голоса те же, что в ElevenLabs. Интерфейс простой и красивый, разберётся кто угодно.",
-          "en": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API.",
-          "es": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API.",
-          "zh": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API.",
-          "ko": "4,200+ voices, voice cloning, sound effects, AI chat and an OpenAI-compatible API."
+          "en": "Lumean is a cheap voiceover service with the same voices you know from ElevenLabs.\n\nA few dollars cover dozens of videos, and you pay only for what you voice.\n\nThe interface is simple. The site is in Russian, but your browser's translator handles it fine.",
+          "es": "Lumean is a cheap voiceover service with the same voices you know from ElevenLabs.\n\nA few dollars cover dozens of videos, and you pay only for what you voice.\n\nThe interface is simple. The site is in Russian, but your browser's translator handles it fine.",
+          "zh": "Lumean is a cheap voiceover service with the same voices you know from ElevenLabs.\n\nA few dollars cover dozens of videos, and you pay only for what you voice.\n\nThe interface is simple. The site is in Russian, but your browser's translator handles it fine.",
+          "ko": "Lumean is a cheap voiceover service with the same voices you know from ElevenLabs.\n\nA few dollars cover dozens of videos, and you pay only for what you voice.\n\nThe interface is simple. The site is in Russian, but your browser's translator handles it fine."
         },
         "bestFor": {
           "ru": [
@@ -1122,16 +1154,24 @@
             "Если ElevenLabs не принимает вашу карту."
           ],
           "en": [
-            "YouTube voiceover, Shorts, podcasts and advertising."
+            "Voiceover for YouTube channels and Shorts.",
+            "Audiobooks, podcasts and ads.",
+            "Anyone who finds ElevenLabs too expensive for daily volume."
           ],
           "es": [
-            "YouTube voiceover, Shorts, podcasts and advertising."
+            "Voiceover for YouTube channels and Shorts.",
+            "Audiobooks, podcasts and ads.",
+            "Anyone who finds ElevenLabs too expensive for daily volume."
           ],
           "zh": [
-            "YouTube voiceover, Shorts, podcasts and advertising."
+            "Voiceover for YouTube channels and Shorts.",
+            "Audiobooks, podcasts and ads.",
+            "Anyone who finds ElevenLabs too expensive for daily volume."
           ],
           "ko": [
-            "YouTube voiceover, Shorts, podcasts and advertising."
+            "Voiceover for YouTube channels and Shorts.",
+            "Audiobooks, podcasts and ads.",
+            "Anyone who finds ElevenLabs too expensive for daily volume."
           ]
         },
         "considerations": {
@@ -1141,28 +1181,32 @@
             "Большой баланс сразу не закидывайте: 100-200 ₽ хватит, чтобы понять, ваш ли это сервис."
           ],
           "en": [
-            "Clone only your own voice or with permission.",
-            "Check the voice price before generation and start with a small balance."
+            "Clone only your own voice, or a voice whose owner agreed to it.",
+            "The interface is in Russian, so use your browser's translator.",
+            "Do not top up a big balance right away: a few dollars are enough to see if it fits."
           ],
           "es": [
-            "Clone only your own voice or with permission.",
-            "Check the voice price before generation and start with a small balance."
+            "Clone only your own voice, or a voice whose owner agreed to it.",
+            "The interface is in Russian, so use your browser's translator.",
+            "Do not top up a big balance right away: a few dollars are enough to see if it fits."
           ],
           "zh": [
-            "Clone only your own voice or with permission.",
-            "Check the voice price before generation and start with a small balance."
+            "Clone only your own voice, or a voice whose owner agreed to it.",
+            "The interface is in Russian, so use your browser's translator.",
+            "Do not top up a big balance right away: a few dollars are enough to see if it fits."
           ],
           "ko": [
-            "Clone only your own voice or with permission.",
-            "Check the voice price before generation and start with a small balance."
+            "Clone only your own voice, or a voice whose owner agreed to it.",
+            "The interface is in Russian, so use your browser's translator.",
+            "Do not top up a big balance right away: a few dollars are enough to see if it fits."
           ]
         },
         "verdict": {
           "ru": "Самый дешёвый способ получить голоса уровня ElevenLabs за рубли. Для фермы каналов, где озвучка нужна каждый день, это прям находка.",
-          "en": "Affordable voiceover with RUB payments for frequent video production.",
-          "es": "Affordable voiceover with RUB payments for frequent video production.",
-          "zh": "Affordable voiceover with RUB payments for frequent video production.",
-          "ko": "Affordable voiceover with RUB payments for frequent video production."
+          "en": "The cheapest way I know to get ElevenLabs quality voiceover for regular videos.",
+          "es": "The cheapest way I know to get ElevenLabs quality voiceover for regular videos.",
+          "zh": "The cheapest way I know to get ElevenLabs quality voiceover for regular videos.",
+          "ko": "The cheapest way I know to get ElevenLabs quality voiceover for regular videos."
         },
         "inlineLinks": {
           "ru": [
@@ -1171,30 +1215,10 @@
               "href": "/guides/youtube-ferma"
             }
           ],
-          "en": [
-            {
-              "text": "YouTube-фермы",
-              "href": "/guides/youtube-ferma"
-            }
-          ],
-          "es": [
-            {
-              "text": "YouTube-фермы",
-              "href": "/guides/youtube-ferma"
-            }
-          ],
-          "zh": [
-            {
-              "text": "YouTube-фермы",
-              "href": "/guides/youtube-ferma"
-            }
-          ],
-          "ko": [
-            {
-              "text": "YouTube-фермы",
-              "href": "/guides/youtube-ferma"
-            }
-          ]
+          "en": [],
+          "es": [],
+          "zh": [],
+          "ko": []
         },
         "links": [],
         "capabilities": {
@@ -1207,20 +1231,36 @@
             "С того же баланса: чат с GPT, Claude, Gemini и DeepSeek, генерация картинок и API, совместимый с OpenAI."
           ],
           "en": [
-            "4,200+ voices in 32 languages.",
-            "Voice cloning, sound effects, AI chat, images and API."
+            "4,200+ voices in 32 languages from ElevenLabs, Cartesia, Fish Audio, HeyGen and Lumean's own LumVoice engine.",
+            "Speed, pauses and emotion settings, plus batch voiceover of whole files.",
+            "Ready-made presets for audiobooks, ads and videos.",
+            "Cloning your own voice from a short recording.",
+            "Sound effects and short music from a text description.",
+            "On the same balance: chat with GPT, Claude, Gemini and DeepSeek, image generation and an OpenAI-compatible API."
           ],
           "es": [
-            "4,200+ voices in 32 languages.",
-            "Voice cloning, sound effects, AI chat, images and API."
+            "4,200+ voices in 32 languages from ElevenLabs, Cartesia, Fish Audio, HeyGen and Lumean's own LumVoice engine.",
+            "Speed, pauses and emotion settings, plus batch voiceover of whole files.",
+            "Ready-made presets for audiobooks, ads and videos.",
+            "Cloning your own voice from a short recording.",
+            "Sound effects and short music from a text description.",
+            "On the same balance: chat with GPT, Claude, Gemini and DeepSeek, image generation and an OpenAI-compatible API."
           ],
           "zh": [
-            "4,200+ voices in 32 languages.",
-            "Voice cloning, sound effects, AI chat, images and API."
+            "4,200+ voices in 32 languages from ElevenLabs, Cartesia, Fish Audio, HeyGen and Lumean's own LumVoice engine.",
+            "Speed, pauses and emotion settings, plus batch voiceover of whole files.",
+            "Ready-made presets for audiobooks, ads and videos.",
+            "Cloning your own voice from a short recording.",
+            "Sound effects and short music from a text description.",
+            "On the same balance: chat with GPT, Claude, Gemini and DeepSeek, image generation and an OpenAI-compatible API."
           ],
           "ko": [
-            "4,200+ voices in 32 languages.",
-            "Voice cloning, sound effects, AI chat, images and API."
+            "4,200+ voices in 32 languages from ElevenLabs, Cartesia, Fish Audio, HeyGen and Lumean's own LumVoice engine.",
+            "Speed, pauses and emotion settings, plus batch voiceover of whole files.",
+            "Ready-made presets for audiobooks, ads and videos.",
+            "Cloning your own voice from a short recording.",
+            "Sound effects and short music from a text description.",
+            "On the same balance: chat with GPT, Claude, Gemini and DeepSeek, image generation and an OpenAI-compatible API."
           ]
         },
         "pricing": {
@@ -1230,20 +1270,24 @@
             "Часть функций бесплатная."
           ],
           "en": [
-            "Voice subscriptions or pay as you go.",
-            "Free features are available."
+            "A voice subscription, or pay only for what you generate.",
+            "Part of the features are free.",
+            "Premium voices cost more than standard ones. Check the price before you generate."
           ],
           "es": [
-            "Voice subscriptions or pay as you go.",
-            "Free features are available."
+            "A voice subscription, or pay only for what you generate.",
+            "Part of the features are free.",
+            "Premium voices cost more than standard ones. Check the price before you generate."
           ],
           "zh": [
-            "Voice subscriptions or pay as you go.",
-            "Free features are available."
+            "A voice subscription, or pay only for what you generate.",
+            "Part of the features are free.",
+            "Premium voices cost more than standard ones. Check the price before you generate."
           ],
           "ko": [
-            "Voice subscriptions or pay as you go.",
-            "Free features are available."
+            "A voice subscription, or pay only for what you generate.",
+            "Part of the features are free.",
+            "Premium voices cost more than standard ones. Check the price before you generate."
           ]
         },
         "gettingStarted": {
@@ -1253,33 +1297,58 @@
             "Вставляете текст, настраиваете паузы и скорость и жмёте «Озвучить»."
           ],
           "en": [
-            "Register, choose a voice, enter text and generate speech."
+            "Sign up through the link.",
+            "Pick a voice in the library or a ready-made preset.",
+            "Paste your text, set pauses and speed, and generate."
           ],
           "es": [
-            "Register, choose a voice, enter text and generate speech."
+            "Sign up through the link.",
+            "Pick a voice in the library or a ready-made preset.",
+            "Paste your text, set pauses and speed, and generate."
           ],
           "zh": [
-            "Register, choose a voice, enter text and generate speech."
+            "Sign up through the link.",
+            "Pick a voice in the library or a ready-made preset.",
+            "Paste your text, set pauses and speed, and generate."
           ],
           "ko": [
-            "Register, choose a voice, enter text and generate speech."
+            "Sign up through the link.",
+            "Pick a voice in the library or a ready-made preset.",
+            "Paste your text, set pauses and speed, and generate."
+          ]
+        },
+        "linksByLanguage": {
+          "en": [
+            {
+              "href": "/ai",
+              "label": {
+                "en": "More AI tools"
+              }
+            }
           ]
         }
       },
       "details": {
         "paymentMethods": {
           "ru": "Рубли, крипта",
-          "en": "Rubles, crypto",
-          "es": "Rubles, crypto",
-          "zh": "Rubles, crypto",
-          "ko": "Rubles, crypto"
+          "en": "Crypto",
+          "es": "Crypto",
+          "zh": "Crypto",
+          "ko": "Crypto"
         },
         "types": {
           "ru": "Голоса ElevenLabs за копейки, 4200+ голосов, звуковые эффекты",
-          "en": "ElevenLabs voices for pennies, 4,200+ voices, sound effects",
-          "es": "ElevenLabs voices for pennies, 4,200+ voices, sound effects",
-          "zh": "ElevenLabs voices for pennies, 4,200+ voices, sound effects",
-          "ko": "ElevenLabs voices for pennies, 4,200+ voices, sound effects"
+          "en": "Text to speech, sound effects",
+          "es": "Text to speech, sound effects",
+          "zh": "Text to speech, sound effects",
+          "ko": "Text to speech, sound effects"
+        },
+        "models": {
+          "ru": "",
+          "en": "4,200+ in 32 languages",
+          "es": "4,200+ in 32 languages",
+          "zh": "4,200+ in 32 languages",
+          "ko": "4,200+ in 32 languages"
         }
       }
     },
@@ -1463,6 +1532,16 @@
             "Register and top up.",
             "Create a key and set https://polza.ai/api/v1 as the base URL."
           ]
+        },
+        "linksByLanguage": {
+          "en": [
+            {
+              "href": "/ai/numes",
+              "label": {
+                "en": "Numes for coding agents"
+              }
+            }
+          ]
         }
       },
       "details": {
@@ -1492,39 +1571,39 @@
       "logo": "/ai-omnirouter.webp",
       "title": {
         "ru": "OmniRouter: API для Claude Code и Codex из РФ | Hopscup",
-        "en": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup",
-        "es": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup",
-        "zh": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup",
-        "ko": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup"
+        "en": "OmniRouter: Claude Code and Codex APIs | Hopscup",
+        "es": "OmniRouter: Claude Code and Codex APIs | Hopscup",
+        "zh": "OmniRouter: Claude Code and Codex APIs | Hopscup",
+        "ko": "OmniRouter: Claude Code and Codex APIs | Hopscup"
       },
       "heading": {
         "ru": "OmniRouter: Claude, GPT и Gemini для кодинга из России",
-        "en": "OmniRouter: Claude, GPT and Gemini for coding from Russia",
-        "es": "OmniRouter: Claude, GPT and Gemini for coding from Russia",
-        "zh": "OmniRouter: Claude, GPT and Gemini for coding from Russia",
-        "ko": "OmniRouter: Claude, GPT and Gemini for coding from Russia"
+        "en": "OmniRouter: Claude, GPT and Gemini for coding",
+        "es": "OmniRouter: Claude, GPT and Gemini for coding",
+        "zh": "OmniRouter: Claude, GPT and Gemini for coding",
+        "ko": "OmniRouter: Claude, GPT and Gemini for coding"
       },
       "description": {
         "ru": "Обзор OmniRouter: один ключ с API в формате OpenAI и Anthropic для Claude Code, Codex и других агентов, баланс в рублях, 300 кредитов на тест.",
-        "en": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits.",
-        "es": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits.",
-        "zh": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits.",
-        "ko": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits."
+        "en": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits.",
+        "es": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits.",
+        "zh": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits.",
+        "ko": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits."
       },
       "editorial": {
         "title": {
           "ru": "OmniRouter: API для Claude Code и Codex из РФ | Hopscup",
-          "en": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup",
-          "es": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup",
-          "zh": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup",
-          "ko": "OmniRouter: Claude Code and Codex APIs from Russia | Hopscup"
+          "en": "OmniRouter: Claude Code and Codex APIs | Hopscup",
+          "es": "OmniRouter: Claude Code and Codex APIs | Hopscup",
+          "zh": "OmniRouter: Claude Code and Codex APIs | Hopscup",
+          "ko": "OmniRouter: Claude Code and Codex APIs | Hopscup"
         },
         "description": {
           "ru": "OmniRouter заточен под одну задачу: пользоваться агентами для кода вроде Claude Code и Codex из России без VPN и зарубежной карты. Один ключ, рублёвый баланс, внутри свежие Claude, GPT и Gemini.",
-          "en": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits.",
-          "es": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits.",
-          "zh": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits.",
-          "ko": "OpenAI and Anthropic-compatible APIs for coding agents, RUB balance and test credits."
+          "en": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits.",
+          "es": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits.",
+          "zh": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits.",
+          "ko": "OpenAI and Anthropic-compatible APIs for coding agents, with test credits."
         },
         "bestFor": {
           "ru": [
@@ -1570,10 +1649,10 @@
         },
         "verdict": {
           "ru": "Если пишете код с агентами и сидите в России, это самый прямой путь к Claude и GPT без VPN. Для ботов и автоматизаций с документами для бухгалтерии берите polza.ai.",
-          "en": "An API route for coding agents from Russia with a RUB balance.",
-          "es": "An API route for coding agents from Russia with a RUB balance.",
-          "zh": "An API route for coding agents from Russia with a RUB balance.",
-          "ko": "An API route for coding agents from Russia with a RUB balance."
+          "en": "An API route for coding agents.",
+          "es": "An API route for coding agents.",
+          "zh": "An API route for coding agents.",
+          "ko": "An API route for coding agents."
         },
         "inlineLinks": {
           "ru": [
@@ -1611,11 +1690,7 @@
           {
             "href": "/guides/claude-iz-rossii-bez-bana",
             "label": {
-              "ru": "Как пользоваться Claude из России, разобрал отдельно",
-              "en": "Using Claude from Russia",
-              "es": "Using Claude from Russia",
-              "zh": "Using Claude from Russia",
-              "ko": "Using Claude from Russia"
+              "ru": "Как пользоваться Claude из России, разобрал отдельно"
             }
           }
         ],
@@ -1647,20 +1722,16 @@
             "Цены моделей указаны в кредитах за миллион токенов в каталоге на сайте."
           ],
           "en": [
-            "300 test credits on registration.",
-            "First top-up from RUB 199, later top-ups from RUB 400."
+            "300 test credits on registration."
           ],
           "es": [
-            "300 test credits on registration.",
-            "First top-up from RUB 199, later top-ups from RUB 400."
+            "300 test credits on registration."
           ],
           "zh": [
-            "300 test credits on registration.",
-            "First top-up from RUB 199, later top-ups from RUB 400."
+            "300 test credits on registration."
           ],
           "ko": [
-            "300 test credits on registration.",
-            "First top-up from RUB 199, later top-ups from RUB 400."
+            "300 test credits on registration."
           ]
         },
         "gettingStarted": {
@@ -1685,15 +1756,25 @@
             "Register, create a key and configure https://api.omnirouter.ru.",
             "Test on a small task."
           ]
+        },
+        "linksByLanguage": {
+          "en": [
+            {
+              "href": "/ai",
+              "label": {
+                "en": "More AI tools"
+              }
+            }
+          ]
         }
       },
       "details": {
         "paymentMethods": {
           "ru": "Рубли, крипта",
-          "en": "Rubles, crypto",
-          "es": "Rubles, crypto",
-          "zh": "Rubles, crypto",
-          "ko": "Rubles, crypto"
+          "en": "Crypto",
+          "es": "Crypto",
+          "zh": "Crypto",
+          "ko": "Crypto"
         },
         "types": {
           "ru": "Claude, GPT и Gemini для Claude Code и Codex без VPN",
@@ -1714,39 +1795,39 @@
       "logo": "/ai-agentrouter.webp",
       "title": {
         "ru": "AgentRouter: Claude Code бесплатно на старте | Hopscup",
-        "en": "AgentRouter: free starter credits for Claude Code | Hopscup",
-        "es": "AgentRouter: free starter credits for Claude Code | Hopscup",
-        "zh": "AgentRouter: free starter credits for Claude Code | Hopscup",
-        "ko": "AgentRouter: free starter credits for Claude Code | Hopscup"
+        "en": "AgentRouter review: free credits for coding agents | Hopscup",
+        "es": "AgentRouter review: free credits for coding agents | Hopscup",
+        "zh": "AgentRouter review: free credits for coding agents | Hopscup",
+        "ko": "AgentRouter review: free credits for coding agents | Hopscup"
       },
       "heading": {
         "ru": "AgentRouter: бесплатные кредиты на Claude, GPT и GLM для кодинга",
-        "en": "AgentRouter: starter credits for Claude, GPT and GLM coding",
-        "es": "AgentRouter: starter credits for Claude, GPT and GLM coding",
-        "zh": "AgentRouter: starter credits for Claude, GPT and GLM coding",
-        "ko": "AgentRouter: starter credits for Claude, GPT and GLM coding"
+        "en": "AgentRouter: free starter credits for Claude, GPT and GLM coding",
+        "es": "AgentRouter: free starter credits for Claude, GPT and GLM coding",
+        "zh": "AgentRouter: free starter credits for Claude, GPT and GLM coding",
+        "ko": "AgentRouter: free starter credits for Claude, GPT and GLM coding"
       },
       "description": {
         "ru": "Обзор AgentRouter: регистрация через GitHub без карты, бонусные кредиты на Claude, GPT и GLM, подключение к Claude Code и Codex и риски посредника.",
-        "en": "GitHub registration without a card, bonus API credits and coding-agent support.",
-        "es": "GitHub registration without a card, bonus API credits and coding-agent support.",
-        "zh": "GitHub registration without a card, bonus API credits and coding-agent support.",
-        "ko": "GitHub registration without a card, bonus API credits and coding-agent support."
+        "en": "AgentRouter review: sign in with GitHub, no card, bonus credits for Claude, GPT and GLM, works with Claude Code, Codex and Gemini CLI. Risks inside.",
+        "es": "AgentRouter review: sign in with GitHub, no card, bonus credits for Claude, GPT and GLM, works with Claude Code, Codex and Gemini CLI. Risks inside.",
+        "zh": "AgentRouter review: sign in with GitHub, no card, bonus credits for Claude, GPT and GLM, works with Claude Code, Codex and Gemini CLI. Risks inside.",
+        "ko": "AgentRouter review: sign in with GitHub, no card, bonus credits for Claude, GPT and GLM, works with Claude Code, Codex and Gemini CLI. Risks inside."
       },
       "editorial": {
         "title": {
           "ru": "AgentRouter: Claude Code бесплатно на старте | Hopscup",
-          "en": "AgentRouter: free starter credits for Claude Code | Hopscup",
-          "es": "AgentRouter: free starter credits for Claude Code | Hopscup",
-          "zh": "AgentRouter: free starter credits for Claude Code | Hopscup",
-          "ko": "AgentRouter: free starter credits for Claude Code | Hopscup"
+          "en": "AgentRouter review: free credits for coding agents | Hopscup",
+          "es": "AgentRouter review: free credits for coding agents | Hopscup",
+          "zh": "AgentRouter review: free credits for coding agents | Hopscup",
+          "ko": "AgentRouter review: free credits for coding agents | Hopscup"
         },
         "description": {
           "ru": "AgentRouter нужен, чтобы попробовать Claude Code и других агентов вообще бесплатно: регистрируетесь через GitHub, карта не нужна, а на баланс падают бонусные кредиты.",
-          "en": "GitHub registration without a card, bonus API credits and coding-agent support.",
-          "es": "GitHub registration without a card, bonus API credits and coding-agent support.",
-          "zh": "GitHub registration without a card, bonus API credits and coding-agent support.",
-          "ko": "GitHub registration without a card, bonus API credits and coding-agent support."
+          "en": "AgentRouter lets you try coding agents for free.\n\nYou sign in with GitHub, no card needed, and bonus credits land on your balance.\n\nOne key works for Claude, GPT and GLM, so you can compare models on your own tasks before you pay anyone.",
+          "es": "AgentRouter lets you try coding agents for free.\n\nYou sign in with GitHub, no card needed, and bonus credits land on your balance.\n\nOne key works for Claude, GPT and GLM, so you can compare models on your own tasks before you pay anyone.",
+          "zh": "AgentRouter lets you try coding agents for free.\n\nYou sign in with GitHub, no card needed, and bonus credits land on your balance.\n\nOne key works for Claude, GPT and GLM, so you can compare models on your own tasks before you pay anyone.",
+          "ko": "AgentRouter lets you try coding agents for free.\n\nYou sign in with GitHub, no card needed, and bonus credits land on your balance.\n\nOne key works for Claude, GPT and GLM, so you can compare models on your own tasks before you pay anyone."
         },
         "bestFor": {
           "ru": [
@@ -1755,16 +1836,24 @@
             "Сравнить модели на своих задачах."
           ],
           "en": [
-            "Testing coding agents, learning and personal projects."
+            "Testing coding agents before you commit to a paid plan.",
+            "Side projects and learning.",
+            "Comparing models on your own code."
           ],
           "es": [
-            "Testing coding agents, learning and personal projects."
+            "Testing coding agents before you commit to a paid plan.",
+            "Side projects and learning.",
+            "Comparing models on your own code."
           ],
           "zh": [
-            "Testing coding agents, learning and personal projects."
+            "Testing coding agents before you commit to a paid plan.",
+            "Side projects and learning.",
+            "Comparing models on your own code."
           ],
           "ko": [
-            "Testing coding agents, learning and personal projects."
+            "Testing coding agents before you commit to a paid plan.",
+            "Side projects and learning.",
+            "Comparing models on your own code."
           ]
         },
         "considerations": {
@@ -1774,28 +1863,32 @@
             "Для постоянной работы нужен сервис с понятной оплатой."
           ],
           "en": [
-            "Requests pass through a third party.",
-            "Do not send work secrets or credentials; bonuses can change."
+            "It is a middleman: all your code and prompts go through someone else's server. Do not send work projects, passwords or API keys.",
+            "Bonuses can change or disappear at any time.",
+            "For daily work you want a provider with clear paid billing."
           ],
           "es": [
-            "Requests pass through a third party.",
-            "Do not send work secrets or credentials; bonuses can change."
+            "It is a middleman: all your code and prompts go through someone else's server. Do not send work projects, passwords or API keys.",
+            "Bonuses can change or disappear at any time.",
+            "For daily work you want a provider with clear paid billing."
           ],
           "zh": [
-            "Requests pass through a third party.",
-            "Do not send work secrets or credentials; bonuses can change."
+            "It is a middleman: all your code and prompts go through someone else's server. Do not send work projects, passwords or API keys.",
+            "Bonuses can change or disappear at any time.",
+            "For daily work you want a provider with clear paid billing."
           ],
           "ko": [
-            "Requests pass through a third party.",
-            "Do not send work secrets or credentials; bonuses can change."
+            "It is a middleman: all your code and prompts go through someone else's server. Do not send work projects, passwords or API keys.",
+            "Bonuses can change or disappear at any time.",
+            "For daily work you want a provider with clear paid billing."
           ]
         },
         "verdict": {
           "ru": "Отличный способ бесплатно пощупать агентов для кода. Когда поймёте, что это ваше, переходите на OmniRouter или polza.ai.",
-          "en": "A way to try coding agents before choosing a paid provider.",
-          "es": "A way to try coding agents before choosing a paid provider.",
-          "zh": "A way to try coding agents before choosing a paid provider.",
-          "ko": "A way to try coding agents before choosing a paid provider."
+          "en": "A great free way to try coding agents. Once you know it is your thing, move to the official API or a paid router like Numes.",
+          "es": "A great free way to try coding agents. Once you know it is your thing, move to the official API or a paid router like Numes.",
+          "zh": "A great free way to try coding agents. Once you know it is your thing, move to the official API or a paid router like Numes.",
+          "ko": "A great free way to try coding agents. Once you know it is your thing, move to the official API or a paid router like Numes."
         },
         "inlineLinks": {
           "ru": [
@@ -1810,42 +1903,30 @@
           ],
           "en": [
             {
-              "text": "OmniRouter",
-              "href": "/ai/omnirouter"
-            },
-            {
-              "text": "polza.ai",
-              "href": "/ai/polza-ai"
+              "text": "Numes",
+              "href": "/ai/numes",
+              "wholeWord": true
             }
           ],
           "es": [
             {
-              "text": "OmniRouter",
-              "href": "/ai/omnirouter"
-            },
-            {
-              "text": "polza.ai",
-              "href": "/ai/polza-ai"
+              "text": "Numes",
+              "href": "/ai/numes",
+              "wholeWord": true
             }
           ],
           "zh": [
             {
-              "text": "OmniRouter",
-              "href": "/ai/omnirouter"
-            },
-            {
-              "text": "polza.ai",
-              "href": "/ai/polza-ai"
+              "text": "Numes",
+              "href": "/ai/numes",
+              "wholeWord": true
             }
           ],
           "ko": [
             {
-              "text": "OmniRouter",
-              "href": "/ai/omnirouter"
-            },
-            {
-              "text": "polza.ai",
-              "href": "/ai/polza-ai"
+              "text": "Numes",
+              "href": "/ai/numes",
+              "wholeWord": true
             }
           ]
         },
@@ -1858,19 +1939,23 @@
           ],
           "en": [
             "One API key for Claude, GPT and GLM.",
-            "Claude Code, Codex and Gemini CLI support."
+            "Plugs into Claude Code, Codex and Gemini CLI as a custom endpoint.",
+            "Sign-up through GitHub, with no card and no documents."
           ],
           "es": [
             "One API key for Claude, GPT and GLM.",
-            "Claude Code, Codex and Gemini CLI support."
+            "Plugs into Claude Code, Codex and Gemini CLI as a custom endpoint.",
+            "Sign-up through GitHub, with no card and no documents."
           ],
           "zh": [
             "One API key for Claude, GPT and GLM.",
-            "Claude Code, Codex and Gemini CLI support."
+            "Plugs into Claude Code, Codex and Gemini CLI as a custom endpoint.",
+            "Sign-up through GitHub, with no card and no documents."
           ],
           "ko": [
             "One API key for Claude, GPT and GLM.",
-            "Claude Code, Codex and Gemini CLI support."
+            "Plugs into Claude Code, Codex and Gemini CLI as a custom endpoint.",
+            "Sign-up through GitHub, with no card and no documents."
           ]
         },
         "pricing": {
@@ -1879,16 +1964,20 @@
             "Это не безлимит: каждый запрос списывает кредиты по токенам."
           ],
           "en": [
-            "Registration bonus varies; it is not unlimited access."
+            "Bonus credits on sign-up. The amount changes: at different times it has been anywhere from $50 to $200.",
+            "It is not unlimited. Every request spends credits by tokens."
           ],
           "es": [
-            "Registration bonus varies; it is not unlimited access."
+            "Bonus credits on sign-up. The amount changes: at different times it has been anywhere from $50 to $200.",
+            "It is not unlimited. Every request spends credits by tokens."
           ],
           "zh": [
-            "Registration bonus varies; it is not unlimited access."
+            "Bonus credits on sign-up. The amount changes: at different times it has been anywhere from $50 to $200.",
+            "It is not unlimited. Every request spends credits by tokens."
           ],
           "ko": [
-            "Registration bonus varies; it is not unlimited access."
+            "Bonus credits on sign-up. The amount changes: at different times it has been anywhere from $50 to $200.",
+            "It is not unlimited. Every request spends credits by tokens."
           ]
         },
         "gettingStarted": {
@@ -1898,33 +1987,58 @@
             "Создаёте токен и указываете его в Claude Code вместе с адресом AgentRouter."
           ],
           "en": [
-            "Sign in through GitHub, create a token and configure the agent."
+            "Create a GitHub account if you do not have one.",
+            "Sign up through the link with GitHub.",
+            "Create a token and set it in your agent together with the AgentRouter address."
           ],
           "es": [
-            "Sign in through GitHub, create a token and configure the agent."
+            "Create a GitHub account if you do not have one.",
+            "Sign up through the link with GitHub.",
+            "Create a token and set it in your agent together with the AgentRouter address."
           ],
           "zh": [
-            "Sign in through GitHub, create a token and configure the agent."
+            "Create a GitHub account if you do not have one.",
+            "Sign up through the link with GitHub.",
+            "Create a token and set it in your agent together with the AgentRouter address."
           ],
           "ko": [
-            "Sign in through GitHub, create a token and configure the agent."
+            "Create a GitHub account if you do not have one.",
+            "Sign up through the link with GitHub.",
+            "Create a token and set it in your agent together with the AgentRouter address."
+          ]
+        },
+        "linksByLanguage": {
+          "en": [
+            {
+              "href": "/ai",
+              "label": {
+                "en": "More AI tools"
+              }
+            }
           ]
         }
       },
       "details": {
         "paymentMethods": {
           "ru": "Бесплатно на старте",
-          "en": "Free to start",
-          "es": "Free to start",
-          "zh": "Free to start",
-          "ko": "Free to start"
+          "en": "Free to start, GitHub sign-in",
+          "es": "Free to start, GitHub sign-in",
+          "zh": "Free to start, GitHub sign-in",
+          "ko": "Free to start, GitHub sign-in"
         },
         "types": {
           "ru": "Бесплатные кредиты на Claude Code через GitHub",
-          "en": "Free Claude Code credits via GitHub",
-          "es": "Free Claude Code credits via GitHub",
-          "zh": "Free Claude Code credits via GitHub",
-          "ko": "Free Claude Code credits via GitHub"
+          "en": "API for coding agents",
+          "es": "API for coding agents",
+          "zh": "API for coding agents",
+          "ko": "API for coding agents"
+        },
+        "models": {
+          "ru": "",
+          "en": "Claude, GPT, GLM",
+          "es": "Claude, GPT, GLM",
+          "zh": "Claude, GPT, GLM",
+          "ko": "Claude, GPT, GLM"
         }
       }
     },
@@ -1938,39 +2052,39 @@
       "logo": "/ai-a6api.webp",
       "title": {
         "ru": "A6API: картинки GPT Image за копейки по API | Hopscup",
-        "en": "A6API: low-cost GPT Image generation API | Hopscup",
-        "es": "A6API: low-cost GPT Image generation API | Hopscup",
-        "zh": "A6API: low-cost GPT Image generation API | Hopscup",
-        "ko": "A6API: low-cost GPT Image generation API | Hopscup"
+        "en": "A6API review: GPT Image 2 API for half a cent | Hopscup",
+        "es": "A6API review: GPT Image 2 API for half a cent | Hopscup",
+        "zh": "A6API review: GPT Image 2 API for half a cent | Hopscup",
+        "ko": "A6API review: GPT Image 2 API for half a cent | Hopscup"
       },
       "heading": {
         "ru": "A6API: генерация картинок GPT Image, Gemini и Grok за доли цента",
-        "en": "A6API: GPT Image, Gemini and Grok images at low cost",
-        "es": "A6API: GPT Image, Gemini and Grok images at low cost",
-        "zh": "A6API: GPT Image, Gemini and Grok images at low cost",
-        "ko": "A6API: GPT Image, Gemini and Grok images at low cost"
+        "en": "A6API: GPT Image, Gemini and Grok images for a fraction of a cent",
+        "es": "A6API: GPT Image, Gemini and Grok images for a fraction of a cent",
+        "zh": "A6API: GPT Image, Gemini and Grok images for a fraction of a cent",
+        "ko": "A6API: GPT Image, Gemini and Grok images for a fraction of a cent"
       },
       "description": {
         "ru": "Обзор A6API: китайский API-сервис, где 2K-картинка GPT Image выходит около полцента. Оплата USDT, подключение через Cherry Studio и риски.",
-        "en": "A Chinese image API with USDT payments and Cherry Studio support.",
-        "es": "A Chinese image API with USDT payments and Cherry Studio support.",
-        "zh": "A Chinese image API with USDT payments and Cherry Studio support.",
-        "ko": "A Chinese image API with USDT payments and Cherry Studio support."
+        "en": "A6API review: GPT Image 2, Gemini and Grok images by API for about half a cent per 2K image. USDT top-ups, Cherry Studio setup and risks.",
+        "es": "A6API review: GPT Image 2, Gemini and Grok images by API for about half a cent per 2K image. USDT top-ups, Cherry Studio setup and risks.",
+        "zh": "A6API review: GPT Image 2, Gemini and Grok images by API for about half a cent per 2K image. USDT top-ups, Cherry Studio setup and risks.",
+        "ko": "A6API review: GPT Image 2, Gemini and Grok images by API for about half a cent per 2K image. USDT top-ups, Cherry Studio setup and risks."
       },
       "editorial": {
         "title": {
           "ru": "A6API: картинки GPT Image за копейки по API | Hopscup",
-          "en": "A6API: low-cost GPT Image generation API | Hopscup",
-          "es": "A6API: low-cost GPT Image generation API | Hopscup",
-          "zh": "A6API: low-cost GPT Image generation API | Hopscup",
-          "ko": "A6API: low-cost GPT Image generation API | Hopscup"
+          "en": "A6API review: GPT Image 2 API for half a cent | Hopscup",
+          "es": "A6API review: GPT Image 2 API for half a cent | Hopscup",
+          "zh": "A6API review: GPT Image 2 API for half a cent | Hopscup",
+          "ko": "A6API review: GPT Image 2 API for half a cent | Hopscup"
         },
         "description": {
           "ru": "Китайский сервис, через который картинки GPT Image 2 выходят примерно в полцента за 2K, а $2 хватает на сотни генераций. Сайт только на китайском и оплата только криптой, зато в разы дешевле, чем напрямую у OpenAI.",
-          "en": "A Chinese image API with USDT payments and Cherry Studio support.",
-          "es": "A Chinese image API with USDT payments and Cherry Studio support.",
-          "zh": "A Chinese image API with USDT payments and Cherry Studio support.",
-          "ko": "A Chinese image API with USDT payments and Cherry Studio support."
+          "en": "A6API is a Chinese API service where a 2K GPT Image 2 picture costs me about half a cent.\n\nA $2 top-up covers hundreds of images. That is several times cheaper than going to OpenAI directly.\n\nThe catch: the site is only in Chinese and you pay only in USDT.",
+          "es": "A6API is a Chinese API service where a 2K GPT Image 2 picture costs me about half a cent.\n\nA $2 top-up covers hundreds of images. That is several times cheaper than going to OpenAI directly.\n\nThe catch: the site is only in Chinese and you pay only in USDT.",
+          "zh": "A6API is a Chinese API service where a 2K GPT Image 2 picture costs me about half a cent.\n\nA $2 top-up covers hundreds of images. That is several times cheaper than going to OpenAI directly.\n\nThe catch: the site is only in Chinese and you pay only in USDT.",
+          "ko": "A6API is a Chinese API service where a 2K GPT Image 2 picture costs me about half a cent.\n\nA $2 top-up covers hundreds of images. That is several times cheaper than going to OpenAI directly.\n\nThe catch: the site is only in Chinese and you pay only in USDT."
         },
         "bestFor": {
           "ru": [
@@ -1978,16 +2092,20 @@
             "Тем, кто не боится API и китайского интерфейса."
           ],
           "en": [
-            "Generating many images for videos, thumbnails and creatives."
+            "Lots of images for videos, thumbnails and creatives.",
+            "People who are fine with an API and a Chinese interface."
           ],
           "es": [
-            "Generating many images for videos, thumbnails and creatives."
+            "Lots of images for videos, thumbnails and creatives.",
+            "People who are fine with an API and a Chinese interface."
           ],
           "zh": [
-            "Generating many images for videos, thumbnails and creatives."
+            "Lots of images for videos, thumbnails and creatives.",
+            "People who are fine with an API and a Chinese interface."
           ],
           "ko": [
-            "Generating many images for videos, thumbnails and creatives."
+            "Lots of images for videos, thumbnails and creatives.",
+            "People who are fine with an API and a Chinese interface."
           ]
         },
         "considerations": {
@@ -1997,32 +2115,32 @@
             "Сервис китайский и малоизвестный: больше $2-5 не кладите."
           ],
           "en": [
-            "Chinese interface; use browser translation.",
-            "Editing is less reliable than new generation.",
-            "Keep the test balance small."
+            "The site is only in Chinese. Turn on your browser's translator.",
+            "Editing existing images works worse than generating from scratch.",
+            "It is a small Chinese service. Do not deposit more than $2 to $5 at a time."
           ],
           "es": [
-            "Chinese interface; use browser translation.",
-            "Editing is less reliable than new generation.",
-            "Keep the test balance small."
+            "The site is only in Chinese. Turn on your browser's translator.",
+            "Editing existing images works worse than generating from scratch.",
+            "It is a small Chinese service. Do not deposit more than $2 to $5 at a time."
           ],
           "zh": [
-            "Chinese interface; use browser translation.",
-            "Editing is less reliable than new generation.",
-            "Keep the test balance small."
+            "The site is only in Chinese. Turn on your browser's translator.",
+            "Editing existing images works worse than generating from scratch.",
+            "It is a small Chinese service. Do not deposit more than $2 to $5 at a time."
           ],
           "ko": [
-            "Chinese interface; use browser translation.",
-            "Editing is less reliable than new generation.",
-            "Keep the test balance small."
+            "The site is only in Chinese. Turn on your browser's translator.",
+            "Editing existing images works worse than generating from scratch.",
+            "It is a small Chinese service. Do not deposit more than $2 to $5 at a time."
           ]
         },
         "verdict": {
           "ru": "Самый дешёвый способ генерировать картинки GPT Image, если вам не страшна крипта и китайский интерфейс.",
-          "en": "Low-cost image generation for users comfortable with crypto and an API.",
-          "es": "Low-cost image generation for users comfortable with crypto and an API.",
-          "zh": "Low-cost image generation for users comfortable with crypto and an API.",
-          "ko": "Low-cost image generation for users comfortable with crypto and an API."
+          "en": "The cheapest way I know to generate GPT Image pictures, as long as crypto and a Chinese interface do not scare you.",
+          "es": "The cheapest way I know to generate GPT Image pictures, as long as crypto and a Chinese interface do not scare you.",
+          "zh": "The cheapest way I know to generate GPT Image pictures, as long as crypto and a Chinese interface do not scare you.",
+          "ko": "The cheapest way I know to generate GPT Image pictures, as long as crypto and a Chinese interface do not scare you."
         },
         "inlineLinks": {
           "ru": [
@@ -2031,40 +2149,16 @@
               "href": "/crypto-exchange/prosto-exchange"
             }
           ],
-          "en": [
-            {
-              "text": "обменнике",
-              "href": "/crypto-exchange/prosto-exchange"
-            }
-          ],
-          "es": [
-            {
-              "text": "обменнике",
-              "href": "/crypto-exchange/prosto-exchange"
-            }
-          ],
-          "zh": [
-            {
-              "text": "обменнике",
-              "href": "/crypto-exchange/prosto-exchange"
-            }
-          ],
-          "ko": [
-            {
-              "text": "обменнике",
-              "href": "/crypto-exchange/prosto-exchange"
-            }
-          ]
+          "en": [],
+          "es": [],
+          "zh": [],
+          "ko": []
         },
         "links": [
           {
             "href": "/guides/gpt-image-deshevo-a6api",
             "label": {
-              "ru": "Пошаговый гайд с видео: 200+ картинок за $2",
-              "en": "Step-by-step video guide: 200+ images for $2",
-              "es": "Step-by-step video guide: 200+ images for $2",
-              "zh": "Step-by-step video guide: 200+ images for $2",
-              "ko": "Step-by-step video guide: 200+ images for $2"
+              "ru": "Пошаговый гайд с видео: 200+ картинок за $2"
             }
           }
         ],
@@ -2075,20 +2169,24 @@
             "В кабинете видна история всех генераций и расходов."
           ],
           "en": [
-            "Image APIs for GPT Image 2, Gemini and Grok.",
-            "OpenAI-compatible format and generation-cost history."
+            "API access to image models: GPT Image 2, Gemini and Grok.",
+            "OpenAI-compatible format, so it works in apps like Cherry Studio.",
+            "Your dashboard shows the history of every generation and what it cost."
           ],
           "es": [
-            "Image APIs for GPT Image 2, Gemini and Grok.",
-            "OpenAI-compatible format and generation-cost history."
+            "API access to image models: GPT Image 2, Gemini and Grok.",
+            "OpenAI-compatible format, so it works in apps like Cherry Studio.",
+            "Your dashboard shows the history of every generation and what it cost."
           ],
           "zh": [
-            "Image APIs for GPT Image 2, Gemini and Grok.",
-            "OpenAI-compatible format and generation-cost history."
+            "API access to image models: GPT Image 2, Gemini and Grok.",
+            "OpenAI-compatible format, so it works in apps like Cherry Studio.",
+            "Your dashboard shows the history of every generation and what it cost."
           ],
           "ko": [
-            "Image APIs for GPT Image 2, Gemini and Grok.",
-            "OpenAI-compatible format and generation-cost history."
+            "API access to image models: GPT Image 2, Gemini and Grok.",
+            "OpenAI-compatible format, so it works in apps like Cherry Studio.",
+            "Your dashboard shows the history of every generation and what it cost."
           ]
         },
         "pricing": {
@@ -2097,38 +2195,34 @@
             "Пополнял на $2, этого хватает на сотни картинок."
           ],
           "en": [
-            "The author paid about half a cent per 2K image.",
-            "A $2 top-up covered hundreds of images in the author test."
+            "A 2K image cost me about half a cent.",
+            "I topped up $2, and it was enough for hundreds of images.",
+            "Payment is USDT only. The BSC network (BEP20) has the lowest fees."
           ],
           "es": [
-            "The author paid about half a cent per 2K image.",
-            "A $2 top-up covered hundreds of images in the author test."
+            "A 2K image cost me about half a cent.",
+            "I topped up $2, and it was enough for hundreds of images.",
+            "Payment is USDT only. The BSC network (BEP20) has the lowest fees."
           ],
           "zh": [
-            "The author paid about half a cent per 2K image.",
-            "A $2 top-up covered hundreds of images in the author test."
+            "A 2K image cost me about half a cent.",
+            "I topped up $2, and it was enough for hundreds of images.",
+            "Payment is USDT only. The BSC network (BEP20) has the lowest fees."
           ],
           "ko": [
-            "The author paid about half a cent per 2K image.",
-            "A $2 top-up covered hundreds of images in the author test."
+            "A 2K image cost me about half a cent.",
+            "I topped up $2, and it was enough for hundreds of images.",
+            "Payment is USDT only. The BSC network (BEP20) has the lowest fees."
           ]
         },
         "payment": {
           "ru": [
             "Только USDT. Дешевле всего отправлять в сети BSC (BEP20). Купить USDT можно в обменнике, от ~1000 ₽."
           ],
-          "en": [
-            "USDT"
-          ],
-          "es": [
-            "USDT"
-          ],
-          "zh": [
-            "USDT"
-          ],
-          "ko": [
-            "USDT"
-          ]
+          "en": [],
+          "es": [],
+          "zh": [],
+          "ko": []
         },
         "gettingStarted": {
           "ru": [
@@ -2137,24 +2231,24 @@
             "В Cherry Studio добавляете провайдера типа New API, вставляете адрес и ключ, жмёте «получить модели» и генерируете в разделе Paint."
           ],
           "en": [
-            "Register and top up with USDT over BEP20.",
-            "Create a private API key.",
-            "Use a New API provider in Cherry Studio and generate in Paint."
+            "Sign up through the link and top up in USDT over BEP20.",
+            "Click the key icon, create a key and save it. Never share it.",
+            "In Cherry Studio, add a provider of type New API, paste the address and key, click to fetch models and generate in the Paint section."
           ],
           "es": [
-            "Register and top up with USDT over BEP20.",
-            "Create a private API key.",
-            "Use a New API provider in Cherry Studio and generate in Paint."
+            "Sign up through the link and top up in USDT over BEP20.",
+            "Click the key icon, create a key and save it. Never share it.",
+            "In Cherry Studio, add a provider of type New API, paste the address and key, click to fetch models and generate in the Paint section."
           ],
           "zh": [
-            "Register and top up with USDT over BEP20.",
-            "Create a private API key.",
-            "Use a New API provider in Cherry Studio and generate in Paint."
+            "Sign up through the link and top up in USDT over BEP20.",
+            "Click the key icon, create a key and save it. Never share it.",
+            "In Cherry Studio, add a provider of type New API, paste the address and key, click to fetch models and generate in the Paint section."
           ],
           "ko": [
-            "Register and top up with USDT over BEP20.",
-            "Create a private API key.",
-            "Use a New API provider in Cherry Studio and generate in Paint."
+            "Sign up through the link and top up in USDT over BEP20.",
+            "Click the key icon, create a key and save it. Never share it.",
+            "In Cherry Studio, add a provider of type New API, paste the address and key, click to fetch models and generate in the Paint section."
           ]
         },
         "video": {
@@ -2167,6 +2261,16 @@
             "zh": "Video: how to set up A6API",
             "ko": "Video: how to set up A6API"
           }
+        },
+        "linksByLanguage": {
+          "en": [
+            {
+              "href": "/ai",
+              "label": {
+                "en": "More AI tools"
+              }
+            }
+          ]
         }
       },
       "details": {
@@ -2179,10 +2283,24 @@
         },
         "types": {
           "ru": "GPT Image 2 за полцента, Gemini и Grok по API",
-          "en": "GPT Image 2 for half a cent, Gemini and Grok via API",
-          "es": "GPT Image 2 for half a cent, Gemini and Grok via API",
-          "zh": "GPT Image 2 for half a cent, Gemini and Grok via API",
-          "ko": "GPT Image 2 for half a cent, Gemini and Grok via API"
+          "en": "Image API",
+          "es": "Image API",
+          "zh": "Image API",
+          "ko": "Image API"
+        },
+        "models": {
+          "ru": "",
+          "en": "GPT Image 2, Gemini, Grok",
+          "es": "GPT Image 2, Gemini, Grok",
+          "zh": "GPT Image 2, Gemini, Grok",
+          "ko": "GPT Image 2, Gemini, Grok"
+        },
+        "price": {
+          "ru": "",
+          "en": "about $0.005 per 2K image",
+          "es": "about $0.005 per 2K image",
+          "zh": "about $0.005 per 2K image",
+          "ko": "about $0.005 per 2K image"
         }
       }
     },
@@ -2259,22 +2377,22 @@
           "en": [
             "API access requires a top-up.",
             "Open models can be weaker on difficult tasks.",
-            "Foreign-card subscriptions renew automatically."
+            "Card subscriptions renew automatically, so cancel in time if you only need one month."
           ],
           "es": [
             "API access requires a top-up.",
             "Open models can be weaker on difficult tasks.",
-            "Foreign-card subscriptions renew automatically."
+            "Card subscriptions renew automatically, so cancel in time if you only need one month."
           ],
           "zh": [
             "API access requires a top-up.",
             "Open models can be weaker on difficult tasks.",
-            "Foreign-card subscriptions renew automatically."
+            "Card subscriptions renew automatically, so cancel in time if you only need one month."
           ],
           "ko": [
             "API access requires a top-up.",
             "Open models can be weaker on difficult tasks.",
-            "Foreign-card subscriptions renew automatically."
+            "Card subscriptions renew automatically, so cancel in time if you only need one month."
           ]
         },
         "verdict": {
@@ -2295,46 +2413,10 @@
               "href": "/foreign-cards"
             }
           ],
-          "en": [
-            {
-              "text": "USDT",
-              "href": "/crypto-exchange"
-            },
-            {
-              "text": "foreign card",
-              "href": "/foreign-cards"
-            }
-          ],
-          "es": [
-            {
-              "text": "USDT",
-              "href": "/crypto-exchange"
-            },
-            {
-              "text": "foreign card",
-              "href": "/foreign-cards"
-            }
-          ],
-          "zh": [
-            {
-              "text": "USDT",
-              "href": "/crypto-exchange"
-            },
-            {
-              "text": "foreign card",
-              "href": "/foreign-cards"
-            }
-          ],
-          "ko": [
-            {
-              "text": "USDT",
-              "href": "/crypto-exchange"
-            },
-            {
-              "text": "foreign card",
-              "href": "/foreign-cards"
-            }
-          ]
+          "en": [],
+          "es": [],
+          "zh": [],
+          "ko": []
         },
         "links": [
           {
@@ -2405,16 +2487,16 @@
             "Карта через Stripe: только подписки Pro и Max с автопродлением. Российские карты не проходят, нужна зарубежная."
           ],
           "en": [
-            "Crypto or foreign card through Stripe; Russian cards are not accepted"
+            "Crypto, or a card through Stripe."
           ],
           "es": [
-            "Crypto or foreign card through Stripe; Russian cards are not accepted"
+            "Crypto, or a card through Stripe."
           ],
           "zh": [
-            "Crypto or foreign card through Stripe; Russian cards are not accepted"
+            "Crypto, or a card through Stripe."
           ],
           "ko": [
-            "Crypto or foreign card through Stripe; Russian cards are not accepted"
+            "Crypto, or a card through Stripe."
           ]
         },
         "gettingStarted": {
@@ -2439,15 +2521,25 @@
             "Register and try the free chat.",
             "Top up and create an API key if it fits."
           ]
+        },
+        "linksByLanguage": {
+          "en": [
+            {
+              "href": "/ai",
+              "label": {
+                "en": "More AI tools with fewer restrictions"
+              }
+            }
+          ]
         }
       },
       "details": {
         "paymentMethods": {
           "ru": "Крипта, зарубежная карта",
-          "en": "Crypto, foreign card",
-          "es": "Crypto, foreign card",
-          "zh": "Crypto, foreign card",
-          "ko": "Crypto, foreign card"
+          "en": "Crypto, card",
+          "es": "Crypto, card",
+          "zh": "Crypto, card",
+          "ko": "Crypto, card"
         },
         "types": {
           "ru": "GLM и Qwen без логов: чат и API",

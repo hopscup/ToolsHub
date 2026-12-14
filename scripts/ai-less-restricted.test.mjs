@@ -7,7 +7,7 @@ import {lessRestrictedDisclaimer,lessRestrictedFilter,lessRestrictedLanding,less
 import {getExternalLinkRel,isAffiliateUrl} from '../src/lib/externalLinks.js';
 import {isIndexablePath,indexablePaths} from '../src/data/indexPolicy.js';
 import {loadOffers} from './load-offers.mjs';
-import {getServiceSummaryFacts, splitServiceText} from '../src/data/servicePresentation.js';
+import {getServiceSummaryFacts, getServiceEditorialLinks, splitServiceText} from '../src/data/servicePresentation.js';
 import {categoryFilterCount} from '../src/lib/catalogCounts.js';
 
 const fixture=(await readFile(new URL('./fixtures/ai-less-restricted.txt',import.meta.url),'utf8')).replaceAll('\r\n','\n');
@@ -35,7 +35,8 @@ test('new AI cards match the supplied Russian copy, including paragraph boundari
   assert.deepEqual(Object.fromEntries(Object.keys(expected.editorial).map(key=>[key,actual.editorial[key].ru])),expected.editorial,name);
   assert.doesNotMatch(JSON.stringify(actual),/[\u2013\u2014]/);
   for(const language of ['es','zh','ko'])for(const [key,value]of Object.entries(actual.editorial)){
-   if(value?.en)assert.deepEqual(value[language],value.en,`${name}/${key}/${language}`);
+   if(key==='linksByLanguage')assert.deepEqual(getServiceEditorialLinks(actual,language),value.en);
+   else if(value?.en)assert.deepEqual(value[language],value.en,`${name}/${key}/${language}`);
   }
  }
 });
@@ -109,7 +110,8 @@ test('Sogni is sponsored, Numes is an ordinary service link and no nonexistent O
  assert.equal(isAffiliateUrl('https://app.sogni.ai/'),false);
  assert.equal(getExternalLinkRel(numes.url),'noopener noreferrer');
  assert.doesNotMatch(JSON.stringify(numes),/крипт|биткоин|crypto|bitcoin/iu);
- assert.doesNotMatch(JSON.stringify(sogni),/крипт|crypto|USDC|USDT/iu);
+ assert.doesNotMatch(JSON.stringify([sogni.details.paymentMethods.ru,sogni.editorial.pricing.ru]),/крипт|crypto|USDC|USDT/iu);
+ assert.equal(sogni.details.paymentMethods.en,'Card, crypto (USDC, USDT)');
  assert.deepEqual(numes.editorial.links.map(link=>link.href),['/ai','/foreign-cards']);
  assert.deepEqual(sogni.editorial.links.map(link=>link.href),['/ai','/foreign-cards']);
  assert.ok(fixture.includes('строка «'+numes.editorial.links[1].label.ru+'»'));
@@ -168,7 +170,7 @@ test('the subsection shows four cards and keeps chips as plain text',async()=>{
    const editorial=offer.editorial;
    const strings=[editorial.description[language],...editorial.considerations[language],...(editorial.payment?.[language]||[]),...editorial.pricing[language],...editorial.capabilities[language],...editorial.bestFor[language],...editorial.gettingStarted[language],offer.details.paymentMethods[language]];
    const linked=strings.flatMap(string=>splitServiceText(string,offer,language)).filter(part=>part.href);
-   assert.equal(linked.length,slug==='numes'?2:1,language+'/'+slug);
+   assert.equal(linked.length,language!=='ru'?0:slug==='numes'?2:1,language+'/'+slug);
    assert.ok(linked.every(part=>part.href==='/foreign-cards'),language+'/'+slug);
   }
  }

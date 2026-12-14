@@ -150,13 +150,16 @@ export const serviceFactLabels = {
   allowlist: ['Белые списки', 'Allowlist networks'], devices: ['Устройства', 'Devices'],
 };
 
+export const modelFactLabel = (offer, language) => language === 'ru' ? 'Модели' : offer.id === 'ai-lumean' ? 'Voices' : 'Models';
+
 export const getServiceFacts = (offer, language) => {
   const facts = [];
   const add = (key, value, label) => {
     const text = localizedServiceValue(value, language);
     if (text !== '' && text != null && (!Array.isArray(text) || text.length)) facts.push({ key, label: label || serviceFactLabels[key]?.[language === 'ru' ? 0 : 1] || key, value: Array.isArray(text) ? text.join(', ') : text });
   };
-  const modelCardLabels = offer.details?.models ? {types: language === 'ru' ? 'Тип' : 'Type', paymentMethods: language === 'ru' ? 'Оплата' : 'Payment'} : {};
+  const modelCardLabels = localizedServiceValue(offer.details?.models, language)
+    ? {types: language === 'ru' ? 'Тип' : 'Type', models: modelFactLabel(offer, language), paymentMethods: language === 'ru' ? 'Оплата' : 'Payment'} : {};
   for (const key of ['geo', 'types', 'models', 'price', 'freeTrial', 'ipRotation', 'paymentMethods', 'rate', 'fees', 'kyc', 'minTopup']) add(key, offer.details?.[key], modelCardLabels[key]);
   if (offer.subCategory === 'VPN') {
     add('allowlist', vpnTerms[offer.slug]?.allowlist);
@@ -176,6 +179,9 @@ export const getCatalogServiceFacts = (offer, language) => getServiceFacts(offer
 
 export const getServiceSummaryFacts = (offer, language, { vpnPrice, qr = false } = {}) => {
   const facts = getCatalogServiceFacts(offer, language);
+  if (offer.category === 'AI' && language !== 'ru' && facts.some(fact => fact.key === 'price')) {
+    return ['types', 'models', 'paymentMethods', 'price'].map(key => facts.find(fact => fact.key === key)).filter(Boolean);
+  }
   if (vpnPrice) facts.push({ key: 'price', label: serviceFactLabels.price[language === 'ru' ? 0 : 1], value: vpnPrice });
   const keys = qr ? ['countries', 'fee', 'kyc'] : offer.subCategory === 'VPN' ? ['price', 'allowlist', 'geo'] : offer.cardStats ? ['issuance', 'topup', 'maintenance']
     : offer.category === 'Antidetect' ? ['freeProfiles', 'freeTrial', 'tariffStartPrice', 'profiles100Price', 'control', 'format', 'trial']

@@ -1,8 +1,8 @@
 import { creativeUseDisclaimer, lessRestrictedFilter } from './aiLessRestrictedSection.js';
 const localized = (ru, en) => ({ ru, en, es: en, zh: en, ko: en });
 const foreignCard = (text, precededBy) => ({ text, precededBy, href: '/foreign-cards', wholeWord: true });
-const foreignCardPayment = localized('Зарубежная карта', 'Foreign card');
-const foreignCardGuide = { href: '/foreign-cards', label: localized('Как оплатить зарубежный сервис из России', 'Paying for international services from Russia') };
+const moreTools = { href: '/ai', label: { en: 'More AI tools with fewer restrictions' } };
+const foreignCardGuide = { href: '/foreign-cards', label: { ru: 'Как оплатить зарубежный сервис из России' } };
 
 const huggingFaceTitle = localized("Hugging Face: отзыв, модели без цензуры бесплатно | Hopscup", "Hugging Face review: free uncensored models | Hopscup");
 
@@ -10,17 +10,17 @@ export const lessRestrictedPages = [
   {
     id: 'ai-sogni', slug: 'sogni', name: 'Sogni', category: 'AI', subCategory: lessRestrictedFilter,
     url: 'https://app.sogni.ai/?code=paulessf', logo: '/ai-sogni.webp',
-    title: localized('Sogni: отзыв, ИИ без цензуры для фото и видео | Hopscup', 'Sogni review: uncensored AI images and video | Hopscup'),
+    title: localized('Sogni: отзыв, ИИ без цензуры для фото и видео | Hopscup', 'Sogni review: referral code, uncensored AI images | Hopscup'),
     heading: localized('Sogni', 'Sogni'),
-    description: localized('Мой отзыв о Sogni: генерация фото и видео на 160+ моделях прямо в браузере, без Stable Diffusion и своей видеокарты. Seedream, видео, модели без цензуры и с меньшими ограничениями, цены от пары центов за фото.', 'My review of Sogni: 160+ image and video models in your browser, without a local GPU or Stable Diffusion setup. Seedream, video and uncensored models with fewer restrictions, from a few cents per image.'),
+    description: localized('Мой отзыв о Sogni: генерация фото и видео на 160+ моделях прямо в браузере, без Stable Diffusion и своей видеокарты. Seedream, видео, модели без цензуры и с меньшими ограничениями, цены от пары центов за фото.', 'Sogni review: 160+ image and video models, 50+ uncensored ones, $20 Unlimited plan and referral code paulessf for 25 bonus Spark.'),
     details: {
       types: localized('Изображения, видео', 'Images, video'),
       models: localized('Seedream 5.5, Wan, Seedance 2.5 и др.', 'Seedream 5.5, Wan, Seedance 2.5 and more'),
-      paymentMethods: foreignCardPayment,
+      paymentMethods: localized('Зарубежная карта', 'Card, crypto (USDC, USDT)'),
     },
     editorial: {
-      inlineLinks: localized([foreignCard('зарубежной картой', 'Оплата ')], [foreignCard('foreign card', 'Pay with a ')]),
-      title: localized('Sogni: отзыв, ИИ без цензуры для фото и видео | Hopscup', 'Sogni review: uncensored AI images and video | Hopscup'),
+      inlineLinks: localized([foreignCard('зарубежной картой', 'Оплата ')], []),
+      title: localized('Sogni: отзыв, ИИ без цензуры для фото и видео | Hopscup', 'Sogni review: referral code, uncensored AI images | Hopscup'),
       description: localized("Sogni это генерация картинок и видео прямо в браузере. Не нужно ставить Stable Diffusion, разбираться с ComfyUI или иметь мощную видеокарту: всё считается у них.\n\nГлавное отличие: здесь больше 50 моделей без цензуры. Они спокойно делают 18+, хоррор, кровь и мрачные сюжеты, на которых обычные генераторы упираются в фильтр.\n\nВсего внутри 160+ моделей. Я использую Sogni в первую очередь для фоток.", "Sogni generates images and video in your browser. There is no need to install Stable Diffusion, learn ComfyUI or own a powerful GPU: the service runs the models for you.\n\nThe main difference is that it offers over 50 uncensored models. They handle adult content, horror, blood and dark stories that other generators often filter out.\n\nThere are 160+ models in total. I use Sogni mainly for photos."),
       capabilities: localized([
         "160+ open-source моделей для фото в одном месте.",
@@ -46,7 +46,8 @@ export const lessRestrictedPages = [
         "An image costs around three cents.",
         "Free credits do not work with the filter off: use Unlimited ($20 per month, with the first three days free) or Premium Spark packs starting at $1.99.",
         "Animating an image costs considerably more than generating a still.",
-        "Pay with a foreign card.",
+        "Pay by card, or with USDC and USDT. Crypto is prepaid and does not include the free trial.",
+        "Sign up with referral code paulessf and you get 25 bonus Spark on your balance.",
       ]),
       bestFor: localized([
         "Генерации реалистичных фото без возни с Stable Diffusion на своём ПК.",
@@ -73,13 +74,14 @@ export const lessRestrictedPages = [
         "Берёте Unlimited или пакет Premium Spark. Для моделей без цензуры выключаете фильтр в Content preferences и подтверждаете, что вам есть 18.",
         "Пишете промпт и генерируете, для видео берёте готовое фото.",
       ], [
-        "Open the link and create an account.",
+        "Open the link and create an account. The referral code paulessf is applied automatically and adds 25 bonus Spark.",
         "Choose Unlimited or a Premium Spark pack. For uncensored models, turn off the filter under Content preferences and confirm you are 18 or older.",
         "Enter a prompt, or use an existing image to make a video.",
       ]),
       verdict: localized("Мой выбор для генерации картинок: большой выбор современных моделей, включая модели без цензуры, работает в браузере и выходит бюджетно. Для топового качества и моделей без фильтра нужен платный тариф, но цена всё равно лояльная.", "My pick for affordable browser-based image generation, with a wide selection of modern models including uncensored ones. The best quality and unfiltered models require paid access, but pricing is still reasonable."),
+      linksByLanguage: { en: [moreTools] },
       links: [
-        { href: '/ai', label: localized('Другие сервисы с нейросетями из России', 'More AI services accessible from Russia') },
+        { href: '/ai', label: localized('Другие сервисы с нейросетями из России', 'More AI tools with fewer restrictions') },
         foreignCardGuide,
       ],
     },
@@ -89,19 +91,19 @@ export const lessRestrictedPages = [
     url: 'https://numes.ai/', logo: '/ai-numes.webp',
     title: localized('Numes: отзыв, нейросети без цензуры по одному API | Hopscup', 'Numes review: uncensored AI models through one API | Hopscup'),
     heading: localized('Numes', 'Numes'),
-    description: localized('Мой отзыв о Numes: маркетплейс нейросетей, где через один API доступны десятки текстовых моделей, включая бесплатные и модели без цензуры с меньшими ограничениями. Оплата зарубежной картой, подключается к OpenCode.', 'My review of Numes: dozens of text models through one API, including free and uncensored models with fewer restrictions. Pay with a foreign card and connect it to OpenCode.'),
+    description: localized('Мой отзыв о Numes: маркетплейс нейросетей, где через один API доступны десятки текстовых моделей, включая бесплатные и модели без цензуры с меньшими ограничениями. Оплата зарубежной картой, подключается к OpenCode.', 'My review of Numes: dozens of text models through one API, including free and uncensored models. Pay by card and connect it to OpenCode.'),
     details: {
       types: localized('Тексты, код', 'Text, code'),
       models: localized('DeepSeek, GLM, Kimi и др.', 'DeepSeek, GLM, Kimi and more'),
-      paymentMethods: foreignCardPayment,
+      paymentMethods: localized('Зарубежная карта', 'Card'),
     },
     editorial: {
       inlineLinks: localized(
         [foreignCard('зарубежной картой', 'Оплата '), foreignCard('зарубежной картой', 'Оплата в долларах ')],
-        [foreignCard('foreign card', 'Payment is by '), foreignCard('foreign card', 'Pay in US dollars with a ')],
+        [],
       ),
       title: localized('Numes: отзыв, нейросети без цензуры по одному API | Hopscup', 'Numes review: uncensored AI models through one API | Hopscup'),
-      description: localized("Numes это маркетплейс нейросетей: через один API вы получаете доступ сразу к десяткам моделей для текста и кода. Платформа сама выбирает, где дешевле и быстрее выполнить запрос.\n\nЕсть платные модели и полностью бесплатные, в том числе с пометкой Uncensored. Это версии без цензуры: они почти не отказывают на мате, жёсткой художке и острых темах.\n\nОплата зарубежной картой.", "Numes is an AI model marketplace with a single API for dozens of text and coding models. It routes requests to providers based on price and speed.\n\nThere are paid and completely free models, including versions marked Uncensored. These models rarely refuse profanity, intense fiction or sensitive topics.\n\nPayment is by foreign card."),
+      description: localized("Numes это маркетплейс нейросетей: через один API вы получаете доступ сразу к десяткам моделей для текста и кода. Платформа сама выбирает, где дешевле и быстрее выполнить запрос.\n\nЕсть платные модели и полностью бесплатные, в том числе с пометкой Uncensored. Это версии без цензуры: они почти не отказывают на мате, жёсткой художке и острых темах.\n\nОплата зарубежной картой.", "Numes is an AI model marketplace with a single API for dozens of text and coding models. It routes requests to providers based on price and speed.\n\nThere are paid and completely free models, including versions marked Uncensored. These models rarely refuse profanity, intense fiction or sensitive topics.\n\nPayment is by card, in US dollars."),
       capabilities: localized([
         "Один API-ключ на десятки моделей: DeepSeek, GLM, Kimi и другие.",
         "Бесплатные модели с ограничениями по скорости, в том числе Uncensored, то есть без цензуры.",
@@ -113,7 +115,6 @@ export const lessRestrictedPages = [
         "Rate-limited free models, including uncensored options.",
         "Connects to OpenCode for working with local project files and commands while the models run in the cloud.",
         "A browser chat is available without building your own app.",
-        "Pay in US dollars with a foreign card.",
       ]),
       pricing: localized([
         'Предоплата: кладёте баланс и платите за запросы.',
@@ -129,7 +130,6 @@ export const lessRestrictedPages = [
         "Accessing many models with one key.",
         "Coding and agent workflows through OpenCode.",
         "Writing and fiction that ChatGPT and Claude refuse to handle.",
-        "Users paying with a foreign card from Russia.",
       ]),
       considerations: localized([
         creativeUseDisclaimer.ru,
@@ -140,9 +140,10 @@ export const lessRestrictedPages = [
         'Регистрируетесь, пополняете баланс зарубежной картой.',
         'Создаёте API-ключ.',
         'Вставляете ключ в OpenCode или своё приложение и выбираете модель.',
-      ], ['Register and add funds with a foreign card.', 'Create an API key.', 'Paste the key into OpenCode or your app and select a model.']),
+      ], ['Register and add funds by card. Start with $5: cheap models go a long way.', 'Create an API key.', 'Paste the key into OpenCode or your app and select a model.']),
       verdict: localized('Удобно, когда нужно много моделей по одному ключу. Для серьёзной работы брал бы платные модели из-за скорости, благо цены тут невысокие.', 'Convenient for using many models with a single key. I would choose paid models for serious work because they are faster and still inexpensive.'),
-      links: [{ href: '/ai', label: localized('Другие нейросети из России', 'More AI tools accessible from Russia') }, foreignCardGuide],
+      linksByLanguage: { en: [moreTools] },
+      links: [{ href: '/ai', label: localized('Другие нейросети из России', 'More AI tools with fewer restrictions') }, foreignCardGuide],
     },
   },
   {
@@ -150,17 +151,17 @@ export const lessRestrictedPages = [
     url: 'https://huggingface.co/', logo: '/ai-huggingface.webp',
     title: huggingFaceTitle,
     heading: localized('Hugging Face', 'Hugging Face'),
-    description: localized("Мой отзыв о Hugging Face: больше миллиона открытых нейросетей, версии без цензуры (uncensored, abliterated), которые можно скачать и запустить у себя на ПК через LM Studio или Ollama. Бесплатно, PRO за $9.", "My Hugging Face review: download over a million open models, including uncensored and abliterated versions for LM Studio or Ollama. Downloads are free and PRO is $9."),
+    description: localized("Мой отзыв о Hugging Face: больше миллиона открытых нейросетей, версии без цензуры (uncensored, abliterated), которые можно скачать и запустить у себя на ПК через LM Studio или Ollama. Бесплатно, PRO за $9.", "My Hugging Face review: over a million open models, including uncensored and abliterated versions for LM Studio or Ollama. Free downloads, PRO for $9."),
     details: {
       types: localized('Открытые модели, локально', 'Open models, local use'),
       models: localized('Llama, Qwen, Mistral и др.', 'Llama, Qwen, Mistral and more'),
-      paymentMethods: localized('Бесплатно, PRO зарубежной картой', 'Free, PRO requires a foreign card'),
+      paymentMethods: localized('Бесплатно, PRO зарубежной картой', 'Free, PRO by card'),
     },
     editorial: {
       title: huggingFaceTitle,
       inlineLinks: localized(
         [foreignCard('зарубежной картой', 'PRO оплачивается '), { text: 'Numes', href: '/ai/numes', wholeWord: true }, { text: 'Ghostmetal', href: '/ai/ghostmetal', wholeWord: true }],
-        [foreignCard('foreign card', 'Pay for PRO with a '), { text: 'Numes', href: '/ai/numes', wholeWord: true }, { text: 'Ghostmetal', href: '/ai/ghostmetal', wholeWord: true }],
+        [{ text: 'Numes', href: '/ai/numes', wholeWord: true }, { text: 'Ghostmetal', href: '/ai/ghostmetal', wholeWord: true }],
       ),
       description: localized("Hugging Face это главная библиотека открытых нейросетей. Тут лежат почти все модели, которые можно скачать и запустить у себя, регистрация и скачивание бесплатные.\n\nДля этой вкладки главное: тут полно версий без цензуры. Их ищут по словам uncensored и abliterated, это обычные Llama, Qwen или Mistral, у которых убраны отказы.\n\nМодель работает у вас на ПК, поэтому нет ни фильтров сервиса, ни логов на чужом сервере.", "Hugging Face is the main library for open AI models. You can download and run nearly any model you find here, and both registration and downloads are free.\n\nFor this category, the main draw is how many uncensored versions it hosts. Search for uncensored or abliterated to find versions of familiar models such as Llama, Qwen or Mistral with fewer refusals.\n\nThe model runs on your own computer, so there are no service-side filters or server logs."),
       capabilities: localized([
@@ -183,7 +184,7 @@ export const lessRestrictedPages = [
       ], [
         "Model downloads and most Spaces are free.",
         "PRO costs $9 a month and includes more free GPU time in Spaces and about $2 a month in API credits.",
-        "Pay for PRO with a foreign card.",
+        "PRO is paid by card. You do not need it to download models.",
       ]),
       bestFor: localized([
         "Тем, у кого есть видеокарта и кто хочет модель без цензуры у себя, без подписок.",
@@ -215,6 +216,7 @@ export const lessRestrictedPages = [
         "Download the file, open it in LM Studio and enter a prompt.",
       ]),
       verdict: localized("Бесплатный вариант для тех, у кого есть видеокарта: модель без цензуры работает у вас, без подписок и чужих фильтров. Без мощной видеокарты проще взять Numes или Ghostmetal.", "A free option if you have a GPU: the uncensored model runs locally, without subscriptions or someone else's filters. Without a powerful GPU, Numes or Ghostmetal is easier."),
+      linksByLanguage: { en: [{ ...moreTools, href: '/ai/bez-ogranicheniy' }] },
       links: [
         { href: '/ai/bez-ogranicheniy', label: localized('Другие нейросети без ограничений', 'More AI tools with fewer restrictions') },
         foreignCardGuide,
@@ -250,7 +252,7 @@ export const withLessRestrictedGhostmetal = page => page.id !== 'ai-ghostmetal' 
       [...page.editorial.bestFor.ru, "Текстам и задачам, на которых ChatGPT и Claude отказываются отвечать."],
       [...page.editorial.bestFor.en, 'Writing and tasks that ChatGPT and Claude refuse to handle.'],
     ),
-    inlineLinks: localized([foreignCard('зарубежная', 'нужна ')], [foreignCard('foreign card', 'Crypto or ')]),
+    inlineLinks: localized([foreignCard('зарубежная', 'нужна ')], []),
     considerations: localized([
       ...page.editorial.considerations.ru,
       creativeUseDisclaimer.ru,

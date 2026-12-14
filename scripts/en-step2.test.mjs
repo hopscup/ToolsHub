@@ -22,7 +22,8 @@ test('EN metadata and AI intro match the new editorial copy', async () => {
   const ai = fallback(await read('/en/ai'));
   assert.match(ai, /<h1>AI tools: generation, voiceover and APIs<\/h1>/);
   assert.match(ai, /Generation: Higgsfield and Sogni\./);
-  assert.match(ai, /APIs and coding: OmniRouter, GhostMetal, AgentRouter and A6API\./);
+  assert.match(ai, /APIs and coding: AgentRouter, A6API and Numes\./);
+  assert.doesNotMatch(ai, /OmniRouter/i);
   assert.doesNotMatch(ai, /Generation: Syntx|coding: polza\.ai|some accept rubles/);
 });
 
