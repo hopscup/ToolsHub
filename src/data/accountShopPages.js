@@ -1,5 +1,6 @@
 import { botShopPages } from './botAndLinkenPages.js';
 import { darkShoppingMetadata, partnerMetadataById, withPartnerEditorial } from './partnerCardRefresh.js';
+import { withStoreEnglish } from './storeEnglish.js';
 
 const shopTitle = (name) => ({
   ru: `${name}: что продают, оплата и мой опыт | Hopscup Tools`,
@@ -611,7 +612,7 @@ export const accountShopPages = [
   description: partnerMetadataById[page.id].description,
   tileDescription: page.editorial.description,
   editorial: withPartnerEditorial(page.editorial, page.id),
-} : page.id === 'st-dark' ? {
+} : page).map(withStoreEnglish).map(page => page.id === 'st-dark' ? {
   ...page,
   tileDescription: Object.fromEntries(Object.entries(page.editorial.description).map(([language, text]) => [language, text.replace(/\r?\n\s*\r?\n/g, ' ')])),
 } : page);

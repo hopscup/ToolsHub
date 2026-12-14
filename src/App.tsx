@@ -89,7 +89,7 @@ import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { withProxyEnglish } from './data/proxyEnglish.js';
 import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide } from './data/servicePresentation.js';
-import { catalogPaymentText, isCatalogCategoryVisible, isCatalogFilterVisible, isCatalogOfferVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
+import { catalogPaymentText, getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { enSectionMenuNames, getEnBreadcrumbs } from './lib/breadcrumbs.js';
 import { siteDateModified } from './data/buildDate.js';
@@ -3328,7 +3328,7 @@ const OFFERS: Offer[] = ([
     logoUrl: '/darkstore.webp',
     isBestChoice: true,
     details: {
-      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
+      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto' }
     }
   },
   {
@@ -3357,7 +3357,7 @@ const OFFERS: Offer[] = ([
     url: 'https://gglead.org/go20580',
     logoUrl: '/ggsel.webp',
     details: {
-      paymentMethods: { ru: 'Visa/Mastercard, СБП/RU карты', en: 'Visa/Mastercard, SBP/RU cards' }
+      paymentMethods: { ru: 'Visa/Mastercard, СБП/RU карты', en: 'Visa/Mastercard' }
     }
   },
   {
@@ -3371,7 +3371,7 @@ const OFFERS: Offer[] = ([
     url: 'https://funpay.com/',
     logoUrl: '/funpay.webp',
     details: {
-      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
+      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Crypto' }
     }
   },
   {
@@ -3385,7 +3385,7 @@ const OFFERS: Offer[] = ([
     url: 'https://plati.market/?ai=1422112',
     logoUrl: '/plati.webp',
     details: {
-      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto, SBP/RU cards' }
+      paymentMethods: { ru: 'Visa/Mastercard, Крипта, СБП/RU карты', en: 'Visa/Mastercard, Crypto' }
     }
   },
   {
@@ -5459,7 +5459,7 @@ export default function App() {
   );
   const [subFilter, setSubFilter] = useState<SubCategory>(getDefaultSubFilter());
   const isHomeHub = isHomeRoute && isActiveLanguage(lang);
-  const catalogOffers = useMemo(() => OFFERS.filter(offer => isCatalogOfferVisible(offer, lang)), [lang]);
+  const catalogOffers = useMemo(() => getVisibleCatalogOffers(OFFERS, lang), [lang]);
   const catalogCategories = CATEGORIES.filter(category => isCatalogCategoryVisible(category.id, lang));
   const home = getHomeSelections(catalogOffers, lang);
   const [selectedOffer, setSelectedOffer] = useState<Offer | null>(getOfferFromPath());

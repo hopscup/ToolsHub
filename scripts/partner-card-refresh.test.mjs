@@ -13,7 +13,7 @@ const {OFFERS} = await loadOffers();
 const fields = ['description', 'capabilities', 'pricing', 'bestFor', 'considerations', 'gettingStarted', 'verdict'];
 const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const expected = {
-  'st-dark': {route: '/account-shop/darkstore', copy: 'f0e5f7a39ed88166971a0970a0200f136e3f80c325688db384a2c2b42571c263', facts: '0e2920c105b65dd61444e86f568833058525f274f6bca156d92195b5dc2c3245'},
+  'st-dark': {route: '/account-shop/darkstore', copy: 'f0e5f7a39ed88166971a0970a0200f136e3f80c325688db384a2c2b42571c263', facts: '5d29df7ac75febb2641ca874ec80842d3b4857613783111c846bf255f8721c83'},
   p6: {route: '/proxy-vpn/mobileproxy', copy: 'fcf73024f979aa001ed5a18636da9fd2d64f6041f68b760b5a6d2175a67d4e00', facts: '8c4e94fa18929d0f48003aa3b64b0e7a3e081e8243d26d7ebb6cbedcd765d200'},
   p3: {route: '/proxy-vpn/proxywing', copy: 'b93560cacbba64605fd1eab4a3e846db9636b10ba36439cbdef0fff4c79ee1ca', facts: 'eb910e6d59c44dfd92ce846edf629b0fba0bed6231bea45a632b9cc57ec9341e'},
 };

@@ -106,8 +106,8 @@ export const partnerMetadataById = Object.fromEntries(
 );
 
 export const darkShoppingMetadata = {
-  title: l('DarkShopping: отзыв, аккаунты и почты, как покупать | Hopscup', 'DarkShopping review: accounts, email and buying | Hopscup'),
-  description: l('Мой отзыв о DarkShopping: Gmail, Outlook, Telegram, Discord, Facebook и другие аккаунты для работы. Как выбрать продавца, сколько стоит и что делать сразу после покупки.', 'My DarkShopping review: Gmail, Outlook, Telegram, Discord and Facebook accounts for work. How to compare sellers, test a purchase and secure your account.'),
+  title: l('DarkShopping: отзыв, аккаунты и почты, как покупать | Hopscup', 'DarkShopping review: Gmail and Discord accounts | Hopscup'),
+  description: l('Мой отзыв о DarkShopping: Gmail, Outlook, Telegram, Discord, Facebook и другие аккаунты для работы. Как выбрать продавца, сколько стоит и что делать сразу после покупки.', 'My DarkShopping review: Gmail, Outlook, Discord and social accounts for work. How to pick a seller, what to do right after buying, crypto and card payments.'),
 };
 
 export const partnerEditorialById = {
@@ -1007,8 +1007,8 @@ export const partnerEditorialById = {
       'Цены ставят продавцы, разброс большой. Например, Discord-аккаунт я брал за 35 ₽, и он оказался старше года.',
       'Самые дешёвые позиции чаще живут меньше: Discord дешевле 15-20 ₽ у меня банили заметно чаще.',
     ], [
-      'Prices vary by seller. One Discord account I bought for RUB 35 was over a year old.',
-      'The cheapest listings have been less reliable in my experience, especially Discord accounts below RUB 15-20.',
+      'Prices vary by seller. One Discord account I bought for about $0.40 (RUB 35) was over a year old.',
+      'The cheapest listings have been less reliable in my experience, especially Discord accounts under about $0.20.',
     ]),
     bestFor: l([
       'Почты под регистрацию сервисов и ферм.',
@@ -1025,6 +1025,7 @@ export const partnerEditorialById = {
       'Сразу после покупки меняйте пароль почты и аккаунта, перепривязывайте почту и включайте 2FA.',
       'Купленный Discord не надо в первый же день добавлять в 2-3 и больше серверов: так его быстро побреют.',
     ], [
+      'The site is in Russian only. Browser translation works fine, and many listings are written in English anyway.',
       'Compare seller reviews and completed sales, not just the price.',
       'Test batches of 3, 5 or 10 from different sellers before placing a larger order.',
       'Change the account and email passwords, update the linked email and enable 2FA immediately.',
@@ -1035,7 +1036,7 @@ export const partnerEditorialById = {
       'Выбираете категорию и сортируете продавцов по отзывам.',
       'Берёте пару штук на тест, проверяете вход и только потом покупаете больше.',
     ], [
-      'Register through the link and fund your balance.',
+      'Register through the link and fund your balance with crypto or a card.',
       'Choose a category and compare sellers by their reviews.',
       'Buy a small test batch and check access before ordering more.',
     ]),
@@ -1192,6 +1193,6 @@ export const withPartnerEditorial = (editorial, id) => {
 
 export const getPartnerIntroduction = (offer, language) => partnerMetadataById[offer.id]
   ? offer.editorial?.description?.[language] || offer.editorial?.description?.en
-  : (language !== 'ru' && offer.category === 'Proxy' && offer.editorial?.linksByLanguage || ['ru', 'en'].includes(language) && partnerEditorialById[offer.id])
+  : (offer.id === 'st-dark' || language !== 'ru' && offer.category === 'Proxy' && offer.editorial?.linksByLanguage || ['ru', 'en'].includes(language) && partnerEditorialById[offer.id])
   ? offer.editorial?.description?.[language] || (language !== 'ru' ? offer.editorial?.description?.en : undefined)
   : undefined;

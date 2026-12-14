@@ -45,7 +45,7 @@ import { createGuideRefreshContent } from '../src/data/guideRefreshContent.js';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, serviceCategoryNames, getServiceGuide, plainSeoText, compactSeoTitle, sectionSeoTitles } from '../src/data/servicePresentation.js';
 import { siteDateModified } from '../src/data/buildDate.js';
 import { getCatalogServiceFacts, getLocalizedEditorialLinks, getServiceEditorialLinks, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
-import { isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
+import { getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
 import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
 import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
@@ -69,7 +69,7 @@ const languages = [
 const indexLanguages = languages.filter(({ code }) => code === 'ru' || code === 'en');
 const { OFFERS, OFFER_DESCRIPTION_TRANSLATIONS } = await loadOffers();
 const home = getHomeSelections(OFFERS);
-const englishCatalog = OFFERS.filter(offer => isCatalogOfferVisible(offer, 'en'));
+const englishCatalog = getVisibleCatalogOffers(OFFERS, 'en');
 const englishHome = getHomeSelections(englishCatalog, 'en');
 const hiddenEnglishNames = new Set(OFFERS.filter(offer => !isCatalogOfferVisible(offer, 'en')).map(offer => offer.name));
 const catalogFor = language => language.code === 'en' ? englishCatalog : OFFERS;
@@ -77,6 +77,7 @@ const homeFor = language => language.code === 'en' ? englishHome : home;
 const collectionItems = (section, language) => {
   const items = Array.isArray(section.items) ? section.items : section.items?.[language.code] || section.items?.en || [];
   if (language.code !== 'en') return items;
+  if (section.route === '/account-shop') return englishCatalog.filter(offer => offer.category === 'Stores').map(offer => offer.name);
   return isCatalogRouteVisible(section.route, 'en') ? items.filter(name => !hiddenEnglishNames.has(name)) : [];
 };
 const accountFarmContent = createAccountFarmContent(OFFERS);

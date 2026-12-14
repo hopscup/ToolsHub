@@ -18,7 +18,7 @@ import { legacyIndexedRoutes } from '../src/data/legacyIndexedRoutes.js';
 import { isIndexablePath, indexablePaths, getCanonicalPath, getIndexAlternates, getLanguageSwitchPath, absoluteIndexUrl } from '../src/data/indexPolicy.js';
 import { loadOffers } from './load-offers.mjs';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, plainSeoText, normalizeServiceText } from '../src/data/servicePresentation.js';
-import { isCatalogCategoryVisible, isCatalogOfferVisible } from '../src/lib/catalogLanguagePolicy.js';
+import { getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible } from '../src/lib/catalogLanguagePolicy.js';
 import { siteDateModified } from '../src/data/buildDate.js';
 import { proxyGuideMeta } from '../src/data/proxyGuideContent.js';
 import { mobileIpGuideMeta } from '../src/data/mobileIpGuideContent.js';
@@ -164,7 +164,7 @@ const checkServiceContent = (html, offer, language, route) => {
   }
   if (offer.promoCode && !content.includes(`<code>${escapeHtml(offer.promoCode)}</code>`)) errors.push(`Missing service promo: ${route}`);
   if (!content.includes(`href="${escapeHtml(offer.url)}"`)) errors.push(`Missing service CTA: ${route}`);
-  const alternatives = getServiceAlternatives(offer, OFFERS.filter(item => isCatalogOfferVisible(item, code)));
+  const alternatives = getServiceAlternatives(offer, getVisibleCatalogOffers(OFFERS, code));
   if (alternatives.length !== (isCatalogCategoryVisible(offer.category, code) ? 3 : 0)) errors.push(`Unexpected alternative count for ${route}`);
   for (const item of alternatives) if (!content.includes(`href="${language.prefix}${serviceCategoryRoutes[item.category]}/${item.slug}"`)) errors.push(`Missing alternative ${item.id}: ${route}`);
   if (html.includes('data-landing-links')) errors.push(`Service page has redundant landing navigation: ${route}`);

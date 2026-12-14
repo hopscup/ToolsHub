@@ -23,7 +23,7 @@ const snapshot = {
     "zarub": "cd55b328810de4f5cbca2a2c6db9cc94b892d339227dee60910c7bc1e819c24f",
     "pgon": "1fff9af45d0c161fb2253ad02346d08432cd6949f40677482dabae6aad4b41b6"
   },
-  "others": "c94b61c7488a768e20e6a3be6e701b9309ca26df00965ffcf20d5b7ff3248506",
+  "others": "1f63805b20cde93254ef22e482da86c0fd833c3ec02960468962f50b4c6cd23f",
   "guideDates": "a3172c345023a3804d468ac3c5aa49daf0e6d4e75631fe53e727e83754869e6c",
   "headings": [
     {
