@@ -54,6 +54,7 @@ type ImportedGuideArticleProps = {
   title: string;
   description: string;
   eyebrow: string;
+  english?: boolean;
   headingIds: Record<string, string>;
   sourceAnchors: Record<string, string>;
   related: RelatedGuide[];
@@ -199,6 +200,7 @@ export const ImportedGuideArticle = ({
   title,
   description,
   eyebrow,
+  english = false,
   headingIds,
   sourceAnchors,
   related,
@@ -236,26 +238,26 @@ export const ImportedGuideArticle = ({
 
       <header className="article-header sticky top-0 z-40 border-b border-white/[0.07] bg-bg-dark/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-8">
-          <a href="/" aria-label="Hopscup's Tools Hub" className="flex min-w-0 items-center gap-3">
+          <a href={english ? '/en' : '/'} aria-label="Hopscup's Tools Hub" className="flex min-w-0 items-center gap-3">
             <img src="/logo.webp" alt="Hopscup" className="h-10 w-10 shrink-0 rounded-xl border border-white/10 object-cover" />
             <span className="hidden truncate font-display text-sm font-bold text-white/80 sm:block">Hopscup's Tools Hub</span>
           </a>
           <div className="site-header-actions flex shrink-0 items-center gap-2">
-            <a href="/guides" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white md:px-4">
+            <a href={english ? '/en/guides' : '/guides'} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white md:px-4">
               <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">К гайдам</span>
+              <span className="hidden sm:inline">{english ? 'Back to guides' : 'К гайдам'}</span>
             </a>
             <button
               type="button"
               onClick={() => setTheme(isLight ? 'dark' : 'light')}
-              aria-label={isLight ? 'Включить темную тему' : 'Включить светлую тему'}
-              title={isLight ? 'Темная тема' : 'Светлая тема'}
+              aria-label={english ? (isLight ? 'Switch to dark theme' : 'Switch to light theme') : isLight ? 'Включить темную тему' : 'Включить светлую тему'}
+              title={english ? (isLight ? 'Dark theme' : 'Light theme') : isLight ? 'Темная тема' : 'Светлая тема'}
               className="article-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-brand-purple/40 hover:text-brand-purple"
             >
               {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
             <ArticleLanguageLink />
-            <MobileNavigation/>
+            <MobileNavigation english={english} />
           </div>
         </div>
       </header>
@@ -272,7 +274,7 @@ export const ImportedGuideArticle = ({
           {data.introCallout && <aside data-warning={data.introCallout.warning || undefined} className={`mx-auto my-7 max-w-3xl rounded-r-lg border-l-2 px-5 py-4 text-left text-sm font-bold leading-7 text-white/70 md:text-base ${data.introCallout.warning ? 'border-orange-400 bg-orange-400/[0.08]' : 'border-brand-purple bg-brand-purple/[0.08]'}`}>
             <p>{data.introCallout.text}</p>
           </aside>}
-          {data.video ? <ArticleVideo video={data.video} poster={data.videoPoster || data.cover} /> : data.cover && (
+          {data.video ? <ArticleVideo english={english} video={data.video} poster={data.videoPoster || data.cover} /> : data.cover && (
             <ArticleImageLink src={data.cover.src} alt={data.cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
               <img src={data.cover.src} alt={data.cover.alt} width={data.cover.width} height={data.cover.height} fetchPriority="high" decoding="async" className="block h-auto w-full" />
             </ArticleImageLink>
@@ -280,7 +282,7 @@ export const ImportedGuideArticle = ({
         </section>
 
         <div className="mx-auto grid max-w-6xl gap-8 px-5 md:px-8 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-center">
-          <ArticleToc items={toc} />
+          <ArticleToc items={toc} english={english} />
 
           <article className="article-card min-w-0 rounded-[1.5rem] border border-white/[0.08] bg-[#0d0d0d]/90 px-5 py-7 shadow-2xl backdrop-blur-xl md:px-9 md:py-10"
             onClick={onServiceClick ? event => {
@@ -353,7 +355,7 @@ export const ImportedGuideArticle = ({
             })}
             {checklist && <ArticleChecklist {...checklist} />}
             {related.length > 0 && <RelatedGuides items={related} />}
-            <ArticleSocialFooter variant={footerVariant} />
+            <ArticleSocialFooter variant={footerVariant} english={english} />
           </article>
         </div>
       </main>

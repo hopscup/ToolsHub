@@ -37,7 +37,7 @@ test('rebrand leaves all remaining author sections and the antidetect GitHub lin
  assert.equal(antidetect.editorial.setupGuide.href,'/guides/shardx-obzor');
  assert.ok(antidetect.editorial.description.ru.startsWith('ShardX это полностью бесплатный антидетект от одноимённого прокси-сервиса ShardX, раньше он назывался ProxyShard.'));
  for(const offer of [proxy,antidetect])assert.equal(offer.editorial.dateModified,'2026-11-19');
- assert.equal(hash(guidePages.map(page=>({id:page.id,datePublished:page.datePublished,dateModified:page.dateModified}))),'a3172c345023a3804d468ac3c5aa49daf0e6d4e75631fe53e727e83754869e6c');
+ assert.equal(hash(guidePages.map(page=>({id:page.id,datePublished:page.datePublished,dateModified:page.dateModified}))),'a4232ba49af98c8bff4e8c98748889093ba8fa9337ef35501c461e2af570f480');
  assert.equal(indexablePaths.length,90);
 });
 test('every guide introduces the proxy former name once and preserves later short mentions',async()=>{

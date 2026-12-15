@@ -1,6 +1,6 @@
 import { serviceCategoryRoutes } from './servicePresentation.js';
 
-export const createOfferGuideContent = (source, offers, context = 'guide') => {
+export const createOfferGuideContent = (source, offers, context = 'guide', prefix = '') => {
   const resolve = value => {
     if (Array.isArray(value)) return value.map(resolve);
     if (!value || typeof value !== 'object') return value;
@@ -9,7 +9,7 @@ export const createOfferGuideContent = (source, offers, context = 'guide') => {
     if (!serviceId) return result;
     const offer = offers.find(item => item.id === serviceId);
     if (!offer || (internal && !offer.slug)) throw new Error(`Missing ${context} service: ${serviceId}`);
-    return { ...result, href: internal ? `${serviceCategoryRoutes[offer.category]}/${offer.slug}` : offer.url };
+    return { ...result, href: internal ? `${prefix}${serviceCategoryRoutes[offer.category]}/${offer.slug}` : offer.url };
   };
   const { checklist, ...article } = resolve(source);
   return { article, checklist };

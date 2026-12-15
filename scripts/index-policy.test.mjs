@@ -46,11 +46,17 @@ test('hreflang contains only indexed equivalents and is absent on closed sources
   assert.deepEqual(getIndexAlternates('/guides/crypto-otc-kyc'), []);
 });
 
-test('canonical rules preserve self canonical for noindex and RU canonical for article copies', () => {
+test('guide canonicals follow the available translations, independently of indexing', () => {
   assert.equal(getCanonicalPath('/proxy-vpn/all-vpn'), '/proxy-vpn/all-vpn');
   assert.equal(getCanonicalPath('/en/proxy-vpn/all-vpn'), '/en/proxy-vpn/all-vpn');
   assert.equal(getCanonicalPath('/es/antidetect'), '/en/antidetect');
-  for (const page of guidePages) for (const prefix of ['', '/en', '/es', '/zh', '/ko']) assert.equal(getCanonicalPath(prefix + '/guides/' + page.slug), '/guides/' + page.slug);
+  for (const page of guidePages) for (const prefix of ['', '/en', '/es', '/zh', '/ko']) {
+    const route = '/guides/' + page.slug;
+    const english = prefix && page.id === 'guide-mobile-antidetect';
+    assert.equal(getCanonicalPath(prefix + route), english ? '/en' + route : route);
+  }
+  assert.deepEqual(getIndexAlternates('/en/guides/antidetekt-na-telefone'), []);
+  assert.equal(getLanguageSwitchPath('/guides/antidetekt-na-telefone', 'en'), '/en/guides/antidetekt-na-telefone');
   for (const path of indexablePaths) assert.equal(getCanonicalPath(path), path);
 });
 

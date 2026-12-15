@@ -1,0 +1,457 @@
+{
+  "title": "Antidetect browser for Android and iPhone: how to run many accounts from one phone",
+  "seoTitle": "Antidetect browser for Android and iPhone in 2026 | Hopscup",
+  "description": "How to run many accounts from one phone: app cloning, antidetect browsers for Android and iPhone, cloud phones, and what to pick for 2, 10 or 50 accounts.",
+  "keywords": "antidetect browser for android, antidetect browser for iphone, free antidetect browser for android, multiple accounts on one phone, clone apps android, cloud phone for tiktok",
+  "intro": "Can you turn one phone into 10, 20 or even 50 different devices? Yes, with a catch.",
+  "introParagraphs": [
+    "Here are all the ways to run multiple accounts straight from Android or iPhone, with no computer: free options, mobile antidetect browsers and cloud phones. At the end I will tell you what I would pick for two, ten and fifty accounts.",
+    "I do almost nothing from my phone myself, a PC is more convenient. But plenty of people have no computer and still have the work to do."
+  ],
+  "videoCaption": "Video version of this guide (in Russian, auto-translated subtitles available)",
+  "headingIds": {
+    "First decide: website or app": "website-or-app",
+    "Level 1: app cloning": "cloning",
+    "Third-party cloners": "third-party-cloners",
+    "What about iPhone": "iphone",
+    "When it is easier to buy several phones": "physical-phones",
+    "How to change your IP from a phone": "change-ip",
+    "Level 2: an antidetect browser on your phone": "mobile-browser",
+    "GoLogin for Android": "gologin",
+    "Octo Browser for iPhone": "octo",
+    "Level 3: cloud phones": "cloud-phones",
+    "What to choose": "choice"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "First decide: website or app"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "This decides everything else:" }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          { "text": "The browser is enough", "strong": true },
+          { "text": " (Google, marketplaces, TikTok Web, ad accounts): a mobile antidetect browser will do." }
+        ],
+        [
+          { "text": "You need the actual app", "strong": true },
+          { "text": " for TikTok, Instagram, Telegram or any other APK: a mobile browser will not help." }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Below are three levels, from simple to advanced: app cloning, an antidetect browser on your phone, and separate or cloud phones." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Level 1: app cloning"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Many Android phones can do this out of the box. On Xiaomi it is called Dual Apps, Samsung has Dual Messenger and Secure Folder. On Pixel and stock Android 15 and newer there is Private space, a separate area with its own copies of apps. The name depends on the brand, the idea is the same: the phone makes a second copy of an app." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Each clone has its own data, login, cache and settings. For example, you can keep a personal and a work WhatsApp, or two Telegram apps." }
+      ]
+    },
+    {
+      "type": "callout",
+      "level": 1,
+      "text": "The key point: a second app clone is not a second phone. App data is separated, but the device model, Android version, hardware, screen and SIM are the same for every clone. You cannot make many clones, and not every app can be cloned. If a service checks the device more deeply, it can see that all the clones run on one phone.",
+      "warning": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "So this is for convenience where there is no serious anti-fraud. Few services will ban you for 2 or 3 accounts, but TikTok, for example, will notice right away." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Third-party cloners"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "If your phone has no built-in option, there are apps like Parallel Space, Dual Space, Super Clone and App Cloner. They usually do not need root." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "But third-party cloners have their quirks: the app crashes, file uploads break, Google Play Services act up, and after an update of the original app the clone may stop launching." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "So always try the built-in cloning first." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Cloners give you from 1 to about 20 profiles, but the protection is weak." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "What about iPhone"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "On iPhone it is worse: you cannot properly clone apps with standard tools. You can split logins between different browsers and Safari profiles, and that is about it." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "When it is easier to buy several phones"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "If you only need 3 to 5 solid accounts, maybe you should not turn one phone into a farm at all. Buy a few cheap used Android phones on eBay, Facebook Marketplace or a local site, or take old phones from your family." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "You get real separate devices: their own hardware, data, real sensors and camera, separate Google services and room for a SIM card. And no monthly subscriptions." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "The one downside: cheap phones may not handle new app versions." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "If you have few accounts and they need to live for a long time, physical Android phones can be cheaper than subscriptions. When you are done, you can sell them again." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to change your IP from a phone"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "The simplest free way is mobile data and airplane mode. Turn it on for a few seconds, turn it off and check whether your public IP changed. This depends on the carrier, the plan and the country, so check the IP before and after." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "If you need a fixed address for each account or a specific country, use proxies. Paste the proxy into the profile settings of your mobile antidetect browser, or, if you work with apps, into a proxy app like Super Proxy." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Which proxies to choose", "href": "/en/proxy-vpn" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "All " },
+        { "text": "proxies", "href": "/en/proxy-vpn" },
+        { "text": " and " },
+        { "text": "antidetect browsers", "href": "/en/antidetect" }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Level 2: an antidetect browser on your phone"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "This is more than a new tab or incognito. Each profile gets its own cookies, history, localStorage, browser fingerprint, language, timezone and proxy. To a website, each profile looks like a separate person with their own browser." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "But all of this works only inside the browser: you cannot install a separate TikTok, Instagram or Telegram app into a profile, only use their web versions." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "GoLogin for Android",
+      "serviceId": "ant-gologin-mobile",
+      "internal": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Despite plenty of negative reviews, right now it is the only decent antidetect browser that is comfortable to use straight from an Android phone or tablet. The free plan gives you 3 profiles, and the first week is a trial without limits. Three profiles is not much, but enough to test: use a profile, delete it and create a new one." }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          { "text": "Install " },
+          { "text": "GoLogin", "serviceId": "ant-gologin-mobile" },
+          { "text": " from Google Play and sign up." }
+        ],
+        [
+          { "text": "You get 5 ready-made profiles. Long-press to delete them." }
+        ],
+        [
+          { "text": "Tap plus and choose Android as the system." }
+        ],
+        [
+          { "text": "Proxy: paste one you bought, or leave it empty and change your IP with airplane mode, like I do." }
+        ],
+        [
+          { "text": "Timezone, WebRTC, geolocation and language: based on IP." }
+        ],
+        [
+          { "text": "Screen resolution: look up the most popular ones and vary it from profile to profile. CPU and memory are usually 4 to 8 cores and 4 to 8 GB." }
+        ],
+        [
+          { "text": "Leave the rest as is and tap Create profile." }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Open the profile, it takes you to a site that checks your IP and parameters, and that is it: you are a unique user in the browser." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "These profiles work for Google and any email, ad accounts, web versions of social networks and other services where you do not need the original app. You can upload TikTok videos through the web version. I found no proof that TikTok cuts views for posting from a browser, but I have not tested that myself, so I cannot promise." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Paid " },
+        { "text": "GoLogin", "serviceId": "ant-gologin-mobile", "internal": true },
+        { "text": " plans come in packs of 10, 50, 100 profiles and more. " },
+        { "text": "GoLogin", "serviceId": "ant-gologin-mobile", "internal": true },
+        { "text": " also has an iPhone app, but on iPhone I used Octo." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Octo Browser for iPhone",
+      "serviceId": "ant-octo-mobile",
+      "internal": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "For iPhone this is the most interesting option right now. In May 2026 Octo released an app for iPhone and iPad, and now there is an Android version too. It creates separate mobile profiles with their own data, proxy and Safari fingerprint." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "At launch Octo gave 100 iOS profiles for free, but that was a temporary offer. Now the app is part of the regular Octo subscription, from €10 a month for 3 profiles, with proxies and balance shared with the desktop version." }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          { "text": "Install " },
+          { "text": "Octo Browser", "serviceId": "ant-octo-mobile" },
+          { "text": " from the App Store and sign up." }
+        ],
+        [
+          { "text": "Tap Create profile." }
+        ],
+        [
+          { "text": "Proxy: if you use airplane mode, leave it empty. You can paste a proxy you bought or use Octo's own proxies, but I cannot vouch for their quality." }
+        ],
+        [
+          { "text": "In the fingerprint, change only the iPhone model and leave the rest on auto." }
+        ],
+        [
+          { "text": "You can import cookies, but you do not have to. Tap Create and open." }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "You get a full profile with a search engine. But again: Octo does not create a second physical iPhone. It is an antidetect browser for websites. If you need actual apps, you will have to look elsewhere, and for iPhone, spoiler, there is nothing." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Level 3: cloud phones"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Say the browser is not enough: you need the actual apps, and each account must look like a separate phone. The most honest option without a computer is separate physical phones, covered above. But there are cloud phones too." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "A cloud phone is a remote Android running on a server. Another Android opens on your phone's screen: you can install original apps, upload APKs and use it almost like a normal phone. The heavy work happens on the server." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Sounds perfect, but there is a catch: there are no really great, proven services that give you every feature from a phone rather than a PC. From a phone you can use " },
+        { "text": "VMOS Cloud", "serviceId": "ant-vmos-cloud" },
+        { "text": " and similar services like " },
+        { "text": "DuoPlus", "serviceId": "ant-duoplus", "internal": true },
+        { "text": ". " },
+        { "text": "VMOS", "serviceId": "ant-vmos-cloud", "internal": true },
+        { "text": " has apps for Android and iOS. " },
+        { "text": "DuoPlus", "serviceId": "ant-duoplus", "internal": true },
+        { "text": " opens right in a mobile browser and gives one free phone for 30 days to test." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "I will not call " },
+        { "text": "VMOS", "serviceId": "ant-vmos-cloud", "internal": true },
+        { "text": " a full replacement for " },
+        { "text": "GeeLark", "serviceId": "ant-geelark", "internal": true },
+        { "text": " or " },
+        { "text": "MoreLogin", "serviceId": "ant-morelogin-mobile", "internal": true },
+        { "text": ", which work from a PC. I see it as a middle option when you have no other way and are ready to pay from $4.99 per cloud phone for 30 days. There is a free test period." }
+      ]
+    },
+    {
+      "type": "callout",
+      "level": 1,
+      "text": "I found no cloud phone app that works in the App Store: VMOS can be downloaded, but Apple did not let it run for me. On iPhone, DuoPlus in the browser is the way to go.",
+      "warning": true
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What to choose"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          { "text": "2 or 3 accounts:", "strong": true },
+          { "text": " built-in Android cloning. Free, and often all you need." }
+        ],
+        [
+          { "text": "More accounts, no anti-fraud:", "strong": true },
+          { "text": " third-party cloners." }
+        ],
+        [
+          { "text": "Many accounts on websites with real protection:", "strong": true },
+          { "text": " a mobile antidetect browser. " },
+          { "text": "GoLogin", "serviceId": "ant-gologin-mobile", "internal": true },
+          { "text": " on Android, " },
+          { "text": "Octo Browser", "serviceId": "ant-octo-mobile", "internal": true },
+          { "text": " on iPhone. Give each profile its own proxy or use airplane mode." }
+        ],
+        [
+          { "text": "3 to 5 important accounts in the original apps:", "strong": true },
+          { "text": " cheap used Android phones, especially if the accounts need to live for months or years." }
+        ],
+        [
+          { "text": "A cloud Android right from your phone:", "strong": true },
+          { "text": " " },
+          { "text": "VMOS Cloud", "serviceId": "ant-vmos-cloud", "internal": true },
+          { "text": " or " },
+          { "text": "DuoPlus", "serviceId": "ant-duoplus", "internal": true },
+          { "text": "." }
+        ]
+      ]
+    }
+  ],
+  "checklist": {
+    "heading": "Quick checklist",
+    "items": [
+      [
+        { "text": "Decide whether you need a website or an app: it decides the method." }
+      ],
+      [
+        { "text": "For 2 or 3 accounts, built-in cloning is enough." }
+      ],
+      [
+        { "text": "For websites: " },
+        { "text": "GoLogin", "serviceId": "ant-gologin-mobile", "internal": true },
+        { "text": " on Android, " },
+        { "text": "Octo Browser", "serviceId": "ant-octo-mobile", "internal": true },
+        { "text": " on iPhone." }
+      ],
+      [
+        { "text": "For important accounts in apps: separate used phones." }
+      ],
+      [
+        { "text": "Each profile gets its own IP: a proxy or airplane mode." }
+      ]
+    ],
+    "sourcesHeading": "Where to get them:",
+    "sources": [
+      {
+        "label": "Mobile antidetect browsers",
+        "links": [
+          { "text": "GoLogin", "serviceId": "ant-gologin-mobile" },
+          { "text": "Octo Browser", "serviceId": "ant-octo-mobile" },
+          { "text": "VMOS Cloud", "serviceId": "ant-vmos-cloud" }
+        ]
+      },
+      {
+        "label": "Proxies",
+        "links": [
+          { "text": "ProxyWing", "serviceId": "p3" },
+          { "text": "Proxy-Seller", "serviceId": "p4" },
+          { "text": "MobileProxy", "serviceId": "p6" }
+        ]
+      }
+    ],
+    "note": [
+      { "text": "Use promo code " },
+      { "text": "hopscup", "strong": true },
+      { "text": " for proxies, it works on most of them." }
+    ],
+    "action": {
+      "label": "All antidetect browsers",
+      "href": "/en/antidetect"
+    }
+  }
+}

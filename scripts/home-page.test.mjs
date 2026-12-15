@@ -86,9 +86,9 @@ test('shared header and mobile menu retain approved navigation while footer and 
  const header=s.slice(s.indexOf('      {/* Unified Header & Navigation */}'),s.indexOf('      {/* Hero Section */}')),a=s.indexOf('      <footer className='),footer=s.slice(a,s.indexOf('      </footer>',a)+15);
  assert.equal(hash(header.replace('site-section-navigation py-3 px-4 overflow-x-auto scrollbar-hide','site-section-navigation hidden py-3 px-4 overflow-x-auto scrollbar-hide md:block')),'80ed3b770e3b43043d04391a2413607d99f2380de79fabd9c9810bb57d692b10');
  assert.equal(hash(footer),'9e3a50a951d18276e194d29ea5e87dfabc8f604c63d4e8d0a48ad834e8169d30');
- assert.equal(hash(await readFile('src/components/MobileNavigation.tsx','utf8')),'6d69706d03b27ad9df8e97a4474e8e66dd261aae122956cd8500fd9f76da21f6');
+ assert.equal(hash(await readFile('src/components/MobileNavigation.tsx','utf8')),'4cd0cacd89eab217e23425b513700230ab7da7593e22c7810cdd309a8eb573e7');
  const theme=await readFile('src/components/SiteTheme.tsx','utf8');
  assert.ok(theme.includes("useState<SiteTheme>('dark')"));
  assert.ok(theme.includes('sync();'));
- assert.equal(createHash('sha256').update(theme.slice(theme.indexOf('  const label =')).replace('setTheme(', 'writeSiteTheme(').replaceAll('\r\n','\n').trim()).digest('hex'),'712f7688012c090735b7177eb75c3e26b808458c321f99ad60befaa1162c755a');
+ assert.equal(createHash('sha256').update(theme.slice(theme.indexOf('  const label =')).replace('setTheme(', 'writeSiteTheme(').replaceAll('\r\n','\n').trim()).digest('hex'),'59f978b2a29fb41250fbc664445a19422bc838e35c6aa340a7226608e6f45e9d');
 });

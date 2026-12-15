@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { mobileAntidetectArticle, createMobileAntidetectContent } from '../src/data/mobileAntidetectContent.js';
 import { guidePages } from '../src/data/guidePages.js';
@@ -32,18 +33,52 @@ test('mobile antidetect splits the two approved paragraphs without changing word
     assert.deepEqual(article.blocks.slice(start, start + expected.length).map(block => block.content), expected.map(text => [{text}]));
     assert.equal(expected.join(' ').length, [416, 415][index]);
   }
-  assert.equal(article.dateModified, '2026-11-12');
+  assert.equal(article.dateModified, '2026-12-15');
 });
 
-test('the six approved paragraphs render separately in static RU and closed language copies', async () => {
-  for (const prefix of ['', '/en', '/es', '/zh', '/ko']) {
-    const html = await readFile('dist' + prefix + '/guides/antidetekt-na-telefone/index.html', 'utf8');
-    const body = html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
-    for (const group of approvedParagraphGroups) for (const text of group) {
-      assert.equal(body.split('<p>' + text + '</p>').length - 1, 1, prefix + ': ' + text);
-    }
-    const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match => JSON.parse(match[1]));
-    assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified, '2026-11-12');
+test('RU keeps the six approved paragraphs, the Octo update and fixed dates', async () => {
+  const html = await readFile('dist/guides/antidetekt-na-telefone/index.html', 'utf8');
+  const body = html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
+  for (const text of [...approvedParagraphGroups.flat(), ...[
+    "Для iPhone сейчас самый интересный вариант. В мае 2026 года у Octo вышло отдельное приложение для iPhone и iPad, а теперь есть и версия для Android. Оно создаёт отдельные мобильные профили со своими данными, прокси и отпечатками Safari.",
+    "На старте Octo давал 100 iOS-профилей бесплатно, но это было временное предложение. Сейчас приложение входит в обычную подписку Octo, от €10 в месяц за 3 профиля."
+  ]]) {
+    assert.equal(body.split('<p>' + text + '</p>').length - 1, 1, text);
+  }
+  const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match => JSON.parse(match[1]));
+  assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified, '2026-12-15');
+});
+
+test('English guide and fallback copies use approved text, metadata and EN destinations', async () => {
+  const route = '/en/guides/' + article.slug;
+  const { article: en, checklist } = createMobileAntidetectContent(OFFERS, 'en');
+  assert.equal(guideCatalog.find(guide => guide.id === article.id).title.en, en.title);
+  assert.equal(en.video.id, article.video.id);
+  assert.ok(en.seoTitle.length <= 60 && en.description.length <= 160);
+  assert.deepEqual(en.blocks.filter(block => block.ordered).map(block => block.items.length), [7, 5]);
+  assert.equal(checklist.items.length, 5);
+  const links = all([en.blocks, checklist]).filter(node => node.href);
+  assert.ok(links.every(link => link.href.startsWith('/en/') || getExternalLinkRel(link.href)?.includes('sponsored')));
+  assert.ok(!links.some(link => link.href.includes('airplane-mode')));
+  for (const id of ['ant-gologin-mobile', 'ant-octo-mobile', 'ant-vmos-cloud', 'p3', 'p4', 'p6']) {
+    assert.ok(links.some(link => link.href === OFFERS.find(offer => offer.id === id).url), id);
+  }
+  for (const lang of ['en', 'es', 'zh', 'ko']) {
+    const html = await readFile(`dist/${lang}/guides/${article.slug}/index.html`, 'utf8');
+    assert.ok(html.includes('<html lang="en"'));
+    assert.ok(html.includes(`<link rel="canonical" href="https://hopscup.tools${route}"`));
+    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(html.includes(`<title>${en.seoTitle}</title>`));
+    assert.ok(html.includes(`name="description" content="${en.description}"`));
+    assert.ok(html.includes(`name="keywords" content="${en.keywords}"`));
+    assert.ok(html.includes(`<h1>${en.title}</h1>`));
+    const body = html.split('<h1>')[1].split('<nav aria-label="Site sections">')[0];
+    assert.doesNotMatch(body, /[\u2013\u2014а-яё]/iu);
+    assert.equal((body.match(/rel="sponsored /g) || []).length, 9);
+    // en-antidetekt-na-telefone.txt from H1 through the button, without markup or link notes.
+    const copy = body.replace(/<\/(p|h1|h2|h3|li|aside|blockquote)>/g, ' ').replace(/<[^>]+>/g, '')
+      .replaceAll('&#39;', "'").trim().replace(/\s+/g, ' ');
+    assert.equal(createHash('sha256').update(copy).digest('hex'), 'f48574e36f38cd4867070a0affb8f25f36327babd97aa433fd04d22808e25302');
   }
 });
 
@@ -68,7 +103,7 @@ test('mobile antidetect guide shares its metadata and fixed draft dates', () => 
   assert.equal(page.heading.ru, 'Антидетект на телефоне: как вести много аккаунтов на Android и iPhone');
   assert.equal(page.description.ru, article.description);
   assert.equal(page.datePublished, '2026-11-12');
-  assert.equal(page.dateModified, '2026-11-12');
+  assert.equal(page.dateModified, '2026-12-15');
   assert.equal(article.introParagraphs.length, 2);
   assert.equal(Object.keys(article.headingIds).length, 11);
   assert.ok(!/[—–]|\(Ссылки?:|ССЫЛКА НА РОЛИК|FAQ|Похожие статьи/.test(JSON.stringify(mobileAntidetectArticle)));

@@ -16,7 +16,7 @@ import { vpn4gArticle } from './vpn4gContent.js';
 import { youtubeFarmArticle } from './youtubeFarmContent.js';
 import { aiSubscriptionsArticle } from './aiSubscriptionsContent.js';
 import { a6apiArticle } from './a6apiContent.js';
-import { mobileAntidetectArticle } from './mobileAntidetectContent.js';
+import { mobileAntidetectArticle, mobileAntidetectEnglish } from './mobileAntidetectContent.js';
 import otcKycArticle from './otcKycArticle.json' with { type: 'json' };
 
 const guideTitle = (title) => ({
@@ -46,33 +46,38 @@ export const guidePages = [
       verdict: { ru: '', en: '' },
     },
   })),
-  ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle].map(article => ({
-    id: article.id,
-    indexable: true,
-    slug: article.slug,
-    articleBlocks: article.blocks,
-    articleHeadingIds: article.headingIds,
-    articleIntroParagraphs: article.introParagraphs,
-    articleIntroCallout: 'introCallout' in article ? article.introCallout : undefined,
-    articleVideo: article.video,
-    articleVideoPoster: article.videoPoster,
-    cover: 'cover' in article ? article.cover : undefined,
-    catalogCover: article.catalogCover,
-    datePublished: article.datePublished,
-    dateModified: article.dateModified,
-    name: { ru: article.title, en: article.title },
-    title: { ru: article.seoTitle, en: article.seoTitle },
-    heading: { ru: article.title, en: article.title },
-    intro: { ru: article.intro, en: article.intro },
-    description: { ru: article.description, en: article.description },
-    keywords: { ru: article.title, en: article.title },
-    editorial: {
-      description: { ru: article.description, en: article.description },
-      bestFor: { ru: [], en: [] },
-      considerations: { ru: [], en: [] },
-      verdict: { ru: '', en: '' },
-    },
-  })),
+  ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle].map(article => {
+    const english = article.id === mobileAntidetectArticle.id ? mobileAntidetectEnglish : undefined;
+    const en = english || article;
+    return {
+      hasEnglish: Boolean(english),
+      id: article.id,
+      indexable: true,
+      slug: article.slug,
+      articleBlocks: article.blocks,
+      articleHeadingIds: article.headingIds,
+      articleIntroParagraphs: article.introParagraphs,
+      articleIntroCallout: 'introCallout' in article ? article.introCallout : undefined,
+      articleVideo: article.video,
+      articleVideoPoster: article.videoPoster,
+      cover: 'cover' in article ? article.cover : undefined,
+      catalogCover: article.catalogCover,
+      datePublished: article.datePublished,
+      dateModified: article.dateModified,
+      name: { ru: article.title, en: en.title },
+      title: { ru: article.seoTitle, en: en.seoTitle },
+      heading: { ru: article.title, en: en.title },
+      intro: { ru: article.intro, en: en.intro },
+      description: { ru: article.description, en: en.description },
+      keywords: { ru: article.title, en: english?.keywords || article.title },
+      editorial: {
+        description: { ru: article.description, en: en.description },
+        bestFor: { ru: [], en: [] },
+        considerations: { ru: [], en: [] },
+        verdict: { ru: '', en: '' },
+      },
+    };
+  }),
   ...antidetectOverviewArticles.map(article => ({
     id: article.id,
     indexable: true,

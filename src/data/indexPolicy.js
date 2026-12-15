@@ -51,7 +51,7 @@ const splitLanguage = path => {
 };
 const localizedPath = (route, language) => normalizeIndexPath(`${language === 'ru' ? '' : '/' + language}${route === '/' ? '' : route}`);
 const guideByRoute = new Map(guidePages.map(page => [`/guides/${page.slug}`, page]));
-const russianOnlyRoutes = new Set(['/proxy-vpn/luchshie-proksi', '/proxy-vpn/luchshie-mobilnye-proksi', ...guideByRoute.keys()]);
+const russianOnlyRoutes = new Set(['/proxy-vpn/luchshie-proksi', '/proxy-vpn/luchshie-mobilnye-proksi', ...guidePages.filter(page => !page.hasEnglish).map(page => `/guides/${page.slug}`)]);
 const existingRoutes = new Set([
   ...Object.keys(pageHeadings), ...seoLandingPages.map(page => page.route), ...guideByRoute.keys(),
   ...Object.keys(vpnTerms).map(slug => '/proxy-vpn/' + slug),
@@ -73,7 +73,7 @@ export const isIndexablePath = path => {
 
 export const indexablePaths = [...new Set([...allowed, ...guidePages.filter(page => page.indexable !== false).map(page => `/guides/${page.slug}`)])].filter(isIndexablePath);
 
-// Noindex pages keep their existing canonical; translated articles always use RU.
+// Russian-only guides canonicalize to RU. Translated guides use EN for fallback languages.
 export const getCanonicalPath = path => {
   const { language, route } = splitLanguage(path);
   return russianOnlyRoutes.has(route) ? route : localizedPath(route, ['ru', 'en'].includes(language) ? language : 'en');

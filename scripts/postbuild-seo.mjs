@@ -24,7 +24,7 @@ import { proxysWorld, proxyWingSeoDescription } from '../src/data/proxyPartnerUp
 import { withProxyEnglishMetadata } from '../src/data/proxyEnglish.js';
 import { mobileIpGuideBlocks, mobileIpChecklist, mobileIpProvider } from '../src/data/mobileIpGuideContent.js';
 import { antidetectSetupCopy, antidetectSetupAdditions, antidetectVideoUrl, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
-import { articleSocialLinks, articleSocialBanner, withoutArticleSocialFooter } from '../src/data/articleSocialFooter.js';
+import { articleFooterCopy, withoutArticleSocialFooter } from '../src/data/articleSocialFooter.js';
 import { pageHeadings } from '../src/data/pageHeadings.js';
 import { homeCopy, homeHeroCopy, homeSeo, homeGuideEnglish, homeGuideLink, homeLink, getHomeSelections, getHomeTasks } from '../src/data/homePage.js';
 import { homeStats } from '../src/lib/homeStats.js';
@@ -1775,10 +1775,11 @@ const renderProxyGuideBody = () => proxyGuideBlocks.map(block => {
   return renderGuideBlocks([block], block.type === 'heading' ? { [block.text]: block.id } : {});
 }).join('\n');
 
-const renderArticleSocialFooter = (compact = false) => {
+const renderArticleSocialFooter = (compact = false, english = false) => {
+  const { heading, navigation, links: articleSocialLinks, banner: articleSocialBanner } = articleFooterCopy(english);
   const banner = `<a data-article-footer-banner href="${escapeHtml(articleSocialBanner.href)}" target="_blank" rel="noopener noreferrer" class="mt-6 block overflow-hidden rounded-2xl border border-white/10"><img src="${escapeHtml(articleSocialBanner.src)}" alt="${escapeHtml(articleSocialBanner.alt)}" width="${articleSocialBanner.width}" height="${articleSocialBanner.height}" loading="lazy" class="block h-auto w-full" /></a>`;
   const buttons = articleSocialLinks.map(link => `<a href="${escapeHtml(link.href)}"${getExternalLinkRel(link.href) ? ` target="_blank" rel="${getExternalLinkRel(link.href)}"` : ''} class="flex h-12 min-w-0 items-center justify-center whitespace-nowrap rounded-xl border border-white/10 px-3 text-center text-sm font-bold leading-6">${escapeHtml(link.label)}</a>`).join('');
-  return `<footer data-article-social-footer data-article-footer-variant="${compact ? 'compact' : 'default'}" class="mt-10 border-t border-white/10 pt-7"><p><strong>Больше полезного тут:</strong></p><nav aria-label="Ссылки Hopscup" class="mt-4 grid auto-rows-fr grid-cols-1 items-stretch gap-3 md:grid-cols-3">${buttons}</nav>${banner}</footer>`;
+  return `<footer data-article-social-footer data-article-footer-variant="${compact ? 'compact' : 'default'}" class="mt-10 border-t border-white/10 pt-7"><p><strong>${heading}</strong></p><nav aria-label="${navigation}" class="mt-4 grid auto-rows-fr grid-cols-1 items-stretch gap-3 md:grid-cols-3">${buttons}</nav>${banner}</footer>`;
 };
 
 const renderMobileProxyBody = () => {
@@ -2036,7 +2037,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
           ${internalLinks(language, pageLanguage.code)}
         </nav>` : ''}
         ${section.type !== 'service' && section.type !== 'article' ? renderLandingLinks(language) : ''}
-        ${section.type === 'article' ? renderArticleSocialFooter(['guide-best-proxies', 'guide-mobile-ip', 'guide-otc-kyc'].includes(section.id)) : ''}
+        ${section.type === 'article' ? renderArticleSocialFooter(['guide-best-proxies', 'guide-mobile-ip', 'guide-otc-kyc'].includes(section.id), language.code === 'en') : ''}
       </article>`;
 };
 
@@ -2154,7 +2155,7 @@ const replaceHead = (html, section, language) => {
 
   return html
     .replace(/<link\b[^>]*\sdata-client-catalogue\s[^>]*>/g, tag => {
-      const href = tag.match(new RegExp(`data-client-catalogue-${language.code}="([^"]+)"`))?.[1];
+      const href = tag.match(new RegExp(`data-client-catalogue-${section.catalogueLanguage || language.code}="([^"]+)"`))?.[1];
       if (!href) throw new Error(`Missing client catalogue preload for ${language.code}`);
       return tag.replace(/\bhref="[^"]*"/, `href="${href}"`);
     })
@@ -2187,7 +2188,25 @@ const replaceRootContent = (html, section, language) =>
   // Keep the no-JavaScript page readable without flashing it before React mounts.
   html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><noscript>${renderStaticContent(section, section.russianOnly ? languages[0] : language, language)}\n    </noscript></div>`);
 
-const renderPage = (baseHtml, section, language) => replaceRootContent(replaceHead(stripSeoFallback(baseHtml), section, language), section, language);
+const englishMobileGuide = createMobileAntidetectContent(OFFERS, 'en');
+const renderPage = (baseHtml, section, language) => {
+  if (section.id === mobileAntidetectArticle.id && language.code !== 'ru') {
+    const { article, checklist } = englishMobileGuide;
+    section = {
+      ...section,
+      russianOnly: false,
+      catalogueLanguage: language.code,
+      articleBlocks: article.blocks,
+      articleHeadingIds: article.headingIds,
+      articleIntroParagraphs: article.introParagraphs,
+      articleVideo: article.video,
+      articleVideoPoster: article.videoPoster,
+      articleChecklist: checklist,
+    };
+    language = languages[1];
+  }
+  return replaceRootContent(replaceHead(stripSeoFallback(baseHtml), section, language), section, language);
+};
 
 const renderSitemap = (pages) => {
   const sitemapAlternates = (section, language) => getIndexAlternates(localizedPath(section, language))

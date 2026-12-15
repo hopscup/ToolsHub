@@ -68,7 +68,7 @@ export const guideCatalog = [
   ...guidePages.map((page) => ({
     id: page.id,
     route: `/guides/${page.slug}`,
-    title: cardTitles[page.id] || { ru: page.name.ru },
+    title: cardTitles[page.id] || (page.hasEnglish ? page.name : { ru: page.name.ru }),
     description: page.editorial.description,
     cover: page.catalogCover || page.cover,
     indexable: page.indexable,

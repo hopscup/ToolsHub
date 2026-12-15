@@ -23,9 +23,9 @@ export function useSiteTheme():[SiteTheme,(theme:SiteTheme)=>void] {
   }, []);
   return [theme,next=>{writeSiteTheme(next);setTheme(next);}];
 }
-export function SiteThemeToggle() {
+export function SiteThemeToggle({ english = false }: { english?: boolean } = {}) {
   const [theme,setTheme] = useSiteTheme();
-  const label = theme === 'dark' ? 'Включить светлую тему' : 'Включить темную тему';
+  const label = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme') : theme === 'dark' ? 'Включить светлую тему' : 'Включить темную тему';
   return <button type="button" className="site-theme-toggle" aria-label={label} title={label}
     onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
     {theme === 'dark' ? <Sun size={17} aria-hidden="true"/> : <Moon size={17} aria-hidden="true"/>}

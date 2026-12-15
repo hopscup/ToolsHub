@@ -5443,10 +5443,10 @@ export default function App() {
   const l = <T,>(value?: Localized<T>) => getLocalizedValue(value, lang);
   const lList = <T,>(value?: Localized<T[]>) => getLocalizedValue(value, lang) || [];
   const tx = <T,>(value: Partial<Record<Language, T>> & { en: T }) => value[lang] ?? value.en;
-  const offerTitle = (offer: Offer) => guideCatalogById[offer.id]?.title[lang] || guideCatalogById[offer.id]?.title.ru || offer.name;
+  const offerTitle = (offer: Offer) => guideCatalogById[offer.id]?.title[lang] || guideCatalogById[offer.id]?.title.en || guideCatalogById[offer.id]?.title.ru || offer.name;
   const isRecommended = (offer: Offer) => isActiveLanguage(lang) && (RECOMMENDED_OFFER_IDS.has(offer.id) || isHomeHub && home.featured.some(item => item.id === offer.id));
   const offerDescription = (offer: Offer) => {
-    const guideDescription = guideCatalogById[offer.id]?.description[lang];
+    const guideDescription = guideCatalogById[offer.id]?.description[lang] || (offer.id === mobileAntidetectArticle.id && guideCatalogById[offer.id]?.description.en);
     if (guideDescription) return guideDescription;
     const ownDescription = offer.description[lang];
     if ((offer.category === 'Stores' || offer.category === 'Antidetect' || offer.category === 'Cards' || offer.category === 'Crypto' || offer.category === 'Guides') && offer.editorial && ownDescription) {
@@ -5612,7 +5612,9 @@ export default function App() {
     const guideArticle = guidePages.find(
       (page) => stripLanguagePrefix(window.location.pathname) === `/guides/${page.slug}`,
     );
-    const russianOnlyArticle = proxyArticle || Boolean(guideArticle);
+    const translatedGuide = guideArticle && 'hasEnglish' in guideArticle && guideArticle.hasEnglish;
+    const russianOnlyArticle = proxyArticle || Boolean(guideArticle && !translatedGuide);
+    const guideLanguage = translatedGuide && lang !== 'ru' ? 'en' : 'ru';
     const seoLanding = selectedOffer ? undefined : getSeoLandingFromPath();
     const sectionSeo = seoLanding || SECTION_SEO[activeCategory];
     const offerSeo = selectedOffer?.slug ? selectedOffer.editorial : undefined;
@@ -5624,7 +5626,7 @@ export default function App() {
       : mobileProxyComparisonArticle
         ? mobileProxyMeta.title
       : guideArticle
-        ? getLocalizedValue(guideArticle.title, 'ru') || guideArticle.title.en
+        ? getLocalizedValue(guideArticle.title, guideLanguage) || guideArticle.title.en
       : isHomeRoute
       ? getLocalizedValue(HOME_SEO.title, lang) || HOME_SEO.title.en
       : getLocalizedValue(servicePageSeo?.title || offerSeo?.title, lang)
@@ -5641,7 +5643,7 @@ export default function App() {
       : mobileProxyComparisonArticle
         ? mobileProxyMeta.description
       : guideArticle
-        ? getLocalizedValue(guideArticle.description, 'ru') || guideArticle.description.en
+        ? getLocalizedValue(guideArticle.description, guideLanguage) || guideArticle.description.en
       : isHomeRoute
       ? getLocalizedValue(HOME_SEO.description, lang) || HOME_SEO.description.en
       : getLocalizedValue(servicePageSeo?.description || offerSeo?.seoDescription || offerSeo?.description, lang)
@@ -5650,7 +5652,7 @@ export default function App() {
         || sectionSeo.description.en;
     const baseMetadata = { title: baseTitle, description: baseDescription };
     const { title, description } = lang === 'ru' ? getRuHeadMetadata(currentRoute, baseMetadata) : baseMetadata;
-    const currentLanguageOption = LANGUAGE_OPTIONS.find(({ value }) => value === lang);
+    const currentLanguageOption = LANGUAGE_OPTIONS.find(({ value }) => value === (translatedGuide ? guideLanguage : lang));
 
     const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
       let element = document.head.querySelector<HTMLMetaElement>(selector);
@@ -6762,7 +6764,7 @@ export default function App() {
     return <A6apiGuideArticle offers={OFFERS} />;
   }
   if (stripLanguagePrefix(window.location.pathname) === `/guides/${mobileAntidetectArticle.slug}`) {
-    return <MobileAntidetectGuideArticle offers={OFFERS} />;
+    return <MobileAntidetectGuideArticle offers={OFFERS} language={lang} />;
   }
   if (antidetectOverviewArticle) {
     return antidetectOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
@@ -6818,7 +6820,7 @@ export default function App() {
       className={`group flex min-h-[190px] flex-col rounded-2xl border border-white/[0.09] bg-[#111111]/80 p-5 text-left backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.045] ${styles.glow}`}
     >
       {cover ? (
-        <img src={cover.previewSrc || cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async" className="mb-4 block aspect-[1672/941] h-auto w-full rounded-lg object-contain" />
+        <img src={cover.previewSrc || cover.src} alt={offer.id === mobileAntidetectArticle.id && lang !== 'ru' ? offerTitle(offer) : cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async" className="mb-4 block aspect-[1672/941] h-auto w-full rounded-lg object-contain" />
       ) : <div className="mb-4 flex w-full items-start justify-between gap-4">
         <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${styles.icon}`}>
           {renderGuideIcon(offer.id, 'h-5 w-5')}

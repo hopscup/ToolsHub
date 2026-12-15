@@ -204,7 +204,7 @@ const checkArticleContent = (html, route, localizedRoute) => {
     : route === `/guides/${rfNumbersArticle.slug}` ? createRfNumbersContent(OFFERS)
     : route === `/guides/${youtubeFarmArticle.slug}` ? createYoutubeFarmContent(OFFERS)
     : route === `/guides/${aiSubscriptionsArticle.slug}` ? createAiSubscriptionsContent(OFFERS)
-    : route === `/guides/${mobileAntidetectArticle.slug}` ? createMobileAntidetectContent(OFFERS)
+    : route === `/guides/${mobileAntidetectArticle.slug}` ? createMobileAntidetectContent(OFFERS, localizedRoute !== route ? 'en' : 'ru')
     : route === `/guides/${a6apiArticle.slug}` ? createA6apiContent(OFFERS) : undefined;
   if (numberGuide) {
     const { article, checklist } = numberGuide;
@@ -367,11 +367,12 @@ const checkArticleContent = (html, route, localizedRoute) => {
 };
 
 const checkArticleFooter = (html, route) => {
+  const english = /^\/(en|es|zh|ko)\/guides\/antidetekt-na-telefone$/.test(route);
   const footer = html.match(/<footer\b[^>]*data-article-social-footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
   const nav = footer.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
-  if (!footer.includes('Больше полезного тут:') || footer.indexOf('</nav>') > footer.indexOf('data-article-footer-banner') || !footer.includes('data-article-footer-banner')) errors.push(`Wrong article footer order: ${route}`);
+  if (!footer.includes(english ? 'More from Hopscup:' : 'Больше полезного тут:') || footer.indexOf('</nav>') > footer.indexOf('data-article-footer-banner') || !footer.includes('data-article-footer-banner')) errors.push(`Wrong article footer order: ${route}`);
   const footerLinks = matches(nav, /<a\b[^>]*href="([^"]+)"/g).map(match => match[1]);
-  if (footerLinks.join('|') !== 'https://t.me/hopscupcrpt|https://www.youtube.com/@hopscup|/') errors.push(`Wrong article footer links: ${route}`);
+  if (footerLinks.join('|') !== `https://t.me/hopscupcrpt|https://www.youtube.com/@hopscup|/${english ? 'en' : ''}`) errors.push(`Wrong article footer links: ${route}`);
   if (!nav.includes('>hopscup.tools</a>')) errors.push(`Wrong article site button: ${route}`);
 };
 
@@ -458,13 +459,13 @@ for (const language of languages) {
     if (!title) errors.push(`Missing title: ${localizedRoute}`);
     if (language.hrefLang === 'en' && / \| Hopscup Tools$/.test(title || '')) errors.push(`Legacy EN title suffix: ${localizedRoute}`);
     if (language.indexable && /^\/(proxy-vpn|antidetect)(?:\/|$)/.test(route) && title?.length > 60) errors.push(`Proxy/antidetect title exceeds 60 characters: ${localizedRoute}`);
-    const russianOnlyArticle = articleRoutes.has(route);
+    const englishArticle = language.prefix && route === `/guides/${mobileAntidetectArticle.slug}`;
     const indexablePage = isIndexablePath(localizedRoute);
     if (title && indexablePage && titles.has(title)) errors.push(`Duplicate title: ${title}`);
     if (title && indexablePage) titles.add(title);
     if (!description || description.length < minimumDescriptionLength) errors.push(`Weak description: ${localizedRoute}`);
     checkIndexPolicy(html, localizedRoute);
-    const expectedLang = russianOnlyArticle ? languages[0].htmlLang : language.htmlLang;
+    const expectedLang = englishArticle ? 'en' : articleRoutes.has(route) ? languages[0].htmlLang : language.htmlLang;
     if (html.match(/<html lang="([^"]+)"/)?.[1] !== expectedLang) errors.push(`Wrong lang: ${localizedRoute}`);
     if (!indexablePage && robotsMeta !== 'noindex, follow') errors.push(`Page expected to be noindex: ${localizedRoute}`);
     if (indexablePage && !robotsMeta?.startsWith('index, follow')) errors.push(`Indexable page has wrong robots meta: ${localizedRoute}`);

@@ -12,6 +12,13 @@ export const articleSocialBanner = {
   height: 720,
 };
 
+export const articleFooterCopy = english => ({
+  heading: english ? 'More from Hopscup:' : 'Больше полезного тут:',
+  navigation: english ? 'Hopscup links' : 'Ссылки Hopscup',
+  links: english ? articleSocialLinks.map(link => link.platform === 'site' ? { ...link, href: '/en' } : link) : articleSocialLinks,
+  banner: english ? { ...articleSocialBanner, alt: 'Hopscup Crew on YouTube' } : articleSocialBanner,
+});
+
 export const articleSocialCompact = {
   eyebrow: 'Больше полезного тут',
   title: 'Hopscup Crew',
