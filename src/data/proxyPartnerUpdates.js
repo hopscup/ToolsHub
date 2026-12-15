@@ -15,7 +15,10 @@ export const proxysWorld = {
   promoCode: 'HOPSCUP',
   promoDiscount: localized('−10%', '−10%'),
   types: 'IPv4, IPv6, ISP, Residential, Mobile',
-  paymentMethods: localized('Visa/Mastercard, СБП/Мир, Криптовалюта', 'Visa/Mastercard, SBP/Mir, Crypto'),
+  paymentMethods: {
+    ...localized('Visa/Mastercard, СБП/Мир, Криптовалюта', 'Visa/Mastercard, SBP/Mir, Crypto'),
+    en: 'Visa/Mastercard, Crypto',
+  },
 };
 
 export const mobileProxyTypes = 'Mobile, IPv4 Data center';

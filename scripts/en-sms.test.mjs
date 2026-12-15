@@ -51,6 +51,13 @@ test('all seven heads preserve approved English copy and remain noindex in fallb
   }
 });
 
+test('English 365-SMS heading and keywords describe SMS verification', async () => {
+  const html = await read(pathFor('sms-365', 'en'));
+  const keywords = descendants(parse(html)).find(node => node.tagName === 'meta' && attr(node, 'name') === 'keywords');
+  assert.equal(attr(keywords, 'content'), '365-SMS review, 365 SMS virtual numbers, buy number for verification, SMS activation, registration number');
+  assert.deepEqual(fallback(html).filter(node => node.tagName === 'h1').map(text), ['365-SMS: virtual numbers for SMS verification']);
+});
+
 test('five full editorials keep the approved paragraphs, lists and link captions in static HTML', async () => {
   for (const [id, { editorial }] of Object.entries(copyById)) for (const language of languages) {
     const route = pathFor(id, language);
@@ -102,6 +109,10 @@ test('SMS catalogue GEO and payment fields, and the 365-SMS referral, follow the
   }
   for (const offer of Object.values(offers)) {
     assert.doesNotMatch(fact(offer, 'en', 'paymentMethods'), /\b(?:SBP|Mir|RU cards)\b/i);
+  }
+  for (const id of ['sms-fast', 'sms-365']) {
+    assert.equal(offers[id].details.paymentMethods.en, 'Visa/Mastercard, Crypto');
+    assert.equal(fact(offers[id], 'en', 'paymentMethods'), offers[id].details.paymentMethods.en);
   }
   const url = offers['sms-365'].url;
   assert.equal(url, 'https://365sms.cc/?ref=37269');

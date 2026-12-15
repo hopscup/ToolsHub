@@ -259,14 +259,14 @@ export const smsPages = [
     },
     heading: {
       ru: '365-SMS для оплаты российскими картами и СБП',
-      en: '365-SMS for Russian card and SBP payments',
+      en: '365-SMS: virtual numbers for SMS verification',
       es: '365-SMS para pagos con tarjetas rusas y SBP',
       zh: '365-SMS：支持俄罗斯银行卡与 SBP',
       ko: '러시아 카드와 SBP 결제를 위한 365-SMS',
     },
     keywords: {
       ru: '365-SMS обзор, 365 SMS виртуальные номера, купить номер СБП, SMS активация российской картой, номер для регистрации',
-      en: '365-SMS review, 365 SMS virtual numbers, buy number with SBP, Russian card SMS activation, registration number',
+      en: '365-SMS review, 365 SMS virtual numbers, buy number for verification, SMS activation, registration number',
       es: '365-SMS análisis, números virtuales 365 SMS, comprar número SBP, activación tarjeta rusa, número registro',
       zh: '365-SMS 评测, 365 SMS 虚拟号码, SBP 购买号码, 俄罗斯银行卡接码, 注册号码',
       ko: '365-SMS 리뷰, 365 SMS 가상 번호, SBP 번호 구매, 러시아 카드 SMS 인증, 가입 번호',

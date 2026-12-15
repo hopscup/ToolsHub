@@ -63,13 +63,17 @@ test('new proxy editorials render every paragraph, list item and EN link without
   }
 });
 
-test('the seven EN cards omit hidden card links, and EN payment tiles omit SBP/Mir without changing shared payment fields', async () => {
+test('EN proxy cards omit hidden card links and keep payment tiles and facts consistent', async () => {
   for (const offer of Object.values(offers)) {
     const route = '/en/proxy-vpn/' + offer.slug;
     const links = fallback(await read(route)).filter(node=>node.tagName==='a').map(node=>attr(node,'href'));
     assert.ok(!links.some(href=>/^\/(?:en\/)?foreign-cards(?:\/|$)/.test(href)),route);
     const payment = getCatalogServiceFacts(offer,'en').find(fact=>fact.key==='paymentMethods');
     assert.doesNotMatch(payment?.value || '',/\b(?:SBP|Mir)\b|СБП|Мир/i,route);
+    if (['p2', 'p5', 'p6', 'p7'].includes(offer.id)) {
+      assert.equal(payment.value, 'Visa/Mastercard, Crypto', route);
+      assert.equal(getServiceFacts(offer, 'en').find(fact => fact.key === 'paymentMethods').value, payment.value, route);
+    }
   }
   assert.ok(getServiceEditorialLinks(offers.p1,'ru').some(link=>link.href==='/foreign-cards/zarub'));
   assert.ok(!getServiceEditorialLinks(offers.p1,'en').some(link=>link.href==='/foreign-cards/zarub'));

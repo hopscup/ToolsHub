@@ -2319,7 +2319,7 @@ const OFFERS: Offer[] = ([
     details: {
       geo: { ru: '100+ стран', en: '100+ countries', es: 'Más de 100 países', zh: '100 多个国家', ko: '100개 이상의 국가' },
       types: { ru: 'IPv4, IPv6, общие IPv4, MTProto', en: 'IPv4, IPv6, Shared IPv4, MTProto', es: 'IPv4, IPv6, IPv4 compartida, MTProto', zh: 'IPv4、IPv6、共享 IPv4、MTProto', ko: 'IPv4, IPv6, 공유 IPv4, MTProto' },
-      paymentMethods: { ru: 'Visa/Mastercard, СБП, Мир, Криптовалюта', en: 'Visa/Mastercard, SBP, Mir, Crypto', es: 'Visa/Mastercard, SBP, Mir, cripto', zh: 'Visa/Mastercard、SBP、Mir、加密货币', ko: 'Visa/Mastercard, SBP, Mir, 암호화폐' }
+      paymentMethods: { ru: 'Visa/Mastercard, СБП, Мир, Криптовалюта', en: 'Visa/Mastercard, Crypto', es: 'Visa/Mastercard, SBP, Mir, cripto', zh: 'Visa/Mastercard、SBP、Mir、加密货币', ko: 'Visa/Mastercard, SBP, Mir, 암호화폐' }
     },
     editorial: {
       title: {
@@ -2529,7 +2529,7 @@ const OFFERS: Offer[] = ([
     details: {
       geo: { ru: '70+ стран', en: '70+ countries', es: 'Más de 70 países', zh: '70 多个国家', ko: '70개 이상의 국가' },
       types: { ru: 'IPv4, IPv6, Shared IPv4, MTProto', en: 'IPv4, IPv6, Shared IPv4, MTProto', es: 'IPv4, IPv6, Shared IPv4, MTProto', zh: 'IPv4、IPv6、Shared IPv4、MTProto', ko: 'IPv4, IPv6, Shared IPv4, MTProto' },
-      paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта', en: 'Visa/Mastercard, SBP/Mir, Crypto', es: 'Visa/Mastercard, SBP/Mir, cripto', zh: 'Visa/Mastercard、SBP/Mir、加密货币', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐' }
+      paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта', en: 'Visa/Mastercard, Crypto', es: 'Visa/Mastercard, SBP/Mir, cripto', zh: 'Visa/Mastercard、SBP/Mir、加密货币', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐' }
     },
     editorial: {
       title: {
@@ -2629,7 +2629,7 @@ const OFFERS: Offer[] = ([
       ipRotation: { ru: 'по кнопке раз в 10 секунд, гео раз в 10 минут', en: 'IP change by button every 10 seconds, location change every 10 minutes' },
       geo: { ru: '50+ стран', en: '50+ countries', es: 'Más de 50 países', zh: '50 多个国家', ko: '50개 이상의 국가' },
       types: { ru: mobileProxyTypes, en: mobileProxyTypes, es: mobileProxyTypes, zh: mobileProxyTypes, ko: mobileProxyTypes },
-      paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта', en: 'Visa/Mastercard, SBP/Mir, Crypto', es: 'Visa/Mastercard, SBP/Mir, cripto', zh: 'Visa/Mastercard、SBP/Mir、加密货币', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐' }
+      paymentMethods: { ru: 'Visa/Mastercard, СБП/Мир, Криптовалюта', en: 'Visa/Mastercard, Crypto', es: 'Visa/Mastercard, SBP/Mir, cripto', zh: 'Visa/Mastercard、SBP/Mir、加密货币', ko: 'Visa/Mastercard, SBP/Mir, 암호화폐' }
     },
     editorial: withPartnerEditorial({
       title: {
@@ -2969,7 +2969,7 @@ const OFFERS: Offer[] = ([
     tariffStartPrice: { ru: 'от ≈ $10/мес', en: 'from ≈ $10/mo', es: 'desde ≈ $10/mes', zh: '约 $10/月起', ko: '약 $10/월부터' },
     profiles100Price: { ru: '≈ $89/мес', en: '≈ $89/mo', es: '≈ $89/mes', zh: '约 $89/月', ko: '약 $89/월' },
     platforms: ['Windows', 'macOS', 'Linux'],
-    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
+    details: { paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' } }
   },
   {
     id: 'ant-adspower',
@@ -3048,7 +3048,7 @@ const OFFERS: Offer[] = ([
     platforms: ['Windows', 'macOS', 'Linux'],
     details: {
       freeTrial: { ru: 'пробный период 4 дня', en: '4-day free trial', es: 'Prueba gratis de 4 días', zh: '4 天免费试用', ko: '4일 무료 체험' },
-      paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Mir/SBP, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' },
+      paymentMethods: { ru: 'Visa/MC, Мир/СБП, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, Mir/SBP, cripto', zh: 'Visa/MC、Mir/SBP、加密货币', ko: 'Visa/MC, Mir/SBP, 암호화폐' },
     },
   },
   {

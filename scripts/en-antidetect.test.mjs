@@ -92,8 +92,11 @@ test('antidetect catalogue facts keep the intended scope', () => {
   }
   const dolphin = offers['ant-dolphin'];
   assert.equal(getCatalogServiceFacts(offers['ant-multilogin'],'ru').find(fact=>fact.key==='paymentMethods').value,'Visa/MC, SberPay, ЮMoney, Крипта');
-  assert.equal(getCatalogServiceFacts(dolphin,'en').find(fact=>fact.key==='paymentMethods').value,'Visa/MC, Crypto');
-  assert.equal(getServiceFacts(dolphin,'en').find(fact=>fact.key==='paymentMethods').value,'Visa/MC, Mir/SBP, Crypto');
+  for (const offer of [dolphin, offers['ant-vision']]) {
+    for (const facts of [getCatalogServiceFacts, getServiceFacts]) {
+      assert.equal(facts(offer, 'en').find(fact => fact.key === 'paymentMethods').value, 'Visa/MC, Crypto');
+    }
+  }
   assert.equal(getServiceFacts(dolphin,'ru').find(fact=>fact.key==='paymentMethods').value,'Visa/MC, Мир/СБП, Крипта');
   assert.equal(getServiceFacts(offers['ant-incogniton'],'en').find(fact=>fact.key==='profiles100Price').label,'150 profiles');
   assert.equal(getServiceSummaryFacts(offers['ant-vision'],'en')[0].value,'4-day free trial');
