@@ -248,7 +248,7 @@ const checkArticleContent = (html, route, localizedRoute) => {
   }
   const overview = antidetectOverviewArticles.find(article => `/guides/${article.slug}` === route);
   if (overview) {
-    const { article, checklist } = createAntidetectOverviewContent(overview, OFFERS);
+    const { article, checklist } = createAntidetectOverviewContent(overview, OFFERS, localizedRoute !== route ? 'en' : 'ru');
     const content = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
     const visit = value => {
       if (Array.isArray(value)) return value.forEach(visit);
@@ -366,8 +366,9 @@ const checkArticleContent = (html, route, localizedRoute) => {
   }
 };
 
-const checkArticleFooter = (html, route) => {
-  const english = /^\/(en|es|zh|ko)\/guides\/antidetekt-na-telefone$/.test(route);
+const englishGuideRoutes = new Set(guidePages.filter(page => page.hasEnglish).map(page => '/guides/' + page.slug));
+const checkArticleFooter = (html, route, english) => {
+
   const footer = html.match(/<footer\b[^>]*data-article-social-footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
   const nav = footer.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
   if (!footer.includes(english ? 'More from Hopscup:' : 'Больше полезного тут:') || footer.indexOf('</nav>') > footer.indexOf('data-article-footer-banner') || !footer.includes('data-article-footer-banner')) errors.push(`Wrong article footer order: ${route}`);
@@ -440,7 +441,8 @@ for (const language of languages) {
     const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim();
     checkFallback(html, localizedRoute);
     checkArticleContent(html, route, localizedRoute);
-    if (articleRoutes.has(route)) checkArticleFooter(html, localizedRoute);
+    const englishArticle = language.prefix && englishGuideRoutes.has(route);
+    if (articleRoutes.has(route)) checkArticleFooter(html, localizedRoute, englishArticle);
     checkLinkPolicy(html, localizedRoute);
     if (language.indexable && offerByRoute.has(route)) checkServiceContent(html, offerByRoute.get(route), language, localizedRoute);
     if (language.indexable) checkSectionSummaries(html, language, route);
@@ -459,7 +461,7 @@ for (const language of languages) {
     if (!title) errors.push(`Missing title: ${localizedRoute}`);
     if (language.hrefLang === 'en' && / \| Hopscup Tools$/.test(title || '')) errors.push(`Legacy EN title suffix: ${localizedRoute}`);
     if (language.indexable && /^\/(proxy-vpn|antidetect)(?:\/|$)/.test(route) && title?.length > 60) errors.push(`Proxy/antidetect title exceeds 60 characters: ${localizedRoute}`);
-    const englishArticle = language.prefix && route === `/guides/${mobileAntidetectArticle.slug}`;
+
     const indexablePage = isIndexablePath(localizedRoute);
     if (title && indexablePage && titles.has(title)) errors.push(`Duplicate title: ${title}`);
     if (title && indexablePage) titles.add(title);

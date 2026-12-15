@@ -8,7 +8,7 @@ import { claudeRecoveryArticle } from './claudeRecoveryArticle.js';
 import { antidetectSetupMeta } from './antidetectSetupContent.js';
 import { accountFarmArticle } from './accountFarmContent.js';
 import { guideRefreshMeta } from './guideRefreshContent.js';
-import { antidetectOverviewArticles } from './antidetectOverviewContent.js';
+import { antidetectOverviewArticles, freeAntidetectEnglish } from './antidetectOverviewContent.js';
 import { virtualNumberArticle } from './virtualNumberContent.js';
 import { rfNumbersArticle } from './rfNumbersContent.js';
 import { happRoutingArticle } from './happRoutingContent.js';
@@ -26,6 +26,8 @@ const guideTitle = (title) => ({
   zh: `${title.zh} | Hopscup Tools`,
   ko: `${title.ko} | Hopscup Tools`,
 });
+
+const englishGuides = new Map([mobileAntidetectEnglish, freeAntidetectEnglish].map(article => [article.id, article]));
 
 export const guidePages = [
   ...[antigravityMeta, claudeDesktopMeta].map(article => ({
@@ -46,8 +48,8 @@ export const guidePages = [
       verdict: { ru: '', en: '' },
     },
   })),
-  ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle].map(article => {
-    const english = article.id === mobileAntidetectArticle.id ? mobileAntidetectEnglish : undefined;
+  ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle, ...antidetectOverviewArticles].map(article => {
+    const english = englishGuides.get(article.id);
     const en = english || article;
     return {
       hasEnglish: Boolean(english),
@@ -59,7 +61,7 @@ export const guidePages = [
       articleIntroParagraphs: article.introParagraphs,
       articleIntroCallout: 'introCallout' in article ? article.introCallout : undefined,
       articleVideo: article.video,
-      articleVideoPoster: article.videoPoster,
+      articleVideoPoster: 'videoPoster' in article ? article.videoPoster : undefined,
       cover: 'cover' in article ? article.cover : undefined,
       catalogCover: article.catalogCover,
       datePublished: article.datePublished,
@@ -78,31 +80,6 @@ export const guidePages = [
       },
     };
   }),
-  ...antidetectOverviewArticles.map(article => ({
-    id: article.id,
-    indexable: true,
-    slug: article.slug,
-    articleBlocks: article.blocks,
-    articleHeadingIds: article.headingIds,
-    articleIntroParagraphs: article.introParagraphs,
-    articleVideo: article.video,
-    cover: article.cover,
-    catalogCover: article.catalogCover,
-    datePublished: article.datePublished,
-    dateModified: article.dateModified,
-    name: { ru: article.title, en: article.title },
-    title: { ru: article.seoTitle, en: article.seoTitle },
-    heading: { ru: article.title, en: article.title },
-    intro: { ru: article.intro, en: article.intro },
-    description: { ru: article.description, en: article.description },
-    keywords: { ru: article.title, en: article.title },
-    editorial: {
-      description: { ru: article.description, en: article.description },
-      bestFor: { ru: [], en: [] },
-      considerations: { ru: [], en: [] },
-      verdict: { ru: '', en: '' },
-    },
-  })),
   {
     id: claudeRecoveryArticle.id,
     slug: claudeRecoveryArticle.slug,

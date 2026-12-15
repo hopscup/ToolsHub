@@ -1,0 +1,447 @@
+{
+  "title": "Free antidetect browsers in 2026: how many profiles you get without paying",
+  "seoTitle": "Best free antidetect browsers in 2026 | Hopscup",
+  "description": "Free antidetect browsers in 2026: free plans of Dolphin, AdsPower, GoLogin, BitBrowser and Multilogin, plus unlimited open-source ShardX and Donut.",
+  "keywords": "free antidetect browser, best free antidetect browser, free antidetect browser github, open source antidetect browser, free antidetect browser for pc, unlimited free antidetect browser",
+  "intro": "You do not have to pay $20 to $50 a month for an antidetect browser. Almost every popular one has a free plan you can keep using: some give 2 profiles, some 5, some 10. And there are fully free tools where you can make a hundred profiles for $0 without losing quality.",
+  "introParagraphs": [
+    "Below are all of these options, how to set up the basics in any antidetect browser, how to change your IP for free, and a bonus at the end: how to connect an antidetect browser to an AI agent so it creates profiles from a single prompt."
+  ],
+  "videoCaption": "Video version of this guide (in Russian, auto-translated subtitles available)",
+  "headingIds": {
+    "How many profiles you get for free": "profiles",
+    "So why pay at all?": "paid",
+    "Unlimited: ShardX and Donut Browser": "unlimited",
+    "ShardX": "shardx",
+    "Donut Browser": "donut",
+    "How to set up any antidetect browser without getting flagged": "settings",
+    "How to change your IP": "ip",
+    "Bonus: antidetect browser + AI agent through MCP": "mcp",
+    "What to choose": "choice"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How many profiles you get for free"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "To be clear: 3 to 7 day trials are not on this list. Only plans where the free profiles stay with you for good, at least for now." }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          { "text": "Antidetect" }
+        ],
+        [
+          { "text": "Free" }
+        ],
+        [
+          { "text": "Paid" }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            { "text": "ShardX", "serviceId": "ant-shardx", "internal": true }
+          ],
+          [
+            { "text": "unlimited, profiles on your PC" }
+          ],
+          [
+            { "text": "no paid plans" }
+          ]
+        ],
+        [
+          [
+            { "text": "Donut Browser", "serviceId": "ant-donut", "internal": true }
+          ],
+          [
+            { "text": "unlimited, profiles on your PC" }
+          ],
+          [
+            { "text": "from $29 a month for cloud features, optional" }
+          ]
+        ],
+        [
+          [
+            { "text": "BitBrowser", "serviceId": "ant-bitbrowser", "internal": true }
+          ],
+          [
+            { "text": "10 profiles" }
+          ],
+          [
+            { "text": "100 profiles for $15 a month" }
+          ]
+        ],
+        [
+          [
+            { "text": "Multilogin", "serviceId": "ant-multilogin", "internal": true }
+          ],
+          [
+            { "text": "5 profiles" }
+          ],
+          [
+            { "text": "from $11 a month" }
+          ]
+        ],
+        [
+          [
+            { "text": "Dolphin Anty", "serviceId": "ant-dolphin", "internal": true }
+          ],
+          [
+            { "text": "3 profiles" }
+          ],
+          [
+            { "text": "from about $10 a month" }
+          ]
+        ],
+        [
+          [
+            { "text": "GoLogin", "serviceId": "ant-gologin", "internal": true }
+          ],
+          [
+            { "text": "3 profiles" }
+          ],
+          [
+            { "text": "from about $24 a month" }
+          ]
+        ],
+        [
+          [
+            { "text": "Incogniton", "serviceId": "ant-incogniton", "internal": true }
+          ],
+          [
+            { "text": "3 profiles (10 for the first 2 months)" }
+          ],
+          [
+            { "text": "from $19.99 a month" }
+          ]
+        ],
+        [
+          [
+            { "text": "AdsPower", "serviceId": "ant-adspower", "internal": true }
+          ],
+          [
+            { "text": "2 profiles" }
+          ],
+          [
+            { "text": "from about $10 a month" }
+          ]
+        ],
+        [
+          [
+            { "text": "MoreLogin", "serviceId": "ant-morelogin", "internal": true }
+          ],
+          [
+            { "text": "2 profiles" }
+          ],
+          [
+            { "text": "from $9 a month" }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Every browser in the table is solid, the choice depends on your task. More on each one, with pricing and links, in the " },
+        { "text": "Antidetect section", "href": "/en/antidetect" },
+        { "text": " of the site." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "So why pay at all?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Fair question: if Dolphin gives 3 profiles for free, GoLogin 3 and the others something too, why do people buy plans?" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Put simply, you are no longer paying for the fingerprint spoofing itself. Paid plans add teams, profile sync between devices, cloud storage, bulk actions, API, automation and more profiles. Dolphin, for example, keeps its free profiles forever, but some bulk and team features are paid only." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "So it all depends on the task. If you have 3 accounts, say on YouTube, free plans are more than enough. If you have a team and several hundred accounts, that is a different story." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Unlimited: ShardX and Donut Browser"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Now the most interesting part: antidetect browsers with no limit of 3 or 5 profiles, no required plans, and no worse than basic paid ones." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "ShardX",
+      "href": "/en/antidetect/shardx"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Built by the ProxyShard team. Completely free, profiles are stored locally on your computer, and you can create a hundred of them. Unlike Donut, you can fine-tune each profile, and there are no paid plans at all. It also has a local API and MCP for automation." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "The only downside: each profile takes disk space. If you really make several hundred and use them actively, they eat gigabytes: 100 profiles can easily take 20 to 50 GB." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Donut Browser",
+      "href": "/en/antidetect/donut-browser"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "The author started it as a simple tool to manage browser profiles for himself, and it grew into a full antidetect browser. In 2026 it launched publicly as Donut. It has around 4.5k stars on GitHub, which is a lot for a project like this and builds trust." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Unlimited local profiles, HTTP and SOCKS5 proxies, WireGuard, cookies, extensions and even an API and MCP. No account needed: download it from the site or GitHub and start. Profiles are stored on your PC for free. Paid plans from $29 a month add cloud backups and team features, but you do not need them to start." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "What to keep in mind on the free plan:" }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          { "text": "profiles use your own operating system's fingerprint, other systems need a paid plan;" }
+        ],
+        [
+          { "text": "you cannot tweak individual fingerprint settings, but Donut says every profile gets its own consistent fingerprint, so profile 1 and profile 2 look like different devices;" }
+        ],
+        [
+          { "text": "when creating a profile, untick \"generate a random fingerprint on every launch\": that is bad for anti-fraud. Keep the auto-configuration box ticked." }
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "level": 2,
+      "text": "Free antidetect browsers from GitHub are often not signed for Windows, so SmartScreen pops up on launch, and lesser-known antivirus engines sometimes give a single detection. I downloaded the portable version of Donut and had no issues, but I cannot promise 100% safety. Download only from the official site or GitHub and check the files on VirusTotal if you want.",
+      "warning": true
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to set up any antidetect browser without getting flagged"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Any decent antidetect browser sets sensible defaults when you create a profile, ShardX especially. I only check the basics:" }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          { "text": "timezone, geolocation and language based on the proxy, or Auto;" }
+        ],
+        [
+          { "text": "WebRTC must not leak your real IP: set it to proxy UDP or spoofing;" }
+        ],
+        [
+          { "text": "I do not touch Canvas, WebGL and other fingerprint settings without a reason." }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "I covered this in detail, with Dolphin, AdsPower and ShardX settings and checks on Pixelscan and BrowserLeaks, in a separate guide." }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to change your IP"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "An antidetect browser makes every profile a unique device, but your IP stays the same, and that gives you away." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "The almost free way, which I have talked about a million times: mobile data on your phone and airplane mode. It is a homemade version of mobile proxies and takes about 5 minutes to figure out." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "But once you have many profiles, switching everything by hand gets old. Then you need proxies: " },
+        { "text": "ShardX", "serviceId": "p1" },
+        { "text": " if you pay with crypto, or " },
+        { "text": "Proxy-Seller", "serviceId": "p4" },
+        { "text": " if you pay by card. You get a ready proxy string, paste it into the antidetect browser, and that is it. If you need mobile proxies, go with " },
+        { "text": "MobileProxy", "serviceId": "p6" },
+        { "text": ". Promo code " },
+        { "text": "hopscup", "strong": true },
+        { "text": " works on most of them." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Do not go for the cheapest proxies. I once gave an antidetect browser a proxy that cost a few cents by mistake, and Pixelscan did not even load. I switched to a decent one from " },
+        { "text": "ShardX", "serviceId": "p1" },
+        { "text": " and everything worked." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Which proxies to choose", "href": "/en/proxy-vpn" }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Bonus: antidetect browser + AI agent through MCP"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Put simply, MCP lets an AI model use the functions of another program and control it. Instead of creating a profile by hand, opening settings, copying a proxy and pasting it, you can put part of that routine into a prompt." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "I show it on ShardX: it has its own MCP and API for managing profiles and the browser. I use Codex from ChatGPT, but any AI agent that works with MCP will do. To set it up, give the agent the MCP file from ShardX and ask how to connect it, it will give you the steps." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Then I write, for example:" }
+      ]
+    },
+    {
+      "type": "quote",
+      "content": [
+        { "text": "Create two new ShardX profiles. Here is the first proxy, here is the second. Attach each one to its own profile. Launch both profiles and open Pixelscan in them." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "And the agent creates the profiles, adds the proxies, launches the browsers and opens the site. From there you can build automation chains, the only limit is your imagination. Through the ShardX API you can also connect to a browser that is already open, so a separate agent can control it." }
+      ]
+    },
+    {
+      "type": "callout",
+      "level": 2,
+      "text": "Do not automate your main accounts this way. Many platforms, Discord for example, really dislike automation and ban even accounts with a good history.",
+      "warning": false
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What to choose"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          { "text": "You need 2 to 5 profiles: I see no reason to pay. Take the free plan of Dolphin, GoLogin, AdsPower or Multilogin." }
+        ],
+        [
+          { "text": "You need many local profiles for free: ShardX or Donut." }
+        ],
+        [
+          { "text": "You need a team, cloud sync, bulk automation and infrastructure for hundreds of accounts: then paying makes sense." }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "And remember: a configured antidetect browser is only half the job. You need a good IP, and some services also look at behavior." }
+      ]
+    }
+  ],
+  "checklist": {
+    "heading": "Quick checklist",
+    "items": [
+      [
+        { "text": "Up to 5 accounts: the free plan of Dolphin, GoLogin, AdsPower or Multilogin." }
+      ],
+      [
+        { "text": "Many profiles for free: ShardX or Donut, downloaded only from the official site or GitHub." }
+      ],
+      [
+        { "text": "Timezone, geo and language from the proxy, WebRTC not Real, leave Canvas and WebGL alone." }
+      ],
+      [
+        { "text": "Each profile gets its own IP: a proxy or airplane mode." }
+      ],
+      [
+        { "text": "Check one profile on Pixelscan, then create the rest." }
+      ]
+    ],
+    "sourcesHeading": "Where to get them:",
+    "sources": [
+      {
+        "label": "Antidetect browsers",
+        "links": [
+          { "text": "ShardX", "href": "/en/antidetect/shardx" },
+          { "text": "Dolphin Anty", "serviceId": "ant-dolphin" },
+          { "text": "AdsPower", "serviceId": "ant-adspower" }
+        ]
+      },
+      {
+        "label": "Proxies",
+        "links": [
+          { "text": "ShardX", "serviceId": "p1" },
+          { "text": "Proxy-Seller", "serviceId": "p4" },
+          { "text": "MobileProxy", "serviceId": "p6" }
+        ]
+      }
+    ],
+    "note": [
+      { "text": "Promo code " },
+      { "text": "hopscup", "strong": true },
+      { "text": " works on most of them." }
+    ],
+    "action": {
+      "label": "All antidetect browsers",
+      "href": "/en/antidetect"
+    }
+  }
+}

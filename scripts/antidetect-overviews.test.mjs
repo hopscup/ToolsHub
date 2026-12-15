@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import { access, readFile, stat } from 'node:fs/promises';
 import { antidetectOverviewArticles, createAntidetectOverviewContent } from '../src/data/antidetectOverviewContent.js';
 import { guidePages } from '../src/data/guidePages.js';
@@ -28,7 +29,7 @@ for (const source of antidetectOverviewArticles) {
     assert.equal(page.heading.ru, source.title);
     assert.equal(page.description.ru, source.description);
     assert.equal(page.datePublished, '2026-11-11');
-    assert.equal(page.dateModified, '2026-11-30');
+    assert.equal(page.dateModified, source.id === 'guide-free-antidetect' ? '2026-12-15' : '2026-11-30');
     assert.ok(!/[—–]/.test(JSON.stringify(source)));
     assert.ok(!/\(Ссылки?:|Выноска \(warning\)|ССЫЛКА НА РОЛИК/.test(JSON.stringify(source.blocks)));
     assert.ok(source.blocks.filter(block => block.type === 'heading').every(block => source.headingIds[block.text]));
@@ -60,11 +61,17 @@ for (const source of antidetectOverviewArticles) {
   });
 }
 
-test('free comparison table links all eight services and preserves the prompt and ShardX video', () => {
+test('free comparison table links all nine services and preserves the prompt and ShardX video', () => {
   const { article } = createAntidetectOverviewContent(antidetectOverviewArticles[0], OFFERS);
   const table = article.blocks.find(block => block.type === 'table');
-  assert.equal(table.rows.length, 8);
-  assert.deepEqual(table.rows.map(row => row[0][0].href), ['/antidetect/shardx', '/antidetect/donut-browser', '/antidetect/bitbrowser', '/antidetect/dolphin-anty', '/antidetect/gologin', '/antidetect/incogniton', '/antidetect/adspower', '/antidetect/morelogin']);
+  assert.equal(table.rows.length, 9);
+  const rows = table.rows.map(row => row.map(cell => cell[0].text));
+  assert.deepEqual(rows[3], ['Multilogin', '5 профилей', 'от 11$ в месяц']);
+  assert.equal(rows[1][2], 'от 29$ в месяц за облачные функции, по желанию');
+  assert.equal(rows[2][2], '100 профилей за 15$ в месяц');
+  assert.equal(rows[6][2], 'от 19,99$ в месяц');
+  assert.ok(JSON.stringify(article.blocks).includes('а платные тарифы от 29$ в месяц добавляют облачные бэкапы и командные функции'));
+  assert.deepEqual(table.rows.map(row => row[0][0].href), ['/antidetect/shardx', '/antidetect/donut-browser', '/antidetect/bitbrowser', '/antidetect/multilogin', '/antidetect/dolphin-anty', '/antidetect/gologin', '/antidetect/incogniton', '/antidetect/adspower', '/antidetect/morelogin']);
   assert.equal(article.blocks.filter(block => block.type === 'quote').length, 1);
   assert.equal(article.blocks.filter(block => block.type === 'callout').length, 2);
   assert.equal(article.blocks.filter(block => block.warning).length, 1);
@@ -81,6 +88,43 @@ test('ShardX table keeps the empty Dolphin storage cell and cross-links both gui
   assert.deepEqual(table.headers.slice(1).map(cell => cell[0].href), ['/antidetect/shardx', '/antidetect/donut-browser', '/antidetect/dolphin-anty', '/antidetect/adspower']);
   assert.ok(JSON.stringify(article.blocks).includes('/guides/besplatnye-antidetekt-brauzery'));
   assert.equal(getExternalLinkRel('https://github.com/ProxyShard/ShardBrowser'), 'noopener noreferrer');
+});
+
+test('free guide uses approved English copy, fallback canonicals and live referral targets', async () => {
+  const source = antidetectOverviewArticles.find(article => article.id === 'guide-free-antidetect');
+  const {article, checklist} = createAntidetectOverviewContent(source, OFFERS, 'en');
+  const route = '/en/guides/' + source.slug;
+  assert.equal(guideCatalog.find(guide => guide.id === source.id).title.en, article.title);
+  assert.equal(article.video.id, source.video.id);
+  assert.ok(article.seoTitle.length <= 60 && article.description.length <= 160);
+  const table = article.blocks.find(block => block.type === 'table');
+  assert.deepEqual(table.rows.map(row => row[0][0].href), [
+    'shardx', 'donut-browser', 'bitbrowser', 'multilogin', 'dolphin-anty', 'gologin', 'incogniton', 'adspower', 'morelogin',
+  ].map(slug => '/en/antidetect/' + slug));
+  assert.deepEqual(article.blocks.filter(block => block.type === 'callout').map(block => block.warning), [true, false]);
+  assert.equal(article.blocks.filter(block => block.type === 'quote').length, 1);
+  assert.equal(checklist.action.href, '/en/antidetect');
+  for (const id of ['p1', 'p4', 'p6', 'ant-dolphin', 'ant-adspower']) {
+    const url = OFFERS.find(offer => offer.id === id).url;
+    assert.ok(checklist.sources.some(source => source.links.some(link => link.href === url)));
+    assert.match(getExternalLinkRel(url), /sponsored/);
+  }
+  for (const lang of ['en', 'es', 'zh', 'ko']) {
+    const html = await readFile(`dist/${lang}/guides/${source.slug}/index.html`, 'utf8');
+    assert.ok(html.includes('<html lang="en"'));
+    assert.ok(html.includes(`<link rel="canonical" href="https://hopscup.tools${route}"`));
+    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(html.includes(`<title>${article.seoTitle}</title>`));
+    assert.ok(html.includes(`name="description" content="${article.description}"`));
+    assert.ok(html.includes(`name="keywords" content="${article.keywords}"`));
+    const body = html.split('<h1>')[1].split('<nav aria-label="Site sections">')[0];
+    assert.doesNotMatch(body, /[\u2013\u2014а-яё]|mobile-ip-airplane-mode|kak-nastroit-antidetect-brauzer/iu);
+    assert.equal((body.match(/rel="sponsored /g) || []).length, 9);
+    // en-besplatnye-antidetekty.txt, H1 through the button without markup or link notes.
+    const copy = body.replace(/<\/(p|h1|h2|h3|li|aside|blockquote|th|td)>/g, ' ').replace(/<[^>]+>/g, '')
+      .replaceAll('&#39;', "'").replaceAll('&quot;', '"').trim().replace(/\s+/g, ' ');
+    assert.equal(createHash('sha256').update(copy).digest('hex'), '823851e3a9838d36150ddf6a8ca1466e2cda1ab5f48d3255cd59d34147db6706');
+  }
 });
 
 test('both overview articles are native React pages in the antidetect catalogue topic', async () => {

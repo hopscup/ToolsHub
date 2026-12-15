@@ -31,7 +31,7 @@ import { homeStats } from '../src/lib/homeStats.js';
 import { articleFallbackByRoute, mobileProxyChecklist, mobileProxyCopy, mobileProxyMeta, mobileProxyProviders } from '../src/data/articleFallbackContent.js';
 import { loadOffers } from './load-offers.mjs';
 import { createAccountFarmContent } from '../src/data/accountFarmContent.js';
-import { antidetectOverviewArticles, createAntidetectOverviewContent } from '../src/data/antidetectOverviewContent.js';
+import { antidetectOverviewArticles, createAntidetectOverviewContent, freeAntidetectArticle } from '../src/data/antidetectOverviewContent.js';
 import { virtualNumberArticle, createVirtualNumberContent } from '../src/data/virtualNumberContent.js';
 import { rfNumbersArticle, createRfNumbersContent } from '../src/data/rfNumbersContent.js';
 import { happRoutingArticle, createHappRoutingContent } from '../src/data/happRoutingContent.js';
@@ -2188,10 +2188,13 @@ const replaceRootContent = (html, section, language) =>
   // Keep the no-JavaScript page readable without flashing it before React mounts.
   html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><noscript>${renderStaticContent(section, section.russianOnly ? languages[0] : language, language)}\n    </noscript></div>`);
 
-const englishMobileGuide = createMobileAntidetectContent(OFFERS, 'en');
+const englishGuideContent = {
+  [mobileAntidetectArticle.id]: createMobileAntidetectContent(OFFERS, 'en'),
+  [freeAntidetectArticle.id]: createAntidetectOverviewContent(freeAntidetectArticle, OFFERS, 'en'),
+};
 const renderPage = (baseHtml, section, language) => {
-  if (section.id === mobileAntidetectArticle.id && language.code !== 'ru') {
-    const { article, checklist } = englishMobileGuide;
+  if (englishGuideContent[section.id] && language.code !== 'ru') {
+    const { article, checklist } = englishGuideContent[section.id];
     section = {
       ...section,
       russianOnly: false,
@@ -2201,6 +2204,7 @@ const renderPage = (baseHtml, section, language) => {
       articleIntroParagraphs: article.introParagraphs,
       articleVideo: article.video,
       articleVideoPoster: article.videoPoster,
+      cover: article.cover,
       articleChecklist: checklist,
     };
     language = languages[1];

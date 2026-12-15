@@ -5446,7 +5446,8 @@ export default function App() {
   const offerTitle = (offer: Offer) => guideCatalogById[offer.id]?.title[lang] || guideCatalogById[offer.id]?.title.en || guideCatalogById[offer.id]?.title.ru || offer.name;
   const isRecommended = (offer: Offer) => isActiveLanguage(lang) && (RECOMMENDED_OFFER_IDS.has(offer.id) || isHomeHub && home.featured.some(item => item.id === offer.id));
   const offerDescription = (offer: Offer) => {
-    const guideDescription = guideCatalogById[offer.id]?.description[lang] || (offer.id === mobileAntidetectArticle.id && guideCatalogById[offer.id]?.description.en);
+    const guide = guideCatalogById[offer.id];
+    const guideDescription = guide?.description[lang] || (guide && 'hasEnglish' in guide && guide.hasEnglish && guide.description.en);
     if (guideDescription) return guideDescription;
     const ownDescription = offer.description[lang];
     if ((offer.category === 'Stores' || offer.category === 'Antidetect' || offer.category === 'Cards' || offer.category === 'Crypto' || offer.category === 'Guides') && offer.editorial && ownDescription) {
@@ -6767,7 +6768,7 @@ export default function App() {
     return <MobileAntidetectGuideArticle offers={OFFERS} language={lang} />;
   }
   if (antidetectOverviewArticle) {
-    return antidetectOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
+    return antidetectOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} language={lang} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
   }
 
   if (stripLanguagePrefix(window.location.pathname) === '/guides/zarubezhnaya-karta-s-popolneniem-rublyami') {
@@ -6820,7 +6821,7 @@ export default function App() {
       className={`group flex min-h-[190px] flex-col rounded-2xl border border-white/[0.09] bg-[#111111]/80 p-5 text-left backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.045] ${styles.glow}`}
     >
       {cover ? (
-        <img src={cover.previewSrc || cover.src} alt={offer.id === mobileAntidetectArticle.id && lang !== 'ru' ? offerTitle(offer) : cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async" className="mb-4 block aspect-[1672/941] h-auto w-full rounded-lg object-contain" />
+        <img src={cover.previewSrc || cover.src} alt={guide && 'hasEnglish' in guide && guide.hasEnglish && lang !== 'ru' ? offerTitle(offer) : cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async" className="mb-4 block aspect-[1672/941] h-auto w-full rounded-lg object-contain" />
       ) : <div className="mb-4 flex w-full items-start justify-between gap-4">
         <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${styles.icon}`}>
           {renderGuideIcon(offer.id, 'h-5 w-5')}
