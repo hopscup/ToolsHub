@@ -45,7 +45,7 @@ import { createGuideRefreshContent } from '../src/data/guideRefreshContent.js';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, serviceCategoryNames, getServiceGuide, plainSeoText, compactSeoTitle, sectionSeoTitles } from '../src/data/servicePresentation.js';
 import { siteDateModified } from '../src/data/buildDate.js';
 import { getCatalogServiceFacts, getLocalizedEditorialLinks, getServiceEditorialLinks, getServiceParagraphs, getServiceSummaryFacts, isServiceMetaDescription, splitServiceParagraphs } from '../src/data/servicePresentation.js';
-import { getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
+import { isGuideVisible, getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogOfferVisible, isCatalogRouteVisible, localizePageTitle } from '../src/lib/catalogLanguagePolicy.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
 import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
 import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
@@ -1736,6 +1736,7 @@ const renderGuideBlocks = (blocks, headingIds = {}) => {
       const thumbnail = poster ? `<a href="${escapeHtml(video.url)}" rel="noopener noreferrer"><img src="${escapeHtml(poster.src)}" alt="${escapeHtml(poster.alt)}" width="${poster.width}" height="${poster.height}" loading="lazy" /></a>` : '';
       return `<figure data-article-video>${thumbnail}<figcaption>${renderLink({ href: video.url, label: video.caption })}</figcaption></figure>`;
     }
+    if (block.type === 'quickPick') return `<div data-quick-pick>${block.cards.map(card => `<section><h3>${escapeHtml(card.title)}</h3><p>${inline(card.content)}</p></section>`).join('')}</div>`;
     if (block.type === 'table') return `<div style="overflow-x:auto"><table class="w-full border-collapse text-left text-sm leading-6"><thead><tr>${block.headers.map(cell => `<th scope="col" class="border-b border-white/10 px-4 py-3">${inline(cell)}</th>`).join('')}</tr></thead><tbody>${block.rows.map(row => `<tr>${row.map(cell => `<td class="border-b border-white/10 px-4 py-3 align-top">${inline(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     if (block.type === 'heading') {
       const tag = block.level === 3 ? 'h3' : 'h2';
@@ -1985,7 +1986,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
     return `<a href="${language.prefix}${serviceRoute}">${escapeHtml(item)}</a>`;
   };
   const guideItems = section.id === 'guides'
-    ? indexableGuideCatalog.filter(guide => isCatalogOfferVisible(guide, language.code)).map((guide) => `<li>${renderLink({ href: `${language.prefix}${guide.route}`, label: getLanguage(guide.title, language) })}<p>${escapeHtml(getLanguage(guide.description, language))}</p></li>`).join('\n            ')
+    ? indexableGuideCatalog.filter(guide => isCatalogOfferVisible(guide, language.code) && isGuideVisible(guide, language.code)).map((guide) => `<li>${renderLink({ href: `${language.prefix}${guide.route}`, label: getLanguage(guide.title, language) })}<p>${escapeHtml(getLanguage(guide.description, language))}</p></li>`).join('\n            ')
     : undefined;
   const sectionOffers = section.type !== 'service' && section.type !== 'article' ? renderSectionOffers(section, language) : '';
 

@@ -2,7 +2,7 @@ import { guidePages } from './guidePages.js';
 import { guideCatalog } from './guideCatalog.js';
 import { proxyGuideMeta } from './proxyGuideContent.js';
 import { mobileProxyMeta } from './articleFallbackContent.js';
-import { isCatalogRouteVisible } from '../lib/catalogLanguagePolicy.js';
+import { isGuideVisible, isCatalogRouteVisible } from '../lib/catalogLanguagePolicy.js';
 
 export const homeSeo = {
   title: {
@@ -145,8 +145,17 @@ export const homeHeroCopy = {
 
 export const homeFeaturedIds = ['p6', 'p3', 'st-dark', 'zarub', 'vpn-all', 'ant-shardx'];
 export const getHomeTasks = language => language !== 'en' ? homeCopy.tasks : homeCopy.tasks
-  .map(task => ({ ...task, links: task.links.filter(link => isCatalogRouteVisible(link.href, language)) }))
-  .filter(task => task.id !== 'cards');
+  .filter(task => task.id !== 'cards')
+  .map(task => {
+    const links = task.links.filter(({ href }) => {
+      const guide = guideCatalog.find(item => item.route === href);
+      return isCatalogRouteVisible(href, language) && (!guide || isGuideVisible(guide, language));
+    });
+    if (task.id === 'proxy' && !links.length) {
+      links.push({ href: '/proxy-vpn', label: { en: 'Proxies' } });
+    }
+    return { ...task, links };
+  });
 export const homeGuideEnglish = {
   'guide-vpn-4g': { title: 'VPN not working on 4G: what to do when nothing loads', description: 'Mobile-data allowlists, older protocols, Happ on iPhone and ways to buy a VPN when Telegram will not open.' },
   'guide-free-antidetect': { title: 'Free antidetect browsers in 2026: where to get profiles without paying', description: 'Compare free plans from AdsPower, Dolphin, GoLogin and BitBrowser, plus unlimited profiles from ShardX and Donut.' },
@@ -154,23 +163,16 @@ export const homeGuideEnglish = {
   'guide-mobile-antidetect': { title: 'Antidetect on your phone: what to choose', description: 'Mobile browsers, cloud Android phones, app cloning and physical devices: what works for managing separate accounts.' },
 };
 
-export function homeLink(href, language) {
-  if (language === 'ru' || href.startsWith('/guides/') || href.startsWith('/proxy-vpn/luchshie-')) return href;
-  return `/en${href}`;
-}
-
-export const homeGuideLink = (guide, language) => language === 'en' && guide.id === 'guide-free-antidetect'
-  ? `/en${guide.route}` : guide.route;
+export const homeLink = (href, language) => language === 'en' ? `/en${href}` : href;
+export const homeGuideLink = (guide, language) => homeLink(guide.route, language);
 
 export function getHomeSelections(offers, language = 'ru') {
   const dates = Object.fromEntries(guidePages.map(page => [page.id, page.datePublished]));
   dates['guide-best-proxies'] = proxyGuideMeta.datePublished;
   dates['guide-best-mobile-proxies'] = mobileProxyMeta.datePublished;
-  const datedGuides = guideCatalog.filter(guide => guide.indexable !== false && dates[guide.id]);
-  const guides = datedGuides.sort((a, b) => Date.parse(dates[b.id]) - Date.parse(dates[a.id])).slice(0, 4)
-    .map(guide => language === 'en' && guide.id === 'guide-happ-routing'
-      ? datedGuides.find(entry => entry.id === 'guide-free-antidetect') : guide)
-    .filter((guide, index, list) => guide && list.indexOf(guide) === index);
+  const datedGuides = guideCatalog.filter(guide => guide.indexable !== false && dates[guide.id]
+    && isGuideVisible(guide, language));
+  const guides = datedGuides.sort((a, b) => Date.parse(dates[b.id]) - Date.parse(dates[a.id])).slice(0, 4);
   return {
     serviceCount: offers.filter(offer => offer.category !== 'Guides').length,
     guideCount: datedGuides.length,

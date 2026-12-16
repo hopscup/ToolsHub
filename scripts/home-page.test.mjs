@@ -41,10 +41,25 @@ test('RU and EN static homepages contain every authored hub paragraph, link, fea
     if(offer.promoCode)assert.ok(staticHtml.includes(`<code>${offer.promoCode}</code>`));
     for(const fact of getCatalogServiceFacts(offer,language))assert.ok(text.includes(plainSeoText(String(fact.value))),`${offer.id}: ${fact.key}`);
   }
-  assert.equal(selection.guides.length,4);
+  assert.equal(selection.guides.length,language==='en'?2:4);
   for(const guide of selection.guides){assert.ok(staticHtml.includes(`href="${homeGuideLink(guide,language)}"`));if(language==='en'&&homeGuideEnglish[guide.id])assert.ok(text.includes(homeGuideEnglish[guide.id].title));}
   if(language==='en') assert.doesNotMatch(staticHtml, /href="(?:\/en)?\/guides\/happ-marshrutizaciya"/);
   assert.ok(!/[\u2013\u2014]/u.test(Object.values(homeCopy).flatMap(value=>typeof value==='object'&&value?.[language]?[value[language]]:[]).join(' ')));
+ }
+});
+
+test('EN homepage and catalogue only list translated guides, including task links', async () => {
+ const translated=guideCatalog.filter(guide=>guide.hasEnglish && guide.indexable!==false);
+ const expected=new Set(translated.map(guide=>'/en'+guide.route));
+ assert.equal(getHomeSelections(OFFERS,'en').guideCount,expected.size);
+ for(const dir of ['en','en/guides']){
+  const html=await readFile(`dist/${dir}/index.html`,'utf8');
+  const body=html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
+  const links=[...body.matchAll(/href="((?:\/en)?\/(?:guides\/|proxy-vpn\/luchshie-)[^"]+)"/g)];
+  const targets=new Set(links.map(match=>match[1]));
+  // The English service collection is a landing page, not an article.
+  if(dir==='en/guides') targets.delete('/en/guides/akkaunty-ip-gmail-kripta');
+  assert.deepEqual(targets,expected);
  }
 });
 
@@ -54,11 +69,11 @@ test('homepage composes the existing service and guide renderers and leaves inac
  assert.ok(app.includes('const isActive = !isHomeHub && activeCategory === cat.id'));
  assert.ok(app.includes('!isHomeHub && Boolean(activeCategoryData'));
  assert.ok(app.includes('isHomeHub ? <HomeHero'));
- assert.ok(app.includes("stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount } : HOME_STATS}"));
+ assert.ok(app.includes("stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount } : HOME_STATS}"));
  assert.deepEqual(HOME_STATS,homeStats(OFFERS,home.guideCount));
  assert.ok(hub.includes('id="home-tasks"'));
  assert.ok(!hub.includes('<style'));assert.ok(!hub.includes('animate='));
- assert.equal(homeLink('/guides/happ-marshrutizaciya','en'),'/guides/happ-marshrutizaciya');
+ assert.equal(homeLink('/guides/antidetekt-na-telefone','en'),'/en/guides/antidetekt-na-telefone');
  assert.equal(homeLink('/ai','en'),'/en/ai');
 });
 

@@ -409,7 +409,7 @@ const checkGuideCatalog = (html, language) => {
   if (indexableGuideCatalog.length < 10) errors.push('Static guide catalogue must contain at least 10 indexable guides');
   for (const guide of guideCatalog) {
     const href = `${language.prefix}${guide.route}`;
-    if (guide.indexable === false || !isCatalogOfferVisible(guide, code)) {
+    if (guide.indexable === false || !isCatalogOfferVisible(guide, code) || (code === 'en' && !guide.hasEnglish)) {
       if (hrefs.has(href)) errors.push(`Excluded guide must not appear in static catalogue: ${href}`);
       continue;
     }

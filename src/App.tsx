@@ -89,7 +89,7 @@ import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { withProxyEnglish } from './data/proxyEnglish.js';
 import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide, modelFactLabel } from './data/servicePresentation.js';
-import { catalogPaymentText, getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
+import { isGuideVisible, catalogPaymentText, getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { enSectionMenuNames, getEnBreadcrumbs } from './lib/breadcrumbs.js';
 import { siteDateModified } from './data/buildDate.js';
@@ -5375,7 +5375,9 @@ export default function App() {
   );
   const [subFilter, setSubFilter] = useState<SubCategory>(getDefaultSubFilter());
   const isHomeHub = isHomeRoute && isActiveLanguage(lang);
-  const catalogOffers = useMemo(() => getVisibleCatalogOffers(OFFERS, lang), [lang]);
+  const catalogOffers = useMemo(() => getVisibleCatalogOffers(OFFERS, lang).filter(offer =>
+    offer.category !== 'Guides' || isGuideVisible(guideCatalogById[offer.id], lang)
+  ), [lang]);
   const catalogCategories = CATEGORIES.filter(category => isCatalogCategoryVisible(category.id, lang));
   const home = getHomeSelections(catalogOffers, lang);
   const [selectedOffer, setSelectedOffer] = useState<Offer | null>(getOfferFromPath());
@@ -6926,7 +6928,7 @@ export default function App() {
       </div>
 
       {/* Hero Section */}
-      {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount } : HOME_STATS}
+      {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount } : HOME_STATS}
         youtubeUrl={lang === 'ru' ? 'https://www.youtube.com/@hopscup' : 'https://www.youtube.com/@Hopscup_eng'}
         onOpenOffer={handleOfferOpen} onCopyPromo={copyToClipboard} copiedPromoId={copiedPromoId}
         onPickTask={() => {
@@ -7232,7 +7234,7 @@ export default function App() {
                     { id: 'accounts', label: l(GUIDE_TOPIC_LABELS.accounts) },
                     { id: 'ai', label: l(GUIDE_TOPIC_LABELS.ai) },
                     { id: 'crypto', label: l(GUIDE_TOPIC_LABELS.crypto) },
-                  ] as { id: GuideTopic; label: string }[]).map((topic) => (
+                  ] as { id: GuideTopic; label: string }[]).filter(topic => lang !== 'en' || guideTopicCounts[topic.id] > 0).map((topic) => (
                     <button
                       key={topic.id}
                       type="button"

@@ -24,7 +24,7 @@ const snapshot = {
     "bot-lachuga": "956f17ae9ffb52e074f9328ca338f67f4ddb9308794f18c2e4574c2e5992a8a8"
   },
   "others": "5349e69fed0f8521c0d8d2cc4ac1ae428f12224d9860158003efa3e4ec14e593",
-  "guideDates": "dada3b4dbefa6b2e08abf9fa812400b328f1c3a17f03ef0bd3dcd723d7c7e3a4",
+  "guideDates": "24289dec097df8e8de72348f3a9eb6f8db9dff6e6e4339f30a119150e15155d8",
   "headings": [
     {
       "route": "/account-shop/lachuga-skamera",

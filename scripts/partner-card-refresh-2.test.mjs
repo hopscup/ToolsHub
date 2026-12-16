@@ -24,7 +24,7 @@ const snapshot = {
     "pgon": "1fff9af45d0c161fb2253ad02346d08432cd6949f40677482dabae6aad4b41b6"
   },
   "others": "3db2f13ce7dfdb206e2c6f83a49c97c989ace3c0f612dcbf4bc85ca0d3b98a89",
-  "guideDates": "dada3b4dbefa6b2e08abf9fa812400b328f1c3a17f03ef0bd3dcd723d7c7e3a4",
+  "guideDates": "24289dec097df8e8de72348f3a9eb6f8db9dff6e6e4339f30a119150e15155d8",
   "headings": [
     {
       "route": "/proxy-vpn/proxy-seller",

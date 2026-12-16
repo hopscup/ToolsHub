@@ -5,10 +5,12 @@
   "keywords": "free antidetect browser, best free antidetect browser, free antidetect browser github, open source antidetect browser, free antidetect browser for pc, unlimited free antidetect browser",
   "intro": "You do not have to pay $20 to $50 a month for an antidetect browser. Almost every popular one has a free plan you can keep using: some give 2 profiles, some 5, some 10. And there are fully free tools where you can make a hundred profiles for $0 without losing quality.",
   "introParagraphs": [
-    "Below are all of these options, how to set up the basics in any antidetect browser, how to change your IP for free, and a bonus at the end: how to connect an antidetect browser to an AI agent so it creates profiles from a single prompt."
+    "Below are all of these options, how to set up the basics in any antidetect browser, how to change your IP for free, and a bonus at the end: how to connect an antidetect browser to an AI agent so it creates profiles from a single prompt.",
+    "Limits and prices checked: December 2026."
   ],
   "videoCaption": "Video version of this guide (in Russian, auto-translated subtitles available)",
   "headingIds": {
+    "Quick pick": "quick-pick",
     "How many profiles you get for free": "profiles",
     "So why pay at all?": "paid",
     "Unlimited: ShardX and Donut Browser": "unlimited",
@@ -23,12 +25,53 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Quick pick"
+    },
+    {
+      "type": "quickPick",
+      "cards": [
+        {
+          "title": "You need 2 or 3 profiles",
+          "content": [
+            { "text": "AdsPower", "serviceId": "ant-adspower", "internal": true },
+            { "text": " or " },
+            { "text": "MoreLogin", "serviceId": "ant-morelogin", "internal": true },
+            { "text": " give 2, " },
+            { "text": "GoLogin", "serviceId": "ant-gologin", "internal": true },
+            { "text": " and " },
+            { "text": "Dolphin Anty", "serviceId": "ant-dolphin", "internal": true },
+            { "text": " give 3. No card needed. Profiles live in your account, so you can open them on another PC." }
+          ]
+        },
+        {
+          "title": "You need 5 to 10 profiles",
+          "content": [
+            { "text": "Multilogin", "serviceId": "ant-multilogin", "internal": true },
+            { "text": " gives 5 but deletes them if you do not start any profile for 7 days in a row. " },
+            { "text": "BitBrowser", "serviceId": "ant-bitbrowser", "internal": true },
+            { "text": " gives 10 with a limit of 50 launches a day." }
+          ]
+        },
+        {
+          "title": "You need as many as you want",
+          "content": [
+            { "text": "ShardX", "serviceId": "ant-shardx", "internal": true },
+            { "text": " or " },
+            { "text": "Donut Browser", "serviceId": "ant-donut", "internal": true },
+            { "text": ". No profile limit, everything is stored on your PC. The cost is disk space and no sync between devices." }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "How many profiles you get for free"
     },
     {
       "type": "paragraph",
       "content": [
-        { "text": "To be clear: 3 to 7 day trials are not on this list. Only plans where the free profiles stay with you for good, at least for now." }
+        { "text": "To be clear: 3 to 7 day trials are not on this list. Only plans you can keep using without paying. But almost every free plan has a catch, so read the last column before you sign up." }
       ]
     },
     {
@@ -41,6 +84,9 @@
           { "text": "Free" }
         ],
         [
+          { "text": "The catch" }
+        ],
+        [
           { "text": "Paid" }
         ]
       ],
@@ -50,7 +96,10 @@
             { "text": "ShardX", "serviceId": "ant-shardx", "internal": true }
           ],
           [
-            { "text": "unlimited, profiles on your PC" }
+            { "text": "unlimited" }
+          ],
+          [
+            { "text": "profiles on your PC only, they take disk space" }
           ],
           [
             { "text": "no paid plans" }
@@ -61,7 +110,10 @@
             { "text": "Donut Browser", "serviceId": "ant-donut", "internal": true }
           ],
           [
-            { "text": "unlimited, profiles on your PC" }
+            { "text": "unlimited" }
+          ],
+          [
+            { "text": "profiles on your PC only, your own OS fingerprint" }
           ],
           [
             { "text": "from $29 a month for cloud features, optional" }
@@ -75,6 +127,9 @@
             { "text": "10 profiles" }
           ],
           [
+            { "text": "50 profile launches a day, 1 user" }
+          ],
+          [
             { "text": "100 profiles for $15 a month" }
           ]
         ],
@@ -84,6 +139,9 @@
           ],
           [
             { "text": "5 profiles" }
+          ],
+          [
+            { "text": "deleted after 7 days without a launch, no proxy traffic included" }
           ],
           [
             { "text": "from $11 a month" }
@@ -97,6 +155,9 @@
             { "text": "3 profiles" }
           ],
           [
+            { "text": "20 new profiles a month" }
+          ],
+          [
             { "text": "from about $10 a month" }
           ]
         ],
@@ -108,6 +169,9 @@
             { "text": "3 profiles" }
           ],
           [
+            { "text": "no time limit, basic features" }
+          ],
+          [
             { "text": "from about $24 a month" }
           ]
         ],
@@ -116,7 +180,10 @@
             { "text": "Incogniton", "serviceId": "ant-incogniton", "internal": true }
           ],
           [
-            { "text": "3 profiles (10 for the first 2 months)" }
+            { "text": "10 profiles for 2 months" }
+          ],
+          [
+            { "text": "then drops to 3 profiles" }
           ],
           [
             { "text": "from $19.99 a month" }
@@ -130,6 +197,9 @@
             { "text": "2 profiles" }
           ],
           [
+            { "text": "no team members" }
+          ],
+          [
             { "text": "from about $10 a month" }
           ]
         ],
@@ -141,10 +211,19 @@
             { "text": "2 profiles" }
           ],
           [
+            { "text": "no cloud phone time" }
+          ],
+          [
             { "text": "from $9 a month" }
           ]
         ]
       ]
+    },
+    {
+      "type": "callout",
+      "level": 2,
+      "text": "Multilogin users: start at least one free profile every 7 days. After 7 days in a row without a launch, all free profiles are deleted, and support cannot restore them.",
+      "warning": true
     },
     {
       "type": "paragraph",
@@ -168,7 +247,7 @@
     {
       "type": "paragraph",
       "content": [
-        { "text": "Put simply, you are no longer paying for the fingerprint spoofing itself. Paid plans add teams, profile sync between devices, cloud storage, bulk actions, API, automation and more profiles. Dolphin, for example, keeps its free profiles forever, but some bulk and team features are paid only." }
+        { "text": "Put simply, you are no longer paying for the fingerprint spoofing itself. Paid plans add teams, profile sync between devices, cloud storage, bulk actions, API, automation and more profiles. Dolphin, for example, does not take away your 3 free profiles, but you can create only 20 new ones a month, and bulk and team features are paid only." }
       ]
     },
     {
@@ -379,7 +458,7 @@
       "ordered": false,
       "items": [
         [
-          { "text": "You need 2 to 5 profiles: I see no reason to pay. Take the free plan of Dolphin, GoLogin, AdsPower or Multilogin." }
+          { "text": "You need 2 to 5 profiles: I see no reason to pay. Take the free plan of Dolphin, GoLogin or AdsPower. Multilogin works too if you open it at least once a week." }
         ],
         [
           { "text": "You need many local profiles for free: ShardX or Donut." }
@@ -400,7 +479,7 @@
     "heading": "Quick checklist",
     "items": [
       [
-        { "text": "Up to 5 accounts: the free plan of Dolphin, GoLogin, AdsPower or Multilogin." }
+        { "text": "Up to 5 accounts: the free plan of Dolphin, GoLogin or AdsPower. Multilogin only if you start a profile every week." }
       ],
       [
         { "text": "Many profiles for free: ShardX or Donut, downloaded only from the official site or GitHub." }

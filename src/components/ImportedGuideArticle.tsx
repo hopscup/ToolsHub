@@ -34,6 +34,7 @@ export type ArticleBlock =
   | { type: 'code'; label: string; text: string }
   | { type: 'attachment'; label: string; href: string }
   | ({ type: 'video' } & Pick<ComponentProps<typeof ArticleVideo>, 'video' | 'poster'>)
+  | { type: 'quickPick'; cards: { title: string; content: InlineSegment[] }[] }
   | { type: 'table'; headers: InlineSegment[][]; rows: InlineSegment[][][] }
   | { type: 'image'; src: string; alt: string; caption: string; width?: number; height?: number; maxWidth?: number };
 
@@ -297,8 +298,14 @@ export const ImportedGuideArticle = ({
               if (block.type === 'code') return <ImportedCode key={`code-${blockIndex}`} label={block.label} text={block.text} />;
               if (block.type === 'attachment') return <ArticleAttachment key={`attachment-${blockIndex}`} label={block.label} href={block.href} />;
               if (block.type === 'video') return <ArticleVideo key={`video-${blockIndex}`} video={block.video} poster={block.poster} lazyPoster />;
+              if (block.type === 'quickPick') return <div key={blockIndex} data-quick-pick className="mt-6 grid gap-3 md:grid-cols-3">
+                {block.cards.map(card => <section key={card.title} className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
+                  <h3 className="text-base font-bold leading-snug text-white">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-white/75"><InlineContent content={card.content} sourceAnchors={sourceAnchors} /></p>
+                </section>)}
+              </div>;
               if (block.type === 'table') return <div key={`table-${blockIndex}`} className="my-7 overflow-x-auto rounded-lg border border-white/10">
-                <table className="w-full border-collapse text-left text-sm leading-6 text-white/65">
+                <table className={`w-full border-collapse text-left text-sm leading-6 text-white/65 ${block.headers.length === 4 ? 'min-w-[640px]' : ''}`}>
                   <thead className="bg-white/[0.04] text-white/85"><tr>{block.headers.map((cell, index) => <th key={index} scope="col" className="border-b border-white/10 px-4 py-3 font-bold"><InlineContent content={cell} sourceAnchors={sourceAnchors} /></th>)}</tr></thead>
                   <tbody>{block.rows.map((row, index) => <tr key={index} className="border-b border-white/[0.07] last:border-0">{row.map((cell, cellIndex) => <td key={cellIndex} className="px-4 py-3 align-top"><InlineContent content={cell} sourceAnchors={sourceAnchors} /></td>)}</tr>)}</tbody>
                 </table>

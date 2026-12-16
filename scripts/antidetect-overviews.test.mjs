@@ -29,7 +29,7 @@ for (const source of antidetectOverviewArticles) {
     assert.equal(page.heading.ru, source.title);
     assert.equal(page.description.ru, source.description);
     assert.equal(page.datePublished, '2026-11-11');
-    assert.equal(page.dateModified, source.id === 'guide-free-antidetect' ? '2026-12-15' : '2026-11-30');
+    assert.equal(page.dateModified, source.id === 'guide-free-antidetect' ? '2026-12-16' : '2026-11-30');
     assert.ok(!/[—–]/.test(JSON.stringify(source)));
     assert.ok(!/\(Ссылки?:|Выноска \(warning\)|ССЫЛКА НА РОЛИК/.test(JSON.stringify(source.blocks)));
     assert.ok(source.blocks.filter(block => block.type === 'heading').every(block => source.headingIds[block.text]));
@@ -66,7 +66,11 @@ test('free comparison table links all nine services and preserves the prompt and
   const table = article.blocks.find(block => block.type === 'table');
   assert.equal(table.rows.length, 9);
   const rows = table.rows.map(row => row.map(cell => cell[0].text));
-  assert.deepEqual(rows[3], ['Multilogin', '5 профилей', 'от 11$ в месяц']);
+  assert.equal(table.headers.length, 3);
+  assert.ok(!article.blocks.some(block => block.type === 'quickPick'));
+  assert.equal(rows[2][1], '10 профилей (до 50 запусков в день)');
+  assert.deepEqual(rows[3], ['Multilogin', '5 профилей (удаляются, если 7 дней не запускать)', 'от 11$ в месяц']);
+  assert.equal(rows[4][1], '3 профиля (до 20 новых в месяц)');
   assert.equal(rows[1][2], 'от 29$ в месяц за облачные функции, по желанию');
   assert.equal(rows[2][2], '100 профилей за 15$ в месяц');
   assert.equal(rows[6][2], 'от 19,99$ в месяц');
@@ -101,7 +105,15 @@ test('free guide uses approved English copy, fallback canonicals and live referr
   assert.deepEqual(table.rows.map(row => row[0][0].href), [
     'shardx', 'donut-browser', 'bitbrowser', 'multilogin', 'dolphin-anty', 'gologin', 'incogniton', 'adspower', 'morelogin',
   ].map(slug => '/en/antidetect/' + slug));
-  assert.deepEqual(article.blocks.filter(block => block.type === 'callout').map(block => block.warning), [true, false]);
+  assert.deepEqual(table.headers.map(cell => cell[0].text), ['Antidetect', 'Free', 'The catch', 'Paid']);
+  assert.ok(table.rows.every(row => row.length === 4));
+  const picks = article.blocks.find(block => block.type === 'quickPick');
+  assert.equal(picks.cards.length, 3);
+  const links = picks.cards.flatMap(card => card.content.filter(part => part.href));
+  assert.equal(links.length, 8);
+  for (const link of links) assert.deepEqual(link, table.rows.find(row => row[0][0].text === link.text)[0][0]);
+  assert.match(article.blocks[article.blocks.indexOf(table) + 1].text, /^Multilogin users:/);
+  assert.deepEqual(article.blocks.filter(block => block.type === 'callout').map(block => block.warning), [true, true, false]);
   assert.equal(article.blocks.filter(block => block.type === 'quote').length, 1);
   assert.equal(checklist.action.href, '/en/antidetect');
   for (const id of ['p1', 'p4', 'p6', 'ant-dolphin', 'ant-adspower']) {
@@ -120,10 +132,10 @@ test('free guide uses approved English copy, fallback canonicals and live referr
     const body = html.split('<h1>')[1].split('<nav aria-label="Site sections">')[0];
     assert.doesNotMatch(body, /[\u2013\u2014а-яё]|mobile-ip-airplane-mode|kak-nastroit-antidetect-brauzer/iu);
     assert.equal((body.match(/rel="sponsored /g) || []).length, 9);
-    // en-besplatnye-antidetekty.txt, H1 through the button without markup or link notes.
+    // en-besplatnye-antidetekty.txt + v2, H1 through the button without markup or link notes.
     const copy = body.replace(/<\/(p|h1|h2|h3|li|aside|blockquote|th|td)>/g, ' ').replace(/<[^>]+>/g, '')
       .replaceAll('&#39;', "'").replaceAll('&quot;', '"').trim().replace(/\s+/g, ' ');
-    assert.equal(createHash('sha256').update(copy).digest('hex'), '823851e3a9838d36150ddf6a8ca1466e2cda1ab5f48d3255cd59d34147db6706');
+    assert.equal(createHash('sha256').update(copy).digest('hex'), '03418bdeb2c164e0b574578b242d748cd74e2b1b00a3e15663aff6ea18da4cc8');
   }
 });
 

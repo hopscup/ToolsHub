@@ -80,7 +80,7 @@ test('Dolphin and AdsPower facts change only where requested; SMS-Fast uses the 
 });
 
 test('only articles with updated Dolphin figures receive the new date', async () => {
-  assert.equal(guidePages.find(page => page.slug === 'besplatnye-antidetekt-brauzery').dateModified, '2026-12-15');
+  assert.equal(guidePages.find(page => page.slug === 'besplatnye-antidetekt-brauzery').dateModified, '2026-12-16');
   const changed = ['kak-nastroit-antidetect-brauzer','shardx-obzor','youtube-ferma'];
   for (const slug of changed) assert.equal(guidePages.find(page => page.slug === slug).dateModified, '2026-11-30', slug);
   const virtualNumber = await dist('/guides/virtualnyj-nomer-dlya-registracii');

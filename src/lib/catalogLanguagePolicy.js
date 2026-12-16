@@ -14,6 +14,7 @@ export const localizeOffer = (offer, language) => {
   return offer;
 };
 
+export const isGuideVisible = (guide, language) => language !== 'en' || Boolean(guide?.hasEnglish);
 export const isCatalogCategoryVisible = (category, language) => language !== 'en' || !hiddenEnglishCategories.has(category);
 export const isCatalogOfferVisible = (offer, language) => isCatalogCategoryVisible(offer.category, language)
   && (language !== 'en' || (!hiddenEnglishOffers.has(offer.id) && !(offer.category === 'Stores' && offer.subCategory === 'Bot')));
