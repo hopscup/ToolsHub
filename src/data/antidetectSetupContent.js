@@ -1,3 +1,7 @@
+import { articleFallbackContent } from './articleFallbackContent.js';
+import { createOfferGuideContent } from './offerGuideContent.js';
+import english from './antidetectSetupEnglish.json' with { type: 'json' };
+
 export const antidetectSetupMeta = {
   datePublished: '2026-09-06T21:36:58+03:00',
   dateModified: '2026-11-30',
@@ -122,3 +126,49 @@ export const createAntidetectGuideChecklist = offers => {
     action: { href: '/antidetect', label: 'Все антидетекты на сайте' },
   };
 };
+
+const russianLabels = {
+  basics: 'Сначала база',
+  foundation: 'Антидетект и прокси делают разную работу',
+  proxy: 'Где взять прокси',
+  settings: 'Но что стоит перепроверить',
+  free: 'Какой антидетект взять бесплатно',
+  connect: 'Подключаем прокси',
+  final: 'Финальная проверка',
+  check: 'Что смотреть в чекерах',
+  dont: 'Не делайте так',
+  mistakes: 'Частые ошибки при настройке',
+  video: 'Смотреть видеогайд',
+  fullVideo: 'Большой видеогайд по прокси и антидетектам',
+};
+
+export function getSetupGuide(offers, isEnglish) {
+  if (isEnglish) {
+    const { article, checklist } = createOfferGuideContent(english, offers, 'antidetect setup', '/en');
+    return {
+      ...article,
+      checklist,
+      video: {
+        id: 'pBljqjuY2ls',
+        url: antidetectVideoUrl,
+        caption: 'Video version of this guide (in Russian, auto-translated subtitles available)',
+      },
+    };
+  }
+  const services = getAntidetectGuideServices(offers);
+  return {
+    ...articleFallbackContent.antidetect,
+    labels: russianLabels,
+    cover: antidetectSetupMeta.cover,
+    copy: antidetectSetupCopy,
+    additions: {
+      ...antidetectSetupAdditions,
+      free: resolveAntidetectGuideSegments(antidetectSetupAdditions.free, services, true),
+      proxy: resolveAntidetectGuideSegments(antidetectSetupAdditions.proxy, services),
+      freeMore: [antidetectSetupAdditions.freeMore],
+      freeAction: undefined,
+    },
+    video: undefined,
+    checklist: createAntidetectGuideChecklist(offers),
+  };
+}

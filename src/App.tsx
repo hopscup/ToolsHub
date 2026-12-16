@@ -5683,7 +5683,9 @@ export default function App() {
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMeta('meta[property="og:type"]', 'property', 'og:type', proxyArticle || guideArticle ? 'article' : 'website');
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', russianOnlyArticle ? 'ru_RU' : currentLanguageOption?.ogLocale || 'en_US');
-    const articleCover = proxyGuideArticle ? proxyGuideMeta.cover : mobileProxyComparisonArticle ? mobileProxyMeta.cover : guideArticle?.cover;
+    const translatedCover = guideLanguage === 'en' && guideArticle && 'englishCover' in guideArticle
+      ? guideArticle.englishCover : undefined;
+    const articleCover = proxyGuideArticle ? proxyGuideMeta.cover : mobileProxyComparisonArticle ? mobileProxyMeta.cover : translatedCover || guideArticle?.cover;
     setMeta('meta[property="og:image"]', 'property', 'og:image', `${SITE_URL}${articleCover?.src || '/logo.png'}`);
     setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(articleCover?.width || 400));
     setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(articleCover?.height || 400));
@@ -6719,7 +6721,7 @@ export default function App() {
   }
 
   if (isAntidetectSetupGuideArticle) {
-    return <AntidetectSetupGuideArticle offers={OFFERS} />;
+    return <AntidetectSetupGuideArticle offers={OFFERS} english={lang !== 'ru'} />;
   }
 
   if (isDiscordTokenGuideArticlePath()) {
@@ -6782,7 +6784,8 @@ export default function App() {
     const meta = GUIDE_CARD_META[offer.id] || { topic: 'accounts' as const, minutes: 6 };
     const styles = GUIDE_TOPIC_STYLES[meta.topic];
     const guide = guideCatalogById[offer.id];
-    const cover = guide && 'cover' in guide ? guide.cover : undefined;
+    const cover = lang !== 'ru' && guide && 'englishCover' in guide && guide.englishCover
+      ? guide.englishCover : guide && 'cover' in guide ? guide.cover : undefined;
     return (
     <motion.a
       layout

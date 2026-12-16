@@ -5,6 +5,7 @@ import { claudeDesktopMeta } from './claudeDesktopMeta.js';
 import { antigravityMeta } from './antigravityMeta.js';
 import { mobileIpGuideMeta } from './mobileIpGuideContent.js';
 import { claudeRecoveryArticle } from './claudeRecoveryArticle.js';
+import setupEnglish from './antidetectSetupEnglish.json' with { type: 'json' };
 import { antidetectSetupMeta } from './antidetectSetupContent.js';
 import { accountFarmArticle } from './accountFarmContent.js';
 import { guideRefreshMeta } from './guideRefreshContent.js';
@@ -528,37 +529,36 @@ export const guidePages = [
   },
   {
     id: 'guide-antidetect-setup',
+    hasEnglish: true,
+    englishCover: setupEnglish.cover,
     slug: 'kak-nastroit-antidetect-brauzer',
     datePublished: antidetectSetupMeta.datePublished,
     dateModified: antidetectSetupMeta.dateModified,
     cover: antidetectSetupMeta.cover,
     name: {
       ru: 'Как настроить антидетект-браузер',
-      en: 'How to configure an antidetect browser',
+      en: setupEnglish.title,
     },
     title: {
-      ...guideTitle({
-        ru: 'Как настроить антидетект-браузер: Dolphin, AdsPower и ShardX',
-        en: 'How to configure an antidetect browser: Dolphin, AdsPower, and ShardX',
-      }),
       ru: 'Как настроить антидетект: Dolphin, AdsPower, ShardX | Hopscup',
+      en: setupEnglish.seoTitle,
     },
     description: {
       ru: 'Практическая настройка антидетект-браузера на примере Dolphin Anty, AdsPower и ShardX: прокси, WebRTC, часовой пояс, язык, геолокация и проверка отпечатка.',
-      en: 'A practical antidetect browser setup guide using Dolphin Anty, AdsPower, and ShardX: proxies, WebRTC, timezone, language, geolocation, and fingerprint checks.',
+      en: setupEnglish.description,
     },
     heading: {
       ru: 'Как правильно настроить антидетект-браузер',
-      en: 'How to configure an antidetect browser correctly',
+      en: setupEnglish.title,
     },
     keywords: {
       ru: 'как настроить антидетект браузер, настройка Dolphin Anty, настройка AdsPower, настройка ShardX, WebRTC прокси, проверка антидетекта',
-      en: 'how to configure antidetect browser, Dolphin Anty setup, AdsPower setup, ShardX setup, WebRTC proxy, antidetect browser test',
+      en: setupEnglish.keywords,
     },
     editorial: {
       description: {
         ru: 'Памятка без бессмысленной ручной подкрутки десятков параметров. Сначала разбираемся, какие данные должны сочетаться между собой, затем создаём профиль в Dolphin, AdsPower или ShardX и проверяем результат.',
-        en: 'A practical checklist without pointless manual tweaking. First understand which values must stay consistent, then create a profile in Dolphin, AdsPower, or ShardX and verify the result.',
+        en: setupEnglish.description,
       },
       bestFor: {
         ru: ['Создание первого аккуратного профиля.', 'Настройка прокси, WebRTC и GEO.', 'Проверка профиля перед работой.'],

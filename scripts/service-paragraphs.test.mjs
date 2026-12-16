@@ -33,7 +33,7 @@ test('nine partner introductions match the supplied paragraph boundaries exactly
 test('paragraph-only changes leave catalogue copy, metadata, verdicts and all other offer data intact',()=>{
  // The separately tested fourth and fifth batches change copy, not just paragraph boundaries.
  const serialized=JSON.stringify(OFFERS.filter(offer=>!['vpn-ppl','vpn-imp','vpn-all','vpn-tochka-g','vpn-giga-dollar','vpn-giga','vpn-prosto','vpn-quattro','vpn-taynik'].includes(offer.id)).map(withoutEditorialParagraphBreaks));
- assert.equal(createHash('sha256').update(serialized).digest('hex'),'beba0a432d2fb83fa465ad98978b8fa511ef9a75ca6a936df4a88e7fd3df0cae');
+ assert.equal(createHash('sha256').update(serialized).digest('hex'),'33b80b06abd27ec72abcefd033c3c6ba204e506f6d61a5f13b18382c3cf397fd');
  for(const id of ids)assert.ok(!OFFERS.find(offer=>offer.id===id).description.ru.includes('\n\n'),id);
 });
 

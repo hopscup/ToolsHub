@@ -72,6 +72,7 @@ export const guideCatalog = [
     title: cardTitles[page.id] || (page.hasEnglish ? page.name : { ru: page.name.ru }),
     description: page.editorial.description,
     cover: page.catalogCover || page.cover,
+    englishCover: page.englishCover,
     indexable: page.indexable,
   })),
 ].sort((first, second) => Number(second.id === 'guide-mobile-ip') - Number(first.id === 'guide-mobile-ip'));

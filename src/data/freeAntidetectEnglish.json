@@ -359,7 +359,9 @@
     {
       "type": "paragraph",
       "content": [
-        { "text": "I covered this in detail, with Dolphin, AdsPower and ShardX settings and checks on Pixelscan and BrowserLeaks, in a separate guide." }
+        { "text": "I covered this in detail, with Dolphin, AdsPower and ShardX settings and checks on Pixelscan and BrowserLeaks, " },
+        { "text": "in a separate guide", "href": "/en/guides/kak-nastroit-antidetect-brauzer" },
+        { "text": "." }
       ]
     },
     {

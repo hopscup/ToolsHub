@@ -41,7 +41,7 @@ import { youtubeFarmArticle, createYoutubeFarmContent } from '../src/data/youtub
 import { aiSubscriptionsArticle, createAiSubscriptionsContent } from '../src/data/aiSubscriptionsContent.js';
 import { mobileAntidetectArticle, createMobileAntidetectContent } from '../src/data/mobileAntidetectContent.js';
 import { createGuideRefreshContent, guideRefreshMeta } from '../src/data/guideRefreshContent.js';
-import { antidetectSetupMeta, antidetectSetupCopy, antidetectSetupAdditions, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
+import { antidetectSetupMeta, getSetupGuide } from '../src/data/antidetectSetupContent.js';
 import { getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
 import { getEnBreadcrumbs } from '../src/lib/breadcrumbs.js';
 
@@ -302,21 +302,19 @@ const checkArticleContent = (html, route, localizedRoute) => {
     const schema = JSON.parse(html.match(/<script[^>]*id="structured-data"[^>]*>([\s\S]*?)<\/script>/)?.[1] || '[]').find(item => item['@type'] === 'Article');
     if (schema?.datePublished !== article.datePublished || schema?.dateModified !== article.dateModified) errors.push(`Wrong account farm dates: ${localizedRoute}`);
   }
-  if (route === '/guides/kak-nastroit-antidetect-brauzer') {
-    const copy = antidetectSetupCopy;
-    const additions = antidetectSetupAdditions;
-    const services = getAntidetectGuideServices(OFFERS);
-    const checklist = createAntidetectGuideChecklist(OFFERS);
+  const setupGuide = route === '/guides/kak-nastroit-antidetect-brauzer' && getSetupGuide(OFFERS, localizedRoute !== route);
+  if (setupGuide) {
+    const { copy, additions, checklist } = setupGuide;
     const content = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
     const parts = [copy.mainRule, ...copy.foundation.map(part => part.text.trim()), ...copy.roles.flatMap(role => [role.title, role.text]), ...copy.settings.flatMap(row => [row.name, row.value]), ...copy.browserIntros,
       ...copy.checkers.flatMap(checker => [checker.title, checker.text]), ...copy.checks.flatMap(row => row.map(part => part.text.trim())), copy.warning, ...copy.mistakes, copy.closing,
-      ...additions.free.map(part => part.text.trim()), ...additions.proxy.map(part => part.text.trim()), ...additions.airplane.map(part => part.text.trim()), additions.freeMore.text, additions.proxyMore.text, additions.connection,
+      ...additions.free.map(part => part.text.trim()), ...additions.proxy.map(part => part.text.trim()), ...additions.airplane.map(part => part.text.trim()), ...additions.freeMore.map(part => part.text.trim()), additions.proxyMore.text, additions.connection,
       ...checklist.items.flat().map(part => part.text), checklist.action.label];
     for (const part of parts) if (!content.includes(escapeHtml(part))) errors.push(`Missing complete antidetect article text: ${localizedRoute}: ${part}`);
-    for (const image of [antidetectSetupMeta.cover, ...copy.screenshots]) {
+    for (const image of [setupGuide.cover, ...copy.screenshots]) {
       if (!content.includes(`src="${image.src}"`) || !content.includes(`alt="${escapeHtml(image.alt)}"`) || image.caption && !content.includes(escapeHtml(image.caption))) errors.push(`Missing antidetect article image: ${localizedRoute}: ${image.src}`);
     }
-    for (const link of [...resolveAntidetectGuideSegments(additions.free, services, true), ...resolveAntidetectGuideSegments(additions.proxy, services), ...checklist.sources.flatMap(source => source.links)].filter(part => part.href)) {
+    for (const link of [...additions.free, ...additions.proxy, ...additions.freeMore, ...checklist.sources.flatMap(source => source.links)].filter(part => part.href)) {
       if (!content.includes(`href="${escapeHtml(link.href)}"`)) errors.push(`Missing antidetect article link: ${localizedRoute}: ${link.href}`);
     }
     if (content.includes('Похожие статьи') || content.includes('id="faq"') || html.includes('"@type":"FAQPage"')) errors.push(`Removed article block returned: ${localizedRoute}`);
@@ -333,7 +331,7 @@ const checkArticleContent = (html, route, localizedRoute) => {
     for (const part of text) if (!content.includes(escapeHtml(part))) errors.push(`Missing recovery article text: ${localizedRoute}: ${part}`);
     if (matches(content, /<pre\b/g).length !== 8 || !content.includes('<table')) errors.push(`Missing recovery article prompts or table: ${localizedRoute}`);
   }
-  const article = articleFallbackByRoute[route];
+  const article = setupGuide || articleFallbackByRoute[route];
   if (!article) return;
   const text = [article.title, article.intro, ...(article.before || []), ...(article.result ? [article.result] : []), ...article.sections.flatMap((part) => part.steps)];
   const links = [...article.sections.flatMap((part) => part.links), ...(article.links || [])];

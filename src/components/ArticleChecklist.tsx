@@ -3,13 +3,14 @@ import { getExternalLinkRel } from '../lib/externalLinks.js';
 
 type Segment = { text: string; href?: string; strong?: boolean };
 
-export const ArticleChecklist = ({ items, sources, heading = 'Коротко: что делать', sourcesHeading = 'Где брать:', action, note, onExternalClick }: {
+export const ArticleChecklist = ({ items, sources, heading = 'Коротко: что делать', sourcesHeading = 'Где брать:', action, secondaryAction, note, onExternalClick }: {
   key?: number;
   items: Segment[][];
   sources: { label: string; links: { text: string; href: string }[]; separator?: string }[];
   sourcesHeading?: string;
   heading?: string;
   action: { href: string; label: string };
+  secondaryAction?: { href: string; label: string };
   note: Segment[];
   onExternalClick?: (href: string) => void;
 }) => (
@@ -47,9 +48,11 @@ export const ArticleChecklist = ({ items, sources, heading = 'Коротко: ч
       {note.length > 0 && <p className="mt-3 text-xs font-medium leading-5 text-white/40">{note.map((part, index) => part.strong
         ? <strong key={index} className="font-bold text-brand-purple">{part.text}</strong>
         : <span key={index}>{part.text}</span>)}</p>}
-      <a href={action.href} className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-purple px-5 py-3 text-xs font-black uppercase text-white transition-colors hover:bg-white hover:text-brand-purple">
-        {action.label}<Search aria-hidden="true" className="h-4 w-4" />
-      </a>
+      {[action, secondaryAction].map(link => link && (
+        <a key={link.href} href={link.href} className="mt-3 inline-flex [&+a]:ml-3 min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-purple px-5 py-3 text-xs font-black uppercase text-white transition-colors hover:bg-white hover:text-brand-purple">
+          {link.label}<Search aria-hidden="true" className="h-4 w-4" />
+        </a>
+      ))}
     </div>
   </section>
 );

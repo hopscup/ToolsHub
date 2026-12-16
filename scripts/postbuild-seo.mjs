@@ -23,7 +23,7 @@ import { proxyGuideMeta, proxyGuideBlocks, proxyProviders, proxyTypes, proxyCopy
 import { proxysWorld, proxyWingSeoDescription } from '../src/data/proxyPartnerUpdates.js';
 import { withProxyEnglishMetadata } from '../src/data/proxyEnglish.js';
 import { mobileIpGuideBlocks, mobileIpChecklist, mobileIpProvider } from '../src/data/mobileIpGuideContent.js';
-import { antidetectSetupCopy, antidetectSetupAdditions, antidetectVideoUrl, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
+import { getSetupGuide, antidetectVideoUrl } from '../src/data/antidetectSetupContent.js';
 import { articleFooterCopy, withoutArticleSocialFooter } from '../src/data/articleSocialFooter.js';
 import { pageHeadings } from '../src/data/pageHeadings.js';
 import { homeCopy, homeHeroCopy, homeSeo, homeGuideEnglish, homeGuideLink, homeLink, getHomeSelections, getHomeTasks } from '../src/data/homePage.js';
@@ -1756,7 +1756,7 @@ const renderGuideBlocks = (blocks, headingIds = {}) => {
 const renderChecklist = (checklist) => `<section id="start" data-article-checklist><h2>${escapeHtml(checklist.heading || 'Коротко: что делать')}</h2>
     ${renderGuideBlocks([{ type: 'list', ordered: true, items: checklist.items }])}
     <div data-checklist-sources>${checklist.sources.length ? `<h3>${escapeHtml(checklist.sourcesHeading || 'Где брать:')}</h3>${checklist.sources.map(source => `<p>${source.label ? `${escapeHtml(source.label)}: ` : ''}${source.links.map(link => renderLink({ href: link.href, label: link.text })).join(escapeHtml(source.separator ?? ' · '))}</p>`).join('')}` : ''}
-    ${checklist.note.length ? `<p><small>${checklist.note.map(part => part.strong ? `<strong>${escapeHtml(part.text)}</strong>` : escapeHtml(part.text)).join('')}</small></p>` : ''}<p>${renderLink(checklist.action)}</p></div></section>`;
+    ${checklist.note.length ? `<p><small>${checklist.note.map(part => part.strong ? `<strong>${escapeHtml(part.text)}</strong>` : escapeHtml(part.text)).join('')}</small></p>` : ''}<p>${renderLink(checklist.action)}${checklist.secondaryAction ? ` ${renderLink(checklist.secondaryAction)}` : ''}</p></div></section>`;
 
 const renderMobileIpGuideBody = () => mobileIpGuideBlocks.map(block => {
   if (block.type === 'checklist') return renderChecklist(mobileIpChecklist);
@@ -1815,31 +1815,29 @@ const renderMobileProxyBody = () => {
 };
 
 const renderAntidetectSetupBody = article => {
-  const copy = antidetectSetupCopy;
-  const additions = antidetectSetupAdditions;
-  const services = getAntidetectGuideServices(OFFERS);
+  const { copy, additions, labels, checklist } = article;
   const paragraph = parts => renderGuideBlocks([{ type: 'paragraph', content: parts }]);
   const list = (items, ordered = false) => renderGuideBlocks([{ type: 'list', ordered, items: items.map(item => typeof item === 'string' ? [{ text: item }] : item) }]);
   const note = text => `<aside><p>${escapeHtml(text)}</p></aside>`;
   return `
-    <section id="how-it-works"><p>Сначала база</p><h2>Антидетект и прокси делают разную работу</h2>
+    <section id="how-it-works"><p>${escapeHtml(labels.basics)}</p><h2>${escapeHtml(labels.foundation)}</h2>
       ${paragraph(copy.foundation)}${copy.roles.map(role => `<div><h3>${escapeHtml(role.title)}</h3><p>${escapeHtml(role.text)}</p></div>`).join('')}${note(copy.mainRule)}</section>
-    <section id="where-proxy"><h2>Где взять прокси</h2>${paragraph(resolveAntidetectGuideSegments(additions.proxy, services))}${paragraph(additions.airplane)}${paragraph([additions.proxyMore])}</section>
-    <section id="common-settings"><h2>Но что стоит перепроверить</h2><dl>${copy.settings.map(row => `<dt>${escapeHtml(row.name)}</dt><dd>${escapeHtml(row.value)}</dd>`).join('')}</dl></section>
-    <section id="free-antidetect"><h2>Какой антидетект взять бесплатно</h2>${paragraph(resolveAntidetectGuideSegments(additions.free, services, true))}${paragraph([additions.freeMore])}</section>
+    <section id="where-proxy"><h2>${escapeHtml(labels.proxy)}</h2>${paragraph(additions.proxy)}${paragraph(additions.airplane)}${paragraph([additions.proxyMore])}</section>
+    <section id="common-settings"><h2>${escapeHtml(labels.settings)}</h2><dl>${copy.settings.map(row => `<dt>${escapeHtml(row.name)}</dt><dd>${escapeHtml(row.value)}</dd>`).join('')}</dl></section>
+    <section id="free-antidetect"><h2>${escapeHtml(labels.free)}</h2>${paragraph(additions.free)}${paragraph(additions.freeMore)}${additions.freeAction ? `<p>${renderLink(additions.freeAction)}</p>` : ''}</section>
     ${article.sections.map((browser, index) => {
       const screenshots = index === 2 ? [copy.screenshots[4]] : copy.screenshots.slice(index * 2, index * 2 + 2);
       return `<section id="${browser.id}"><h2>${escapeHtml(browser.heading)}</h2><p>${escapeHtml(copy.browserIntros[index])}</p>${list(browser.steps, true)}
         ${renderGuideBlocks(screenshots.map(image => ({ type: 'image', ...image })))}
-        <p>${renderLink(browser.links[0])}</p>${index === 2 ? `<p>${renderLink({ href: antidetectVideoUrl, label: 'Смотреть видеогайд' })}</p>` : ''}</section>`;
+        <p>${renderLink(browser.links[0])}</p>${index === 2 ? `<p>${renderLink({ href: antidetectVideoUrl, label: labels.video })}</p>` : ''}</section>`;
     }).join('')}
-    <section id="connect-proxy"><h2>Подключаем прокси</h2><p>${escapeHtml(additions.connection)}</p></section>
-    <section id="check"><p>Финальная проверка</p><h2>Что смотреть в чекерах</h2>
+    <section id="connect-proxy"><h2>${escapeHtml(labels.connect)}</h2><p>${escapeHtml(additions.connection)}</p></section>
+    <section id="check"><p>${escapeHtml(labels.final)}</p><h2>${escapeHtml(labels.check)}</h2>
       ${copy.checkers.map(checker => `<div><h3>${renderLink({ href: checker.href, label: checker.title })}</h3><p>${escapeHtml(checker.text)}</p></div>`).join('')}
       ${list(copy.checks)}${note(copy.warning)}</section>
-    <section id="mistakes"><p>Не делайте так</p><h2>Частые ошибки при настройке</h2>${list(copy.mistakes)}${note(copy.closing)}
-      <p>${renderLink({ href: antidetectVideoUrl, label: 'Большой видеогайд по прокси и антидетектам' })}</p></section>
-    ${renderChecklist(createAntidetectGuideChecklist(OFFERS))}`;
+    <section id="mistakes"><p>${escapeHtml(labels.dont)}</p><h2>${escapeHtml(labels.mistakes)}</h2>${list(copy.mistakes)}${note(copy.closing)}
+      <p>${renderLink({ href: antidetectVideoUrl, label: labels.fullVideo })}</p></section>
+    ${renderChecklist(checklist)}`;
 };
 
 const renderArticleBody = (article, route) => {
@@ -1956,7 +1954,7 @@ const renderHomeStatic = language => {
     </section>
     <section data-home-guides><h2>${escapeHtml(text(homeCopy.guidesTitle))}</h2>${selection.guides.map(guide=>{
       const adapted=code==='en'?homeGuideEnglish[guide.id]:undefined;
-      const cover=guide.cover;
+      const cover=code==='en' && guide.englishCover || guide.cover;
       const meta=guideCardMeta[guide.id]||{topic:'accounts',minutes:6};
       return `<section><p>${escapeHtml(guideTopicLabels[meta.topic][code])}</p><h3>${renderLink({href:homeGuideLink(guide, code),label:adapted?.title||getLanguage(guide.title,language)})}</h3>${cover?`<img src="${escapeHtml(cover.previewSrc||cover.src)}" alt="${escapeHtml(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="lazy" />`:''}<p>${escapeHtml(adapted?.description||getLanguage(guide.description,language))}</p><p>${meta.minutes} ${code==='ru'?'мин чтения':'min read'}</p></section>`;
     }).join('')}<p>${link('/guides',text(homeCopy.allGuides))}</p></section>
@@ -1969,7 +1967,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
   if (section.id === 'home' && ['ru','en'].includes(language.code)) return renderHomeStatic(language);
   const offer = localizeOffer(offersByRoute.get(section.route), language.code);
   const amlResults = language.code !== 'ru' && section.resultPoints;
-  const article = articleFallbackByRoute[section.route];
+  const article = section.setupGuide || articleFallbackByRoute[section.route];
   const vpn = section.route.startsWith('/proxy-vpn/') ? vpnTerms[section.route.slice('/proxy-vpn/'.length)] : undefined;
   const title = article?.title || getLanguage(section.heading, language);
   const intro = getLanguage(section.intro, language);
@@ -1994,7 +1992,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
       <article class="seo-fallback"${article ? ` data-static-article="${escapeHtml(section.id)}"` : ''} aria-label="${escapeHtml(title)}">
         <nav data-language-switcher aria-label="Language"><a href="${getLanguageSwitchPath(localizedPath(section, pageLanguage), 'ru')}" lang="ru">RU</a> <a href="${getLanguageSwitchPath(localizedPath(section, pageLanguage), 'en')}" lang="en">EN</a></nav>
         ${section.id === 'guide-mobile-ip' ? `<nav aria-label="${escapeHtml(labels.nav)}">${internalLinks(language, pageLanguage.code)}</nav>` : ''}
-        ${article ? `<div class="fallback-topbar"><div><a href="/"><img src="/logo.webp" alt="Hopscup" width="40" height="40" /></a><a href="${escapeHtml(article.returnHref)}">${escapeHtml(article.returnLabel)}</a></div></div>` : ''}
+        ${article ? `<div class="fallback-topbar"><div><a href="${section.setupGuide && language.code === 'en' ? '/en' : '/'}"><img src="/logo.webp" alt="Hopscup" width="40" height="40" /></a><a href="${escapeHtml(article.returnHref)}">${escapeHtml(article.returnLabel)}</a></div></div>` : ''}
         <header class="fallback-hero">
           ${article ? `<p class="fallback-badge">${escapeHtml(article.badge)}</p>` : ''}
           <h1>${escapeHtml(heroTitle)}</h1>
@@ -2146,7 +2144,7 @@ const replaceHead = (html, section, language) => {
   const structuredData = [websiteSchema(contentLanguage), organizationSchema, pageSchema];
   const guideHeading = guidePages.find(page => `/guides/${page.slug}` === section.route)?.heading.ru;
   const breadcrumbHeading = guideHeading || getHeadPageLabel(
-    articleFallbackByRoute[section.route]?.title || getLanguage(section.heading, contentLanguage),
+    section.setupGuide?.title || articleFallbackByRoute[section.route]?.title || getLanguage(section.heading, contentLanguage),
     section.heroHeading && getLanguage(section.heroHeading, contentLanguage),
   );
   const breadcrumbs = language.code === 'ru' ? getRuBreadcrumbs(section.route, breadcrumbHeading, siteUrl)
@@ -2189,11 +2187,19 @@ const replaceRootContent = (html, section, language) =>
   // Keep the no-JavaScript page readable without flashing it before React mounts.
   html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root"><noscript>${renderStaticContent(section, section.russianOnly ? languages[0] : language, language)}\n    </noscript></div>`);
 
+const setupGuides = { ru: getSetupGuide(OFFERS, false), en: getSetupGuide(OFFERS, true) };
 const englishGuideContent = {
   [mobileAntidetectArticle.id]: createMobileAntidetectContent(OFFERS, 'en'),
   [freeAntidetectArticle.id]: createAntidetectOverviewContent(freeAntidetectArticle, OFFERS, 'en'),
 };
 const renderPage = (baseHtml, section, language) => {
+  if (section.id === 'guide-antidetect-setup') {
+    const english = language.code !== 'ru';
+    const setupGuide = english ? setupGuides.en : setupGuides.ru;
+    section = { ...section, setupGuide, russianOnly: !english, catalogueLanguage: language.code,
+      cover: setupGuide.cover, articleVideo: setupGuide.video };
+    if (english) language = languages[1];
+  }
   if (englishGuideContent[section.id] && language.code !== 'ru') {
     const { article, checklist } = englishGuideContent[section.id];
     section = {

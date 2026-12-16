@@ -130,7 +130,8 @@ test('free guide uses approved English copy, fallback canonicals and live referr
     assert.ok(html.includes(`name="description" content="${article.description}"`));
     assert.ok(html.includes(`name="keywords" content="${article.keywords}"`));
     const body = html.split('<h1>')[1].split('<nav aria-label="Site sections">')[0];
-    assert.doesNotMatch(body, /[\u2013\u2014а-яё]|mobile-ip-airplane-mode|kak-nastroit-antidetect-brauzer/iu);
+    assert.doesNotMatch(body, /[\u2013\u2014а-яё]|mobile-ip-airplane-mode/iu);
+    assert.ok(body.includes('href="/en/guides/kak-nastroit-antidetect-brauzer">in a separate guide</a>'));
     assert.equal((body.match(/rel="sponsored /g) || []).length, 9);
     // en-besplatnye-antidetekty.txt + v2, H1 through the button without markup or link notes.
     const copy = body.replace(/<\/(p|h1|h2|h3|li|aside|blockquote|th|td)>/g, ' ').replace(/<[^>]+>/g, '')

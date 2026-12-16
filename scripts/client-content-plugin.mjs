@@ -7,7 +7,7 @@ import {loadOffers} from './load-offers.mjs';
 const languages = ['ru', 'en', 'es', 'zh', 'ko'];
 const roots = ['OFFERS', 'HOME_STATS', 'OFFER_DESCRIPTION_TRANSLATIONS', 'SEO_LANDING_PAGES', 'SERVICE_PAGE_SEO_BY_ID', 'SECTION_SEO', 'RUNTIME_SEO_TRANSLATIONS'];
 const liveModules = new Set(['indexPolicy', 'servicePresentation', 'contextualGuideLinks', 'homePage']);
-const metadataFields = new Set(['hasEnglish', 'id', 'slug', 'name', 'title', 'description', 'heading', 'intro', 'cover', 'catalogCover', 'datePublished', 'dateModified', 'indexable']);
+const metadataFields = new Set(['hasEnglish', 'id', 'slug', 'name', 'title', 'description', 'heading', 'intro', 'cover', 'englishCover', 'catalogCover', 'datePublished', 'dateModified', 'indexable']);
 const metadata = value => Array.isArray(value) ? value.map(metadata) : value && typeof value === 'object'
   ? Object.fromEntries(Object.entries(value).filter(([key]) => metadataFields.has(key))) : value;
 

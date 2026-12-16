@@ -1,3 +1,6 @@
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import english from '../src/data/antidetectSetupEnglish.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { antidetectSetupMeta, antidetectSetupCopy as copy, antidetectSetupAdditions as additions, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../src/data/antidetectSetupContent.js';
@@ -35,4 +38,38 @@ test('antidetect article keeps fixed editorial dates and complete settings and s
   assert.equal(copy.screenshots.length, 5);
   assert.ok(copy.closing.includes('видео на 15 минут'));
   assert.ok(!/[—–]/.test(JSON.stringify([copy, additions])));
+});
+
+test('translated setup guide matches approved copy, assets and canonical across EN fallbacks', async () => {
+  const page = guidePages.find(item => item.id === 'guide-antidetect-setup');
+  assert.equal(page.hasEnglish, true);
+  const route = '/en/guides/' + page.slug;
+  for (const language of ['en', 'es', 'zh', 'ko']) {
+    const html = await readFile(`dist/${language}/guides/${page.slug}/index.html`, 'utf8');
+    assert.ok(html.includes('<html lang="en"'));
+    assert.ok(html.includes('<link rel="canonical" href="https://hopscup.tools' + route + '"'));
+    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(html.includes('<title>' + english.seoTitle + '</title>'));
+    assert.ok(html.includes('name="keywords" content="' + english.keywords + '"'));
+    assert.ok(html.includes('name="description" content="' + english.description + '"'));
+    assert.ok(html.includes('property="og:image" content="https://hopscup.tools' + english.cover.src + '"'));
+    const body = html.split('<header class="fallback-hero">')[1].split('<nav aria-label="Site sections">')[0];
+    assert.doesNotMatch(body, /[\u0400-\u04ff\u2013\u2014]|mobile-ip-airplane-mode|proxys\.world/iu);
+    assert.equal((body.match(/<dt>/g) || []).length, 9);
+    assert.equal((body.match(/<figcaption>/g) || []).length, 5);
+    assert.equal((body.match(/rel="sponsored /g) || []).length, 8);
+    for (const { href } of english.copy.checkers) assert.ok(body.includes('href="' + href + '" rel="noopener noreferrer"'));
+    for (const id of ['p1', 'p4', 'p6', 'ant-dolphin', 'ant-adspower']) {
+      const offer = OFFERS.find(item => item.id === id);
+      assert.ok(body.includes('href="' + offer.url.replaceAll('&', '&amp;') + '" rel="sponsored '));
+    }
+    // en-kak-nastroit-antidetect.txt, with captions and actions but without editor notes.
+    const copy = body.replace(/<\/(p|h1|h2|h3|li|dt|dd|figcaption)>/g, ' ').replace(/<[^>]+>/g, '')
+      .replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim();
+    assert.equal(createHash('sha256').update(copy).digest('hex'), '8599a5cb45a869b6bc3a59577c9464a9af268513b6463b0f45bf363d00ba224e');
+  }
+  for (const image of [english.cover.src, english.cover.previewSrc, ...english.copy.screenshots.map(item => item.src)]) {
+    assert.ok((await readFile('dist' + image)).length > 1000, image);
+  }
+  assert.ok((await readFile('dist/en/guides/index.html', 'utf8')).includes('href="' + route + '"'));
 });

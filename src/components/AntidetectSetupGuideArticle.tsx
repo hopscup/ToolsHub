@@ -19,8 +19,8 @@ import { ArticleLanguageLink } from './ArticleLanguageLink';
 import { ArticleChecklist } from './ArticleChecklist';
 import { ArticleSocialFooter } from './ArticleSocialFooter';
 import { ArticleImageLink } from './ArticleImageLink';
-import { articleFallbackContent } from '../data/articleFallbackContent.js';
-import { antidetectSetupMeta, antidetectSetupCopy as copy, antidetectSetupAdditions as additions, antidetectVideoUrl as VIDEO_GUIDE_URL, getAntidetectGuideServices, resolveAntidetectGuideSegments, createAntidetectGuideChecklist } from '../data/antidetectSetupContent.js';
+import { ArticleVideo } from './ArticleVideo';
+import { getSetupGuide, antidetectVideoUrl as VIDEO_GUIDE_URL } from '../data/antidetectSetupContent.js';
 import { getExternalLinkRel } from '../lib/externalLinks.js';
 import { trackAnalyticsEvent } from '../analytics';
 
@@ -33,7 +33,11 @@ const GuideNote = ({ children, warning = false }: { children: ReactNode; warning
   </div>
 );
 
-const StepItem = ({ children }: { key?: string; children: ReactNode }) => (
+const StepItem = ({ children, numbered = false }: { key?: string; children: ReactNode; numbered?: boolean }) => numbered ? (
+  <li className="ml-6 list-decimal pl-1 text-sm font-medium leading-7 text-white/65 marker:font-bold marker:text-brand-purple md:text-base">
+    {children}
+  </li>
+) : (
   <li className="flex items-start gap-3 text-sm font-medium leading-7 text-white/65 md:text-base">
     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-brand-purple" />
     <span>{children}</span>
@@ -71,7 +75,7 @@ const ArticleScreenshot = ({ src, alt, caption }: { src: string; alt: string; ca
 
 type GuideOffer = { id: string; name: string; url: string; category: string; slug?: string };
 
-export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }) => {
+export const AntidetectSetupGuideArticle = ({ offers, english = false }: { offers: GuideOffer[]; english?: boolean }) => {
   const [theme, setTheme] = useSiteTheme();
 
   useEffect(() => {
@@ -83,12 +87,12 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
   }, [theme]);
 
   const isLight = theme === 'light';
-  const services = getAntidetectGuideServices(offers);
-  const checklist = createAntidetectGuideChecklist(offers);
+  const guide = getSetupGuide(offers, english);
+  const { labels, copy, additions, cover, checklist, sections } = guide;
   const trackService = (href: string, placement: string) => {
     const offer = offers.find(offer => offer.url === href);
     if (!offer || href.startsWith('/')) return;
-    trackAnalyticsEvent('service_click', { service_id: offer.id, service_name: offer.name, category: offer.category, destination: 'website', link_url: href, placement, language: 'ru' });
+    trackAnalyticsEvent('service_click', { service_id: offer.id, service_name: offer.name, category: offer.category, destination: 'website', link_url: href, placement, language: english ? 'en' : 'ru' });
   };
   const inline = (parts: { text: string; href?: string; strong?: boolean }[], placement?: string) => parts.map((part, index) => {
     const text = part.strong ? <strong className="font-black text-white/80">{part.text}</strong> : part.text;
@@ -108,26 +112,26 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
 
       <header className="article-header sticky top-0 z-40 border-b border-white/[0.07] bg-bg-dark/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-          <a href="/" aria-label="Hopscup's Tools Hub" className="flex items-center gap-3">
+          <a href={english ? '/en' : '/'} aria-label="Hopscup's Tools Hub" className="flex items-center gap-3">
             <img src="/logo.webp" alt="Hopscup" className="h-10 w-10 rounded-xl border border-white/10 object-cover" />
             <span className="hidden font-display text-sm font-bold text-white/80 sm:block">Hopscup's Tools Hub</span>
           </a>
           <div className="site-header-actions flex items-center gap-2">
-            <a href="/guides" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white">
+            <a href={guide.returnHref} aria-label={guide.returnLabel} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white">
               <ArrowLeft className="h-4 w-4" />
-              К гайдам
+              {english ? <span className="hidden sm:inline">{guide.returnLabel}</span> : guide.returnLabel}
             </a>
             <button
               type="button"
               onClick={() => setTheme(isLight ? 'dark' : 'light')}
-              aria-label={isLight ? 'Включить тёмную тему' : 'Включить светлую тему'}
-              title={isLight ? 'Тёмная тема' : 'Светлая тема'}
+              aria-label={english ? (isLight ? 'Switch to dark mode' : 'Switch to light mode') : isLight ? 'Включить тёмную тему' : 'Включить светлую тему'}
+              title={english ? (isLight ? 'Dark mode' : 'Light mode') : isLight ? 'Тёмная тема' : 'Светлая тема'}
               className="article-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-brand-purple/40 hover:text-brand-purple"
             >
               {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
             <ArticleLanguageLink />
-            <MobileNavigation/>
+            <MobileNavigation english={english} />
           </div>
         </div>
       </header>
@@ -136,17 +140,27 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
         <section className="mx-auto max-w-5xl px-5 pb-12 pt-14 text-center md:px-8 md:pb-16 md:pt-20">
           <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-brand-purple/25 bg-brand-purple/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">
             <Fingerprint className="h-4 w-4" />
-            Практический гайд Hopscup
+            {guide.badge}
           </div>
-          <h1 className="mx-auto max-w-4xl font-display text-4xl font-black leading-[1.08] text-white md:text-6xl">{articleFallbackContent.antidetect.title}</h1>
-          <p className="mx-auto mt-6 max-w-3xl text-base font-medium leading-relaxed text-white/55 md:text-lg">{articleFallbackContent.antidetect.intro}</p>
-          <ArticleImageLink src={antidetectSetupMeta.cover.src} alt={antidetectSetupMeta.cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
-            <img src={antidetectSetupMeta.cover.src} alt={antidetectSetupMeta.cover.alt} width={antidetectSetupMeta.cover.width} height={antidetectSetupMeta.cover.height} fetchPriority="high" decoding="async" className="block h-auto w-full" />
-          </ArticleImageLink>
+          <h1 className="mx-auto max-w-4xl font-display text-4xl font-black leading-[1.08] text-white md:text-6xl">{guide.title}</h1>
+          <p className="mx-auto mt-6 max-w-3xl text-base font-medium leading-relaxed text-white/55 md:text-lg">{guide.intro}</p>
+          {guide.video ? <ArticleVideo video={guide.video} poster={cover} english /> : <ArticleImageLink src={cover.src} alt={cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
+            <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} fetchPriority="high" decoding="async" className="block h-auto w-full" />
+          </ArticleImageLink>}
         </section>
 
         <div className="mx-auto grid max-w-6xl gap-8 px-5 md:px-8 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-center">
-          <ArticleToc items={[
+          <ArticleToc items={english ? [
+            { id: 'how-it-works', label: labels.basics },
+            { id: 'where-proxy', label: labels.proxy },
+            { id: 'common-settings', label: labels.settings },
+            { id: 'free-antidetect', label: labels.free },
+            ...sections.map(section => ({ id: section.id, label: section.heading })),
+            { id: 'connect-proxy', label: labels.connect },
+            { id: 'check', label: labels.final },
+            { id: 'mistakes', label: labels.mistakes },
+            { id: 'start', label: checklist.heading },
+          ] : [
                 ['#how-it-works', 'Что меняет антидетект'],
                 ['#where-proxy', 'Где взять прокси'],
                 ['#common-settings', 'Что перепроверить'],
@@ -158,12 +172,12 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
                 ['#check', 'Проверка профиля'],
                 ['#mistakes', 'Частые ошибки'],
                 ['#start', 'Коротко: что делать'],
-              ].map(([href, label]) => ({ id: href.slice(1), label }))} />
+              ].map(([href, label]) => ({ id: href.slice(1), label }))} english={english} />
 
           <article className="article-card min-w-0 rounded-[1.5rem] border border-white/[0.08] bg-[#0d0d0d]/90 px-5 py-7 shadow-2xl backdrop-blur-xl md:px-9 md:py-10">
             <section id="how-it-works" className="scroll-mt-28">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">Сначала база</p>
-              <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">Антидетект и прокси делают разную работу</h2>
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">{labels.basics}</p>
+              <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{labels.foundation}</h2>
               <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">
                 {inline(copy.foundation)}
               </p>
@@ -187,23 +201,26 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
             </section>
 
             <section id="where-proxy" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-              <h2 className="font-display text-2xl font-black text-white md:text-3xl">Где взять прокси</h2>
-              <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline(resolveAntidetectGuideSegments(additions.proxy, services), 'article_cta')}</p>
+              <h2 className="font-display text-2xl font-black text-white md:text-3xl">{labels.proxy}</h2>
+              <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline(additions.proxy, 'article_cta')}</p>
               <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline(additions.airplane)}</p>
               <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline([additions.proxyMore])}</p>
             </section>
 
             <section id="common-settings" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-              <h2 className="font-display text-2xl font-black text-white md:text-3xl">Но что стоит перепроверить</h2>
+              <h2 className="font-display text-2xl font-black text-white md:text-3xl">{labels.settings}</h2>
               <dl className="mt-6">
                 {copy.settings.map(row => <SettingRow key={row.name} {...row} />)}
               </dl>
             </section>
 
             <section id="free-antidetect" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-              <h2 className="font-display text-2xl font-black text-white md:text-3xl">Какой антидетект взять бесплатно</h2>
-              <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline(resolveAntidetectGuideSegments(additions.free, services, true))}</p>
-              <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline([additions.freeMore])}</p>
+              <h2 className="font-display text-2xl font-black text-white md:text-3xl">{labels.free}</h2>
+              <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline(additions.free)}</p>
+              <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{inline(additions.freeMore)}</p>
+              {additions.freeAction && <a className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-purple hover:text-white" href={additions.freeAction.href}>
+                {additions.freeAction.label} <ExternalLink className="h-4 w-4" />
+              </a>}
             </section>
 
             <section id="dolphin" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
@@ -211,18 +228,12 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
                 {copy.browserIntros[0]}
               </BrowserHeading>
               <ol className="mt-7 space-y-4">
-                <StepItem>{articleFallbackContent.antidetect.sections[0].steps[0]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[0].steps[1]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[0].steps[2]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[0].steps[3]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[0].steps[4]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[0].steps[5]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[0].steps[6]}</StepItem>
+                {sections[0].steps.map(step => <StepItem key={step} numbered={english}>{step}</StepItem>)}
               </ol>
               <ArticleScreenshot {...copy.screenshots[0]} />
               <ArticleScreenshot {...copy.screenshots[1]} />
-              <a href="/antidetect/dolphin-anty" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-purple hover:text-white">
-                Открыть страницу Dolphin Anty <ExternalLink className="h-4 w-4" />
+              <a href={sections[0].links[0].href} className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-purple hover:text-white">
+                {sections[0].links[0].label} <ExternalLink className="h-4 w-4" />
               </a>
             </section>
 
@@ -231,18 +242,12 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
                 {copy.browserIntros[1]}
               </BrowserHeading>
               <ol className="mt-7 space-y-4">
-                <StepItem>{articleFallbackContent.antidetect.sections[1].steps[0]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[1].steps[1]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[1].steps[2]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[1].steps[3]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[1].steps[4]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[1].steps[5]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[1].steps[6]}</StepItem>
+                {sections[1].steps.map(step => <StepItem key={step} numbered={english}>{step}</StepItem>)}
               </ol>
               <ArticleScreenshot {...copy.screenshots[2]} />
               <ArticleScreenshot {...copy.screenshots[3]} />
-              <a href="/antidetect/adspower" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-purple hover:text-white">
-                Открыть страницу AdsPower <ExternalLink className="h-4 w-4" />
+              <a href={sections[1].links[0].href} className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-purple hover:text-white">
+                {sections[1].links[0].label} <ExternalLink className="h-4 w-4" />
               </a>
             </section>
 
@@ -251,33 +256,27 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
                 {copy.browserIntros[2]}
               </BrowserHeading>
               <ol className="mt-7 space-y-4">
-                <StepItem>{articleFallbackContent.antidetect.sections[2].steps[0]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[2].steps[1]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[2].steps[2]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[2].steps[3]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[2].steps[4]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[2].steps[5]}</StepItem>
-                <StepItem>{articleFallbackContent.antidetect.sections[2].steps[6]}</StepItem>
+                {sections[2].steps.map(step => <StepItem key={step} numbered={english}>{step}</StepItem>)}
               </ol>
               <ArticleScreenshot {...copy.screenshots[4]} />
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href="/antidetect/shardx" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-purple/35 bg-brand-purple/10 px-4 py-2 text-xs font-black text-brand-purple transition-colors hover:bg-brand-purple hover:text-white">
-                  Страница ShardX <ExternalLink className="h-4 w-4" />
+                <a href={sections[2].links[0].href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-purple/35 bg-brand-purple/10 px-4 py-2 text-xs font-black text-brand-purple transition-colors hover:bg-brand-purple hover:text-white">
+                  {sections[2].links[0].label} <ExternalLink className="h-4 w-4" />
                 </a>
                 <a href={VIDEO_GUIDE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-black text-white/65 transition-colors hover:border-brand-purple/40 hover:text-white">
-                  Смотреть видеогайд <ExternalLink className="h-4 w-4" />
+                  {labels.video} <ExternalLink className="h-4 w-4" />
                 </a>
               </div>
             </section>
 
             <section id="connect-proxy" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-              <h2 className="font-display text-2xl font-black text-white md:text-3xl">Подключаем прокси</h2>
+              <h2 className="font-display text-2xl font-black text-white md:text-3xl">{labels.connect}</h2>
               <p className="mt-5 text-sm font-medium leading-7 text-white/65 md:text-base">{additions.connection}</p>
             </section>
 
             <section id="check" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">Финальная проверка</p>
-              <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">Что смотреть в чекерах</h2>
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">{labels.final}</p>
+              <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{labels.check}</h2>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {copy.checkers.map(({ href, title, text }) => (
                   <a key={title} href={href} target="_blank" rel="noopener noreferrer" className="group relative rounded-lg border border-white/[0.08] bg-white/[0.025] p-4 pr-12 transition-colors hover:border-brand-purple/40 hover:bg-brand-purple/[0.06]">
@@ -299,8 +298,8 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
             </section>
 
             <section id="mistakes" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-orange">Не делайте так</p>
-              <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">Частые ошибки при настройке</h2>
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-orange">{labels.dont}</p>
+              <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{labels.mistakes}</h2>
               <div className="mt-6 space-y-3">
                 {copy.mistakes.map((item) => (
                   <div key={item} className="flex items-start gap-3 border-b border-white/[0.07] py-3 text-sm font-medium leading-6 text-white/60 last:border-b-0">
@@ -315,12 +314,12 @@ export const AntidetectSetupGuideArticle = ({ offers }: { offers: GuideOffer[] }
               </GuideNote>
 
               <a href={VIDEO_GUIDE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-purple px-5 py-3 text-sm font-black text-white transition-colors hover:bg-white hover:text-brand-purple">
-                Большой видеогайд по прокси и антидетектам <ExternalLink className="h-4 w-4" />
+                {labels.fullVideo} <ExternalLink className="h-4 w-4" />
               </a>
             </section>
 
             <ArticleChecklist {...checklist} onExternalClick={href => trackService(href, 'article_summary')} />
-            <ArticleSocialFooter />
+            <ArticleSocialFooter english={english} />
           </article>
         </div>
       </main>

@@ -41,7 +41,7 @@ test('RU and EN static homepages contain every authored hub paragraph, link, fea
     if(offer.promoCode)assert.ok(staticHtml.includes(`<code>${offer.promoCode}</code>`));
     for(const fact of getCatalogServiceFacts(offer,language))assert.ok(text.includes(plainSeoText(String(fact.value))),`${offer.id}: ${fact.key}`);
   }
-  assert.equal(selection.guides.length,language==='en'?2:4);
+  assert.equal(selection.guides.length,language==='en'?3:4);
   for(const guide of selection.guides){assert.ok(staticHtml.includes(`href="${homeGuideLink(guide,language)}"`));if(language==='en'&&homeGuideEnglish[guide.id])assert.ok(text.includes(homeGuideEnglish[guide.id].title));}
   if(language==='en') assert.doesNotMatch(staticHtml, /href="(?:\/en)?\/guides\/happ-marshrutizaciya"/);
   assert.ok(!/[\u2013\u2014]/u.test(Object.values(homeCopy).flatMap(value=>typeof value==='object'&&value?.[language]?[value[language]]:[]).join(' ')));

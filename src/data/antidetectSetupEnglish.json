@@ -1,0 +1,316 @@
+{
+  "title": "How to set up an antidetect browser without getting flagged",
+  "seoTitle": "Antidetect browser setup: Dolphin and AdsPower | Hopscup",
+  "description": "Set up Dolphin Anty, AdsPower and ShardX: proxy, WebRTC, timezone, language and geo. Best settings and how to check your fingerprint on Pixelscan.",
+  "keywords": "antidetect browser setup, how to set up antidetect browser, dolphin anty settings, dolphin anty best settings, adspower settings, adspower webrtc, antidetect browser fingerprint check",
+  "intro": "First, what you actually need to change. Then ready settings for Dolphin Anty, AdsPower and ShardX.",
+  "badge": "Hopscup practical guide",
+  "returnHref": "/en/guides",
+  "returnLabel": "Back to guides",
+  "cover": {
+    "src": "/article/antidetect-setup/en/cover.webp",
+    "previewSrc": "/article/antidetect-setup/en/cover-preview.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "How to set up an antidetect browser without getting flagged"
+  },
+  "labels": {
+    "basics": "The basics",
+    "foundation": "An antidetect browser and a proxy do different jobs",
+    "proxy": "Where to get proxies",
+    "settings": "What is worth double-checking",
+    "free": "Which antidetect browser to take for free",
+    "connect": "Connecting a proxy",
+    "final": "Final check",
+    "check": "What to look at in checkers",
+    "dont": "Do not do this",
+    "mistakes": "Common setup mistakes",
+    "video": "Watch the video guide",
+    "fullVideo": "Full video guide on proxies and antidetect browsers"
+  },
+  "sections": [
+    {
+      "id": "dolphin",
+      "heading": "Dolphin Anty",
+      "steps": [
+        "Open Browser profiles and click Create profile.",
+        "Pick Windows and the current Chromium core. Generate a new fingerprint once, when you create the profile.",
+        "Add a proxy, wait for the connection check and see whether the IP and country are detected correctly.",
+        "Leave timezone, language and geolocation on Auto.",
+        "For WebRTC pick Altered. Do not leave Real with a proxy.",
+        "Do not touch Canvas, WebGL, Audio, Client Rects, CPU, memory and screen without a reason.",
+        "Create the profile and from then on launch it with the same saved fingerprint."
+      ],
+      "links": [
+        {
+          "label": "Open the Dolphin Anty page",
+          "href": "/en/antidetect/dolphin-anty"
+        }
+      ]
+    },
+    {
+      "id": "adspower",
+      "heading": "AdsPower",
+      "steps": [
+        "Click New Profile. For a regular profile pick SunBrowser, core version Auto and the right OS.",
+        "In the Proxy section pick Custom, paste the proxy and click Check Proxy.",
+        "Set Timezone, Location and Language to Based on IP.",
+        "For WebRTC pick the mode that sends it through the proxy over UDP. If your proxy does not support UDP, use the replace mode. Do not leave your real IP.",
+        "Leave WebGPU on Based on WebGL and the other fingerprint settings at their defaults.",
+        "Do not turn on a random fingerprint on every startup for a permanent account: the next time you log in, it should not suddenly become a different device.",
+        "Save the profile, launch it and check the IP and fingerprint."
+      ],
+      "links": [
+        {
+          "label": "Open the AdsPower page",
+          "href": "/en/antidetect/adspower"
+        }
+      ]
+    },
+    {
+      "id": "shardx",
+      "heading": "ShardX",
+      "steps": [
+        "Click Create Profile, enter a name and pick a suitable device template.",
+        "Turn off generating a new random fingerprint on every profile launch.",
+        "Keep automatic profile setup on.",
+        "Leave Timezone, Language and Geo on Auto: the values come from the IP of the connected proxy.",
+        "For Canvas, WebGL and Audio use Auto noise. Do not build values by hand.",
+        "Leave WebRTC on Auto. If you can choose the proxy, use SOCKS5 with UDP support.",
+        "Add a proxy, attach it to the profile, launch the browser and go to the check."
+      ],
+      "links": [
+        {
+          "label": "ShardX page",
+          "href": "/en/antidetect/shardx"
+        }
+      ]
+    }
+  ],
+  "copy": {
+    "foundation": [
+      { "text": "An antidetect browser creates a separate browser profile: its own cookies, history, local storage and device fingerprint. But on its own it does not change your IP. For that you need a proxy, or mobile data on your phone plus airplane mode." }
+    ],
+    "roles": [
+      {
+        "title": "Antidetect browser",
+        "text": "Spoofs and separates browser and device data."
+      },
+      {
+        "title": "Proxy",
+        "text": "Changes the profile's IP and network location."
+      }
+    ],
+    "mainRule": "The main rule: one profile should look like the same normal device, similar to a real user, every time it starts. In most antidetect browsers the basic settings are already done right.",
+    "settings": [
+      {
+        "name": "IP and proxy",
+        "value": "The profile must use the right IP. If accounts should not be linked to each other, do not put them on the same static proxy."
+      },
+      {
+        "name": "OS and User-Agent",
+        "value": "Set the OS based on your real device. If your PC runs Windows, make the new profile Windows too, not macOS or Linux."
+      },
+      {
+        "name": "Timezone",
+        "value": "Auto or based on your IP. The profile time must match the proxy's country and city."
+      },
+      {
+        "name": "Geolocation",
+        "value": "Auto or based on your IP."
+      },
+      {
+        "name": "Language",
+        "value": "Auto or based on your IP. English with a German IP looks normal, plenty of people live like that. A random mix of languages does not."
+      },
+      {
+        "name": "WebRTC",
+        "value": "Do not leave it on Real. Use spoofing, noise, a proxy-based mode or Auto."
+      },
+      {
+        "name": "Canvas and WebGL",
+        "value": "Keep the automatic stable fingerprint or the built-in noise. Do not change the GPU, Canvas and hardware to separate random values."
+      },
+      {
+        "name": "Do Not Track",
+        "value": "Usually Off. Most ordinary users do not have it turned on."
+      },
+      {
+        "name": "Screen and hardware",
+        "value": "Auto. Resolution, CPU, memory and GPU must fit the chosen device."
+      }
+    ],
+    "browserIntros": [
+      "A solid choice for regular account work. In most cases the default settings already fit.",
+      "There are more settings here, but that does not mean you have to change every one of them.",
+      "A free option with local profiles. Here too, it is better to leave the exact values to a ready template."
+    ],
+    "screenshots": [
+      {
+        "src": "/article/antidetect-setup/en/dolphin-profile-settings-1.png",
+        "alt": "Dolphin Anty: OS, User-Agent, WebRTC and the main fingerprint settings",
+        "caption": "Dolphin Anty: OS, User-Agent, WebRTC and the main fingerprint settings."
+      },
+      {
+        "src": "/article/antidetect-setup/en/dolphin-profile-settings-2.png",
+        "alt": "Dolphin Anty: timezone, language, geolocation and device settings",
+        "caption": "Dolphin Anty: timezone, language, geolocation and device settings."
+      },
+      {
+        "src": "/article/antidetect-setup/en/adspower-profile-settings-1.png",
+        "alt": "AdsPower: choosing the browser, operating system and User-Agent",
+        "caption": "AdsPower: choosing the browser, operating system and User-Agent."
+      },
+      {
+        "src": "/article/antidetect-setup/en/adspower-profile-settings-2.png",
+        "alt": "AdsPower: WebRTC through proxy UDP and the other settings based on IP",
+        "caption": "AdsPower: WebRTC through proxy UDP and the other settings based on IP."
+      },
+      {
+        "src": "/article/antidetect-setup/shardx-profile-settings.png",
+        "alt": "Example of ShardX profile settings",
+        "caption": "Example of ShardX profile settings"
+      }
+    ],
+    "checkers": [
+      {
+        "title": "Pixelscan",
+        "text": "Overall IP and fingerprint check",
+        "href": "https://pixelscan.net/"
+      },
+      {
+        "title": "BrowserLeaks",
+        "text": "WebRTC, Canvas, WebGL and DNS",
+        "href": "https://browserleaks.com/"
+      },
+      {
+        "title": "ipinfo.io",
+        "text": "IP, country and provider",
+        "href": "https://ipinfo.io/"
+      }
+    ],
+    "checks": [
+      [
+        { "text": "The site sees your proxy's IP, not your computer's real IP." }
+      ],
+      [
+        { "text": "If you use a datacenter proxy (IPv4) and the checker says Proxy/VPN detected, that is normal. It recognized a datacenter IP by its provider and address range, it did not find a leak of your real IP. For most ordinary tasks these proxies are fine. But on platforms with strong anti-fraud (betting sites, exchanges and so on) use only ISP, residential or mobile IPs." }
+      ],
+      [
+        { "text": "Country, timezone, geolocation and language match your geo." }
+      ],
+      [
+        { "text": "WebRTC does not show your real address." }
+      ],
+      [
+        { "text": "WebGL Vendor and Renderer look like a normal Intel, AMD or NVIDIA, not a random set." }
+      ],
+      [
+        { "text": "After you relaunch it, the same profile keeps the same fingerprint and cookies." }
+      ]
+    ],
+    "warning": "A green checker is no guarantee that an account will never get banned. Platforms also look at IP quality, account history and what you do.",
+    "mistakes": [
+      "Changing Canvas, WebGL, CPU, memory and screen to separate random values.",
+      "Generating a new fingerprint on every launch of a permanent profile.",
+      "A US proxy with a London timezone and geolocation from a third country.",
+      "Leaving WebRTC on Real after you connect a proxy.",
+      "Changing an account's proxy country all the time without a real need.",
+      "Creating a hundred profiles at once without checking one finished profile first."
+    ],
+    "closing": "In short: create a profile, double-check the settings (honestly, I usually do not even check), add a separate IP, for example with a proxy. I also have a 15-minute video that explains all the details."
+  },
+  "additions": {
+    "proxy": [
+      { "text": "For ordinary tasks IPv4 for $1 to $2 is enough, for strict platforms take ISP. If you pay by card, take " },
+      { "text": "Proxy-Seller", "serviceId": "p4" },
+      { "text": ". If you need SOCKS5 with UDP, take " },
+      { "text": "ShardX", "serviceId": "p1" },
+      { "text": ": it accepts crypto and works best with the ShardX antidetect browser. If you have many accounts and use them one at a time, mobile proxies from " },
+      { "text": "MobileProxy", "serviceId": "p6" },
+      { "text": " are more convenient. Promo code hopscup works almost everywhere." }
+    ],
+    "airplane": [
+      { "text": "Only a couple of accounts? Airplane mode is enough." }
+    ],
+    "proxyMore": {
+      "href": "/en/proxy-vpn",
+      "text": "All proxies on the site"
+    },
+    "free": [
+      { "text": "For 2 or 3 accounts you do not need to pay for an antidetect browser at all. " },
+      { "text": "AdsPower", "serviceId": "ant-adspower", "internal": true },
+      { "text": " gives 2 free profiles, " },
+      { "text": "Dolphin Anty", "serviceId": "ant-dolphin", "internal": true },
+      { "text": " 3, " },
+      { "text": "GoLogin", "serviceId": "ant-gologin", "internal": true },
+      { "text": " 3. " },
+      { "text": "ShardX", "serviceId": "ant-shardx", "internal": true },
+      { "text": " and " },
+      { "text": "Donut Browser", "serviceId": "ant-donut", "internal": true },
+      { "text": " are free with no profile limit, profiles are stored on your PC." }
+    ],
+    "freeMore": [
+      { "text": "All free plans and their limits are in " },
+      { "text": "a separate guide", "href": "/en/guides/besplatnye-antidetekt-brauzery" },
+      { "text": "." }
+    ],
+    "freeAction": {
+      "label": "All antidetect browsers with pricing",
+      "href": "/en/antidetect"
+    },
+    "connection": "Proxies come as a string IP:port:login:password. In the profile pick SOCKS5, paste the data into the fields and click Check. If it passes, save the profile and launch it."
+  },
+  "checklist": {
+    "heading": "In short: what to do",
+    "items": [
+      [
+        { "text": "Set the OS like your PC, everything else on Auto or based on IP." }
+      ],
+      [
+        { "text": "A separate IP for each profile: a SOCKS5 proxy or airplane mode." }
+      ],
+      [
+        { "text": "Do not leave WebRTC on Real." }
+      ],
+      [
+        { "text": "Do not tweak Canvas, WebGL and hardware by hand." }
+      ],
+      [
+        { "text": "Check one profile in a checker, and only then create the rest." }
+      ]
+    ],
+    "sourcesHeading": "Where to get them:",
+    "sources": [
+      {
+        "label": "Free antidetect browsers",
+        "links": [
+          { "text": "AdsPower", "serviceId": "ant-adspower" },
+          { "text": "Dolphin Anty", "serviceId": "ant-dolphin" },
+          { "text": "ShardX", "serviceId": "ant-shardx", "internal": true }
+        ]
+      },
+      {
+        "label": "Proxies",
+        "links": [
+          { "text": "ShardX", "serviceId": "p1" },
+          { "text": "Proxy-Seller", "serviceId": "p4" },
+          { "text": "MobileProxy", "serviceId": "p6" }
+        ]
+      }
+    ],
+    "note": [
+      { "text": "Promo code " },
+      { "text": "hopscup", "strong": true },
+      { "text": " works almost everywhere." }
+    ],
+    "action": {
+      "href": "/en/antidetect",
+      "label": "All antidetect browsers"
+    },
+    "secondaryAction": {
+      "href": "/en/proxy-vpn",
+      "label": "Proxies and VPN"
+    }
+  }
+}

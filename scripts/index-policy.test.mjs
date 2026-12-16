@@ -52,7 +52,7 @@ test('guide canonicals follow the available translations, independently of index
   assert.equal(getCanonicalPath('/es/antidetect'), '/en/antidetect');
   for (const page of guidePages) for (const prefix of ['', '/en', '/es', '/zh', '/ko']) {
     const route = '/guides/' + page.slug;
-    const english = prefix && ['guide-mobile-antidetect', 'guide-free-antidetect'].includes(page.id);
+    const english = prefix && page.hasEnglish;
     assert.equal(getCanonicalPath(prefix + route), english ? '/en' + route : route);
   }
   assert.deepEqual(getIndexAlternates('/en/guides/antidetekt-na-telefone'), []);
