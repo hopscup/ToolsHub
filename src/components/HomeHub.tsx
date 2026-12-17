@@ -13,7 +13,7 @@ export function HomeHub({ language, services, guides }: Props) {
   const text = (copy: { ru: string; en: string }) => copy[language];
   return <div data-home-hub className="space-y-16">
     <section id="home-tasks" aria-labelledby="home-tasks-title">
-      <h2 id="home-tasks-title" tabIndex={-1} className="font-display text-2xl md:text-3xl font-black text-white mb-3 focus:outline-none">{text(homeCopy.tasksTitle)}</h2>
+      <h2 id="home-tasks-title" tabIndex={-1} className="font-display text-2xl md:text-3xl font-black text-white mb-3">{text(homeCopy.tasksTitle)}</h2>
       <p className="text-sm md:text-base text-white/60 leading-relaxed mb-8">{text(homeCopy.tasksSubtitle)}</p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 w-full">
         {getHomeTasks(language).map(task => {

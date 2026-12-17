@@ -65,8 +65,16 @@
   filter: blur(80px);
 }
 
-.proxy-guide-article {
+:root {
   --article-anchor-offset: 84px;
+}
+
+/* Keyboard scrolling can leave the next link behind the sticky article header. */
+html:has(.proxy-guide-article :is(a, button):focus-visible) {
+  scroll-padding-block-start: var(--article-anchor-offset);
+}
+
+.proxy-guide-article {
   overflow: clip;
   color-scheme: dark;
   transition: background-color 180ms ease, color 180ms ease;
@@ -74,6 +82,10 @@
 
 .proxy-guide-article :is(h2, h3, section)[id] {
   scroll-margin-top: var(--article-anchor-offset);
+}
+
+.proxy-guide-article :is(a[href], button, [tabindex]) {
+  scroll-margin-block-start: var(--article-anchor-offset);
 }
 
 .proxy-guide-article .article-toc a[aria-current="location"] {

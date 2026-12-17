@@ -48,11 +48,13 @@ export const ArticleChecklist = ({ items, sources, heading = 'Коротко: ч
       {note.length > 0 && <p className="mt-3 text-xs font-medium leading-5 text-white/40">{note.map((part, index) => part.strong
         ? <strong key={index} className="font-bold text-brand-purple">{part.text}</strong>
         : <span key={index}>{part.text}</span>)}</p>}
-      {[action, secondaryAction].map(link => link && (
-        <a key={link.href} href={link.href} className="mt-3 inline-flex [&+a]:ml-3 min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-purple px-5 py-3 text-xs font-black uppercase text-white transition-colors hover:bg-white hover:text-brand-purple">
-          {link.label}<Search aria-hidden="true" className="h-4 w-4" />
-        </a>
-      ))}
+      <div className="mt-3 flex flex-wrap gap-3">
+        {[action, secondaryAction].map(link => link && (
+          <a key={link.href} href={link.href} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-purple px-5 py-3 text-xs font-black uppercase text-white transition-colors hover:bg-white hover:text-brand-purple">
+            {link.label}<Search aria-hidden="true" className="h-4 w-4" />
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 );

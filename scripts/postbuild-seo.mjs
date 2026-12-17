@@ -2295,11 +2295,6 @@ await writeFile(
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#08050d" />
     <title>Страница не найдена | Hopscup</title>
-    <script>
-      try {
-        if (localStorage.getItem('hopscup-site-theme') === 'light') document.documentElement.dataset.siteTheme = 'light';
-      } catch {}
-    </script>
     <style>
       :root { color-scheme: dark; font-family: Inter, Arial, sans-serif; }
       body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #08050d; color: #fff; }
@@ -2307,8 +2302,7 @@ await writeFile(
       img { width: 72px; height: 72px; border-radius: 16px; }
       h1 { margin: 24px 0 12px; font-size: clamp(32px, 8vw, 56px); }
       p { color: #a9a3b2; line-height: 1.6; }
-      a { display: inline-block; margin-top: 20px; padding: 14px 22px; border-radius: 12px; background: #9d58ff; color: #fff; text-decoration: none; font-weight: 700; }
-      html[data-site-theme="light"] a { background-color: #7e1bff; }
+      a { display: inline-block; margin-top: 20px; padding: 14px 22px; border-radius: 12px; background: #7e1bff; color: #fff; text-decoration: none; font-weight: 700; }
     </style>
   </head>
   <body>

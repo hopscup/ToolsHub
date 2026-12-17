@@ -33,7 +33,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.proxyGuideTitle}
                 </h2>
 
@@ -246,7 +246,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                   <Search className="w-7 h-7 text-brand-purple" />
                 </div>
 
-                <h2 className="text-3xl font-display font-bold mb-4 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-4 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.proxyChecker}
                 </h2>
 
@@ -322,7 +322,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.antidetectGuideTitle}
                 </h2>
 
@@ -511,7 +511,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.activatorGuideTitle}
                 </h2>
 
@@ -737,7 +737,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.guideTitle}
                 </h2>
 
@@ -911,7 +911,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.referralGuideTitle}
                 </h2>
 
@@ -1048,7 +1048,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.steamGuideTitle}
                 </h2>
 
@@ -1187,7 +1187,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.cardGuideTitle}
                 </h2>
 
