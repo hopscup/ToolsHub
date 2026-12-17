@@ -18,13 +18,15 @@ export function createChunkRecovery({storage,reload,showMessage}) {
         return true;
       }
     } catch {}
-    showMessage();
+    showMessage(error);
     return true;
   };
 }
 
 export function installChunkRecovery(target) {
-  const showMessage = () => {
+  const showMessage = error => {
+    const missingStyles = /Unable to preload CSS|Loading CSS chunk/i.test(error?.message || error);
+    if (missingStyles) target.document.documentElement.dataset.stylesMissing = 'true';
     const show = () => {
       if (target.document.querySelector('[data-site-update]')) return;
       const layer = target.document.createElement('div');
@@ -41,7 +43,7 @@ export function installChunkRecovery(target) {
       title.textContent = english ? 'The site was updated. Please refresh the page.' : 'Сайт обновился, обновите страницу';
       const button = target.document.createElement('button');
       button.type = 'button';
-      button.textContent = english ? 'Refresh page' : 'Обновить страницу';
+      button.textContent = english ? (missingStyles ? 'Reload the page' : 'Refresh page') : 'Обновить страницу';
       button.addEventListener('click', () => target.location.reload());
       panel.append(title, button); layer.append(panel); target.document.body.append(layer); button.focus();
     };
@@ -60,6 +62,13 @@ export function installChunkRecovery(target) {
     const node = event.target;
     if (node?.tagName === 'SCRIPT' && /\/assets\/[^/]+\.js(?:$|\?)/.test(node.src || '')) {
       recover(new Error('Failed to load module script'));
+    }
+    if (node?.tagName === 'LINK' && node.relList.contains('stylesheet') && node.href) {
+      let url;
+      try { url = new URL(node.href); } catch { return; }
+      if (url.origin === target.location.origin && /^\/assets\/.+\.css$/i.test(url.pathname)) {
+        recover(new Error('Unable to preload CSS'));
+      }
     }
   }, true);
 }

@@ -14,7 +14,8 @@ const browser=await chromium.launch({executablePath:process.env.PERFORMANCE_BROW
 const report={matrix:[],recovery:[],navigation:[],videos:[],errors:[],analytics:[],passed:false};
 const routes=process.env.PERFORMANCE_ROUTES?.split(',')||['/','/en','/proxy-vpn','/guides','/proxy-vpn/luchshie-proksi','/proxy-vpn/proxywing','/guides/youtube-ferma','/crypto-exchange/qr-sbp'];
 const routeName=route=>route.replaceAll('/','-').replace(/^-|-$/g,'')||'home';
-async function contextFor(width,theme,slow=true) {
+const recoveryOnly=process.argv.includes('--recovery-only');
+async function contextFor(width,theme,slow=true,errors=report.errors) {
   const mobile=width===390;
   const context=await browser.newContext({viewport:{width,height:mobile?844:1000},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
   await context.addInitScript(value=>{
@@ -26,7 +27,7 @@ async function contextFor(width,theme,slow=true) {
     new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput){window.__layoutShifts+=entry.value;window.__layoutShiftDetails.push({value:entry.value,sources:entry.sources?.map(source=>({html:source.node?.outerHTML?.slice(0,220),before:source.previousRect.toJSON(),after:source.currentRect.toJSON()}))});}}).observe({type:'layout-shift',buffered:true});
   },theme);
   const page=await context.newPage();page.setDefaultTimeout(30000);
-  page.on('console',message=>{if(['error','warning'].includes(message.type()))report.errors.push({width,theme,type:message.type(),message:message.text(),url:page.url()});});
+  page.on('console',message=>{if(['error','warning'].includes(message.type()))errors.push({width,theme,type:message.type(),message:message.text(),url:page.url()});});
   page.on('pageerror',error=>report.errors.push({width,theme,type:'pageerror',message:error.message,url:page.url()}));
   if(mobile&&slow){const cdp=await context.newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:1600000/8,uploadThroughput:750000/8,connectionType:'cellular4g'});}
   return {context,page};
@@ -44,7 +45,7 @@ async function recordOpening(page,destination) {
   return async()=>{clearInterval(timer);await cdp.send('Page.stopScreencast');await cdp.detach();ffmpeg.stdin.end();await finished;};
 }
 try {
-  if(!process.env.PERFORMANCE_EXTRAS_ONLY)for(const width of process.env.PERFORMANCE_WIDTHS?.split(',').map(Number)||[1440,390])for(const theme of process.env.PERFORMANCE_THEMES?.split(',')||['dark','light']) {
+  if(!recoveryOnly && !process.env.PERFORMANCE_EXTRAS_ONLY)for(const width of process.env.PERFORMANCE_WIDTHS?.split(',').map(Number)||[1440,390])for(const theme of process.env.PERFORMANCE_THEMES?.split(',')||['dark','light']) {
     const {context,page}=await contextFor(width,theme);
     for(const route of routes) {
       let release;
@@ -81,7 +82,7 @@ try {
     }
     await context.close();
   }
-  if(!process.env.PERFORMANCE_NO_EXTRAS) {
+  if(!recoveryOnly && !process.env.PERFORMANCE_NO_EXTRAS) {
   // Before hydration these remain ordinary anchors; browser Back restores the catalogue.
   for(const width of [1440,390]) {
     const {context,page}=await contextFor(width,'dark',false);let release;const gate=new Promise(resolve=>{release=resolve;});
@@ -108,34 +109,93 @@ try {
     const duplicates=await staticPage.evaluate(()=>{const seen=new Set(),duplicates=[];for(const node of document.querySelectorAll('[id]')){if(seen.has(node.id))duplicates.push(node.id);seen.add(node.id);}return duplicates;});assert.deepEqual(duplicates,[]);
   }
   await withoutJs.close();
-  // A genuine HTTP 404 exercises both the early bootstrap and all dynamic import paths.
-  for(const [name,route,pattern]of [
-    ['entry','/proxy-vpn',/\/assets\/index-[\w-]+\.js$/],
-    ['styles','/proxy-vpn',/\/assets\/index-[\w-]+\.css$/],
-    ['app','/proxy-vpn',/\/assets\/App-[\w-]+\.js$/],
-    ['catalogue','/proxy-vpn',/\/assets\/ru-[\w-]+\.js$/],
-    ['editorial','/proxy-vpn/proxywing',/\/assets\/p3-[\w-]+\.js$/],
-    ['article','/guides/youtube-ferma',/\/assets\/YoutubeFarmGuideArticle-[\w-]+\.js$/],
-    ['tools','/proxy-vpn',/\/assets\/CatalogToolsDialogs-[\w-]+\.js$/],
-    ['search','/proxy-vpn',/\/assets\/_virtual_client-search-[\w-]+\.js$/],
-  ]) {
-    const context=await browser.newContext();await context.addInitScript(()=>localStorage.setItem('hopscup-analytics-consent','denied'));
-    const page=await context.newPage();let navigations=0,missing=0;
-    page.on('framenavigated',frame=>{if(frame===page.mainFrame()&&frame.url().startsWith(server.base))navigations++;});
-    await context.route('**/*',request=>{if(isAnalyticsUrl(request.request().url())||isWorkstationInjectionUrl(request.request().url()))return fulfillBlockedAnalytics(request);if(pattern.test(new URL(request.request().url()).pathname)){missing++;return request.fulfill({status:404,contentType:'application/javascript',body:''});}return request.continue();});
-    await page.goto(server.base+route,{waitUntil:'commit'});
-    if(name==='search'){
-      await page.waitForFunction(()=>document.documentElement.dataset.indexPolicyPath==='/proxy-vpn');await page.locator('.site-search-field input').fill('missing-chunk');
-      await page.waitForURL(url=>url.pathname==='/proxy-vpn',{waitUntil:'commit'});await page.waitForFunction(()=>sessionStorage.getItem('hopscup-chunk-reload-attempted')==='1');
-      while(navigations<2)await page.waitForTimeout(100);
-      await page.waitForFunction(()=>document.documentElement.dataset.indexPolicyPath==='/proxy-vpn');await page.locator('.site-search-field input').fill('missing-chunk');
-    }
-    await page.locator('[data-site-update]').waitFor({timeout:30000});await page.waitForTimeout(1000);
-    assert.equal(navigations,2,name+': more than one automatic reload');assert.ok(missing>=2,name);
-    assert.equal(await page.getByRole('button',{name:'Обновить страницу',exact:true}).count(),1);
-    assert.ok((await page.locator('#root').textContent()).length>100);
-    await page.screenshot({path:output+'/stale-'+name+'.png'});report.recovery.push({name,navigations,missing,message:true});console.log(JSON.stringify(report.recovery.at(-1)));await context.close();
   }
+  // HTTP 404s exercise the early bootstrap, including when React cannot start.
+  if (!process.env.PERFORMANCE_NO_EXTRAS || recoveryOnly) {
+    const css = /^\/assets\/index-[\w-]+\.css$/;
+    const external = 'https://styles.invalid/assets/index-external.css';
+    const cases = [
+      ['entry','/proxy-vpn',/\/assets\/index-[\w-]+\.js$/],
+      ['styles','/proxy-vpn',/\/assets\/index-[\w-]+\.css$/],
+      ['app','/proxy-vpn',/\/assets\/App-[\w-]+\.js$/],
+      ['catalogue','/proxy-vpn',/\/assets\/ru-[\w-]+\.js$/],
+      ['editorial','/proxy-vpn/proxywing',/\/assets\/p3-[\w-]+\.js$/],
+      ['article','/guides/youtube-ferma',/\/assets\/YoutubeFarmGuideArticle-[\w-]+\.js$/],
+      ['tools','/proxy-vpn',/\/assets\/CatalogToolsDialogs-[\w-]+\.js$/],
+      ['search','/proxy-vpn',/\/assets\/_virtual_client-search-[\w-]+\.js$/],
+      ['styles-once','/proxy-vpn',css],
+      ['styles-external','/proxy-vpn',/^\/assets\/index-external\.css$/],
+      ['styles-app','/proxy-vpn',/^\/assets\/App-[\w-]+\.css$/],
+    ];
+    for (const lang of ['ru','en']) for (const theme of ['dark','light']) {
+      cases.push(['styles-'+lang+'-'+theme, (lang==='en'?'/en':'')+'/proxy-vpn', css, 390, theme]);
+    }
+    for (const [name,route,pattern,width=1440,theme='dark'] of cases) {
+      const {context,page}=await contextFor(width,theme,true,[]);
+      let navigations=0, missing=0, restored=false;
+      page.on('framenavigated',frame=>{
+        if(frame===page.mainFrame() && frame.url().startsWith(server.base)) navigations++;
+      });
+      await context.route('**/*',request=>{
+        const url=request.request().url();
+        if (isAnalyticsUrl(url)||isWorkstationInjectionUrl(url)) return fulfillBlockedAnalytics(request);
+        if (!restored && pattern.test(new URL(url).pathname)) {
+          missing++;
+          restored=name==='styles-once';
+          return request.fulfill({status:404,contentType:name.startsWith('styles')?'text/css':'application/javascript',body:''});
+        }
+        return request.continue();
+      });
+      await page.goto(server.base+route,{waitUntil:'commit'});
+      if (name==='search') {
+        const input=page.locator('.site-search-field input');
+        await Promise.all([page.waitForEvent('framenavigated',frame=>frame===page.mainFrame()),input.fill('missing-chunk')]);
+        await input.fill('missing-chunk');
+      }
+      const panel=page.locator('[data-site-update]');
+      const checkStyled=async()=>{
+        await page.locator('.site-search-field').waitFor();
+        assert.equal(await page.locator('.site-search-field').evaluate(el=>getComputedStyle(el).display),'flex',name);
+        assert.equal(await panel.count(),0,name);
+      };
+      const ignored=name==='styles-external';
+      if (ignored) {
+        await checkStyled();
+        await page.evaluate(href=>new Promise((resolve,reject)=>{
+          const link=document.createElement('link');
+          link.rel='stylesheet';link.href=href;link.onload=()=>reject(Error('Expected 404'));link.onerror=()=>resolve();
+          document.head.append(link);
+        }),external);
+      }
+      const message=!ignored && name!=='styles-once';
+      if (message) {
+        await panel.waitFor();
+        const button=panel.getByRole('button',{name:route.startsWith('/en/')?'Reload the page':'Обновить страницу',exact:true});
+        await button.waitFor();
+        assert.equal(await panel.count(),1,name);
+        assert.equal(await panel.locator('#site-update-title').isVisible(),true,name);
+        assert.ok((await button.boundingBox()).height>=44,name);
+        await page.screenshot({path:output+'/stale-'+name+'.png'});
+      } else {
+        await checkStyled();
+      }
+      await page.waitForTimeout(1000);
+      assert.equal(navigations,ignored?1:2,name);
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('hopscup-chunk-reload-attempted')),ignored?null:'1',name);
+      assert.equal(await panel.count(),Number(message),name);
+      assert.ok(message?missing>=2:missing===1,name);
+      report.recovery.push({name,navigations,missing,message});
+      console.log(JSON.stringify(report.recovery.at(-1)));
+      if (name==='styles') {
+        restored=true;
+        await Promise.all([page.waitForEvent('framenavigated',frame=>frame===page.mainFrame()),panel.locator('button').click()]);
+        await checkStyled();
+        assert.equal(navigations,3);
+      }
+      await context.close();
+    }
+  }
+  if(!process.env.PERFORMANCE_NO_EXTRAS && !recoveryOnly) {
   for(const theme of ['dark','light'])for(const [name,route]of [['home','/'],['card','/proxy-vpn/proxywing']]) {
     const {context,page}=await contextFor(390,theme);
     await context.route('**/*',request=>isAnalyticsUrl(request.request().url())||isWorkstationInjectionUrl(request.request().url())?fulfillBlockedAnalytics(request):request.continue());
