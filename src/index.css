@@ -165,8 +165,12 @@ body:has(dialog[data-article-image-viewer][open]) {
   color: #625c68 !important;
 }
 
-.proxy-guide-article[data-antidetect-setup][data-article-theme="light"] [data-article-checklist] li::marker,
-.proxy-guide-article[data-imported-checklist][data-article-theme="light"] [data-article-checklist] li::marker {
+.proxy-guide-article[data-article-theme="light"] :is(a, button).bg-brand-purple {
+  background-color: var(--site-accent) !important;
+  color: #fff !important;
+}
+
+.proxy-guide-article[data-article-theme="light"] [data-article-checklist] li::marker {
   color: #625c68;
 }
 
