@@ -1,0 +1,404 @@
+{
+  "title": "Change your IP address with airplane mode | Hopscup",
+  "heading": "How to change your IP with airplane mode on a phone and PC",
+  "description": "Does airplane mode change your IP? Usually yes. Step by step for Android, iPhone and a PC over USB or Wi-Fi, and what to do if it stays the same.",
+  "keywords": "does airplane mode change ip address, how to change ip address with airplane mode, how to change ip address on phone, change ip address on android, change ip address on iphone, mobile ip address change, usb tethering ip",
+  "subtitle": "The cheapest way to change your IP: turn airplane mode on and off. It works on Android and iPhone, and on a computer too if you share the connection over USB or Wi-Fi. No proxies, no subscriptions, just your own SIM card with mobile data.",
+  "cover": {
+    "src": "/article/mobile-ip/en/cover.webp",
+    "previewSrc": "/article/mobile-ip/en/cover-preview.webp",
+    "alt": "How to change your IP on a phone with airplane mode",
+    "width": 1280,
+    "height": 720
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "why",
+      "text": "Why it works",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "A mobile IP is one of the most trusted kinds. Sites trust a big mobile carrier more than a tiny local internet provider: millions of people across the country share the carrier's addresses, while the small provider serves one town. And if a hundred people from that town use the same site, anti-fraud systems already find it suspicious."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "A couple of years ago I registered account farms this way at almost no cost."
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "heading": "What you need",
+      "text": "A phone, a SIM card with mobile data and a plan that allows hotspot or tethering. 5 to 10 GB of data is usually enough. For a PC you also need a USB cable or Wi-Fi. One SIM, your own: you do not need to turn on data on every SIM you buy."
+    },
+    {
+      "type": "heading",
+      "id": "phone",
+      "text": "Changing your IP on a phone",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Turn on airplane mode (on Android it is sometimes called flight mode) for 3 to 10 seconds, turn it off and wait for the network to come back. I show it on a Xiaomi, but on an iPhone it works exactly the same way."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/mobile-ip/en/airplane-mode.webp",
+      "caption": "Turn on airplane mode for a few seconds.",
+      "alt": "Airplane mode button in the Android quick settings panel",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Check your new IP on "
+        },
+        {
+          "text": "ipinfo.io",
+          "href": "https://ipinfo.io/"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "Whoer",
+          "href": "https://whoer.net/"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The IP does not always change completely. It might go from 111.26.251.145 to 111.26.251.146. For Telegram bots and most sites that is more than enough. For platforms with strict anti-fraud it is better if at least the last two numbers change. If they did not, turn airplane mode on again and hold it longer."
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "If you worry that your account keeps getting a different IP, that is normal: mobile internet changes its address several times a day anyway. What matters is that your geo stays the same."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "computer",
+      "text": "Changing your IP on a PC",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "id": "android",
+      "text": "Option 1: over USB (Android)",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "With a USB cable connected to your PC, your phone becomes a modem right next to you, and you can change the IP whenever you want."
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "icon": "usb",
+      "heading": "Take a USB cable",
+      "text": "Connect the cable to your phone and your computer."
+    },
+    {
+      "type": "image",
+      "src": "/article/mobile-ip/usb-cable.jpg",
+      "caption": "A regular data cable will do.",
+      "alt": "USB cable for connecting a phone to a computer",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Open the settings on your phone. On most Android phones it is Settings, Hotspot and tethering, USB tethering. On a Xiaomi look in the Wi-Fi hotspot settings and turn on USB tethering."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/mobile-ip/en/android-usb-modem.webp",
+      "caption": "On a Xiaomi, open the Wi-Fi hotspot settings and turn on USB tethering.",
+      "alt": "Turning on USB tethering in the Xiaomi hotspot settings",
+      "compact": true
+    },
+    {
+      "type": "step",
+      "icon": "monitor",
+      "heading": "Confirm the network on your PC",
+      "text": "When Windows shows the new network window, click Yes."
+    },
+    {
+      "type": "image",
+      "src": "/article/mobile-ip/en/windows-network-confirmation.webp",
+      "caption": "When Windows finds the new network, allow your PC to be discoverable by other devices.",
+      "alt": "Windows new network window with the Yes button",
+      "compact": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "And everything works. Change the IP with airplane mode on your phone, and in 10 to 15 seconds it changes on your PC too."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Do not forget to check on "
+        },
+        {
+          "text": "ipinfo.io",
+          "href": "https://ipinfo.io/"
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "Whoer",
+          "href": "https://whoer.net/"
+        },
+        {
+          "text": " that the IP really changes. This does not work on every plan or in every country."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/article/mobile-ip/en/new-ip-check-2ip.webp",
+      "caption": "After reconnecting, open an IP checker and make sure the IP address has changed.",
+      "alt": "Checking the new IP address after reconnecting",
+      "compact": true
+    },
+    {
+      "type": "heading",
+      "id": "wifi",
+      "text": "Option 2: over Wi-Fi",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Turn on the hotspot on your phone and connect your computer to it like to any Wi-Fi network. It works the same way: tap airplane mode on the phone, and in 10 to 15 seconds your PC has a new IP. The downside: the phone drains faster and the connection is a little less stable than with a cable."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "warning": true,
+      "text": "Make sure your computer does not switch back to your home Wi-Fi by accident. It happens, and then all your profiles end up on your home IP."
+    },
+    {
+      "type": "heading",
+      "id": "iphone",
+      "text": "iPhone and PC",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "On an iPhone you turn on sharing in Settings, Personal Hotspot, Allow Others to Join. Over Wi-Fi it works right away. Over a cable it also works right away on a Mac, but on Windows you need iTunes or the Apple Devices app: without it the computer will not see the iPhone as a modem."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I have not connected an iPhone to a PC with a cable myself, I only used it on the phone. The usual steps:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Install Apple Devices or iTunes on Windows."
+          }
+        ],
+        [
+          {
+            "text": "Connect the iPhone with a cable and tap Trust on the phone."
+          }
+        ],
+        [
+          {
+            "text": "Turn on Personal Hotspot. The PC gets internet through the iPhone, and airplane mode on the phone changes the IP the same way."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "limits",
+      "text": "Limitations",
+      "level": 2
+    },
+    {
+      "type": "list",
+      "items": [
+        [
+          {
+            "text": "One IP for everything. If 5 profiles are open at the same time, they all share one address. So work one at a time: profile, airplane mode, next profile. For Telegram bots and tap-to-earn games you could run even 100 accounts like this (the simplest and most basic example)."
+          }
+        ],
+        [
+          {
+            "text": "The geo is always your own country. If a site or a crypto project does not work in your country, or cuts features there, you need a proxy in the right country. See the "
+          },
+          {
+            "text": "Proxies and VPN section",
+            "href": "/en/proxy-vpn"
+          },
+          {
+            "text": " of my site."
+          }
+        ],
+        [
+          {
+            "text": "It does not work with every carrier or in every country. If the IP does not change, hold airplane mode for 20 to 30 seconds or restart the phone. Still the same address? Then your carrier does not work this way, and mobile proxies are what is left."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "proxies",
+      "text": "When airplane mode is no longer enough",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "When you have a lot of accounts, tapping airplane mode by hand gets old fast. Then I take proxies: datacenter, ISP or mobile."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I have been using "
+        },
+        {
+          "text": "MobileProxy",
+          "serviceId": "p6"
+        },
+        {
+          "text": " for more than three years. They have a free 3-hour trial and promo code hopscup for 20% off."
+        }
+      ]
+    },
+    {
+      "type": "mobile-cta"
+    },
+    {
+      "type": "links",
+      "primary": true,
+      "links": [
+        {
+          "label": "All proxies on the site",
+          "href": "/en/proxy-vpn"
+        }
+      ]
+    },
+    {
+      "type": "checklist"
+    }
+  ],
+  "checklist": {
+    "heading": "In short: what to do",
+    "items": [
+      [
+        {
+          "text": "A couple of accounts: turn airplane mode on and off, check the IP on "
+        },
+        {
+          "text": "ipinfo.io",
+          "href": "https://ipinfo.io/"
+        },
+        {
+          "text": ", get to work."
+        }
+      ],
+      [
+        {
+          "text": "Working from a PC: share the connection over USB or Wi-Fi and make sure the PC does not switch to your home Wi-Fi."
+        }
+      ],
+      [
+        {
+          "text": "Profiles only one at a time: one IP for all of them."
+        }
+      ],
+      [
+        {
+          "text": "Need another country or a lot of accounts: mobile proxies."
+        }
+      ]
+    ],
+    "sourcesHeading": "Where to get mobile proxies:",
+    "sources": [
+      {
+        "label": "",
+        "links": [
+          {
+            "text": "MobileProxy",
+            "serviceId": "p6"
+          },
+          {
+            "text": "ProxyWing",
+            "serviceId": "p3"
+          },
+          {
+            "text": "Proxy-Seller",
+            "serviceId": "p4"
+          }
+        ]
+      }
+    ],
+    "note": [
+      {
+        "text": "Promo code "
+      },
+      {
+        "text": "hopscup",
+        "strong": true
+      },
+      {
+        "text": " works almost everywhere."
+      }
+    ],
+    "action": {
+      "label": "All proxies on the site",
+      "href": "/en/proxy-vpn"
+    }
+  }
+}

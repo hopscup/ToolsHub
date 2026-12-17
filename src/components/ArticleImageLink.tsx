@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 type ImageViewerProps = {
+  english?: boolean;
   src: string;
   alt: string;
   caption?: string;
@@ -11,7 +12,7 @@ type ImageViewerProps = {
   trigger: HTMLAnchorElement | null;
 };
 
-const ImageViewer = ({ src, alt, caption, onClose, trigger }: ImageViewerProps) => {
+const ImageViewer = ({ english, src, alt, caption, onClose, trigger }: ImageViewerProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useLayoutEffect(() => {
@@ -47,7 +48,7 @@ const ImageViewer = ({ src, alt, caption, onClose, trigger }: ImageViewerProps) 
       onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}
       className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col items-center justify-center gap-3 border-0 bg-black/90 px-4 pb-5 pt-20 text-white backdrop:bg-transparent open:flex md:px-12 md:pb-8">
-      <button type="button" onClick={onClose} aria-label="Закрыть изображение" autoFocus
+      <button type="button" onClick={onClose} aria-label={english ? 'Close image' : 'Закрыть изображение'} autoFocus
         className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#17131e] text-white shadow-lg transition-colors hover:border-brand-purple hover:text-brand-purple focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-purple md:right-6 md:top-5">
         <X aria-hidden="true" className="h-5 w-5" />
       </button>
@@ -58,7 +59,8 @@ const ImageViewer = ({ src, alt, caption, onClose, trigger }: ImageViewerProps) 
   );
 };
 
-export const ArticleImageLink = ({ src, alt, caption, className, children }: {
+export const ArticleImageLink = ({ src, alt, caption, className, children, english = false }: {
+  english?: boolean;
   src: string;
   alt: string;
   caption?: string;
@@ -72,7 +74,7 @@ export const ArticleImageLink = ({ src, alt, caption, className, children }: {
   return (
     <>
       <a ref={triggerRef} href={src} target="_blank" rel="noopener noreferrer" data-article-image-link
-        aria-label={`Открыть изображение: ${alt}`} aria-haspopup="dialog"
+        aria-label={`${english ? 'Open image' : 'Открыть изображение'}: ${alt}`} aria-haspopup="dialog"
         className={`${className || ''} cursor-zoom-in`}
         onClick={event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -81,7 +83,7 @@ export const ArticleImageLink = ({ src, alt, caption, className, children }: {
         }}>
         {children}
       </a>
-      {open && <ImageViewer src={src} alt={alt} caption={caption} onClose={close} trigger={triggerRef.current} />}
+      {open && <ImageViewer english={english} src={src} alt={alt} caption={caption} onClose={close} trigger={triggerRef.current} />}
     </>
   );
 };

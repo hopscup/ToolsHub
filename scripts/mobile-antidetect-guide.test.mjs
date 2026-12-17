@@ -59,7 +59,7 @@ test('English guide and fallback copies use approved text, metadata and EN desti
   assert.equal(checklist.items.length, 5);
   const links = all([en.blocks, checklist]).filter(node => node.href);
   assert.ok(links.every(link => link.href.startsWith('/en/') || getExternalLinkRel(link.href)?.includes('sponsored')));
-  assert.ok(!links.some(link => link.href.includes('airplane-mode')));
+  assert.equal(links.filter(link => link.href === '/en/guides/mobile-ip-airplane-mode').length, 5);
   for (const id of ['ant-gologin-mobile', 'ant-octo-mobile', 'ant-vmos-cloud', 'p3', 'p4', 'p6']) {
     assert.ok(links.some(link => link.href === OFFERS.find(offer => offer.id === id).url), id);
   }

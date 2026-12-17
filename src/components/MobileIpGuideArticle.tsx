@@ -23,9 +23,9 @@ import { ArticleImageLink } from './ArticleImageLink';
 import { getExternalLinkRel } from '../lib/externalLinks.js';
 import { trackAnalyticsEvent } from '../analytics';
 import { proxyProviders } from '../data/proxyGuideContent.js';
-import { mobileIpGuideMeta, mobileIpGuideBlocks, mobileIpGuideToc, mobileIpChecklist, mobileIpProvider } from '../data/mobileIpGuideContent.js';
+import { getMobileIpGuide } from '../data/mobileIpGuideContent.js';
 
-type ArticleTheme = 'dark' | 'light';
+type GuideOffer = { id: string; name: string; url: string };
 
 
 type Segment = { text: string; href?: string };
@@ -37,16 +37,16 @@ type MobileIpBlock =
   | { type: 'info'; heading: string; text: string }
   | { type: 'step'; icon: string; heading: string; text: string }
   | { type: 'links'; links: { label: string; href: string }[]; primary?: boolean }
-  | { type: 'list'; items: Segment[][] }
+  | { type: 'list'; ordered?: boolean; items: Segment[][] }
   | { type: 'mobile-cta' | 'checklist' };
-const articleBlocks = mobileIpGuideBlocks as MobileIpBlock[];
+const articleLanguage = () => document.documentElement.lang === 'ru-RU' ? 'ru' : 'en';
 
 const trackService = (href: string, placement: string) => {
   const provider = proxyProviders.find(provider => provider.url === href);
   if (!provider) return;
   trackAnalyticsEvent('service_click', {
     service_name: provider.name, service_id: provider.id, category: 'Proxy',
-    destination: 'website', link_url: href, placement, language: 'ru',
+    destination: 'website', link_url: href, placement, language: articleLanguage(),
     promo_code: provider.promoCode, promo_discount: provider.promoDiscount,
   });
 };
@@ -57,10 +57,10 @@ const InlineContent = ({ content }: { content: Segment[] }) => <>{content.map((p
   } : {})} className="font-bold text-brand-purple underline underline-offset-4">{part.text}</a>
   : <span key={index}>{part.text}</span>)}</>;
 
-const ArticleImage = ({ src, alt, caption, compact = false }: { key?: number; src: string; alt: string; caption: string; compact?: boolean }) => (
+const ArticleImage = ({ src, alt, caption, compact = false, english }: { english: boolean; key?: number; src: string; alt: string; caption: string; compact?: boolean }) => (
   <figure className={`my-8 ${compact ? 'mx-auto max-w-md' : ''}`}>
     <ArticleImageLink
-      src={src} alt={alt} caption={caption}
+      english={english} src={src} alt={alt} caption={caption}
       className="block overflow-hidden rounded-2xl border border-white/10 bg-white transition-colors hover:border-brand-purple/40"
     >
       <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
@@ -75,7 +75,9 @@ const GuideQuote = ({ children, warning = false }: { key?: number; children: Rea
   </blockquote>
 );
 
-export const MobileIpGuideArticle = () => {
+export const MobileIpGuideArticle = ({ offers, english }: { offers: GuideOffer[]; english: boolean }) => {
+  const { meta: mobileIpGuideMeta, blocks, provider: mobileIpProvider, checklist: mobileIpChecklist, toc: mobileIpGuideToc, cta } = getMobileIpGuide(offers, english);
+  const articleBlocks = blocks as MobileIpBlock[];
   const [copied, setCopied] = useState(false);
   const copyPromo = async () => {
     try {
@@ -94,7 +96,7 @@ export const MobileIpGuideArticle = () => {
     setCopied(true);
     trackAnalyticsEvent('promo_copy', {
       service_name: mobileIpProvider.name, service_id: mobileIpProvider.id, category: 'Proxy',
-      placement: 'article_cta', language: 'ru', promo_code: mobileIpProvider.promoCode,
+      placement: 'article_cta', language: english ? 'en' : 'ru', promo_code: mobileIpProvider.promoCode,
       promo_discount: mobileIpProvider.promoDiscount,
     });
     window.setTimeout(() => setCopied(false), 1800);
@@ -121,26 +123,26 @@ export const MobileIpGuideArticle = () => {
 
       <header className="article-header sticky top-0 z-40 border-b border-white/[0.07] bg-bg-dark/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-          <a href="/" aria-label="Hopscup's Tools Hub" className="flex items-center gap-3">
+          <a href={english ? '/en' : '/'} aria-label="Hopscup's Tools Hub" className="flex items-center gap-3">
             <img src="/logo.webp" alt="Hopscup" className="h-10 w-10 rounded-xl border border-white/10 object-cover" />
             <span className="hidden font-display text-sm font-bold text-white/80 sm:block">Hopscup's Tools Hub</span>
           </a>
           <div className="site-header-actions flex items-center gap-2">
-            <a href="/guides" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white">
+            <a href={english ? '/en/guides' : '/guides'} aria-label={english ? 'Back to guides' : undefined} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white">
               <ArrowLeft className="h-4 w-4" />
-              К гайдам
+              {english ? <span className="hidden sm:inline">Back to guides</span> : 'К гайдам'}
             </a>
             <button
               type="button"
               onClick={() => setTheme(isLight ? 'dark' : 'light')}
-              aria-label={isLight ? 'Включить темную тему' : 'Включить светлую тему'}
-              title={isLight ? 'Темная тема' : 'Светлая тема'}
+              aria-label={english ? (isLight ? 'Switch to dark mode' : 'Switch to light mode') : isLight ? 'Включить темную тему' : 'Включить светлую тему'}
+              title={english ? (isLight ? 'Dark mode' : 'Light mode') : isLight ? 'Темная тема' : 'Светлая тема'}
               className="article-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-brand-purple/40 hover:text-brand-purple"
             >
               {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
             <ArticleLanguageLink />
-            <MobileNavigation/>
+            <MobileNavigation english={english} />
           </div>
         </div>
       </header>
@@ -149,7 +151,7 @@ export const MobileIpGuideArticle = () => {
         <section className="mx-auto max-w-5xl px-5 pb-12 pt-14 text-center md:px-8 md:pb-16 md:pt-20">
           <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-brand-purple/25 bg-brand-purple/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">
             <Smartphone className="h-4 w-4" />
-            Практический гайд Hopscup
+            {english ? 'Hopscup practical guide' : 'Практический гайд Hopscup'}
           </div>
           <h1 className="mx-auto max-w-4xl font-display text-4xl font-black leading-[1.08] text-white md:text-6xl">
             {mobileIpGuideMeta.heading}
@@ -157,7 +159,7 @@ export const MobileIpGuideArticle = () => {
           <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-white/55 md:text-lg">
             {mobileIpGuideMeta.subtitle}
           </p>
-          <ArticleImageLink src={mobileIpGuideMeta.cover.src} alt={mobileIpGuideMeta.cover.alt}
+          <ArticleImageLink english={english} src={mobileIpGuideMeta.cover.src} alt={mobileIpGuideMeta.cover.alt}
             className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
             <img src={mobileIpGuideMeta.cover.src} alt={mobileIpGuideMeta.cover.alt} width={mobileIpGuideMeta.cover.width} height={mobileIpGuideMeta.cover.height}
               fetchPriority="high" decoding="async" className="block h-auto w-full" />
@@ -165,7 +167,7 @@ export const MobileIpGuideArticle = () => {
         </section>
 
         <div className="mx-auto grid max-w-6xl gap-8 px-5 md:px-8 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-center">
-          <ArticleToc items={mobileIpGuideToc} />
+          <ArticleToc items={mobileIpGuideToc} english={english} />
 
           <article className="article-card min-w-0 rounded-[1.5rem] border border-white/[0.08] bg-[#0d0d0d]/90 px-5 py-7 shadow-2xl backdrop-blur-xl md:px-9 md:py-10">
             {articleBlocks.map((block, index) => {
@@ -178,7 +180,7 @@ export const MobileIpGuideArticle = () => {
                   ].join(' ')}>{block.text}</Heading>;
               }
               if (block.type === 'paragraph') return <p key={index} className="mt-4 text-sm font-medium leading-7 text-white/65 md:text-base"><InlineContent content={block.content} /></p>;
-              if (block.type === 'image') return <ArticleImage key={index} {...block} />;
+              if (block.type === 'image') return <ArticleImage english={english} key={index} {...block} />;
               if (block.type === 'quote') return <GuideQuote key={index} warning={block.warning}>{block.text}</GuideQuote>;
               if (block.type === 'info') return (
                 <div key={index} className="my-6 flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
@@ -203,6 +205,9 @@ export const MobileIpGuideArticle = () => {
                   {link.label}<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
                 </a>)}
               </div>;
+              if (block.type === 'list' && block.ordered) return <ol key={index} className="mt-6 list-decimal space-y-3 pl-6 text-sm font-medium leading-7 text-white/65 marker:font-bold marker:text-brand-purple md:text-base">
+                {block.items.map((item, itemIndex) => <li key={itemIndex}><InlineContent content={item} /></li>)}
+              </ol>;
               if (block.type === 'list') return <ul key={index} className="mt-6 list-disc space-y-3 pl-6 text-sm font-medium leading-7 text-white/65 marker:text-brand-purple md:text-base">
                 {block.items.map((item, itemIndex) => <li key={itemIndex}><InlineContent content={item} /></li>)}
               </ul>;
@@ -210,19 +215,19 @@ export const MobileIpGuideArticle = () => {
                 <a href={mobileIpProvider.url} target="_blank" rel={getExternalLinkRel(mobileIpProvider.url)}
                   onClick={() => trackService(mobileIpProvider.url, 'article_cta')}
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-purple px-5 py-3 text-sm font-black text-white transition-colors hover:bg-white hover:text-brand-purple">
-                  Перейти в MobileProxy<ExternalLink aria-hidden="true" className="h-4 w-4" />
+                  {cta}<ExternalLink aria-hidden="true" className="h-4 w-4" />
                 </a>
-                <button type="button" onClick={() => void copyPromo()} aria-label="Скопировать промокод MobileProxy"
+                <button type="button" onClick={() => void copyPromo()} aria-label={english ? 'Copy MobileProxy promo code' : 'Скопировать промокод MobileProxy'}
                   className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-brand-purple/30 bg-brand-purple/10 px-4 py-3 text-sm font-bold text-brand-purple transition-colors hover:bg-brand-purple/20">
                   {copied ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
                   <span>{mobileIpProvider.promoCode}</span><span>{mobileIpProvider.promoDiscount}</span>
-                  <span className="sr-only" aria-live="polite">{copied ? 'Скопировано' : ''}</span>
+                  <span className="sr-only" aria-live="polite">{copied ? (english ? 'Copied' : 'Скопировано') : ''}</span>
                 </button>
               </div>;
               if (block.type === 'checklist') return <ArticleChecklist key={index} {...mobileIpChecklist} onExternalClick={href => trackService(href, 'article_summary')} />;
               return null;
             })}
-            <ArticleSocialFooter variant="compact" />
+            <ArticleSocialFooter english={english} variant="compact" />
           </article>
         </div>
       </main>

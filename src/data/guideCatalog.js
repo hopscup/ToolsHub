@@ -1,13 +1,13 @@
 import { guidePages } from './guidePages.js';
 import { articleFallbackByRoute, mobileProxyMeta } from './articleFallbackContent.js';
 import { proxyGuideMeta } from './proxyGuideContent.js';
-import { mobileIpGuideMeta } from './mobileIpGuideContent.js';
+import { mobileIpGuideMeta, mobileIpEnglishMeta } from './mobileIpGuideContent.js';
 
 // Existing React card titles, shared with the no-JavaScript catalogue.
 const cardTitles = {
   'guide-mobile-ip': {
     ru: mobileIpGuideMeta.heading,
-    en: 'Changing IP with mobile internet and airplane mode on Android and iPhone',
+    en: mobileIpEnglishMeta.heading,
     es: 'Cambiar la IP con internet móvil y modo avión en Android y iPhone',
     zh: '通过移动网络和飞行模式更换 Android 与 iPhone 的 IP',
     ko: 'Android와 iPhone에서 모바일 인터넷과 비행기 모드로 IP 변경하기',

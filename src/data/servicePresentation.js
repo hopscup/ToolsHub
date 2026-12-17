@@ -96,7 +96,10 @@ export const getServiceEditorialSections = (offer, language) => [
 })).filter(section => section.items.length);
 
 export const splitServiceText = (text, offer, language) => {
-  const links = localizedServiceValue(offer.editorial?.inlineLinks, language) || [];
+  const configured = localizedServiceValue(offer.editorial?.inlineLinks, language) || [];
+  const links = language === 'en' && text?.includes('airplane mode')
+    ? [...configured, { text: 'airplane mode', href: '/guides/mobile-ip-airplane-mode', wholeWord: true }]
+    : configured;
   const segments = [];
   let remaining = text || '';
   while (remaining) {

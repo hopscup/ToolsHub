@@ -6701,7 +6701,7 @@ export default function App() {
   }
 
   if (isMobileIpGuideArticle) {
-    return <MobileIpGuideArticle />;
+    return <MobileIpGuideArticle offers={OFFERS} english={lang !== 'ru'} />;
   }
 
   if (isGmailForwardingGuideArticle) {

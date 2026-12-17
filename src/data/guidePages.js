@@ -3,7 +3,7 @@ import { discordTokenArticle, discordTokenStaticArticle } from './discordTokenAr
 import { claudeGuideArticle, claudeGuideHeadingIds } from './claudeGuideArticle.js';
 import { claudeDesktopMeta } from './claudeDesktopMeta.js';
 import { antigravityMeta } from './antigravityMeta.js';
-import { mobileIpGuideMeta } from './mobileIpGuideContent.js';
+import { mobileIpGuideMeta, mobileIpEnglishMeta } from './mobileIpGuideContent.js';
 import { claudeRecoveryArticle } from './claudeRecoveryArticle.js';
 import setupEnglish from './antidetectSetupEnglish.json' with { type: 'json' };
 import { antidetectSetupMeta } from './antidetectSetupContent.js';
@@ -161,41 +161,43 @@ export const guidePages = [
   {
     id: 'guide-mobile-ip',
     slug: 'mobile-ip-airplane-mode',
+    hasEnglish: true,
+    englishCover: mobileIpEnglishMeta.cover,
     cover: mobileIpGuideMeta.cover,
     datePublished: mobileIpGuideMeta.datePublished,
     dateModified: mobileIpGuideMeta.dateModified,
-    intro: { ru: mobileIpGuideMeta.subtitle },
+    intro: { ru: mobileIpGuideMeta.subtitle, en: mobileIpEnglishMeta.subtitle },
     name: {
       ru: mobileIpGuideMeta.heading,
-      en: 'Changing IP with mobile internet and airplane mode',
+      en: mobileIpEnglishMeta.heading,
       es: 'Cambiar la IP con internet móvil y modo avión',
       zh: '通过移动网络和飞行模式更换 IP',
       ko: '모바일 인터넷과 비행기 모드로 IP 변경',
     },
     title: {
       ru: mobileIpGuideMeta.title,
-      en: 'Changing IP with mobile internet and airplane mode | Hopscup Tools',
+      en: mobileIpEnglishMeta.title,
       es: 'Cambiar la IP con internet móvil y modo avión | Hopscup Tools',
       zh: '通过移动网络和飞行模式更换 IP | Hopscup Tools',
       ko: '모바일 인터넷과 비행기 모드로 IP 변경 | Hopscup Tools',
     },
     description: {
       ru: mobileIpGuideMeta.description,
-      en: 'A step-by-step guide to changing a mobile IP with airplane mode on Android and iPhone without buying a separate proxy.',
+      en: mobileIpEnglishMeta.description,
       es: 'Guía paso a paso para cambiar la IP móvil con el modo avión en Android y iPhone sin comprar un proxy aparte.',
       zh: '分步讲解如何在 Android 和 iPhone 上通过飞行模式更换移动 IP，无需单独购买代理。',
       ko: '별도 프록시를 구매하지 않고 Android와 iPhone에서 비행기 모드로 모바일 IP를 변경하는 단계별 가이드.',
     },
     heading: {
       ru: mobileIpGuideMeta.heading,
-      en: 'How to change a mobile IP with airplane mode',
+      en: mobileIpEnglishMeta.heading,
       es: 'Cómo cambiar la IP móvil con el modo avión',
       zh: '如何通过飞行模式更换移动 IP',
       ko: '비행기 모드로 모바일 IP를 바꾸는 방법',
     },
     keywords: {
       ru: 'сменить ip телефона, смена ip режим самолета, мобильный ip android, сменить ip iphone, мобильный интернет',
-      en: 'change phone IP, airplane mode IP change, mobile IP Android, change IP iPhone, mobile internet',
+      en: mobileIpEnglishMeta.keywords,
       es: 'cambiar IP móvil, modo avión cambiar IP, IP Android, cambiar IP iPhone',
       zh: '更换手机 IP, 飞行模式换 IP, Android 移动 IP, iPhone 换 IP',
       ko: '휴대폰 IP 변경, 비행기 모드 IP 변경, Android 모바일 IP, iPhone IP 변경',
@@ -203,7 +205,7 @@ export const guidePages = [
     editorial: {
       description: {
         ru: mobileIpGuideMeta.description,
-        en: 'A simple way to get a new mobile IP without buying a proxy. Enable airplane mode, wait a few seconds, disable it, and check the address. It works when you have only a few accounts and do not need a dedicated static IP for each profile.',
+        en: mobileIpEnglishMeta.description,
         es: 'Una forma simple de conseguir una nueva IP móvil sin comprar proxy. Activa el modo avión, espera unos segundos, desactívalo y comprueba la dirección. Sirve cuando hay pocas cuentas y no necesitas una IP fija para cada perfil.',
         zh: '无需购买代理即可获取新移动 IP 的简单方法。开启飞行模式，等待几秒后关闭，再检查地址。适合账号不多且不需要为每个配置文件配置固定 IP 的情况。',
         ko: '프록시를 구매하지 않고 새 모바일 IP를 얻는 간단한 방법입니다. 비행기 모드를 켜고 몇 초 기다린 뒤 끄고 주소를 확인합니다. 계정 수가 많지 않고 프로필마다 고정 IP가 필요하지 않을 때 적합합니다.',

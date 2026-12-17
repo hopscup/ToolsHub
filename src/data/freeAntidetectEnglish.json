@@ -378,7 +378,9 @@
     {
       "type": "paragraph",
       "content": [
-        { "text": "The almost free way, which I have talked about a million times: mobile data on your phone and airplane mode. It is a homemade version of mobile proxies and takes about 5 minutes to figure out." }
+        { "text": "The almost free way, which I have talked about a million times: mobile data on your phone and " },
+        { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+        { "text": ". It is a homemade version of mobile proxies and takes about 5 minutes to figure out." }
       ]
     },
     {
@@ -490,7 +492,9 @@
         { "text": "Timezone, geo and language from the proxy, WebRTC not Real, leave Canvas and WebGL alone." }
       ],
       [
-        { "text": "Each profile gets its own IP: a proxy or airplane mode." }
+        { "text": "Each profile gets its own IP: a proxy or " },
+        { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+        { "text": "." }
       ],
       [
         { "text": "Check one profile on Pixelscan, then create the rest." }

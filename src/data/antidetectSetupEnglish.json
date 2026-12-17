@@ -89,7 +89,9 @@
   ],
   "copy": {
     "foundation": [
-      { "text": "An antidetect browser creates a separate browser profile: its own cookies, history, local storage and device fingerprint. But on its own it does not change your IP. For that you need a proxy, or mobile data on your phone plus airplane mode." }
+      { "text": "An antidetect browser creates a separate browser profile: its own cookies, history, local storage and device fingerprint. But on its own it does not change your IP. For that you need a proxy, or " },
+      { "text": "mobile data on your phone plus airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+      { "text": "." }
     ],
     "roles": [
       {
@@ -231,7 +233,9 @@
       { "text": " are more convenient. Promo code hopscup works almost everywhere." }
     ],
     "airplane": [
-      { "text": "Only a couple of accounts? Airplane mode is enough." }
+      { "text": "Only a couple of accounts? " },
+      { "text": "Airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+      { "text": " is enough." }
     ],
     "proxyMore": {
       "href": "/en/proxy-vpn",
@@ -268,7 +272,9 @@
         { "text": "Set the OS like your PC, everything else on Auto or based on IP." }
       ],
       [
-        { "text": "A separate IP for each profile: a SOCKS5 proxy or airplane mode." }
+        { "text": "A separate IP for each profile: a SOCKS5 proxy or " },
+        { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+        { "text": "." }
       ],
       [
         { "text": "Do not leave WebRTC on Real." }

@@ -1,4 +1,26 @@
 import { proxyProviders } from './proxyGuideContent.js';
+import { createOfferGuideContent } from './offerGuideContent.js';
+import english from './mobileIpEnglish.json' with { type: 'json' };
+
+export const mobileIpEnglishMeta = english;
+
+export function getMobileIpGuide(offers, isEnglish) {
+  if (!isEnglish) return {
+    meta: mobileIpGuideMeta, blocks: mobileIpGuideBlocks, checklist: mobileIpChecklist,
+    provider: mobileIpProvider, toc: mobileIpGuideToc, cta: 'Перейти в MobileProxy',
+  };
+  const { article, checklist } = createOfferGuideContent(english, offers, 'mobile IP', '/en');
+  const offer = offers.find(item => item.id === 'p6');
+  return {
+    meta: article, blocks: article.blocks, checklist, cta: 'Go to MobileProxy',
+    provider: { ...offer, promoDiscount: offer.promoDiscount.en },
+    toc: [
+      ...article.blocks.filter(block => block.type === 'heading' && block.level === 2)
+        .map(block => ({ id: block.id, label: block.text })),
+      { id: 'start', label: checklist.heading },
+    ],
+  };
+}
 
 export const mobileIpGuideMeta = {
   cover: {

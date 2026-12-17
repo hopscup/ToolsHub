@@ -54,7 +54,8 @@ test('translated setup guide matches approved copy, assets and canonical across 
     assert.ok(html.includes('name="description" content="' + english.description + '"'));
     assert.ok(html.includes('property="og:image" content="https://hopscup.tools' + english.cover.src + '"'));
     const body = html.split('<header class="fallback-hero">')[1].split('<nav aria-label="Site sections">')[0];
-    assert.doesNotMatch(body, /[\u0400-\u04ff\u2013\u2014]|mobile-ip-airplane-mode|proxys\.world/iu);
+    assert.doesNotMatch(body, /[\u0400-\u04ff\u2013\u2014]|proxys\.world/iu);
+    assert.equal(body.split('href="/en/guides/mobile-ip-airplane-mode"').length - 1, 3);
     assert.equal((body.match(/<dt>/g) || []).length, 9);
     assert.equal((body.match(/<figcaption>/g) || []).length, 5);
     assert.equal((body.match(/rel="sponsored /g) || []).length, 8);

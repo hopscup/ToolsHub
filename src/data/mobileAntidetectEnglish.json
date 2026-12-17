@@ -160,7 +160,9 @@
     {
       "type": "paragraph",
       "content": [
-        { "text": "The simplest free way is mobile data and airplane mode. Turn it on for a few seconds, turn it off and check whether your public IP changed. This depends on the carrier, the plan and the country, so check the IP before and after." }
+        { "text": "The simplest free way is mobile data and " },
+        { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+        { "text": ". Turn it on for a few seconds, turn it off and check whether your public IP changed. This depends on the carrier, the plan and the country, so check the IP before and after." }
       ]
     },
     {
@@ -230,7 +232,9 @@
           { "text": "Tap plus and choose Android as the system." }
         ],
         [
-          { "text": "Proxy: paste one you bought, or leave it empty and change your IP with airplane mode, like I do." }
+          { "text": "Proxy: paste one you bought, or leave it empty and change your IP with " },
+          { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+          { "text": ", like I do." }
         ],
         [
           { "text": "Timezone, WebRTC, geolocation and language: based on IP." }
@@ -297,7 +301,9 @@
           { "text": "Tap Create profile." }
         ],
         [
-          { "text": "Proxy: if you use airplane mode, leave it empty. You can paste a proxy you bought or use Octo's own proxies, but I cannot vouch for their quality." }
+          { "text": "Proxy: if you use " },
+          { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+          { "text": ", leave it empty. You can paste a proxy you bought or use Octo's own proxies, but I cannot vouch for their quality." }
         ],
         [
           { "text": "In the fingerprint, change only the iPhone model and leave the rest on auto." }
@@ -385,7 +391,9 @@
           { "text": "GoLogin", "serviceId": "ant-gologin-mobile", "internal": true },
           { "text": " on Android, " },
           { "text": "Octo Browser", "serviceId": "ant-octo-mobile", "internal": true },
-          { "text": " on iPhone. Give each profile its own proxy or use airplane mode." }
+          { "text": " on iPhone. Give each profile its own proxy or use " },
+          { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+          { "text": "." }
         ],
         [
           { "text": "3 to 5 important accounts in the original apps:", "strong": true },
@@ -422,7 +430,9 @@
         { "text": "For important accounts in apps: separate used phones." }
       ],
       [
-        { "text": "Each profile gets its own IP: a proxy or airplane mode." }
+        { "text": "Each profile gets its own IP: a proxy or " },
+        { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
+        { "text": "." }
       ]
     ],
     "sourcesHeading": "Where to get them:",

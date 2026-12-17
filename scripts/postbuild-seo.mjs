@@ -22,7 +22,7 @@ import { getExternalLinkRel } from '../src/lib/externalLinks.js';
 import { proxyGuideMeta, proxyGuideBlocks, proxyProviders, proxyTypes, proxyCopy, proxyChecklist } from '../src/data/proxyGuideContent.js';
 import { proxysWorld, proxyWingSeoDescription } from '../src/data/proxyPartnerUpdates.js';
 import { withProxyEnglishMetadata } from '../src/data/proxyEnglish.js';
-import { mobileIpGuideBlocks, mobileIpChecklist, mobileIpProvider } from '../src/data/mobileIpGuideContent.js';
+import { getMobileIpGuide, mobileIpEnglishMeta } from '../src/data/mobileIpGuideContent.js';
 import { getSetupGuide, antidetectVideoUrl } from '../src/data/antidetectSetupContent.js';
 import { articleFooterCopy, withoutArticleSocialFooter } from '../src/data/articleSocialFooter.js';
 import { pageHeadings } from '../src/data/pageHeadings.js';
@@ -1758,12 +1758,12 @@ const renderChecklist = (checklist) => `<section id="start" data-article-checkli
     <div data-checklist-sources>${checklist.sources.length ? `<h3>${escapeHtml(checklist.sourcesHeading || 'Где брать:')}</h3>${checklist.sources.map(source => `<p>${source.label ? `${escapeHtml(source.label)}: ` : ''}${source.links.map(link => renderLink({ href: link.href, label: link.text })).join(escapeHtml(source.separator ?? ' · '))}</p>`).join('')}` : ''}
     ${checklist.note.length ? `<p><small>${checklist.note.map(part => part.strong ? `<strong>${escapeHtml(part.text)}</strong>` : escapeHtml(part.text)).join('')}</small></p>` : ''}<p>${renderLink(checklist.action)}${checklist.secondaryAction ? ` ${renderLink(checklist.secondaryAction)}` : ''}</p></div></section>`;
 
-const renderMobileIpGuideBody = () => mobileIpGuideBlocks.map(block => {
-  if (block.type === 'checklist') return renderChecklist(mobileIpChecklist);
+const renderMobileIpGuideBody = ({ blocks, checklist, provider, cta }) => blocks.map(block => {
+  if (block.type === 'checklist') return renderChecklist(checklist);
   if (block.type === 'quote') return `<blockquote${block.warning ? ' data-warning="true"' : ''}><p>${escapeHtml(block.text)}</p></blockquote>`;
   if (block.type === 'info' || block.type === 'step') return `<section><h3>${escapeHtml(block.heading)}</h3><p>${escapeHtml(block.text)}</p></section>`;
   if (block.type === 'links') return `<p>${block.links.map(renderLink).join(' · ')}</p>`;
-  if (block.type === 'mobile-cta') return `<p>${renderLink({ href: mobileIpProvider.url, label: 'Перейти в MobileProxy' })} <code>${escapeHtml(mobileIpProvider.promoCode)}</code> ${escapeHtml(mobileIpProvider.promoDiscount)}</p>`;
+  if (block.type === 'mobile-cta') return `<p>${renderLink({ href: provider.url, label: cta })} <code>${escapeHtml(provider.promoCode)}</code> ${escapeHtml(provider.promoDiscount)}</p>`;
   return renderGuideBlocks([block], block.type === 'heading' ? { [block.text]: block.id } : {});
 }).join('\n');
 
@@ -2010,7 +2010,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
         ${section.articleToc ? `<nav aria-label="Содержание статьи"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
-        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody()}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route)}</div>` : `
+        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route)}</div>` : `
         ${amlResults ? `
         ${splitServiceParagraphs(intro).map(text => `<p>${escapeHtml(text)}</p>`).join('')}
         <section><h2>How to check</h2><ol>${points.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ol></section>
@@ -2193,6 +2193,10 @@ const englishGuideContent = {
   [freeAntidetectArticle.id]: createAntidetectOverviewContent(freeAntidetectArticle, OFFERS, 'en'),
 };
 const renderPage = (baseHtml, section, language) => {
+  if (section.id === 'guide-mobile-ip' && language.code !== 'ru') {
+    section = { ...section, russianOnly: false, catalogueLanguage: language.code, cover: mobileIpEnglishMeta.cover };
+    language = languages[1];
+  }
   if (section.id === 'guide-antidetect-setup') {
     const english = language.code !== 'ru';
     const setupGuide = english ? setupGuides.en : setupGuides.ru;
