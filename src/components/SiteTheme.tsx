@@ -23,10 +23,17 @@ export function useSiteTheme():[SiteTheme,(theme:SiteTheme)=>void] {
   }, []);
   return [theme,next=>{writeSiteTheme(next);setTheme(next);}];
 }
-export function SiteThemeToggle({ english = false }: { english?: boolean } = {}) {
+export function themeButtonLabels(isLight: boolean, english = false) {
+  return {
+    'aria-label': english ? (isLight ? 'Switch to dark theme' : 'Switch to light theme') : (isLight ? 'Включить тёмную тему' : 'Включить светлую тему'),
+    title: english ? (isLight ? 'Dark theme' : 'Light theme') : (isLight ? 'Тёмная тема' : 'Светлая тема'),
+  };
+}
+
+export function SiteThemeToggle({ english = false, shortTitle = false }: { english?: boolean; shortTitle?: boolean } = {}) {
   const [theme,setTheme] = useSiteTheme();
-  const label = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme') : theme === 'dark' ? 'Включить светлую тему' : 'Включить темную тему';
-  return <button type="button" className="site-theme-toggle" aria-label={label} title={label}
+  const labels = themeButtonLabels(theme === 'light', english);
+  return <button type="button" className="site-theme-toggle" aria-label={labels['aria-label']} title={shortTitle ? labels.title : labels['aria-label']}
     onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
     {theme === 'dark' ? <Sun size={17} aria-hidden="true"/> : <Moon size={17} aria-hidden="true"/>}
   </button>;

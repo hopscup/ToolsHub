@@ -13,7 +13,7 @@ import {
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { BackgroundParticles } from './BackgroundParticles';
-import {readSiteTheme,useSiteTheme} from './SiteTheme';
+import {readSiteTheme,themeButtonLabels,useSiteTheme} from './SiteTheme';
 import {MobileNavigation} from './MobileNavigation';
 import { ArticleLanguageLink } from './ArticleLanguageLink';
 import { ArticleChecklist } from './ArticleChecklist';
@@ -61,10 +61,10 @@ const BrowserHeading = ({ logo, name, children }: { logo: string; name: string; 
   </div>
 );
 
-const ArticleScreenshot = ({ src, alt, caption }: { src: string; alt: string; caption: string }) => (
+const ArticleScreenshot = ({ english, src, alt, caption }: { english: boolean; src: string; alt: string; caption: string }) => (
   <figure className="my-8 min-w-0">
     <ArticleImageLink
-      src={src} alt={alt} caption={caption}
+      english={english} src={src} alt={alt} caption={caption}
       className="block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition-colors hover:border-brand-purple/40"
     >
       <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
@@ -124,8 +124,7 @@ export const AntidetectSetupGuideArticle = ({ offers, english = false }: { offer
             <button
               type="button"
               onClick={() => setTheme(isLight ? 'dark' : 'light')}
-              aria-label={english ? (isLight ? 'Switch to dark mode' : 'Switch to light mode') : isLight ? 'Включить тёмную тему' : 'Включить светлую тему'}
-              title={english ? (isLight ? 'Dark mode' : 'Light mode') : isLight ? 'Тёмная тема' : 'Светлая тема'}
+              {...themeButtonLabels(isLight, english)}
               className="article-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-brand-purple/40 hover:text-brand-purple"
             >
               {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
@@ -144,7 +143,7 @@ export const AntidetectSetupGuideArticle = ({ offers, english = false }: { offer
           </div>
           <h1 className="mx-auto max-w-4xl font-display text-4xl font-black leading-[1.08] text-white md:text-6xl">{guide.title}</h1>
           <p className="mx-auto mt-6 max-w-3xl text-base font-medium leading-relaxed text-white/55 md:text-lg">{guide.intro}</p>
-          {guide.video ? <ArticleVideo video={guide.video} poster={cover} english /> : <ArticleImageLink src={cover.src} alt={cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
+          {guide.video ? <ArticleVideo video={guide.video} poster={cover} english /> : <ArticleImageLink english={english} src={cover.src} alt={cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
             <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} fetchPriority="high" decoding="async" className="block h-auto w-full" />
           </ArticleImageLink>}
         </section>
@@ -230,8 +229,8 @@ export const AntidetectSetupGuideArticle = ({ offers, english = false }: { offer
               <ol className="mt-7 space-y-4">
                 {sections[0].steps.map(step => <StepItem key={step} numbered={english}>{step}</StepItem>)}
               </ol>
-              <ArticleScreenshot {...copy.screenshots[0]} />
-              <ArticleScreenshot {...copy.screenshots[1]} />
+              <ArticleScreenshot english={english} {...copy.screenshots[0]} />
+              <ArticleScreenshot english={english} {...copy.screenshots[1]} />
               <a href={sections[0].links[0].href} className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-purple hover:text-white">
                 {sections[0].links[0].label} <ExternalLink className="h-4 w-4" />
               </a>
@@ -244,8 +243,8 @@ export const AntidetectSetupGuideArticle = ({ offers, english = false }: { offer
               <ol className="mt-7 space-y-4">
                 {sections[1].steps.map(step => <StepItem key={step} numbered={english}>{step}</StepItem>)}
               </ol>
-              <ArticleScreenshot {...copy.screenshots[2]} />
-              <ArticleScreenshot {...copy.screenshots[3]} />
+              <ArticleScreenshot english={english} {...copy.screenshots[2]} />
+              <ArticleScreenshot english={english} {...copy.screenshots[3]} />
               <a href={sections[1].links[0].href} className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-purple hover:text-white">
                 {sections[1].links[0].label} <ExternalLink className="h-4 w-4" />
               </a>
@@ -258,7 +257,7 @@ export const AntidetectSetupGuideArticle = ({ offers, english = false }: { offer
               <ol className="mt-7 space-y-4">
                 {sections[2].steps.map(step => <StepItem key={step} numbered={english}>{step}</StepItem>)}
               </ol>
-              <ArticleScreenshot {...copy.screenshots[4]} />
+              <ArticleScreenshot english={english} {...copy.screenshots[4]} />
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href={sections[2].links[0].href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-purple/35 bg-brand-purple/10 px-4 py-2 text-xs font-black text-brand-purple transition-colors hover:bg-brand-purple hover:text-white">
                   {sections[2].links[0].label} <ExternalLink className="h-4 w-4" />

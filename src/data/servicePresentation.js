@@ -1,6 +1,12 @@
 import { vpnTerms } from './vpnDetails.js';
 import { catalogPaymentText } from '../lib/catalogLanguagePolicy.js';
 
+export const vpnNameOverride = (id, language) => {
+  if (language === 'ru') return;
+  if (id === 'vpn-tochka-g') return 'Tochka G';
+  if (id === 'vpn-taynik') return 'Taynik VPN';
+};
+
 export const serviceCategoryRoutes = {
   Proxy: '/proxy-vpn', Antidetect: '/antidetect', Stores: '/account-shop', AI: '/ai', Cards: '/foreign-cards',
   Crypto: '/crypto-exchange', SMS: '/sms-activators', VPS: '/vps', Social: '/social-boost', Steam: '/steam-topup', Guides: '/guides',

@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import { modelFactLabel } from '../data/servicePresentation.js';
+import { modelFactLabel, vpnNameOverride } from '../data/servicePresentation.js';
 import './service-modal.css';
 import {EditorialSkeleton} from './EditorialSkeleton';
 import {motion,AnimatePresence} from './CssTransitions';
@@ -96,7 +96,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                     <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/5 md:h-20 md:w-20 md:rounded-3xl flex items-center justify-center">
                       <img
                         src={selectedOffer.logoUrl || '/logo.webp'}
-                        alt={selectedOffer.name}
+                        alt={vpnNameOverride(selectedOffer.id, lang) ?? selectedOffer.name}
                         decoding="async"
                         onError={(event) => {
                           event.currentTarget.src = event.currentTarget.getAttribute('src') === selectedOffer.logoFallback ? '/logo.webp' : selectedOffer.logoFallback || '/logo.webp';

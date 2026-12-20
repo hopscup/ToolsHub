@@ -3,7 +3,7 @@ import { ArrowLeft, BookOpen, Check, Copy, Download, Moon, Sun } from 'lucide-re
 import { useEffect, useMemo, useState } from 'react';
 import type { ComponentProps } from 'react';
 import { BackgroundParticles } from './BackgroundParticles';
-import {readSiteTheme,useSiteTheme} from './SiteTheme';
+import {readSiteTheme,themeButtonLabels,useSiteTheme} from './SiteTheme';
 import {MobileNavigation} from './MobileNavigation';
 import { ArticleLanguageLink } from './ArticleLanguageLink';
 import { RelatedGuides } from './RelatedGuides';
@@ -116,12 +116,12 @@ export const InlineContent = ({
   </>
 );
 
-const ImportedImage = ({ src, alt, caption, index, width, height, maxWidth }: { key?: string; src: string; alt: string; caption: string; index: number; width?: number; height?: number; maxWidth?: number }) => {
+const ImportedImage = ({ english, src, alt, caption, index, width, height, maxWidth }: { english: boolean; key?: string; src: string; alt: string; caption: string; index: number; width?: number; height?: number; maxWidth?: number }) => {
   const usefulAlt = alt || `Скриншот ${index + 1} из статьи`;
   return (
     <figure className="mx-auto my-8" style={maxWidth || width ? { maxWidth: maxWidth || width } : undefined}>
       <ArticleImageLink
-        src={src} alt={usefulAlt} caption={caption}
+        english={english} src={src} alt={usefulAlt} caption={caption}
         className="block overflow-hidden rounded-2xl border border-white/10 bg-white transition-colors hover:border-brand-purple/45"
       >
         <img src={src} alt={usefulAlt} width={width} height={height} loading="lazy" decoding="async" className="block h-auto w-full" />
@@ -251,8 +251,7 @@ export const ImportedGuideArticle = ({
             <button
               type="button"
               onClick={() => setTheme(isLight ? 'dark' : 'light')}
-              aria-label={english ? (isLight ? 'Switch to dark theme' : 'Switch to light theme') : isLight ? 'Включить темную тему' : 'Включить светлую тему'}
-              title={english ? (isLight ? 'Dark theme' : 'Light theme') : isLight ? 'Темная тема' : 'Светлая тема'}
+              {...themeButtonLabels(isLight, english)}
               className="article-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-brand-purple/40 hover:text-brand-purple"
             >
               {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
@@ -276,7 +275,7 @@ export const ImportedGuideArticle = ({
             <p>{data.introCallout.text}</p>
           </aside>}
           {data.video ? <ArticleVideo english={english} video={data.video} poster={data.videoPoster || data.cover} /> : data.cover && (
-            <ArticleImageLink src={data.cover.src} alt={data.cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
+            <ArticleImageLink english={english} src={data.cover.src} alt={data.cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
               <img src={data.cover.src} alt={data.cover.alt} width={data.cover.width} height={data.cover.height} fetchPriority="high" decoding="async" className="block h-auto w-full" />
             </ArticleImageLink>
           )}
@@ -315,6 +314,7 @@ export const ImportedGuideArticle = ({
                 imageIndex += 1;
                 return (
                   <ImportedImage
+                    english={english}
                     key={`image-${blockIndex}`}
                     src={block.src}
                     alt={block.alt}

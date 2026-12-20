@@ -15,7 +15,7 @@ import {
 import { useEffect, useState } from 'react';
 import { trackAnalyticsEvent } from '../analytics';
 import { BackgroundParticles } from './BackgroundParticles';
-import {readSiteTheme,useSiteTheme} from './SiteTheme';
+import {readSiteTheme,themeButtonLabels,useSiteTheme} from './SiteTheme';
 import {MobileNavigation} from './MobileNavigation';
 import { ArticleLanguageLink } from './ArticleLanguageLink';
 import { ArticleChecklist } from './ArticleChecklist';
@@ -136,8 +136,7 @@ export const MobileProxyComparisonArticle = () => {
             <button
               type="button"
               onClick={() => setTheme(isLight ? 'dark' : 'light')}
-              aria-label={isLight ? 'Включить тёмную тему' : 'Включить светлую тему'}
-              title={isLight ? 'Тёмная тема' : 'Светлая тема'}
+              {...themeButtonLabels(isLight)}
               className="article-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-brand-purple/40 hover:text-brand-purple"
             >
               {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}

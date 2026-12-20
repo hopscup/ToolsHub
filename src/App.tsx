@@ -88,7 +88,7 @@ import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedO
 import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { withProxyEnglish } from './data/proxyEnglish.js';
-import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide, modelFactLabel } from './data/servicePresentation.js';
+import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide, modelFactLabel, vpnNameOverride } from './data/servicePresentation.js';
 import { isGuideVisible, catalogPaymentText, getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { enSectionMenuNames, getEnBreadcrumbs } from './lib/breadcrumbs.js';
@@ -5446,6 +5446,7 @@ export default function App() {
   const lList = <T,>(value?: Localized<T[]>) => getLocalizedValue(value, lang) || [];
   const tx = <T,>(value: Partial<Record<Language, T>> & { en: T }) => value[lang] ?? value.en;
   const offerTitle = (offer: Offer) => guideCatalogById[offer.id]?.title[lang] || guideCatalogById[offer.id]?.title.en || guideCatalogById[offer.id]?.title.ru || offer.name;
+  const serviceName = (offer: Offer) => vpnNameOverride(offer.id, lang) ?? offerTitle(offer);
   const isRecommended = (offer: Offer) => isActiveLanguage(lang) && (RECOMMENDED_OFFER_IDS.has(offer.id) || isHomeHub && home.featured.some(item => item.id === offer.id));
   const offerDescription = (offer: Offer) => {
     const guide = guideCatalogById[offer.id];
@@ -5870,6 +5871,7 @@ export default function App() {
 
       const categoryData = CATEGORIES.find(c => c.id === o.category);
       const searchableText = collectSearchText([
+        vpnNameOverride(o.id, lang),
         searchContent?.[o.id] || o,
         categoryData?.title,
         o.subCategory,
@@ -6393,7 +6395,7 @@ export default function App() {
                           <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 overflow-hidden shrink-0">
                             <img
                               src={offer.logoUrl}
-                              alt={offer.name}
+                              alt={vpnNameOverride(offer.id, lang) ?? offer.name}
                               loading="lazy"
                               decoding="async"
                               onError={(event) => {
@@ -6404,7 +6406,7 @@ export default function App() {
                           </div>
                           <div className="flex flex-col justify-center">
                             <h3 className="font-display font-bold text-xl text-white group-hover:text-brand-purple transition-colors tracking-tight leading-tight">
-                              {offerTitle(offer)}
+                              {serviceName(offer)}
                             </h3>
                           </div>
                         </div>
@@ -6431,7 +6433,7 @@ export default function App() {
                               ) : (
                                 <img
                                   src={offer.logoUrl || '/logo.webp'}
-                                  alt={offer.name}
+                                  alt={vpnNameOverride(offer.id, lang) ?? offer.name}
                                   loading="lazy"
                                   decoding="async"
                                   onError={(event) => {
@@ -6444,7 +6446,7 @@ export default function App() {
                           )}
                           <div className="space-y-1">
                             <h3 className="font-display font-bold text-2xl text-white group-hover:text-brand-purple transition-colors tracking-tight">
-                              {offerTitle(offer)}
+                              {serviceName(offer)}
                             </h3>
                           </div>
                         </div>
@@ -6853,7 +6855,7 @@ export default function App() {
   });
 
   const OfferContent=initialServiceModal || ServiceModal;
-  const serviceModalProps = {PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLocalizedOfferRoute,OfferModalHeading,ServiceEditorialSections,ServiceRichText,ServiceParagraphs,ArticleVideo,getServiceContextualGuideLinks,getPartnerIntroduction,getExternalLinkRel,isTelegramUrl,getServiceGuide,trackAnalyticsEvent,lang,selectedOffer:localizeOffer(selectedOffer, lang),copiedPromoId,l,lList,tx,offerTitle,offerDescription,t,copyToClipboard,handleOfferOpen,handleOfferClose,selectedOfferHeading,isSelectedOfferMobileAntidetect,selectedVpnTerms,selectedEditorialNotes,selectedAlternatives,InfoRow};
+  const serviceModalProps = {PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLocalizedOfferRoute,OfferModalHeading,ServiceEditorialSections,ServiceRichText,ServiceParagraphs,ArticleVideo,getServiceContextualGuideLinks,getPartnerIntroduction,getExternalLinkRel,isTelegramUrl,getServiceGuide,trackAnalyticsEvent,lang,selectedOffer:localizeOffer(selectedOffer, lang),copiedPromoId,l,lList,tx,offerTitle:serviceName,offerDescription,t,copyToClipboard,handleOfferOpen,handleOfferClose,selectedOfferHeading,isSelectedOfferMobileAntidetect,selectedVpnTerms,selectedEditorialNotes,selectedAlternatives,InfoRow};
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -6892,9 +6894,9 @@ export default function App() {
           </div>
           
           <div className="site-header-actions flex items-center gap-4">
-            <SiteThemeToggle/>
+            <SiteThemeToggle english={lang !== 'ru'} />
             <LanguageToggle lang={lang} />
-            <MobileNavigation items={catalogCategories.map(cat => {const Icon = cat.icon || Globe;return {href:getLocalizedRoute(cat.id,lang),label:l(cat.title),icon:<Icon className="h-5 w-5"/>};})}
+            <MobileNavigation catalogLanguage={lang} items={catalogCategories.map(cat => {const Icon = cat.icon || Globe;return {href:getLocalizedRoute(cat.id,lang),label:l(cat.title),icon:<Icon className="h-5 w-5"/>};})}
               socials={t.social.map(social => {const Icon=social.icon;return <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" className="site-theme-toggle" aria-label={social.id==='yt'?'YouTube':'Telegram'}><Icon className="h-5 w-5"/></a>;})}/>
           </div>
         </div>

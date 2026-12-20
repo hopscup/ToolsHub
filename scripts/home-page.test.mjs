@@ -99,11 +99,11 @@ test('supplied stats count actual services, ruble payments and published indexab
 test('shared header and mobile menu retain approved navigation while footer and theme stay intact',async()=>{
  const hash=text=>createHash('sha256').update(text.replaceAll('\r\n','\n')).digest('hex'),s=await readFile('src/App.tsx','utf8');
  const header=s.slice(s.indexOf('      {/* Unified Header & Navigation */}'),s.indexOf('      {/* Hero Section */}')),a=s.indexOf('      <footer className='),footer=s.slice(a,s.indexOf('      </footer>',a)+15);
- assert.equal(hash(header.replace('site-section-navigation py-3 px-4 overflow-x-auto scrollbar-hide','site-section-navigation hidden py-3 px-4 overflow-x-auto scrollbar-hide md:block')),'80ed3b770e3b43043d04391a2413607d99f2380de79fabd9c9810bb57d692b10');
+ assert.equal(hash(header),'6c8b24c3d1f10c38dbb019324547dc3043a6adc30ee61d287adc31d52ff1ede0');
  assert.equal(hash(footer),'9e3a50a951d18276e194d29ea5e87dfabc8f604c63d4e8d0a48ad834e8169d30');
- assert.equal(hash(await readFile('src/components/MobileNavigation.tsx','utf8')),'4cd0cacd89eab217e23425b513700230ab7da7593e22c7810cdd309a8eb573e7');
+ assert.equal(hash(await readFile('src/components/MobileNavigation.tsx','utf8')),'7f7485140ad0910c6cf9c359fe00d56994578de5954d90f51454617187498ceb');
  const theme=await readFile('src/components/SiteTheme.tsx','utf8');
  assert.ok(theme.includes("useState<SiteTheme>('dark')"));
  assert.ok(theme.includes('sync();'));
- assert.equal(createHash('sha256').update(theme.slice(theme.indexOf('  const label =')).replace('setTheme(', 'writeSiteTheme(').replaceAll('\r\n','\n').trim()).digest('hex'),'59f978b2a29fb41250fbc664445a19422bc838e35c6aa340a7226608e6f45e9d');
+ assert.equal(hash(theme),'c11b8d110d2d7b0736e2dee33f521718633bea7601986662ede96ac27f7e8604');
 });
