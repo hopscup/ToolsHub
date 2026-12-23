@@ -73,7 +73,7 @@ const desktopGuides = [
 ];
 import { claudeRecoveryArticle } from './data/claudeRecoveryArticle.js';
 import { proxyGuideMeta } from './data/proxyGuideContent.js';
-import { mobileProxyMeta } from './data/articleFallbackContent.js';
+import { mobileProxyMeta, mobileProxyEnglishMeta } from './data/articleFallbackContent.js';
 import { RecommendedBadge } from './components/RecommendedBadge';
 import { accountShopPages } from './data/accountShopPages.js';
 import { getPartnerIntroduction, partnerMetadataById, withPartnerEditorial } from './data/partnerCardRefresh.js';
@@ -5634,8 +5634,9 @@ function SiteContent() {
     const guideArticle = guidePages.find(
       (page) => stripLanguagePrefix(window.location.pathname) === `/guides/${page.slug}`,
     );
-    const translatedGuide = guideArticle && 'hasEnglish' in guideArticle && guideArticle.hasEnglish;
-    const russianOnlyArticle = proxyArticle || Boolean(guideArticle && !translatedGuide);
+    const comparisonMeta = lang === 'ru' ? mobileProxyMeta : mobileProxyEnglishMeta;
+    const translatedGuide = mobileProxyComparisonArticle || guideArticle && 'hasEnglish' in guideArticle && guideArticle.hasEnglish;
+    const russianOnlyArticle = proxyGuideArticle || Boolean(guideArticle && !translatedGuide);
     const guideLanguage = translatedGuide && lang !== 'ru' ? 'en' : 'ru';
     const seoLanding = selectedOffer ? undefined : getSeoLandingFromPath();
     const sectionSeo = seoLanding || SECTION_SEO[activeCategory];
@@ -5646,7 +5647,7 @@ function SiteContent() {
     const rawTitle = proxyGuideArticle
       ? proxyGuideMeta.title
       : mobileProxyComparisonArticle
-        ? mobileProxyMeta.title
+        ? comparisonMeta.title
       : guideArticle
         ? getLocalizedValue(guideArticle.title, guideLanguage) || guideArticle.title.en
       : isHomeRoute
@@ -5663,7 +5664,7 @@ function SiteContent() {
     const baseDescription = proxyGuideArticle
       ? proxyGuideMeta.description
       : mobileProxyComparisonArticle
-        ? mobileProxyMeta.description
+        ? comparisonMeta.description
       : guideArticle
         ? getLocalizedValue(guideArticle.description, guideLanguage) || guideArticle.description.en
       : isHomeRoute
@@ -5704,7 +5705,7 @@ function SiteContent() {
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', russianOnlyArticle ? 'ru_RU' : currentLanguageOption?.ogLocale || 'en_US');
     const translatedCover = guideLanguage === 'en' && guideArticle && 'englishCover' in guideArticle
       ? guideArticle.englishCover : undefined;
-    const articleCover = proxyGuideArticle ? proxyGuideMeta.cover : mobileProxyComparisonArticle ? mobileProxyMeta.cover : translatedCover || guideArticle?.cover;
+    const articleCover = proxyGuideArticle ? proxyGuideMeta.cover : mobileProxyComparisonArticle ? comparisonMeta.cover : translatedCover || guideArticle?.cover;
     setMeta('meta[property="og:image"]', 'property', 'og:image', `${SITE_URL}${articleCover?.src || '/logo.png'}`);
     setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(articleCover?.width || 400));
     setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(articleCover?.height || 400));
@@ -5762,7 +5763,7 @@ function SiteContent() {
           '@type': 'Article',
           headline: baseTitle,
           ...(proxyGuideArticle ? { datePublished: proxyGuideMeta.datePublished, dateModified: proxyGuideMeta.dateModified }
-            : mobileProxyComparisonArticle ? { datePublished: mobileProxyMeta.datePublished, dateModified: mobileProxyMeta.dateModified, image: `${SITE_URL}${mobileProxyMeta.cover.src}` }
+            : mobileProxyComparisonArticle ? { datePublished: comparisonMeta.datePublished, dateModified: comparisonMeta.dateModified, image: `${SITE_URL}${comparisonMeta.cover.src}` }
             : guideArticle?.datePublished ? { datePublished: guideArticle.datePublished, dateModified: guideArticle.dateModified } : {}),
           description: baseDescription,
           url: canonicalUrl,
@@ -6712,7 +6713,7 @@ function SiteContent() {
   }
 
   if (isMobileProxyComparisonArticle) {
-    return <MobileProxyComparisonArticle />;
+    return <MobileProxyComparisonArticle offers={OFFERS} english={lang !== 'ru'} />;
   }
 
   if (isMobileIpGuideArticle) {

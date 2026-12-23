@@ -1,5 +1,5 @@
 import { guidePages } from './guidePages.js';
-import { articleFallbackByRoute, mobileProxyMeta } from './articleFallbackContent.js';
+import { articleFallbackByRoute, mobileProxyEnglishMeta, mobileProxyMeta } from './articleFallbackContent.js';
 import { proxyGuideMeta } from './proxyGuideContent.js';
 import { mobileIpGuideMeta, mobileIpEnglishMeta } from './mobileIpGuideContent.js';
 
@@ -56,10 +56,12 @@ export const proxyGuideCatalogEntries = [
   },
   {
     id: 'guide-best-mobile-proxies',
+    hasEnglish: true,
+    englishCover: mobileProxyEnglishMeta.cover,
     cover: mobileProxyMeta.cover,
     route: '/proxy-vpn/luchshie-mobilnye-proksi',
-    title: { ru: articleFallbackByRoute['/proxy-vpn/luchshie-mobilnye-proksi'].title },
-    description: { ru: articleFallbackByRoute['/proxy-vpn/luchshie-mobilnye-proksi'].intro },
+    title: { ru: articleFallbackByRoute['/proxy-vpn/luchshie-mobilnye-proksi'].title, en: mobileProxyEnglishMeta.heading },
+    description: { ru: articleFallbackByRoute['/proxy-vpn/luchshie-mobilnye-proksi'].intro, en: mobileProxyEnglishMeta.intro },
   },
 ];
 

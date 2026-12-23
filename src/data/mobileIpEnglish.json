@@ -281,9 +281,9 @@
           }
         ],
         [
-          {
-            "text": "It does not work with every carrier or in every country. If the IP does not change, hold airplane mode for 20 to 30 seconds or restart the phone. Still the same address? Then your carrier does not work this way, and mobile proxies are what is left."
-          }
+          { "text": "It does not work with every carrier or in every country. If the IP does not change, hold airplane mode for 20 to 30 seconds or restart the phone. Still the same address? Then your carrier does not work this way, and " },
+          { "text": "mobile proxies", "href": "/en/proxy-vpn/luchshie-mobilnye-proksi" },
+          { "text": " are what is left." }
         ]
       ]
     },
@@ -359,9 +359,9 @@
         }
       ],
       [
-        {
-          "text": "Need another country or a lot of accounts: mobile proxies."
-        }
+        { "text": "Need another country or a lot of accounts: " },
+        { "text": "mobile proxies", "href": "/en/proxy-vpn/luchshie-mobilnye-proksi" },
+        { "text": "." }
       ]
     ],
     "sourcesHeading": "Where to get mobile proxies:",

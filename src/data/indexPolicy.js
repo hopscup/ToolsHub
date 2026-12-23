@@ -51,7 +51,7 @@ const splitLanguage = path => {
 };
 const localizedPath = (route, language) => normalizeIndexPath(`${language === 'ru' ? '' : '/' + language}${route === '/' ? '' : route}`);
 const guideByRoute = new Map(guidePages.map(page => [`/guides/${page.slug}`, page]));
-const russianOnlyRoutes = new Set(['/proxy-vpn/luchshie-proksi', '/proxy-vpn/luchshie-mobilnye-proksi', ...guidePages.filter(page => !page.hasEnglish).map(page => `/guides/${page.slug}`)]);
+const russianOnlyRoutes = new Set(['/proxy-vpn/luchshie-proksi', ...guidePages.filter(page => !page.hasEnglish).map(page => `/guides/${page.slug}`)]);
 const existingRoutes = new Set([
   ...Object.keys(pageHeadings), ...seoLandingPages.map(page => page.route), ...guideByRoute.keys(),
   ...Object.keys(vpnTerms).map(slug => '/proxy-vpn/' + slug),

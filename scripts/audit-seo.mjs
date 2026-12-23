@@ -28,7 +28,8 @@ import { smsPages } from '../src/data/smsPages.js';
 import { socialPages } from '../src/data/socialPages.js';
 import { steamPages } from '../src/data/steamPages.js';
 import { vpsPages } from '../src/data/vpsPages.js';
-import { articleFallbackByRoute, mobileProxyChecklist, mobileProxyCopy, mobileProxyMeta, mobileProxyProviders } from '../src/data/articleFallbackContent.js';
+import {articleFallbackByRoute, mobileProxyMeta, mobileProxyEnglishMeta} from '../src/data/articleFallbackContent.js';
+import {getMobileProxyComparison} from '../src/data/mobileProxyComparison.js';
 import { claudeRecoveryArticle } from '../src/data/claudeRecoveryArticle.js';
 import { claudeGuideArticle } from '../src/data/claudeGuideArticle.js';
 import { accountFarmArticle, createAccountFarmContent } from '../src/data/accountFarmContent.js';
@@ -331,11 +332,13 @@ const checkArticleContent = (html, route, localizedRoute) => {
     for (const part of text) if (!content.includes(escapeHtml(part))) errors.push(`Missing recovery article text: ${localizedRoute}: ${part}`);
     if (matches(content, /<pre\b/g).length !== 8 || !content.includes('<table')) errors.push(`Missing recovery article prompts or table: ${localizedRoute}`);
   }
-  const article = setupGuide || articleFallbackByRoute[route];
+  const comparison = route === '/proxy-vpn/luchshie-mobilnye-proksi' && getMobileProxyComparison(OFFERS, localizedRoute !== route);
+  const article = comparison ? comparison.article : setupGuide || articleFallbackByRoute[route];
   if (!article) return;
   const text = [article.title, article.intro, ...(article.before || []), ...(article.result ? [article.result] : []), ...article.sections.flatMap((part) => part.steps)];
   const links = [...article.sections.flatMap((part) => part.links), ...(article.links || [])];
-  if (route === '/proxy-vpn/luchshie-mobilnye-proksi') {
+  if (comparison) {
+    const {meta: mobileProxyMeta, copy: mobileProxyCopy, providers: mobileProxyProviders, checklist: mobileProxyChecklist} = comparison;
     text.push(article.updated, mobileProxyCopy.shortHeading, mobileProxyCopy.short, mobileProxyCopy.shortNote, mobileProxyCopy.comparison, mobileProxyCopy.comparisonNote, mobileProxyCopy.methodology, mobileProxyCopy.geo, mobileProxyCopy.setupWarning,
       ...mobileProxyCopy.economy.map(part => part.text.trim()), ...mobileProxyCopy.mobileReasons, ...mobileProxyCopy.ipv4Reasons,
       ...mobileProxyCopy.providerColumns, ...mobileProxyCopy.typeColumns, ...mobileProxyCopy.typeRows.flat(), ...mobileProxyCopy.tariffChecks.flat(), ...mobileProxyCopy.setupSteps,
@@ -364,7 +367,7 @@ const checkArticleContent = (html, route, localizedRoute) => {
   }
 };
 
-const englishGuideRoutes = new Set(guidePages.filter(page => page.hasEnglish).map(page => '/guides/' + page.slug));
+const englishGuideRoutes = new Set(guideCatalog.filter(page => page.hasEnglish).map(page => page.route));
 const checkArticleFooter = (html, route, english) => {
 
   const footer = html.match(/<footer\b[^>]*data-article-social-footer[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
@@ -489,7 +492,7 @@ for (const language of languages) {
       const fixedServiceDate = pageType === 'WebPage' ? Object.values(partnerMetadataById).find(page => page.route === route)?.dateModified : undefined;
       const expectedDateModified = fixedServiceDate || siteDateModified;
       if (pageType !== 'Article' && structuredData.find(item => item['@type'] === pageType)?.dateModified !== expectedDateModified) errors.push(`Wrong dateModified (expected ${expectedDateModified}): ${localizedRoute}`);
-      const articleMeta = ({ '/proxy-vpn/luchshie-proksi': proxyGuideMeta, '/proxy-vpn/luchshie-mobilnye-proksi': mobileProxyMeta, '/guides/mobile-ip-airplane-mode': mobileIpGuideMeta, '/guides/kak-nastroit-antidetect-brauzer': antidetectSetupMeta, '/guides/account-farm': accountFarmArticle, '/guides/claude-iz-rossii-bez-bana': claudeGuideArticle })[route];
+      const articleMeta = ({ '/proxy-vpn/luchshie-proksi': proxyGuideMeta, '/proxy-vpn/luchshie-mobilnye-proksi': localizedRoute === route ? mobileProxyMeta : mobileProxyEnglishMeta, '/guides/mobile-ip-airplane-mode': mobileIpGuideMeta, '/guides/kak-nastroit-antidetect-brauzer': antidetectSetupMeta, '/guides/account-farm': accountFarmArticle, '/guides/claude-iz-rossii-bez-bana': claudeGuideArticle })[route];
       if (articleMeta && structuredData.find(item => item['@type'] === 'Article')?.dateModified !== articleMeta.dateModified) errors.push(`Wrong fixed article dateModified: ${localizedRoute}`);
       if (route === '/guides/claude-iz-rossii-bez-bana' && structuredData.find(item => item['@type'] === 'Article')?.datePublished !== claudeGuideArticle.datePublished) errors.push(`Wrong Claude article datePublished: ${localizedRoute}`);
     } catch {

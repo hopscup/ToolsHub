@@ -1,0 +1,246 @@
+{
+  "article": {
+    "badge": "From my own experience",
+    "updated": "Updated 20 December 2026",
+    "returnHref": "/en/proxy-vpn",
+    "returnLabel": "Back to services"
+  },
+  "labels": {
+    "short": "The short version",
+    "prices": "Prices and terms",
+    "table": "Three services in one table",
+    "method": "How I compared them",
+    "pick": "My pick",
+    "choose": "Which service to choose",
+    "cost": "What it costs",
+    "when": "When a mobile proxy pays off",
+    "country": "Which country to pick",
+    "types": "Mobile, Residential or IPv4",
+    "before": "Before you pay",
+    "checks": "What to check in a plan",
+    "after": "After you buy",
+    "steps": "How to connect and change your IP",
+    "strengths": "Strengths:",
+    "limitations": "Things to keep in mind:",
+    "review": "More about plans and payment in my full",
+    "mobile": "A mobile plan makes sense when",
+    "ipv4": "Better stay on IPv4 when",
+    "airplane": "For a couple of accounts, instead of buying a proxy you can try",
+    "of": "of",
+    "go": "Go to"
+  },
+  "providers": [
+    {
+      "id": "p6",
+      "locations": "50+ countries",
+      "rotation": "Button, link, API and timer",
+      "billing": "By term, unlimited traffic",
+      "entryPrice": "From $30-50 a month, free 3-hour trial",
+      "label": "My main choice",
+      "experience": "Used for over three years",
+      "summary": "My main choice. I add the connection string once, then the IP changes by button every 10 seconds and the location every 10 minutes, and you can pick a region or a city. Traffic is unlimited.",
+      "strengths": [
+        "Free 3-hour trial.",
+        "Unlimited traffic: no need to count every gigabyte.",
+        "Easy manual and automatic IP rotation.",
+        "You can copy a ready connection string in HTTP or SOCKS5 format."
+      ],
+      "limitations": [
+        "Noticeably more expensive than a regular IPv4.",
+        "If the plan gives you one active address, profiles with different IPs have to run one after another."
+      ]
+    },
+    {
+      "id": "p3",
+      "locations": "17+ countries",
+      "rotation": "Timer, link or button",
+      "billing": "1, 7, 15 or 30 days",
+      "entryPrice": "From $4 a day, from $55 a month",
+      "label": "Flexible short plans",
+      "experience": "Mobile plan terms checked on the service's website",
+      "summary": "Good when you need a mobile proxy for a short test or for one specific project. The same dashboard has cheaper IPv4, ISP and Residential proxies, so you can switch types without moving to another provider. You pay by card, Apple Pay, Google Pay or crypto.",
+      "strengths": [
+        "You can start with a one-day or one-week plan.",
+        "Unlimited traffic and several rotation options.",
+        "Supports HTTPS, SOCKS5, UDP and OpenVPN."
+      ],
+      "limitations": [
+        "The monthly mobile plan costs more than regular datacenter and ISP proxies.",
+        "Available carriers and the final price depend on the country."
+      ]
+    },
+    {
+      "id": "p4",
+      "locations": "US, Europe, Asia and other locations",
+      "rotation": "By link or every 5/30 minutes",
+      "billing": "Dedicated or shared, from one week",
+      "entryPrice": "From $10, exact price in the configurator",
+      "label": "Choice of format and carrier",
+      "experience": "Mobile plan terms checked on the service's website",
+      "summary": "Its strength is choice: dedicated or shared channel, country, carrier and rotation period. I use it when the settings matter more than the lowest price. Payment by card, crypto or PayPal.",
+      "strengths": [
+        "Dedicated and shared mobile plans.",
+        "You can choose the carrier and the rotation period.",
+        "Unlimited traffic and SOCKS5/HTTPS support."
+      ],
+      "limitations": [
+        "Shared is not right for every working profile.",
+        "You have to calculate the final price for a specific country and term."
+      ]
+    }
+  ],
+  "copy": {
+    "shortHeading": "Not everyone needs mobile proxies",
+    "short": "For Gmail, Telegram, Discord, YouTube and ordinary accounts, try IPv4 at $1-2 first. I take mobile proxies when a platform blocks server IPs, or when I have a lot of accounts and work with them one at a time: one mobile proxy can carry 100 or even 1,000 accounts for $40-45 a month.",
+    "shortNote": "I have used MobileProxy for over three years myself. They have a free 3-hour trial, so you can test it on your own task without paying.",
+    "comparison": "The price depends on the country and the term, so below are rough figures. Check the exact amount in the dashboard for your location.",
+    "comparisonNote": "ProxyWing and Proxy-Seller prices were checked in August 2026. Before you pay, check the price for your country in the service's dashboard.",
+    "methodology": "MobileProxy is my own experience: I have used it for over three years. I have not run ProxyWing and Proxy-Seller mobile plans for long, so I checked their terms on their websites.",
+    "providerColumns": [
+      "Service",
+      "GEO",
+      "IP rotation",
+      "Plans",
+      "Starting price"
+    ],
+    "screenshots": [
+      {
+        "src": "/article/proxy/mobileproxy-copy-formats-en.webp",
+        "alt": "MobileProxy dashboard with the connection string in HTTP and SOCKS5 formats",
+        "caption": "MobileProxy: you can copy a ready connection string in HTTP or SOCKS5 format."
+      },
+      {
+        "src": "/article/proxy/mobileproxy-change-ip-en.webp",
+        "alt": "MobileProxy dashboard with the IP change link",
+        "caption": "A new IP comes from a separate link in the dashboard."
+      }
+    ],
+    "providerLink": {
+      "href": "/en/proxy-vpn/mobileproxy",
+      "label": "MobileProxy review"
+    },
+    "economy": [
+      {
+        "text": "30 accounts on IPv4 at $1.50 each come to $45 a month. A mobile proxy, for example in Kyrgyzstan or Singapore, costs the same $40-45, but you can keep as many accounts on it as you like. The downside: one IP at a time, so profiles run one after another. More proxy types and services are in the "
+      },
+      {
+        "text": "proxy catalog",
+        "href": "/en/proxy-vpn"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "mobileReasons": [
+      "The platform treats server IPs noticeably worse.",
+      "You need frequent address changes without buying a batch of IPv4.",
+      "Profiles run one after another."
+    ],
+    "ipv4Reasons": [
+      "The platform works fine with server addresses.",
+      "Every profile needs its own permanent IP.",
+      "Speed and a low price matter most."
+    ],
+    "geo": "The cheapest country is not always the right one: many sites and crypto projects block IPs from some regions. For crypto work in Europe I used Poland, and among the cheaper options there are Kyrgyzstan and Singapore. The main rule: the proxy location has to suit the platform you work on.",
+    "typeColumns": [
+      "Criterion",
+      "Mobile",
+      "Residential",
+      "IPv4"
+    ],
+    "typeRows": [
+      [
+        "Source of the IP",
+        "Mobile carrier",
+        "Home internet provider",
+        "Data center"
+      ],
+      [
+        "Platform trust",
+        "Usually the highest",
+        "High",
+        "Depends on the platform"
+      ],
+      [
+        "Address change",
+        "By button, timer or API",
+        "Rotation or sticky session",
+        "Usually a static IP"
+      ],
+      [
+        "Speed",
+        "Depends on the network and carrier",
+        "Medium or high",
+        "Usually the highest"
+      ],
+      [
+        "Price",
+        "The highest",
+        "Pay per traffic or pool",
+        "The most affordable"
+      ],
+      [
+        "When to use",
+        "Strict platforms and a mobile location",
+        "Scraping, location and difficult sites",
+        "Most everyday tasks"
+      ]
+    ],
+    "tariffChecks": [
+      [
+        "Location and carrier:",
+        "the country has to match your task. You do not always need a specific carrier, but it matters for local checks."
+      ],
+      [
+        "Rotation:",
+        "find out whether the IP changes by button, link, timer or API, and whether you can keep one session."
+      ],
+      [
+        "Traffic:",
+        "unlimited is convenient for constant work. Paying per gigabyte can be cheaper if you only make occasional requests."
+      ],
+      [
+        "Simultaneous connections:",
+        "a large IP pool does not mean the plan gives you many different addresses at the same time."
+      ],
+      [
+        "Protocol and authorization:",
+        "for an antidetect browser, SOCKS5 with a login and password is usually enough."
+      ],
+      [
+        "Trial:",
+        "do not buy a long term before testing it on your real platform and your actual workflow."
+      ]
+    ],
+    "setupSteps": [
+      "Copy the host, port, login and password, or the ready connection string.",
+      "In your antidetect browser, choose HTTP or SOCKS5 and paste the details into the matching fields.",
+      "Check the connection and make sure the IP country matches the one you chose.",
+      "For a new address, use the IP change link, the button in the dashboard or the API.",
+      "After rotation, reload the page or restart the profile and check the address again."
+    ],
+    "setupWarning": "Do not change your IP in the middle of an important login, payment or form. Finish the action first, then rotate the address.",
+    "airplaneLink": {
+      "href": "/en/guides/mobile-ip-airplane-mode",
+      "label": "changing your IP with airplane mode"
+    }
+  },
+  "checklist": {
+    "heading": "In short: what to take",
+    "items": [
+      ": you need a mobile IP for a long time and many accounts used one after another.",
+      ": you want to test for a day or a week.",
+      ": you need a specific carrier or a dedicated channel."
+    ],
+    "sources": [],
+    "note": [
+      {
+        "text": "Promo code hopscup works almost everywhere."
+      }
+    ],
+    "action": {
+      "href": "/en/proxy-vpn",
+      "label": "All proxies on the site"
+    }
+  }
+}

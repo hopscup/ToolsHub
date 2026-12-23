@@ -228,7 +228,9 @@
       { "text": "Proxy-Seller", "serviceId": "p4" },
       { "text": ". If you need SOCKS5 with UDP, take " },
       { "text": "ShardX", "serviceId": "p1" },
-      { "text": ": it accepts crypto and works best with the ShardX antidetect browser. If you have many accounts and use them one at a time, mobile proxies from " },
+      { "text": ": it accepts crypto and works best with the ShardX antidetect browser. If you have many accounts and use them one at a time, " },
+      { "text": "mobile proxies", "href": "/en/proxy-vpn/luchshie-mobilnye-proksi" },
+      { "text": " from " },
       { "text": "MobileProxy", "serviceId": "p6" },
       { "text": " are more convenient. Promo code hopscup works almost everywhere." }
     ],

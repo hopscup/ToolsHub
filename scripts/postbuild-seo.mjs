@@ -28,7 +28,8 @@ import { articleFooterCopy, withoutArticleSocialFooter } from '../src/data/artic
 import { pageHeadings } from '../src/data/pageHeadings.js';
 import { homeCopy, homeHeroCopy, homeSeo, homeGuideEnglish, homeGuideLink, homeLink, getHomeSelections, getHomeTasks } from '../src/data/homePage.js';
 import { homeStats } from '../src/lib/homeStats.js';
-import { articleFallbackByRoute, mobileProxyChecklist, mobileProxyCopy, mobileProxyMeta, mobileProxyProviders } from '../src/data/articleFallbackContent.js';
+import {articleFallbackByRoute, mobileProxyMeta} from '../src/data/articleFallbackContent.js';
+import {getMobileProxyComparison} from '../src/data/mobileProxyComparison.js';
 import { loadOffers } from './load-offers.mjs';
 import { createAccountFarmContent } from '../src/data/accountFarmContent.js';
 import { antidetectOverviewArticles, createAntidetectOverviewContent, freeAntidetectArticle } from '../src/data/antidetectOverviewContent.js';
@@ -1783,7 +1784,8 @@ const renderArticleSocialFooter = (compact = false, english = false) => {
   return `<footer data-article-social-footer data-article-footer-variant="${compact ? 'compact' : 'default'}" class="mt-10 border-t border-white/10 pt-7"><p><strong>${heading}</strong></p><nav aria-label="${navigation}" class="mt-4 grid auto-rows-fr grid-cols-1 items-stretch gap-3 md:grid-cols-3">${buttons}</nav>${banner}</footer>`;
 };
 
-const renderMobileProxyBody = () => {
+const renderMobileProxyBody = english => {
+  const {providers: mobileProxyProviders, copy: mobileProxyCopy, checklist: mobileProxyChecklist, labels} = getMobileProxyComparison(OFFERS, english);
   const table = (columns, rows) => `<div style="overflow-x:auto"><table><thead><tr>${columns.map(column => `<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const list = (items, ordered = false) => renderGuideBlocks([{ type: 'list', ordered, items: items.map(text => [{ text }]) }]);
   const providerRows = mobileProxyProviders.map(provider => [
@@ -1791,26 +1793,26 @@ const renderMobileProxyBody = () => {
     ...[provider.locations, provider.rotation, provider.billing, provider.entryPrice].map(escapeHtml),
   ]);
   return `
-    <section id="korotko"><p>Если совсем коротко</p><h2>${escapeHtml(mobileProxyCopy.shortHeading)}</h2><p>${escapeHtml(mobileProxyCopy.short)}</p><aside><p>${escapeHtml(mobileProxyCopy.shortNote)}</p></aside></section>
-    <section id="comparison"><p>Цены и условия</p><h2>Три сервиса в одной таблице</h2><p>${escapeHtml(mobileProxyCopy.comparison)}</p>
+    <section id="korotko"><p>${labels.short}</p><h2>${escapeHtml(mobileProxyCopy.shortHeading)}</h2><p>${escapeHtml(mobileProxyCopy.short)}</p><aside><p>${escapeHtml(mobileProxyCopy.shortNote)}</p></aside></section>
+    <section id="comparison"><p>${labels.prices}</p><h2>${labels.table}</h2><p>${escapeHtml(mobileProxyCopy.comparison)}</p>
       ${table(mobileProxyCopy.providerColumns, providerRows)}<p><small>${escapeHtml(mobileProxyCopy.comparisonNote)}</small></p></section>
-    <section><h2>Как я сравнивал варианты</h2><p>${escapeHtml(mobileProxyCopy.methodology)}</p></section>
-    <section id="providers"><p>Мой выбор</p><h2>Какой сервис выбрать</h2>
-      ${mobileProxyProviders.map((provider, index) => `<section><p>${index + 1} из ${mobileProxyProviders.length}</p><h3>${escapeHtml(provider.name)}</h3>
+    <section><h2>${labels.method}</h2><p>${escapeHtml(mobileProxyCopy.methodology)}</p></section>
+    <section id="providers"><p>${labels.pick}</p><h2>${labels.choose}</h2>
+      ${mobileProxyProviders.map((provider, index) => `<section><p>${index + 1} ${labels.of} ${mobileProxyProviders.length}</p><h3>${escapeHtml(provider.name)}</h3>
         <p>${escapeHtml(provider.label)}</p><p>${escapeHtml(provider.experience)}</p><p>${escapeHtml(provider.summary)}</p>
-        <h4>Сильные стороны</h4>${list(provider.strengths)}<h4>Что учитывать</h4>${list(provider.limitations)}
-        <p><code>${escapeHtml(provider.promoCode)}</code> ${escapeHtml(provider.promoDiscount)}</p><p>${renderLink({ href: provider.url, label: 'Перейти' })}</p></section>`).join('')}
+        <h4>${labels.strengths}</h4>${list(provider.strengths)}<h4>${labels.limitations}</h4>${list(provider.limitations)}
+        <p><code>${escapeHtml(provider.promoCode)}</code> ${escapeHtml(provider.promoDiscount)}</p><p>${renderLink({ href: provider.url, label: english ? 'Go to '+provider.name : labels.go })}</p></section>`).join('')}
       ${renderGuideBlocks(mobileProxyCopy.screenshots.map(screenshot => ({ type: 'image', ...screenshot })))}
-      <p>Больше про тарифы и оплату в ${renderLink(mobileProxyCopy.providerLink)}.</p></section>
-    <section id="economy"><p>Сколько выйдет</p><h2>Когда мобильный прокси выгоден</h2>${renderGuideBlocks([{ type: 'paragraph', content: mobileProxyCopy.economy }])}
-      <h3>Мобильный тариф имеет смысл</h3>${list(mobileProxyCopy.mobileReasons)}
-      <h3>Лучше остаться на IPv4</h3>${list(mobileProxyCopy.ipv4Reasons)}</section>
-    <section id="geo"><h2>Какое гео брать</h2><p>${escapeHtml(mobileProxyCopy.geo)}</p></section>
-    <section><h2>Mobile, Residential или IPv4</h2>${table(mobileProxyCopy.typeColumns, mobileProxyCopy.typeRows.map(row => row.map(escapeHtml)))}</section>
-    <section id="choice"><p>Перед оплатой</p><h2>Что проверить в тарифе</h2><ol>${mobileProxyCopy.tariffChecks.map(([title, text]) => `<li><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></li>`).join('')}</ol></section>
-    <section id="setup"><p>После покупки</p><h2>Как подключить и сменить IP</h2>${list(mobileProxyCopy.setupSteps, true)}
+      <p>${labels.review} ${renderLink(mobileProxyCopy.providerLink)}.</p></section>
+    <section id="economy"><p>${labels.cost}</p><h2>${labels.when}</h2>${renderGuideBlocks([{ type: 'paragraph', content: mobileProxyCopy.economy }])}
+      <h3>${labels.mobile}</h3>${list(mobileProxyCopy.mobileReasons)}
+      <h3>${labels.ipv4}</h3>${list(mobileProxyCopy.ipv4Reasons)}</section>
+    <section id="geo"><h2>${labels.country}</h2><p>${escapeHtml(mobileProxyCopy.geo)}</p></section>
+    <section><h2>${labels.types}</h2>${table(mobileProxyCopy.typeColumns, mobileProxyCopy.typeRows.map(row => row.map(escapeHtml)))}</section>
+    <section id="choice"><p>${labels.before}</p><h2>${labels.checks}</h2><ol>${mobileProxyCopy.tariffChecks.map(([title, text]) => `<li><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></li>`).join('')}</ol></section>
+    <section id="setup"><p>${labels.after}</p><h2>${labels.steps}</h2>${list(mobileProxyCopy.setupSteps, true)}
       <aside><p>${escapeHtml(mobileProxyCopy.setupWarning)}</p></aside>
-      <p>Для пары аккаунтов вместо покупки можно попробовать ${renderLink(mobileProxyCopy.airplaneLink)}.</p></section>
+      <p>${labels.airplane} ${renderLink(mobileProxyCopy.airplaneLink)}.</p></section>
     ${renderChecklist(mobileProxyChecklist)}`;
 };
 
@@ -1840,8 +1842,8 @@ const renderAntidetectSetupBody = article => {
     ${renderChecklist(checklist)}`;
 };
 
-const renderArticleBody = (article, route) => {
-  if (route === '/proxy-vpn/luchshie-mobilnye-proksi') return renderMobileProxyBody();
+const renderArticleBody = (article, route, english) => {
+  if (route === '/proxy-vpn/luchshie-mobilnye-proksi') return renderMobileProxyBody(english);
   if (route === '/guides/kak-nastroit-antidetect-brauzer') return renderAntidetectSetupBody(article);
   const link = renderLink;
   const list = (items, tag = 'ul') => `<${tag}>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</${tag}>`;
@@ -1967,7 +1969,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
   if (section.id === 'home' && ['ru','en'].includes(language.code)) return renderHomeStatic(language);
   const offer = localizeOffer(offersByRoute.get(section.route), language.code);
   const amlResults = language.code !== 'ru' && section.resultPoints;
-  const article = section.setupGuide || articleFallbackByRoute[section.route];
+  const article = section.comparison || section.setupGuide || articleFallbackByRoute[section.route];
   const vpn = section.route.startsWith('/proxy-vpn/') ? vpnTerms[section.route.slice('/proxy-vpn/'.length)] : undefined;
   const title = article?.title || getLanguage(section.heading, language);
   const intro = getLanguage(section.intro, language);
@@ -1992,7 +1994,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
       <article class="seo-fallback"${article ? ` data-static-article="${escapeHtml(section.id)}"` : ''} aria-label="${escapeHtml(title)}">
         <nav data-language-switcher aria-label="Language"><a href="${getLanguageSwitchPath(localizedPath(section, pageLanguage), 'ru')}" lang="ru">RU</a> <a href="${getLanguageSwitchPath(localizedPath(section, pageLanguage), 'en')}" lang="en">EN</a></nav>
         ${section.id === 'guide-mobile-ip' ? `<nav aria-label="${escapeHtml(labels.nav)}">${internalLinks(language, pageLanguage.code)}</nav>` : ''}
-        ${article ? `<div class="fallback-topbar"><div><a href="${section.setupGuide && language.code === 'en' ? '/en' : '/'}"><img src="/logo.webp" alt="Hopscup" width="40" height="40" /></a><a href="${escapeHtml(article.returnHref)}">${escapeHtml(article.returnLabel)}</a></div></div>` : ''}
+        ${article ? `<div class="fallback-topbar"><div><a href="${(section.comparison || section.setupGuide) && language.code === 'en' ? '/en' : '/'}"><img src="/logo.webp" alt="Hopscup" width="40" height="40" /></a><a href="${escapeHtml(article.returnHref)}">${escapeHtml(article.returnLabel)}</a></div></div>` : ''}
         <header class="fallback-hero">
           ${article ? `<p class="fallback-badge">${escapeHtml(article.badge)}</p>` : ''}
           <h1>${escapeHtml(heroTitle)}</h1>
@@ -2010,7 +2012,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
         ${section.articleToc ? `<nav aria-label="Содержание статьи"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
-        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route)}</div>` : `
+        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route, language.code === 'en')}</div>` : `
         ${amlResults ? `
         ${splitServiceParagraphs(intro).map(text => `<p>${escapeHtml(text)}</p>`).join('')}
         <section><h2>How to check</h2><ol>${points.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ol></section>
@@ -2144,7 +2146,7 @@ const replaceHead = (html, section, language) => {
   const structuredData = [websiteSchema(contentLanguage), organizationSchema, pageSchema];
   const guideHeading = guidePages.find(page => `/guides/${page.slug}` === section.route)?.heading.ru;
   const breadcrumbHeading = guideHeading || getHeadPageLabel(
-    section.setupGuide?.title || articleFallbackByRoute[section.route]?.title || getLanguage(section.heading, contentLanguage),
+    section.comparison?.title || section.setupGuide?.title || articleFallbackByRoute[section.route]?.title || getLanguage(section.heading, contentLanguage),
     section.heroHeading && getLanguage(section.heroHeading, contentLanguage),
   );
   const breadcrumbs = language.code === 'ru' ? getRuBreadcrumbs(section.route, breadcrumbHeading, siteUrl)
@@ -2193,6 +2195,15 @@ const englishGuideContent = {
   [freeAntidetectArticle.id]: createAntidetectOverviewContent(freeAntidetectArticle, OFFERS, 'en'),
 };
 const renderPage = (baseHtml, section, language) => {
+  if (section.id === 'guide-best-mobile-proxies' && language.code !== 'ru') {
+    const {article: comparison, meta} = getMobileProxyComparison(OFFERS, true);
+    section = {
+      ...section, comparison, russianOnly: false, catalogueLanguage: language.code,
+      title: {en: meta.title}, heading: {en: meta.heading}, description: {en: meta.description},
+      keywords: {en: meta.keywords}, cover: meta.cover, dateModified: meta.dateModified,
+    };
+    language = languages[1];
+  }
   if (section.id === 'guide-mobile-ip' && language.code !== 'ru') {
     section = { ...section, russianOnly: false, catalogueLanguage: language.code, cover: mobileIpEnglishMeta.cover };
     language = languages[1];

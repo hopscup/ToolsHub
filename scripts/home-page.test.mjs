@@ -59,7 +59,12 @@ test('EN homepage and catalogue only list translated guides, including task link
   const targets=new Set(links.map(match=>match[1]));
   // The English service collection is a landing page, not an article.
   if(dir==='en/guides') targets.delete('/en/guides/akkaunty-ip-gmail-kripta');
-  assert.deepEqual(targets,expected);
+  const homeTargets = new Set([
+    ...getHomeSelections(OFFERS,'en').guides.map(guide=>'/en'+guide.route),
+    ...getHomeTasks('en').flatMap(task=>task.links.map(link=>'/en'+link.href)).filter(url=>expected.has(url)),
+  ]);
+  assert.equal(expected.size,5);
+  assert.deepEqual(targets,dir==='en' ? homeTargets : expected);
  }
 });
 

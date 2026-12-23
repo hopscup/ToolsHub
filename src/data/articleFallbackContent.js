@@ -6,6 +6,22 @@ export const mobileProxyMeta = {
   cover: { src: '/article/proxy/mobile-proxy-comparison-cover.webp', alt: 'Лучшие мобильные прокси: цены и условия', width: 1280, height: 720 },
 };
 
+export const mobileProxyEnglishMeta = {
+  "title": "Best mobile proxies in 2026: where to buy | Hopscup",
+  "heading": "Best mobile proxies in 2026",
+  "description": "Where to buy mobile proxies in 2026: MobileProxy, ProxyWing and Proxy-Seller compared. Prices from $30 a month, a free 3-hour trial and IP rotation.",
+  "keywords": "best mobile proxies, buy mobile proxies, 4g mobile proxy, mobile proxy with ip rotation, unlimited mobile proxy, mobile vs residential proxies, mobile proxy for multiple accounts",
+  "datePublished": "2026-09-06",
+  "dateModified": "2026-12-20",
+  "cover": {
+    "src": "/article/proxy/mobile-proxy-comparison-cover-en.webp",
+    "alt": "Best mobile proxies in 2026: MobileProxy, ProxyWing and Proxy-Seller",
+    "width": 1280,
+    "height": 720
+  },
+  "intro": "I compare three mobile proxy services: MobileProxy, ProxyWing and Proxy-Seller. I have been on MobileProxy for several years, so I will tell you where it is easier to change your IP, what it costs and when you do not need mobile proxies at all."
+};
+
 export const mobileProxyProviders = [
   {
     id: 'p6',

@@ -380,7 +380,9 @@
       "content": [
         { "text": "The almost free way, which I have talked about a million times: mobile data on your phone and " },
         { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
-        { "text": ". It is a homemade version of mobile proxies and takes about 5 minutes to figure out." }
+        { "text": ". It is a homemade version of " },
+        { "text": "mobile proxies", "href": "/en/proxy-vpn/luchshie-mobilnye-proksi" },
+        { "text": " and takes about 5 minutes to figure out." }
       ]
     },
     {
@@ -390,7 +392,9 @@
         { "text": "ShardX", "serviceId": "p1" },
         { "text": " if you pay with crypto, or " },
         { "text": "Proxy-Seller", "serviceId": "p4" },
-        { "text": " if you pay by card. You get a ready proxy string, paste it into the antidetect browser, and that is it. If you need mobile proxies, go with " },
+        { "text": " if you pay by card. You get a ready proxy string, paste it into the antidetect browser, and that is it. If you need " },
+        { "text": "mobile proxies", "href": "/en/proxy-vpn/luchshie-mobilnye-proksi" },
+        { "text": ", go with " },
         { "text": "MobileProxy", "serviceId": "p6" },
         { "text": ". Promo code " },
         { "text": "hopscup", "strong": true },

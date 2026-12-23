@@ -20,7 +20,8 @@ test('airplane mode guide: approved copy, artwork, affiliate links and EN fallba
     }
     assert.ok(html.includes('property="og:image" content="https://hopscup.tools' + english.cover.src + '"'));
     const body = html.split('<header class="fallback-hero">')[1].split('<footer')[0];
-    assert.doesNotMatch(body, /[\u0400-\u04ff\u2013\u2014]|luchshie-|youtu\.be/iu);
+    assert.equal(body.split('href="/en/proxy-vpn/luchshie-mobilnye-proksi"').length - 1, 2);
+    assert.doesNotMatch(body, /[\u0400-\u04ff\u2013\u2014]|luchshie-proksi|youtu\.be/iu);
     assert.equal(body.split('rel="sponsored ').length - 1, 5);
     for (const id of ['p6', 'p3', 'p4']) {
       const url = OFFERS.find(item => item.id === id).url.replaceAll('&', '&amp;');
