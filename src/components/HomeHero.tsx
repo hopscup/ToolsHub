@@ -1,6 +1,8 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { Zap, Youtube, Globe, Monitor, ShoppingBag, Smartphone, CreditCard, ChevronRight, Copy, Check } from 'lucide-react';
 import { homeHeroCopy } from '../data/homePage.js';
+import type {Offer} from '../App';
+import {isPlainClick} from '../lib/linkClick';
 import './home-hero.css';
 
 /**
@@ -11,14 +13,14 @@ import './home-hero.css';
  */
 
 type Localized = { ru: string; en: string };
-type HeroOffer = { id: string; name: string; logoUrl?: string; promoDiscount?: Partial<Record<string, string>> };
 
 export type HomeHeroProps = {
   lang: 'ru' | 'en' | string;
-  offers: HeroOffer[];                       // все OFFERS
+  offers: Offer[];                       // все OFFERS
   stats: { services: number; rub: number; guides: number };
   youtubeUrl: string;
-  onOpenOffer: (offer: any) => void;         // handleOfferOpen из App.tsx
+  getOfferHref: (offer: Offer) => string;
+  onOpenOffer: (offer: Offer) => void;         // handleOfferOpen из App.tsx
   onCopyPromo: (text: string, sourceId: string) => void; // copyToClipboard из App.tsx
   copiedPromoId: string | null;
   onPickTask: () => void;                    // плавный скролл к блоку «Под какую задачу»
@@ -74,7 +76,7 @@ function useTilt<T extends HTMLElement>() {
   return ref;
 }
 
-export function HomeHero({ lang, offers, stats, youtubeUrl, onOpenOffer, onCopyPromo, copiedPromoId, onPickTask }: HomeHeroProps) {
+export function HomeHero({ lang, offers, stats, youtubeUrl, getOfferHref, onOpenOffer, onCopyPromo, copiedPromoId, onPickTask }: HomeHeroProps) {
   const tiltRef = useTilt<HTMLDivElement>();
   const ru = lang === 'ru';
   const copied = copiedPromoId === PROMO_SOURCE;
@@ -118,7 +120,11 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, onOpenOffer, onCopyP
                 const discount = offer.promoDiscount?.[lang] || offer.promoDiscount?.ru;
                 return (
                   <li key={offerId}>
-                    <button type="button" className="home-hero-task" onClick={() => onOpenOffer(offer)}>
+                    <a className="home-hero-task" href={getOfferHref(offer)} onClick={event => {
+                      if (!isPlainClick(event)) return;
+                      event.preventDefault();
+                      onOpenOffer(offer);
+                    }}>
                       <span className="home-hero-task-icon"><Icon size={17} aria-hidden="true" /></span>
                       <span className="home-hero-task-title">{t(lang, title)}</span>
                       <span className="home-hero-task-service">
@@ -127,7 +133,7 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, onOpenOffer, onCopyP
                         {discount && <em>{discount}</em>}
                       </span>
                       <ChevronRight size={15} className="home-hero-task-arrow" aria-hidden="true" />
-                    </button>
+                    </a>
                   </li>
                 );
               })}

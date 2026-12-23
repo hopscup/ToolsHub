@@ -81,7 +81,8 @@ test('hero markup, styles and stats retain the approved locale-specific layout',
  const hash=text=>createHash('sha256').update(text.replaceAll('\r\n','\n').trim()).digest('hex');
  const hero=await readFile('src/components/HomeHero.tsx','utf8');
  const layout=hero.slice(hero.indexOf('export function HomeHero')).replace('homeHeroCopy.lead.en', "'Everything I use myself: proxies, antidetect browsers, accounts, numbers and foreign cards. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.'");
- assert.equal(hash(layout),'53feee2800dc24ed0c731e295c560c846aaba07ebc917ee4835dd45f409f9c41');
+ assert.ok(layout.includes('<a className="home-hero-task" href={getOfferHref(offer)}'));
+ assert.equal(hash(layout),'3766456dff255d7ce772443ff8c0fd62b5f27193955fd039b400b6a7945b536b');
  assert.equal(hash(await readFile('src/components/home-hero.css','utf8')),'0252951a7ea3b9c77d71f6a08a1d58ba993e5e6dff57ffaf58cbdf8745009d86');
  assert.ok(!hero.includes('prefers-reduced-motion'));
  const hashes={

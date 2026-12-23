@@ -102,6 +102,7 @@ import { steamPages, steamHubEnglish } from './data/steamPages.js';
 import { vpsPages, vpsHubEnglish } from './data/vpsPages.js';
 import { pageHeadings } from './data/pageHeadings.js';
 import { HomeHub } from './components/HomeHub';
+import {isPlainClick} from './lib/linkClick';
 import { HomeHero } from './components/HomeHero';
 import { CryptoSubtitle } from './components/CryptoSubtitle';
 import { homeStats } from './lib/homeStats.js';
@@ -6932,6 +6933,7 @@ export default function App() {
       {/* Hero Section */}
       {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount } : HOME_STATS}
         youtubeUrl={lang === 'ru' ? 'https://www.youtube.com/@hopscup' : 'https://www.youtube.com/@Hopscup_eng'}
+        getOfferHref={offer => getLocalizedOfferRoute(offer, lang)}
         onOpenOffer={handleOfferOpen} onCopyPromo={copyToClipboard} copiedPromoId={copiedPromoId}
         onPickTask={() => {
           window.requestAnimationFrame(() => {
@@ -7058,6 +7060,7 @@ export default function App() {
                     <a
                       href={currentCategorySeoLanding ? getLocalizedSeoLandingRoute(currentCategorySeoLanding, lang) : '#'}
                       onClick={(event) => {
+                        if (!isPlainClick(event)) return;
                         event.preventDefault();
                         trackGuideOpen('proxy_choice');
                         setIsProxyGuideOpen(true);
@@ -7072,6 +7075,7 @@ export default function App() {
                   <a
                     href={currentCategorySeoLanding ? getLocalizedSeoLandingRoute(currentCategorySeoLanding, lang) : '#'}
                     onClick={(event) => {
+                      if (!isPlainClick(event)) return;
                       event.preventDefault();
                       trackGuideOpen('antidetect_choice');
                       setIsAntidetectGuideOpen(true);
@@ -7086,6 +7090,7 @@ export default function App() {
                     <a
                       href={currentCategorySeoLanding ? getLocalizedSeoLandingRoute(currentCategorySeoLanding, lang) : '#'}
                       onClick={(event) => {
+                        if (!isPlainClick(event)) return;
                         event.preventDefault();
                         trackGuideOpen('account_shop_choice');
                         setIsStoresGuideOpen(true);
@@ -7098,8 +7103,11 @@ export default function App() {
                   </>
                 ) : activeCategory === 'Social' ? (
                   <>
-                    <button
-                      onClick={() => {
+                    <a
+                      href={currentCategorySeoLanding ? getLocalizedSeoLandingRoute(currentCategorySeoLanding, lang) : '#'}
+                      onClick={(event) => {
+                        if (!isPlainClick(event)) return;
+                        event.preventDefault();
                         trackGuideOpen('referral_choice');
                         setIsSocialGuideOpen(true);
                       }}
@@ -7107,7 +7115,7 @@ export default function App() {
                     >
                       <Users className="w-5 h-5" />
                       {t.referralGuideTitle}
-                    </button>
+                    </a>
                     <a
                       href={SOCIAL_VIDEO_URL}
                       target="_blank"
@@ -7124,6 +7132,7 @@ export default function App() {
                     <a
                       href={currentCategorySeoLanding ? getLocalizedSeoLandingRoute(currentCategorySeoLanding, lang) : '#'}
                       onClick={(event) => {
+                        if (!isPlainClick(event)) return;
                         event.preventDefault();
                         trackGuideOpen('steam_topup_choice');
                         setIsSteamGuideOpen(true);
@@ -7149,6 +7158,7 @@ export default function App() {
                     <a
                       href={currentCategorySeoLanding ? getLocalizedSeoLandingRoute(currentCategorySeoLanding, lang) : '#'}
                       onClick={(event) => {
+                        if (!isPlainClick(event)) return;
                         event.preventDefault();
                         trackGuideOpen('foreign_cards_choice');
                         setIsCardsGuideOpen(true);
@@ -7205,6 +7215,7 @@ export default function App() {
                 <a
                   href={currentCategorySeoLanding ? getLocalizedSeoLandingRoute(currentCategorySeoLanding, lang) : '#'}
                   onClick={(event) => {
+                    if (!isPlainClick(event)) return;
                     event.preventDefault();
                     trackGuideOpen('sms_activator_choice');
                     setIsActivatorGuideOpen(true);
