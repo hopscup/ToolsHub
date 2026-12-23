@@ -4,7 +4,10 @@ import { homeHeroCopy } from './homePage.js';
 
 import { newVpnPages } from './vpnUpdates.js';
 
+import { additionalServicePages } from './additionalServicePages.js';
+
 export const pageHeadings = {
+  ...Object.fromEntries(additionalServicePages.map(page => [page.route, page.heading])),
   ...Object.fromEntries(newVpnPages.map(page => [`/proxy-vpn/${page.slug}`, page.heading])),
   '/ai': aiSection.heading,
   "/": {

@@ -1,0 +1,55 @@
+import { englishFallback } from './englishFallback.js';
+
+export const additionalServicePages = [
+  {
+    id: 'mirocard',
+    route: '/foreign-cards/mirocard',
+    title: englishFallback(
+      'Mirocard: отзыв о карте с пополнением по СБП | Hopscup',
+      'Mirocard review: virtual cards with SBP top-ups | Hopscup',
+    ),
+    heading: englishFallback(
+      'Mirocard: виртуальная карта для зарубежных подписок',
+      'Mirocard: virtual cards for international subscriptions',
+    ),
+    description: englishFallback(
+      'Отзыв о Mirocard: виртуальные Visa и Mastercard от 5$ без платы за обслуживание, пополнение по СБП или криптой. Комиссии, верификация и что учесть.',
+      'Mirocard review: virtual Visa and Mastercard cards from $5, no maintenance fee and top-ups via SBP or crypto. Fees, verification and what to check first.',
+    ),
+    keywords: englishFallback(
+      'mirocard, mirocard отзыв, виртуальная карта для подписок, зарубежная карта пополнение сбп, карта для оплаты chatgpt',
+      'Mirocard, Mirocard review, virtual card for subscriptions, SBP top-ups, ChatGPT payment card',
+    ),
+  },
+  {
+    id: 'vpn-kryon',
+    route: '/proxy-vpn/kryon-vpn',
+    title: englishFallback('Kryon VPN: обзор, цены и выделенный IP | Hopscup', 'Kryon VPN review: prices and dedicated IP | Hopscup'),
+    heading: englishFallback('Kryon VPN: до 10 устройств и выделенный IP', 'Kryon VPN: up to 10 devices and a dedicated IP'),
+    description: englishFallback(
+      'Обзор Kryon VPN: 12 стран, до 10 устройств, от 449 ₽ в месяц или 3 990 ₽ за год. Оплата картой РФ, возврат 30 дней, отдельно можно взять свой IP.',
+      'Kryon VPN review: 12 countries, up to 10 devices, $4.99 a month or $41.99 a year, 30-day refund. A dedicated IP or your own server is a paid add-on.',
+    ),
+    keywords: englishFallback(
+      'kryon vpn, kryon vpn отзывы, vpn с выделенным ip, vpn оплата картой рф, kryon',
+      'Kryon VPN, Kryon VPN review, VPN with dedicated IP, VPN pricing, Kryon',
+    ),
+  },
+  {
+    id: 'p8',
+    route: '/proxy-vpn/webshare',
+    title: englishFallback(
+      'Webshare: обзор, 100 прокси за 2.99$ и тест | Hopscup',
+      'Webshare review: 100 proxies for $2.99, 10 free | Hopscup',
+    ),
+    heading: englishFallback('Webshare: дешёвые прокси и 10 бесплатных', 'Webshare: cheap proxies and 10 free ones'),
+    description: englishFallback(
+      'Обзор Webshare: 100 серверных прокси за 2.99$ в месяц, 10 бесплатных без карты, ISP и резидентские. Какие страны, как оплатить из России и что учесть.',
+      'Webshare review: 100 datacenter proxies for $2.99 a month, 10 free proxies with no card, ISP and residential plans, plus the limits to know before you buy.',
+    ),
+    keywords: englishFallback(
+      'webshare, webshare прокси, webshare отзывы, дешёвые прокси, бесплатные прокси, купить прокси пачкой',
+      'Webshare, Webshare proxies, Webshare review, cheap proxies, free proxies, bulk proxies',
+    ),
+  },
+];

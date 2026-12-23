@@ -65,8 +65,9 @@ test('fourth batch preserves tiles, VPN terms, referrals, fallback blocks, all o
     for (const [key, value] of Object.entries(snapshot.preservedEditorial[id])) assert.deepEqual(editorial[key], value, id + ': ' + key);
     assert.match(getExternalLinkRel(facts.url), /sponsored/);
   }
-  assert.deepEqual(vpnTerms, snapshot.vpnTerms);
-  assert.equal(hash(OFFERS.filter(item => !snapshot.facts[item.id] && !['vpn-giga-dollar', 'vpn-giga', 'vpn-prosto', 'vpn-quattro', 'vpn-taynik'].includes(item.id))), snapshot.others);
+  const { 'kryon-vpn': kryon, ...originalTerms } = vpnTerms;
+  assert.deepEqual(originalTerms, snapshot.vpnTerms);
+  assert.equal(hash(OFFERS.filter(item => !snapshot.facts[item.id] && !['vpn-giga-dollar', 'vpn-giga', 'vpn-prosto', 'vpn-quattro', 'vpn-taynik', 'vpn-kryon', 'p8', 'mirocard'].includes(item.id))), snapshot.others);
   assert.equal(hash(guidePages.map(page => ({id: page.id, datePublished: page.datePublished, dateModified: page.dateModified}))), snapshot.guideDates);
 });
 

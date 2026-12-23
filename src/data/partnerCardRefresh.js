@@ -1,3 +1,4 @@
+import { additionalServicePages } from './additionalServicePages.js';
 import { partnerMetadata6, partnerEditorial6 } from './partnerCardRefresh6.js';
 import { partnerMetadata7, partnerEditorial7 } from './partnerCardRefresh7.js';
 import { withAntidetectEnglishMetadata } from './antidetectEnglish.js';
@@ -1191,7 +1192,7 @@ export const withPartnerEditorial = (editorial, id) => {
   };
 };
 
-export const getPartnerIntroduction = (offer, language) => partnerMetadataById[offer.id]
+export const getPartnerIntroduction = (offer, language) => partnerMetadataById[offer.id] || additionalServicePages.some(page => page.id === offer.id)
   ? offer.editorial?.description?.[language] || offer.editorial?.description?.en
   : (offer.id === 'st-dark' || language !== 'ru' && offer.category === 'Proxy' && offer.editorial?.linksByLanguage || ['ru', 'en'].includes(language) && partnerEditorialById[offer.id])
   ? offer.editorial?.description?.[language] || (language !== 'ru' ? offer.editorial?.description?.en : undefined)

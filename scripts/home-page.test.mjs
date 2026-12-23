@@ -97,7 +97,7 @@ test('hero markup, styles and stats retain the approved locale-specific layout',
 });
 
 test('supplied stats count actual services, ruble payments and published indexable guides',()=>{
- assert.deepEqual(homeStats(OFFERS,home.guideCount),{services:110,rub:67,guides:21});
+ assert.deepEqual(homeStats(OFFERS,home.guideCount),{services:113,rub:69,guides:21});
  assert.equal(homeStats([{category:'Antidetect',details:{paymentMethods:{ru:'SberPay',en:'Crypto'}}}],0).rub,1);
  assert.deepEqual(homeStats([{category:'Guides'},{category:'Proxy',details:{paymentMethods:{ru:'СБП'}}},{category:'Cards',cardStats:{topup:{en:'Russian card'}}},{category:'AI',details:{paymentMethods:{ru:'USDT'}}}],7),{services:3,rub:2,guides:7});
 });

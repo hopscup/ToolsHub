@@ -1,6 +1,6 @@
 import {ModalDialog} from './ModalDialog';
 import type {ReactNode} from 'react';
-import { modelFactLabel, vpnNameOverride } from '../data/servicePresentation.js';
+import { modelFactLabel, vpnNameOverride, localizedServiceValue } from '../data/servicePresentation.js';
 import './service-modal.css';
 import {EditorialSkeleton} from './EditorialSkeleton';
 import {motion,AnimatePresence} from './CssTransitions';
@@ -124,7 +124,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                   </div>
 
                   {selectedOffer.cardStats && (
-                    <div data-offer-facts className="flex flex-col gap-4 py-6 border-y border-white/5">
+                    <div data-offer-facts data-card-stats={selectedOffer.id} className="flex flex-col gap-4 py-6 border-y border-white/5">
                       <div className="flex justify-between items-center group/stat">
                         <div className="flex items-center gap-3">
                           <div className="w-1.5 h-1.5 rounded-full bg-[#BD7BFF] shadow-[0_0_10px_#BD7BFF]" />
@@ -159,15 +159,17 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                         </div>
                         <p className="text-white font-bold text-base">{l(selectedOffer.cardStats.verification)}</p>
                       </div>
-                      <div className="flex justify-between items-center group/stat">
-                        <div className="flex items-center gap-3">
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#BD7BFF] shadow-[0_0_10px_#BD7BFF]" />
-                          <h4 className="text-[11px] uppercase font-black text-white/30 tracking-[0.2em] group-hover/stat:text-white/60 transition-colors">
-                            {t.cashback}
-                          </h4>
+                      {selectedOffer.cardStats.cashback && (
+                        <div className="flex justify-between items-center group/stat">
+                          <div className="flex items-center gap-3">
+                            <div className="w-1.5 h-1.5 rounded-full bg-[#BD7BFF] shadow-[0_0_10px_#BD7BFF]" />
+                            <h4 className="text-[11px] uppercase font-black text-white/30 tracking-[0.2em] group-hover/stat:text-white/60 transition-colors">
+                              {t.cashback}
+                            </h4>
+                          </div>
+                          <p className="text-white font-bold text-base">{l(selectedOffer.cardStats.cashback)}</p>
                         </div>
-                        <p className="text-white font-bold text-base">{l(selectedOffer.cardStats.cashback)}</p>
-                      </div>
+                      )}
                       {[
                         { key: 'commission', label: tx({ ru: 'Комиссия', en: 'Commission' }), value: l(selectedOffer.cardStats.commission) },
                         { key: 'qrPayments', label: tx({ ru: 'QR-оплата', en: 'QR payments' }), value: l(selectedOffer.cardStats.qrPayments) },
@@ -276,7 +278,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                     </div>
                   )}
 
-                  {(selectedOffer.mobileDetails || selectedOffer.freeProfiles || selectedOffer.tariffStartPrice || selectedOffer.profiles100Price || selectedOffer.details?.price || selectedOffer.details?.freeTrial || selectedOffer.details?.ipRotation || selectedOffer.details?.rate || selectedOffer.details?.geo || selectedOffer.details?.types || selectedOffer.platforms?.length || selectedOffer.details?.paymentMethods) && (
+                  {(selectedOffer.mobileDetails || selectedOffer.freeProfiles || selectedOffer.tariffStartPrice || selectedOffer.profiles100Price || selectedOffer.details?.price || selectedOffer.details?.freeTrial || selectedOffer.details?.ipRotation || selectedOffer.details?.rate || selectedOffer.details?.geo || selectedOffer.details?.types || localizedServiceValue(selectedOffer.platforms, lang)?.length || selectedOffer.details?.paymentMethods) && (
                     <div
                       data-offer-facts
                       className={
@@ -428,7 +430,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                           </div>
                         </div>
                       )}
-                      {!isSelectedOfferMobileAntidetect && !!selectedOffer.platforms?.length && (
+                      {!isSelectedOfferMobileAntidetect && !!localizedServiceValue(selectedOffer.platforms, lang)?.length && (
                         <div className={selectedOffer.category === 'Proxy' ? 'flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] p-4' : 'flex items-center gap-4'}>
                           <div className="w-10 h-10 rounded-xl bg-brand-purple/10 flex items-center justify-center shrink-0">
                             <Monitor className="w-5 h-5 text-brand-purple" />
@@ -437,7 +439,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                             <h4 className="text-[10px] uppercase font-black text-white/30 tracking-widest mb-1">
                               {t.platforms}
                             </h4>
-                            <p className="text-white font-bold text-lg">{selectedOffer.platforms.join(', ')}</p>
+                            <p className="text-white font-bold text-lg">{localizedServiceValue(selectedOffer.platforms, lang).join(', ')}</p>
                           </div>
                         </div>
                       )}

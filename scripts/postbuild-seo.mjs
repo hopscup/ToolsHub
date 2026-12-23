@@ -56,6 +56,7 @@ import { steamPages, steamHubEnglish } from '../src/data/steamPages.js';
 import { englishFallback } from '../src/data/englishFallback.js';
 import { vpsPages, vpsHubEnglish } from '../src/data/vpsPages.js';
 import { allVpnConsiderations, allVpnPros, allVpnSummary, impVpnPage, vpnTerms } from '../src/data/vpnDetails.js';
+import { additionalServicePages } from '../src/data/additionalServicePages.js';
 import { newVpnPages } from '../src/data/vpnUpdates.js';
 
 const siteUrl = 'https://hopscup.tools';
@@ -626,6 +627,13 @@ const createServicePage = (page) => ({
 });
 
 const servicePages = [
+  ...additionalServicePages.map(page => {
+    const offer = OFFERS.find(item => item.id === page.id);
+    return createServicePage({
+      ...page, name: offer.name, logo: offer.logoUrl,
+      intro: offer.editorial.description, points: offer.editorial.bestFor, items: offer.editorial.considerations,
+    });
+  }),
   ...newVpnPages.map(page => createServicePage({
     id: page.id, route: `/proxy-vpn/${page.slug}`, name: page.name, logo: page.logo,
     title: page.title, description: page.description, heading: page.heading,
@@ -1658,6 +1666,7 @@ for (const page of indexablePages) {
   if (proxyMetadata !== page) Object.assign(page, proxyMetadata);
 }
 const vpnServiceRoutes = new Set([
+  '/proxy-vpn/kryon-vpn',
   '/proxy-vpn/all-vpn',
   '/proxy-vpn/ppl-vpn',
   '/proxy-vpn/prostovpn',

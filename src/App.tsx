@@ -89,7 +89,7 @@ import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedO
 import { getExternalLinkRel, isTelegramUrl } from './lib/externalLinks.js';
 import { mobileProxyTypes, proxysWorld, proxyWingPaymentMethods, proxyWingSeoDescription } from './data/proxyPartnerUpdates.js';
 import { withProxyEnglish } from './data/proxyEnglish.js';
-import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide, modelFactLabel, vpnNameOverride } from './data/servicePresentation.js';
+import { compactSeoTitle, sectionSeoTitles, getServiceAlternatives, getServiceGuide, modelFactLabel, vpnNameOverride, localizedServiceValue } from './data/servicePresentation.js';
 import { isGuideVisible, catalogPaymentText, getVisibleCatalogOffers, localizeOffer, isCatalogCategoryVisible, isCatalogFilterVisible, localizePageTitle } from './lib/catalogLanguagePolicy.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata, ruSectionMenuNames } from './lib/ruHeadMetadata.js';
 import { enSectionMenuNames, getEnBreadcrumbs } from './lib/breadcrumbs.js';
@@ -108,6 +108,8 @@ import { CryptoSubtitle } from './components/CryptoSubtitle';
 import { homeStats } from './lib/homeStats.js';
 import { homeSeo, homeGuideEnglish, homeGuideLink, getHomeSelections } from './data/homePage.js';
 import { allVpnPros, allVpnSummary, impVpnPage, vpnTerms } from './data/vpnDetails.js';
+import { additionalServicePages } from './data/additionalServicePages.js';
+import { mirocardOffer, kryonOffer, webshareOffer } from './data/additionalServiceOffers.js';
 import { newVpnOffers, vpnEditorialAdditions } from './data/vpnUpdates.js';
 import { pgonQrAbroad } from './data/pgonQrAbroad.js';
 import {
@@ -346,7 +348,7 @@ export interface Offer {
   isPopular?: boolean;
   isBestChoice?: boolean;
   since?: string;
-  platforms?: string[];
+  platforms?: string[] | Localized<string[]>;
   payments?: string[];
   freeProfiles?: Localized;
   tariffStartPrice?: Localized;
@@ -372,7 +374,7 @@ export interface Offer {
     issuance: Localized;
     maintenance: Localized;
     verification: Localized;
-    cashback: Localized;
+    cashback?: Localized;
     topup: Localized;
     commission: Localized;
     qrPayments?: Localized;
@@ -446,6 +448,7 @@ interface SeoLandingPage {
 const SEO_LANDING_PAGES = seoLandingPages as SeoLandingPage[];
 const SERVICE_PAGE_SEO_BY_ID = Object.fromEntries(
   [
+    ...additionalServicePages,
     ...accountShopPages,
     ...aiPages,
     ...antidetectPages,
@@ -2514,6 +2517,7 @@ const OFFERS: Offer[] = ([
     },
     editorial: withPartnerEditorial(ADDITIONAL_PROXY_EDITORIALS['proxy-seller'], 'p4'),
   },
+  webshareOffer as Offer,
   {
     id: 'p5',
     category: 'Proxy',
@@ -2955,6 +2959,7 @@ const OFFERS: Offer[] = ([
     editorial: withPartnerEditorial({ ...ADDITIONAL_PROXY_EDITORIALS['giga-dollar-vpn'], ...vpnEditorialAdditions['giga-dollar-vpn'] }, 'vpn-giga-dollar'),
   },
   ...newVpnOffers.filter(offer => offer.id === 'vpn-taynik') as Offer[],
+  kryonOffer as Offer,
   // ANTIDETECT
   {
     id: 'ant-dolphin',
@@ -4306,6 +4311,7 @@ const OFFERS: Offer[] = ([
       }
     }
   },
+  mirocardOffer as Offer,
   {
     id: 'cashinout',
     category: 'Cards',
@@ -5901,7 +5907,7 @@ function SiteContent() {
       return normalizedText.includes(query) || (compactQuery.length > 1 && compactText.includes(compactQuery));
     });
 
-    const cardOrder = ['Zarub', 'PGON', 'Antarctic Wallet', 'QR2Pay', 'Vezdekarta', 'Pionex', 'Cashin Out'];
+    const cardOrder = ['Zarub', 'Mirocard', 'PGON', 'Antarctic Wallet', 'QR2Pay', 'Vezdekarta', 'Pionex', 'Cashin Out'];
     const cryptoOrder = ['Prosto Exchange', 'Keine Exchange', 'PGON', 'Antarctic Wallet', 'QR2Pay', 'Hermes Exchange', 'AMLBot', 'BitOK', 'GetBlock', 'MetaMask', 'Rabby Wallet', 'Phantom', 'Backpack', 'Trust Wallet', 'TronLink'];
     if (activeCategory === 'Antidetect' && subFilter === 'None' && !hasQuery) return orderAntidetectAllOffers(offers) as Offer[];
     return offers.sort((first, second) => {
@@ -6429,7 +6435,7 @@ function SiteContent() {
                           <InfoRow icon={Coins} label={t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang)} />
                           <InfoRow icon={Globe} label={t.geo} value={l(offer.details?.geo)} />
                           {!(offer.category === 'Stores' && offer.subCategory === 'Bot') && <InfoRow icon={Layers} label={t.types} value={l(offer.details?.types)} />}
-                          <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms?.join(', ')} />
+                          <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms && localizedServiceValue(offer.platforms, lang).join(', ')} />
                         </div>
                       </div>
                     ) : (
@@ -6476,7 +6482,7 @@ function SiteContent() {
                     )}
 
                     {offer.cardStats && (
-                      <div className="flex flex-col gap-4 mb-8 py-6 border-y border-white/10">
+                      <div data-card-stats={offer.id} className="flex flex-col gap-4 mb-8 py-6 border-y border-white/10">
                         <div className="flex justify-between items-center gap-2 px-1">
                           <div className="flex items-center gap-3">
                             <div className="w-1.5 h-1.5 rounded-full bg-[#BD7BFF] shadow-[0_0_10px_#BD7BFF]" />
@@ -6522,13 +6528,15 @@ function SiteContent() {
                           </div>
                           <span className="text-base text-white/80 font-bold">{l(offer.cardStats.verification)}</span>
                         </div>
-                        <div className="flex justify-between items-center px-1">
-                          <div className="flex items-center gap-3">
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#BD7BFF] shadow-[0_0_10px_#BD7BFF]" />
-                            <span className="text-[12px] text-white/30 uppercase font-black tracking-[0.2em]">{t.cashback}</span>
+                        {offer.cardStats.cashback && (
+                          <div className="flex justify-between items-center px-1">
+                            <div className="flex items-center gap-3">
+                              <div className="w-1.5 h-1.5 rounded-full bg-[#BD7BFF] shadow-[0_0_10px_#BD7BFF]" />
+                              <span className="text-[12px] text-white/30 uppercase font-black tracking-[0.2em]">{t.cashback}</span>
+                            </div>
+                            <span className="text-base text-white/80 font-bold">{l(offer.cardStats.cashback)}</span>
                           </div>
-                          <span className="text-base text-white/80 font-bold">{l(offer.cardStats.cashback)}</span>
-                        </div>
+                        )}
                         {[
                           { key: 'commission', label: tx({ ru: 'Комиссия', en: 'Commission' }), value: l(offer.cardStats.commission) },
                           { key: 'qrPayments', label: tx({ ru: 'QR-оплата', en: 'QR payments' }), value: l(offer.cardStats.qrPayments) },
@@ -6558,7 +6566,7 @@ function SiteContent() {
                       </div>
                     )}
 
-                    {(offer.details || offer.qrDetails || offer.platforms?.length || offer.mobileDetails) && offer.category !== 'Stores' && offer.category !== 'SMS' && offer.category !== 'Cards' && (
+                    {(offer.details || offer.qrDetails || localizedServiceValue(offer.platforms, lang)?.length || offer.mobileDetails) && offer.category !== 'Stores' && offer.category !== 'SMS' && offer.category !== 'Cards' && (
                       <div className={`flex flex-col gap-4 ${offer.promoCode ? 'mb-3' : 'mb-8'}`}>
                         {activeCategory === 'Crypto' && subFilter === 'USDTQR' && offer.qrDetails ? (
                           <>
@@ -6587,6 +6595,7 @@ function SiteContent() {
                                 <InfoRow icon={Clock} label={t.vpnFree} value={l(vpnTerms[offer.slug].free)} />
                                 <InfoRow icon={CreditCard} label={t.vpnPrice} value={l(vpnTerms[offer.slug].price)} />
                                 <InfoRow icon={ShieldCheck} label={t.vpnAllowlist} value={l(vpnTerms[offer.slug].allowlist)} />
+                                {offer.id === 'vpn-kryon' && <InfoRow icon={Users} label={tx({ru: 'Устройства', en: 'Devices'})} value={l(offer.details?.devices)} />}
                               </>
                             )}
                             <InfoRow icon={Users} label={t.freeProfiles} value={l(offer.freeProfiles)} />
@@ -6619,9 +6628,9 @@ function SiteContent() {
                               />
                             )}
                             <InfoRow icon={Cpu} label={modelFactLabel(offer, lang)} value={l(offer.details?.models)} />
-                            <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms?.join(', ')} />
+                            <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms && localizedServiceValue(offer.platforms, lang).join(', ')} />
                             <InfoRow icon={Coins} label={l(offer.details?.models) ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang, offer.id)} />
-                            {(offer.category === 'AI' || offer.id === 'vps-aeza' && lang !== 'ru') && <InfoRow icon={CreditCard} label={tx({ru:'Цена',en:'Price'})} value={l(offer.details?.price)} />}
+                            {(offer.category === 'AI' || offer.id === 'p8' || offer.id === 'vps-aeza' && lang !== 'ru') && <InfoRow icon={CreditCard} label={tx({ru:'Цена',en:'Price'})} value={l(offer.details?.price)} />}
                           </>
                         )}
                       </div>

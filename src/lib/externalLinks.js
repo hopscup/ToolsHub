@@ -1,5 +1,5 @@
 const affiliateParameters = new Set([
-  'ref', 'refid', 'ref_id', 'referral', 'referral_id', 'refcode', 'ref_code',
+  'ref', 'refid', 'ref_id', 'referral', 'referral_id', 'referral_code', 'refcode', 'ref_code',
   'partner', 'partner_id', 'aff', 'aff_id', 'affiliate', 'affiliate_id',
   'p', 'ai', 'r', 'rf', 'rid', 'line', 'invite_code', 'claccode', 'fpr',
 ]);

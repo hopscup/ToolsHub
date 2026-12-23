@@ -13,7 +13,7 @@ import {proxyWingPaymentMethods} from '../src/data/proxyPartnerUpdates.js';
 const {OFFERS}=await loadOffers();
 const world=OFFERS.find(({id})=>id==='p7'),wing=OFFERS.find(({id})=>id==='p3');
 const readDist=route=>readFile(new URL('../dist'+route+'/index.html',import.meta.url),'utf8');
-const expectedOrder=['p6','p7','p3','p4','p2','p1','p5'];
+const expectedOrder=['p6','p7','p3','p4','p2','p1','p8','p5'];
 
 test('Proxys World keeps its slug, logo, H1, tiles, non-indexable status and sponsored URL',()=>{
   assert.equal(world.slug,'proxys-io');

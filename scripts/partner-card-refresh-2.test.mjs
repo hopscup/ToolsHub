@@ -97,7 +97,7 @@ test('second partner batch preserves every tile field, other offers and all guid
     assert.match(getExternalLinkRel(facts.url), /sponsored/);
   }
   // Later approved batches have their own editorial and tile snapshots.
-  assert.equal(hash(OFFERS.filter(item => !snapshot.facts[item.id] && !['bot-lachuga', 'ant-shardx', 'vpn-ppl', 'vpn-imp', 'vpn-all', 'vpn-tochka-g', 'vpn-giga-dollar', 'vpn-giga', 'vpn-prosto', 'vpn-quattro', 'vpn-taynik'].includes(item.id)).map(item => ({id: item.id, hash: hash(withoutEditorialParagraphBreaks(item))}))), snapshot.others);
+  assert.equal(hash(OFFERS.filter(item => !snapshot.facts[item.id] && !['bot-lachuga', 'ant-shardx', 'vpn-ppl', 'vpn-imp', 'vpn-all', 'vpn-tochka-g', 'vpn-giga-dollar', 'vpn-giga', 'vpn-prosto', 'vpn-quattro', 'vpn-taynik', 'vpn-kryon', 'p8', 'mirocard'].includes(item.id)).map(item => ({id: item.id, hash: hash(withoutEditorialParagraphBreaks(item))}))), snapshot.others);
   assert.equal(hash(guidePages.map(page => ({id: page.id, datePublished: page.datePublished, dateModified: page.dateModified}))), snapshot.guideDates);
 });
 

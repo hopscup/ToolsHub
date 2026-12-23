@@ -255,6 +255,27 @@ html[data-article-theme="light"] ::-webkit-scrollbar-track {
   @apply bg-black/40 border border-white/5 backdrop-blur-md;
 }
 
+[data-card-stats="mirocard"] {
+  container-type: inline-size;
+  white-space: nowrap;
+}
+
+[data-card-stats="mirocard"] > div > :last-child {
+  max-width: none;
+  text-align: right;
+}
+
+@container (max-width: 290px) {
+  [data-card-stats="mirocard"] > div > :first-child {
+    gap: 0.5rem;
+  }
+
+  [data-card-stats="mirocard"] > div > :first-child > :last-child {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+}
+
 .card-hover {
   @apply transition-all duration-500 hover:border-brand-purple/30 hover:bg-white/[0.02] hover:shadow-[0_0_40px_rgba(0,0,0,0.5)];
 }

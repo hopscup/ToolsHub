@@ -1,4 +1,4 @@
-const proxyOrder = ['p6', 'p7', 'p3', 'p4', 'p2', 'p1', 'p5'];
+const proxyOrder = ['p6', 'p7', 'p3', 'p4', 'p2', 'p1', 'p8', 'p5'];
 
 export const compareProxyOffers = (first, second) => {
   const firstIndex = proxyOrder.indexOf(first.id);

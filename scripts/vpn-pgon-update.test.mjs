@@ -11,7 +11,7 @@ import {pgonQrAbroad} from '../src/data/pgonQrAbroad.js';
 import {createGuideRefreshContent, guideRefreshMeta} from '../src/data/guideRefreshContent.js';
 const {OFFERS} = await loadOffers();
 
-test('all nine VPNs share approved allowlist facts with static rendering', () => {
+test('all ten VPNs share approved allowlist facts with static rendering', () => {
   const expected = {
     'all-vpn': ['50 ГБ в месяц', '50 GB per month'],
     'imp-vpn': ['50 ГБ в месяц', '50 GB per month'],
@@ -22,9 +22,10 @@ test('all nine VPNs share approved allowlist facts with static rendering', () =>
     'giga-vpn': ['Есть', 'Yes'],
     'taynik-vpn': ['Есть, отдельный сервер', 'Yes, dedicated server'],
     'ppl-vpn': ['Нет', 'No'],
+    'kryon-vpn': ['Не заявлены', 'Not listed'],
   };
   const offers = OFFERS.filter(offer => offer.subCategory === 'VPN');
-  assert.equal(offers.length, 9);
+  assert.equal(offers.length, 10);
   for (const offer of offers) for (const [language, index] of [['ru', 0], ['en', 1]]) {
     assert.equal(vpnTerms[offer.slug].allowlist[language], expected[offer.slug][index]);
     assert.ok(getServiceFacts(offer, language).some(fact => fact.key === 'allowlist' && fact.value === expected[offer.slug][index]));
@@ -36,7 +37,7 @@ test('all nine VPNs share approved allowlist facts with static rendering', () =>
 
 test('new VPN order, facts and sponsored destinations preserve existing bot links', async () => {
   const offers = OFFERS.filter(offer => offer.subCategory === 'VPN');
-  assert.deepEqual(offers.map(offer => offer.id), ['vpn-all', 'vpn-ppl', 'vpn-prosto', 'vpn-imp', 'vpn-quattro', 'vpn-giga', 'vpn-tochka-g', 'vpn-giga-dollar', 'vpn-taynik']);
+  assert.deepEqual(offers.map(offer => offer.id), ['vpn-all', 'vpn-ppl', 'vpn-prosto', 'vpn-imp', 'vpn-quattro', 'vpn-giga', 'vpn-tochka-g', 'vpn-giga-dollar', 'vpn-taynik', 'vpn-kryon']);
   const imp = offers.find(offer => offer.id === 'vpn-imp');
   assert.equal(imp.url, 'https://t.me/iMP_VPN_bot?start=460705268');
   assert.equal(getExternalLinkRel(imp.url), 'sponsored noopener noreferrer');

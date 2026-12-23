@@ -1,5 +1,13 @@
+import { englishFallback } from './englishFallback.js';
+
 // Terms supplied by the site owner, shared by React and static HTML.
 export const vpnTerms = {
+  'kryon-vpn': {
+    free: englishFallback('3 дня через App Store или Google Play', '3 days via App Store or Google Play'),
+    price: englishFallback('от 449 ₽/мес', 'from $4.99/month'),
+    geo: englishFallback('12 стран', '12 countries'),
+    allowlist: englishFallback('Не заявлены', 'Not listed'),
+  },
   'all-vpn': {
     free: { ru: '3 часа', en: '3 hours' },
     price: { ru: 'от 199 ₽/мес', en: 'from 199 RUB/mo' },

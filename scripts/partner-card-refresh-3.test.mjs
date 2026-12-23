@@ -93,7 +93,7 @@ test('Lachuga and ShardX keep all original tile fields, other offers and guide d
     assert.equal(hash(facts), expected, id);
   }
   // Later approved batches have their own editorial and tile snapshots.
-  assert.equal(hash(OFFERS.filter(item => !snapshot.facts[item.id] && !['vpn-ppl', 'vpn-imp', 'vpn-all', 'vpn-tochka-g', 'vpn-giga-dollar', 'vpn-giga', 'vpn-prosto', 'vpn-quattro', 'vpn-taynik'].includes(item.id)).map(item => ({id: item.id, hash: hash(withoutEditorialParagraphBreaks(item))}))), snapshot.others);
+  assert.equal(hash(OFFERS.filter(item => !snapshot.facts[item.id] && !['vpn-ppl', 'vpn-imp', 'vpn-all', 'vpn-tochka-g', 'vpn-giga-dollar', 'vpn-giga', 'vpn-prosto', 'vpn-quattro', 'vpn-taynik', 'vpn-kryon', 'p8', 'mirocard'].includes(item.id)).map(item => ({id: item.id, hash: hash(withoutEditorialParagraphBreaks(item))}))), snapshot.others);
   assert.equal(hash(guidePages.map(page => ({id: page.id, datePublished: page.datePublished, dateModified: page.dateModified}))), snapshot.guideDates);
   assert.match(getExternalLinkRel(OFFERS.find(item => item.id === 'bot-lachuga').url), /sponsored/);
   assert.equal(getExternalLinkRel(OFFERS.find(item => item.id === 'ant-shardx').url), 'noopener noreferrer');

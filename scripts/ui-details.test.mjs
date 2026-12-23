@@ -14,7 +14,7 @@ test('desktop controls wrap whole groups, never individual chips or actions, wit
  assert.ok(css.includes('.site-section-actions { display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:12px; }'));
 });
 test('filter counts come from current offers, including antidetect and multi-category filters',()=>{
- assert.equal(categoryFilterCount(OFFERS,'Proxy','Proxy'),7);assert.equal(categoryFilterCount(OFFERS,'Proxy','VPN'),9);
+ assert.equal(categoryFilterCount(OFFERS,'Proxy','Proxy'),8);assert.equal(categoryFilterCount(OFFERS,'Proxy','VPN'),10);
  for(const filter of ['PCBasic','PCAdvanced','Mobile'])assert.ok(categoryFilterCount(OFFERS,'Antidetect',filter)>0);
  assert.equal(categoryFilterCount([{category:'Proxy',subCategory:'Other',subCategories:['VPN']}],'Proxy','VPN'),1);
 });
@@ -101,7 +101,7 @@ test('surfaces shield the sky, the light header has a small shadow, and promo st
 
 test('All catalogue groups retain each service once and preserve relative order in each subtype',()=>{
  const proxy=OFFERS.filter(o=>o.category==='Proxy'),groups=groupCatalogOffers(proxy,['Proxy','VPN']);
- assert.deepEqual(groups.map(g=>[g.id,g.offers.length]),[['Proxy',7],['VPN',9]]);
+ assert.deepEqual(groups.map(g=>[g.id,g.offers.length]),[['Proxy',8],['VPN',10]]);
  for(const group of groups)assert.deepEqual(group.offers.map(o=>o.id),proxy.filter(o=>o.subCategory===group.id).map(o=>o.id));
  const overlap=[{id:'one',subCategory:'NoKYC',subCategories:['WithKYC']},{id:'two',subCategory:'WithKYC'},{id:'other'}];
  const cards=groupCatalogOffers(overlap,['NoKYC','WithKYC']);assert.deepEqual(cards.flatMap(g=>g.offers).map(o=>o.id),['one','two','other']);
