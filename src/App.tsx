@@ -6,6 +6,7 @@
 import { Suspense, lazy, useState, useMemo, useEffect, useRef, type ReactNode } from 'react';
 import {getCachedServiceContent, loadServiceContent, loadSearchContent} from './lib/clientContent';
 import {createPreloader, scheduleIdlePreload} from './lib/idlePreload.js';
+import {useConsentClearance} from './components/ModalDialog';
 import {ServiceModalFrame} from './components/ServiceModalFrame';
 import {EditorialSkeleton} from './components/EditorialSkeleton';
 import {importWithRecovery} from './lib/importWithRecovery';
@@ -5432,6 +5433,7 @@ export default function App() {
   const isCatalogModal=clientReady&&Boolean(window.history.state?.offerModal);
   useEffect(() => {setAnalyticsConsent(getAnalyticsConsent());setClientReady(true);}, []);
   const [isAnalyticsSettingsOpen, setIsAnalyticsSettingsOpen] = useState(false);
+  useConsentClearance(clientReady && (analyticsConsent === null || isAnalyticsSettingsOpen));
   const [placeholderText, setPlaceholderText] = useState('');
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -6292,15 +6294,10 @@ export default function App() {
     if (!selectedOffer) return;
 
     const previousOverflow = document.body.style.overflow;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') handleOfferClose();
-    };
 
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [selectedOffer, lang]);
 

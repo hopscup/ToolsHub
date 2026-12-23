@@ -1,3 +1,4 @@
+import {ModalDialog} from './ModalDialog';
 import type {ReactNode} from 'react';
 import { modelFactLabel, vpnNameOverride } from '../data/servicePresentation.js';
 import './service-modal.css';
@@ -57,7 +58,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
       {/* Offer Detail Modal */}
       <AnimatePresence>
         {selectedOffer && (loaded || isCatalogModal) && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <ModalDialog titleId="offer-modal-title" serviceId={selectedOffer.id} onDismiss={handleOfferClose}>
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -71,9 +72,6 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               data-service-modal-frame
               data-catalog-modal={isCatalogModal || undefined}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="offer-modal-title"
               className={`service-modal-frame relative flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-bg-dark shadow-2xl ${
                 selectedOffer.category === 'Proxy' ? 'max-w-2xl' : 'max-w-lg'
               }`}
@@ -540,7 +538,7 @@ export function ServiceModalFrame({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 </>;}

@@ -1,3 +1,4 @@
+import {ModalDialog} from './ModalDialog';
 import {motion,AnimatePresence} from './CssTransitions';
 import {Gamepad2,Globe,CreditCard,ShoppingBag,ExternalLink,Search,Laptop,ThumbsUp,Users,Video,FileText,Star,Info,Zap,X,Shield,Percent} from 'lucide-react';
 type DialogName = 'ProxyGuide' | 'ProxyChecker' | 'AntidetectGuide' | 'ActivatorGuide' | 'StoresGuide' | 'CardsGuide' | 'SocialGuide' | 'SteamGuide';
@@ -11,7 +12,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
       {/* Proxy Guide Modal */}
       <AnimatePresence>
         {isProxyGuideOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-ProxyGuide" onDismiss={() => setIsProxyGuideOpen(false)}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -26,6 +27,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               className="relative bg-bg-dark border border-white/10 w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
               <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsProxyGuideOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -33,7 +35,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-ProxyGuide" className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.proxyGuideTitle}
                 </h2>
 
@@ -213,14 +215,14 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* Proxy Checker Modal */}
       <AnimatePresence>
         {isProxyCheckerOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-ProxyChecker" onDismiss={() => setIsProxyCheckerOpen(false)}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -235,6 +237,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               className="relative bg-bg-dark border border-white/10 w-full max-w-xl rounded-[2.5rem] overflow-hidden shadow-2xl"
             >
               <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsProxyCheckerOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -246,7 +249,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                   <Search className="w-7 h-7 text-brand-purple" />
                 </div>
 
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-4 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-ProxyChecker" className="catalog-tool-title text-3xl font-display font-bold mb-4 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.proxyChecker}
                 </h2>
 
@@ -293,14 +296,14 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* Antidetect Guide Modal */}
       <AnimatePresence>
         {isAntidetectGuideOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-AntidetectGuide" onDismiss={() => setIsAntidetectGuideOpen(false)}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -315,6 +318,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               className="relative bg-bg-dark border border-white/10 w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
               <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsAntidetectGuideOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -322,7 +326,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-AntidetectGuide" className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.antidetectGuideTitle}
                 </h2>
 
@@ -482,14 +486,14 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* SMS Activator Guide Modal */}
       <AnimatePresence>
         {isActivatorGuideOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-ActivatorGuide" onDismiss={() => setIsActivatorGuideOpen(false)}>
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -503,7 +507,8 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               className="relative bg-bg-dark border border-white/10 w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
-              <button 
+              <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsActivatorGuideOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -511,7 +516,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-ActivatorGuide" className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.activatorGuideTitle}
                 </h2>
 
@@ -708,14 +713,14 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* Account Shop Guide Modal */}
       <AnimatePresence>
         {isStoresGuideOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-StoresGuide" onDismiss={() => setIsStoresGuideOpen(false)}>
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -729,7 +734,8 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               className="relative bg-bg-dark border border-white/10 w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
-              <button 
+              <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsStoresGuideOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -737,7 +743,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-StoresGuide" className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.guideTitle}
                 </h2>
 
@@ -882,14 +888,14 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* Social Boost Guide Modal */}
       <AnimatePresence>
         {isSocialGuideOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-SocialGuide" onDismiss={() => setIsSocialGuideOpen(false)}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -904,6 +910,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               className="relative bg-bg-dark border border-white/10 w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
               <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsSocialGuideOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -911,7 +918,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-SocialGuide" className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.referralGuideTitle}
                 </h2>
 
@@ -1019,14 +1026,14 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* Steam Guide Modal */}
       <AnimatePresence>
         {isSteamGuideOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-SteamGuide" onDismiss={() => setIsSteamGuideOpen(false)}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1041,6 +1048,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               className="relative bg-bg-dark border border-white/10 w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
               <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsSteamGuideOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -1048,7 +1056,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-SteamGuide" className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.steamGuideTitle}
                 </h2>
 
@@ -1158,14 +1166,14 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* Cards Guide Modal */}
       <AnimatePresence>
         {isCardsGuideOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <ModalDialog titleId="tool-CardsGuide" onDismiss={() => setIsCardsGuideOpen(false)}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1180,6 +1188,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               className="relative bg-bg-dark border border-white/10 w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
               <button
+                aria-label={tx({ru: 'Закрыть', en: 'Close'})}
                 onClick={() => setIsCardsGuideOpen(false)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/5 transition-colors z-20"
               >
@@ -1187,7 +1196,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
               </button>
 
               <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar">
-                <h2 className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
+                <h2 id="tool-CardsGuide" className="catalog-tool-title text-3xl font-display font-bold mb-8 bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">
                   {t.cardGuideTitle}
                 </h2>
 
@@ -1299,7 +1308,7 @@ export function CatalogToolsDialogs({PROXY_ANTIDETECT_VIDEO_URL,CARDS_VIDEO_URL,
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
