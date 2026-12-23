@@ -9,6 +9,7 @@ export const readSiteTheme = (): SiteTheme => {
 };
 export const writeSiteTheme = (theme: SiteTheme) => {
   document.documentElement.dataset.siteTheme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#ffffff' : '#08050d');
   try { localStorage.setItem(SITE_THEME_KEY,theme); } catch {}
   window.dispatchEvent(new Event('hopscup-site-theme-change'));
 };

@@ -103,7 +103,7 @@ export const GmailForwardingGuideArticle = ({ offers }: { offers: ArticleService
         </div>
       </header>
 
-      <main className="relative z-10 pb-20">
+      <main id="main-content" tabIndex={-1} className="relative z-10 pb-20">
         <section className="mx-auto max-w-5xl px-5 pb-12 pt-14 text-center md:px-8 md:pb-16 md:pt-20">
           <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-brand-purple/25 bg-brand-purple/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">
             <Mail className="h-4 w-4" />

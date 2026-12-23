@@ -83,7 +83,7 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, getOfferHref, onOpen
   const tasks = TASKS.filter(({ offerId }) => offers.some(offer => offer.id === offerId));
 
   return (
-    <section className="home-hero" data-home-hero aria-labelledby="hero-title">
+    <section id="main-content" tabIndex={-1} className="home-hero" data-home-hero aria-labelledby="hero-title">
       <div className="home-hero-panel">
         <div className="home-hero-copy">
           <p className="home-hero-eyebrow"><span aria-hidden="true" />{ru ? 'Проверено лично' : 'Personally tested'}</p>
@@ -139,9 +139,10 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, getOfferHref, onOpen
               })}
             </ul>
             <button type="button" className="home-hero-promo" data-promo-source={PROMO_SOURCE} onClick={() => onCopyPromo('hopscup', PROMO_SOURCE)}>
-              <span>{ru ? (copied ? 'Скопировано' : 'Промокод') : (copied ? 'Copied' : 'Promo code')} <code>hopscup</code></span>
+              <span>{ru ? (copied ? 'Скопировано' : 'Промокод') : (copied ? 'Copied' : 'Promo code')} <code translate="no">hopscup</code></span>
               <span className="home-hero-promo-end">{ru ? 'до −20%' : 'up to −20%'}{copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}</span>
             </button>
+            <span className="sr-only" role="status">{copied ? (ru ? 'Скопировано' : 'Copied') : ''}</span>
           </div>
         </div>
       </div>

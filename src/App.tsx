@@ -5368,6 +5368,21 @@ const clearActionPress = ({ currentTarget }: { currentTarget: HTMLDivElement }) 
 };
 
 export default function App() {
+  return <>
+    <a className="site-skip-link" href="#main-content" onClick={event => {
+      const target = document.getElementById('main-content');
+      if (!target) return;
+      event.preventDefault();
+      target.focus({preventScroll: true});
+      target.scrollIntoView({block: target.matches('input') ? 'center' : 'start', behavior: 'instant'});
+    }}>
+      {getLanguageFromPath() === 'ru' ? 'Перейти к содержимому' : 'Skip to content'}
+    </a>
+    <SiteContent />
+  </>;
+}
+
+function SiteContent() {
   const initialCategory = getCategoryFromPath();
   const currentSeoLanding = getSeoLandingFromPath();
   const [lang, setLang] = useState<Language>(getLanguageFromPath());
@@ -6734,7 +6749,7 @@ export default function App() {
   if (desktopGuide) {
     const { meta, Article } = desktopGuide;
     return <Suspense fallback={
-      <main className="proxy-guide-article min-h-screen bg-bg-dark px-5 pt-20 text-white" aria-busy="true">
+      <main id="main-content" tabIndex={-1} className="proxy-guide-article min-h-screen bg-bg-dark px-5 pt-20 text-white" aria-busy="true">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="font-display text-3xl font-black md:text-5xl">{meta.title}</h1>
           <p className="mt-6 text-base leading-relaxed text-white/55 md:text-lg">{meta.intro}</p>
@@ -6862,7 +6877,7 @@ export default function App() {
       <div className="mesh-gradient" />
       
       {/* Unified Header & Navigation */}
-      <div className="site-unified-header sticky top-0 z-[90] bg-bg-dark/70 backdrop-blur-2xl border-b border-white/5 shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+      <header className="site-unified-header sticky top-0 z-[90] bg-bg-dark/70 backdrop-blur-2xl border-b border-white/5 shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
         {/* Top Row: Logo & Language Toggle */}
         <div className="py-2 px-6 md:px-12 flex justify-between items-center border-b border-white/5">
           <div className="flex items-center gap-4">
@@ -6900,7 +6915,7 @@ export default function App() {
         </div>
 
         {/* Bottom Row: Categories */}
-        <div className="site-section-navigation py-3 px-4 overflow-x-auto scrollbar-hide">
+        <nav className="site-section-navigation py-3 px-4 overflow-x-auto scrollbar-hide">
           <div className="max-w-7xl mx-auto flex flex-nowrap md:flex-wrap justify-start md:justify-center gap-3">
             {catalogCategories.map((cat) => {
               const Icon = cat.icon || Globe;
@@ -6927,8 +6942,8 @@ export default function App() {
               );
             })}
           </div>
-        </div>
-      </div>
+        </nav>
+      </header>
 
       {/* Hero Section */}
       {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount } : HOME_STATS}
@@ -6967,8 +6982,11 @@ export default function App() {
           <div className="site-search-field max-w-2xl mx-auto flex items-center gap-2 bg-white/5 p-1 rounded-2xl border border-white/5 backdrop-blur-xl">
             <div className="flex-1 relative group">
               <Search className="site-search-icon absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 group-focus-within:text-brand-purple transition-colors" />
-              <input 
-                type="text"
+              <input
+                id="main-content"
+                type="search"
+                name="q"
+                autoComplete="off"
                 aria-label={tx({ru:'Поиск сервисов',en:'Search services'})}
                 placeholder={placeholderText}
                 value={searchQuery}
