@@ -82,7 +82,8 @@ import { cryptoExchangePages } from './data/cryptoExchangePages.js';
 import { foreignCardPages } from './data/foreignCardPages.js';
 import { antarcticWallet, antarcticCardStats, antarcticExchangeDetails, antarcticSteamDetails, cryptoQrLanding } from './data/antarcticWallet.js';
 import { qr2pay, qr2payCardStats, qr2payExchangeDetails } from './data/qr2pay.js';
-import { appendLocalizedItems, pgonQrNotes, prostoQrNotes, qrCardLabels, qrPaymentDetailsById } from './data/cryptoQrDetails.js';
+import { appendLocalizedItems, pgonQrNotes, prostoQrNotes, qrCardLabels, qrPaymentDetailsById, zarubQrDescription } from './data/cryptoQrDetails.js';
+import { getQrOffers, getQrTileDetails } from './lib/qrCatalog.js';
 import { guidePages } from './data/guidePages.js';
 import { guideCatalogById, guideCardMeta, guideTopicLabels } from './data/guideCatalog.js';
 import { recommendedOfferIds, recommendedOfferLabels } from './data/recommendedOffers.js';
@@ -4239,7 +4240,8 @@ const OFFERS: Offer[] = ([
       verification: { ru: 'Нет', en: 'No', es: 'No', zh: '否', ko: '아니요' },
       cashback: { ru: 'Нет', en: 'No', es: 'No', zh: '无', ko: '없음' },
       topup: { ru: 'СБП/USDT', en: 'SBP/USDT', es: 'SBP/USDT', zh: 'SBP/USDT', ko: 'SBP/USDT' },
-      commission: { ru: '3-5%', en: '3-5%', es: '3-5%', zh: '3-5%', ko: '3-5%' },
+      commission: { ru: '3-7%', en: '3-7%', es: '3-7%', zh: '3-7%', ko: '3-7%' },
+      qrPayments: { ru: 'За границей', en: 'Abroad', es: 'Abroad', zh: 'Abroad', ko: 'Abroad' },
       type: { ru: 'Visa (США)', en: 'Visa (USA)', es: 'Visa (EE. UU.)', zh: 'Visa（美国）', ko: 'Visa(미국)' }
     },
     details: {
@@ -4255,9 +4257,10 @@ const OFFERS: Offer[] = ([
           'Выпуск карты: 14$ с промокодом HOPS, 19$ без промокода',
           'Обслуживание: 0$',
           'Комиссия за операцию: 0.35$',
-          'Комиссия за пополнение: 1.5%',
+          'Комиссия за пополнение баланса: СБП 7%, крипта от 3% (минимум 1$)',
+          'Перевод с баланса на карту: 1.5%',
           'Минимальное пополнение: от 10$',
-          'Конвертация не в USD: курс + 0.3$',
+          'Конвертация не в USD: курс банка + 0.35$',
           'Лимиты: до $50 000 в сутки',
           'Выпуск занимает от нескольких минут до 24 часов'
         ],
@@ -4265,9 +4268,10 @@ const OFFERS: Offer[] = ([
           'Issuance: $14 with code HOPS, $19 without it',
           'Maintenance: $0',
           'Transaction fee: $0.35',
-          'Top-up fee: 1.5%',
+          'Balance top-up fee: SBP 7%, crypto from 3% (minimum $1)',
+          'Transfer from balance to card: 1.5%',
           'Minimum top-up: from $10',
-          'Non-USD conversion: rate + $0.3',
+          'Non-USD conversion: bank rate + $0.35',
           'Limits: up to $50,000 per day',
           'Issuance takes from a few minutes to 24 hours'
         ],
@@ -4303,8 +4307,8 @@ const OFFERS: Offer[] = ([
         ]
       },
       pros: {
-        ru: ['Моментальный выпуск', 'Apple/Google Pay', 'Высокие лимиты (до $1M/мес)'],
-        en: ['Fast issuance', 'Apple/Google Pay', 'High limits up to $1M/mo'],
+        ru: ['Моментальный выпуск', 'Apple/Google Pay (отдельная карта за 30$)', 'Высокие лимиты у физической карты (до $1M/мес)'],
+        en: ['Fast issuance', 'Apple/Google Pay (separate $30 card)', 'High limits on the physical card (up to $1M/mo)'],
         es: ['Emisión rápida', 'Apple/Google Pay', 'Límites altos de hasta 1 M$/mes'],
         zh: ['快速开卡', 'Apple/Google Pay', '每月最高 100 万美元的高限额'],
         ko: ['빠른 발급', 'Apple/Google Pay', '월 최대 100만 달러의 높은 한도']
@@ -4863,6 +4867,8 @@ const OFFERS: Offer[] = ([
 ] satisfies Offer[]).map(withProxyEnglish);
 
 const HOME_STATS = homeStats(OFFERS,getHomeSelections(OFFERS).guideCount);
+
+const qrOffers: Offer[] = getQrOffers(OFFERS);
 
 const getOfferFromPath = (
   path = typeof window !== 'undefined' ? window.location.pathname : '/',
@@ -5754,7 +5760,7 @@ function SiteContent() {
     }
     const sectionOffers = isHomeRoute
       ? isActiveLanguage(lang) ? [...home.featured, ...catalogOffers.filter(offer => home.guides.some(guide => guide.id === offer.id))] : catalogOffers
-      : catalogOffers.filter((offer) =>
+      : seoLanding?.subFilter === 'USDTQR' ? qrOffers : catalogOffers.filter((offer) =>
           offer.category === activeCategory
           && (activeCategory === 'AI' ? matchesCatalogFilter(offer, seoLanding?.subFilter) : (
             !seoLanding?.subFilter
@@ -5884,10 +5890,12 @@ function SiteContent() {
     return [];
   };
 
+  const showingQr = activeCategory === 'Crypto' && subFilter === 'USDTQR' && !searchQuery.trim();
   const filteredOffers = useMemo(() => {
     const query = normalizeSearchText(searchQuery);
     const compactQuery = compactSearchText(searchQuery);
     const hasQuery = query.length > 0;
+    if (showingQr) return qrOffers;
 
     const offers = catalogOffers.filter(o => {
       if (!hasQuery) {
@@ -5926,7 +5934,7 @@ function SiteContent() {
       if (first.category !== 'Proxy' || second.category !== 'Proxy') return 0;
       return compareProxyOffers(first, second);
     });
-  }, [catalogOffers, activeCategory, subFilter, searchQuery, searchContent]);
+  }, [catalogOffers, activeCategory, subFilter, searchQuery, searchContent, showingQr]);
 
 
   const renderGuideIcon = (id: string, className: string) => {
@@ -6247,7 +6255,8 @@ function SiteContent() {
     });
 
     setIsHomeRoute(false);
-    const nextSubFilter = offer.category === activeCategory ? subFilter : getDefaultSubFilter();
+    const nextCategory = showingQr ? activeCategory : offer.category;
+    const nextSubFilter = nextCategory === activeCategory ? subFilter : getDefaultSubFilter();
     if (offer.slug) {
       const nextRoute = getLocalizedOfferRoute(offer, lang);
       if (window.location.pathname !== nextRoute) {
@@ -6259,9 +6268,9 @@ function SiteContent() {
         window.history.pushState({ offerModal: true, subFilter: nextSubFilter }, '', nextRoute);
       }
     }
-    setActiveCategory(offer.category);
+    setActiveCategory(nextCategory);
     setSubFilter(nextSubFilter);
-    activeCategoryRef.current = offer.category;
+    activeCategoryRef.current = nextCategory;
     subFilterRef.current = nextSubFilter;
     setSelectedOffer(getCachedServiceContent(offer.id, lang) || offer);
   };
@@ -6393,7 +6402,9 @@ function SiteContent() {
     );
   };
 
-  const renderServiceCards = (offers: Offer[]) => offers.map((offer) => (
+  const renderServiceCards = (offers: Offer[]) => offers.map((offer) => {
+    const qr = showingQr ? getQrTileDetails(offer) : null;
+    return (
                 <motion.div
                   layout
                   key={offer.id}
@@ -6406,9 +6417,9 @@ function SiteContent() {
                   transition={{ duration: 0.5 }}
                   className="bg-[#111111]/80 backdrop-blur-xl p-7 rounded-[1.5rem] group flex flex-col justify-between gap-8 relative overflow-hidden h-full border border-white/5 shadow-2xl hover:border-brand-purple/30 hover:shadow-[0_0_60px_rgba(129,28,254,0.15)] transition-all duration-500 hover:-translate-y-1"
                 >
-                  {isRecommended(offer) && <RecommendedBadge language={lang === 'ru' ? 'ru' : 'en'} label={recommendedOfferLabels[offer.id]?.[lang === 'ru' ? 'ru' : 'en']} />}
+                  {!(qr && offer.id === 'zarub') && isRecommended(offer) && <RecommendedBadge language={lang === 'ru' ? 'ru' : 'en'} label={recommendedOfferLabels[offer.id]?.[lang === 'ru' ? 'ru' : 'en']} />}
                   <div className="relative z-10">
-                    {offer.category === 'Stores' || offer.category === 'SMS' || offer.category === 'Cards' ? (
+                    {offer.category === 'Stores' || offer.category === 'SMS' || (offer.category === 'Cards' && !qr) ? (
                       // --- Special Layout (Reference Image Style) ---
                       <div className="space-y-8">
                         <div className="flex gap-4 items-center min-h-[64px]">
@@ -6481,7 +6492,7 @@ function SiteContent() {
                       </>
                     )}
 
-                    {offer.cardStats && (
+                    {offer.cardStats && !qr && (
                       <div data-card-stats={offer.id} className="flex flex-col gap-4 mb-8 py-6 border-y border-white/10">
                         <div className="flex justify-between items-center gap-2 px-1">
                           <div className="flex items-center gap-3">
@@ -6566,14 +6577,15 @@ function SiteContent() {
                       </div>
                     )}
 
-                    {(offer.details || offer.qrDetails || localizedServiceValue(offer.platforms, lang)?.length || offer.mobileDetails) && offer.category !== 'Stores' && offer.category !== 'SMS' && offer.category !== 'Cards' && (
-                      <div className={`flex flex-col gap-4 ${offer.promoCode ? 'mb-3' : 'mb-8'}`}>
-                        {activeCategory === 'Crypto' && subFilter === 'USDTQR' && offer.qrDetails ? (
+                    {(qr || ((offer.details || offer.qrDetails || localizedServiceValue(offer.platforms, lang)?.length || offer.mobileDetails) && offer.category !== 'Stores' && offer.category !== 'SMS' && offer.category !== 'Cards')) && (
+                      <div className={`flex flex-col gap-4 ${offer.promoCode && !qr ? 'mb-3' : 'mb-8'}`}>
+                        {qr ? (
                           <>
-                            <InfoRow icon={Globe} label={l(qrCardLabels.countries)} value={l(offer.qrDetails.countries)} />
-                            <InfoRow icon={Percent} label={l(qrCardLabels.fee)} value={l(offer.qrDetails.fee)} />
-                            <InfoRow icon={ShieldCheck} label={l(qrCardLabels.kyc)} value={l(offer.qrDetails.kyc)} />
-                            <InfoRow icon={Gauge} label={l(qrCardLabels.limit)} value={l(offer.qrDetails.limit)} />
+                            <InfoRow icon={Globe} label={l(qrCardLabels.countries)} value={l(qr.countries)} />
+                            <InfoRow icon={Percent} label={l(qrCardLabels.fee)} value={l(qr.fee)} />
+                            <InfoRow icon={ShieldCheck} label={l(qrCardLabels.kyc)} value={l(qr.kyc)} />
+                            <InfoRow icon={Gauge} label={l(qrCardLabels.limit)} value={l(qr.limit)} />
+                            {offer.id === 'zarub' && <p className="text-sm font-medium leading-6 text-white/60">{l(zarubQrDescription)}</p>}
                             {offer.id === 'pgon-exchange' && <p data-qr-abroad className="text-sm font-medium leading-6 text-white/60">{l(pgonQrAbroad.exchangeDescription)}</p>}
                           </>
                         ) : offer.category === 'Antidetect' && (subFilter === 'Mobile' || offer.subCategory === 'Mobile') && offer.mobileDetails ? (
@@ -6715,7 +6727,8 @@ function SiteContent() {
                     </div>
                   </div>
                 </motion.div>
-              ));
+              );
+  });
 
   if (isProxyGuideArticle) {
     return <ProxyGuideArticle />;
@@ -7033,7 +7046,7 @@ function SiteContent() {
                       : t.all}
                     <span className="site-filter-count">{categoryFilterCount(catalogOffers,activeCategory)}</span>
                   </button>
-                  {activeCategoryData.subFilters.filter(filter => isCatalogFilterVisible(filter, lang)).map(filter => (
+                  {activeCategoryData.subFilters.filter(filter => isCatalogFilterVisible(filter, lang) || (filter === 'USDTQR' && subFilter === filter)).map(filter => (
                     <button
                       key={filter}
                       onClick={() => {
@@ -7054,7 +7067,7 @@ function SiteContent() {
                       {filter === 'AICoding' && <Code aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
                       {filter === 'AILessRestricted' && <LockOpen aria-hidden="true" className="mr-2 inline-block h-4 w-4" />}
                       {t.subFilters[filter] || filter}
-                      <span className="site-filter-count">{categoryFilterCount(catalogOffers,activeCategory,filter)}</span>
+                      <span className="site-filter-count">{filter === 'USDTQR' ? qrOffers.length : categoryFilterCount(catalogOffers,activeCategory,filter)}</span>
                     </button>
                   ))}
                 </>

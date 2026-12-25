@@ -43,8 +43,8 @@ export const foreignCardPages = [
     },
     editorial: {
       description: {
-        ru: 'Это моя основная зарубежная карта. Выпускается без KYC, пополняется через СБП или USDT и нормально проходит в большинстве нужных мне сервисов. Иногда ей можно оплатить и российские магазины, например OZON.',
-        en: 'This is the foreign card I use most often. It is issued without KYC, supports SBP or USDT top-ups, and works with most services I need. It can sometimes pay at Russian stores such as OZON too.',
+        ru: 'Это моя основная зарубежная карта. Выпускается без KYC, пополняется через СБП или USDT и нормально проходит в большинстве нужных мне сервисов. Иногда ей можно оплатить и российские магазины, например OZON. Теперь с баланса можно платить и по QR за границей.',
+        en: 'This is the foreign card I use most often. It is issued without KYC, supports SBP or USDT top-ups, and works with most services I need. It can sometimes pay at Russian stores such as OZON too. You can now also pay by QR abroad from the balance.',
         es: 'Es la tarjeta extranjera que más uso. Se emite sin KYC, permite recargas por SBP o USDT y funciona en la mayoría de servicios que necesito. A veces también sirve en tiendas rusas como OZON.',
         zh: '这是我最常使用的海外卡。无需 KYC，可通过 SBP 或 USDT 充值，能在我需要的大多数服务中正常使用，有时也能在 OZON 等俄罗斯商店付款。',
         ko: '제가 가장 자주 사용하는 해외 카드입니다. KYC 없이 발급되고 SBP 또는 USDT로 충전할 수 있으며 제가 필요한 대부분의 서비스에서 잘 작동합니다. OZON 같은 러시아 매장에서도 결제될 때가 있습니다.',

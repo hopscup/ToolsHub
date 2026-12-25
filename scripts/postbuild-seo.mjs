@@ -50,6 +50,8 @@ import { isGuideVisible, getVisibleCatalogOffers, localizeOffer, isCatalogCatego
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
 import { lessRestrictedDisclaimer } from '../src/data/aiLessRestrictedSection.js';
 import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
+import { qrCardLabels, zarubQrDescription } from '../src/data/cryptoQrDetails.js';
+import { getQrOffers, getQrTileDetails } from '../src/lib/qrCatalog.js';
 import { smsPages } from '../src/data/smsPages.js';
 import { socialPages } from '../src/data/socialPages.js';
 import { steamPages, steamHubEnglish } from '../src/data/steamPages.js';
@@ -79,7 +81,7 @@ const catalogFor = language => language.code === 'en' ? englishCatalog : OFFERS;
 const homeFor = language => language.code === 'en' ? englishHome : home;
 const collectionItems = (section, language) => {
   const items = Array.isArray(section.items) ? section.items : section.items?.[language.code] || section.items?.en || [];
-  if (language.code !== 'en') return items;
+  if (language.code !== 'en' || section.subFilter === 'USDTQR') return items;
   if (section.route === '/account-shop') return englishCatalog.filter(offer => offer.category === 'Stores').map(offer => offer.name);
   if (section.route === '/vps') return englishCatalog.filter(offer => offer.category === 'VPS').map(offer => offer.name);
   return isCatalogRouteVisible(section.route, 'en') ? items.filter(name => !hiddenEnglishNames.has(name)) : [];
@@ -1909,20 +1911,25 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
 const renderSectionOffers = (section, language) => {
   const category = section.category || Object.keys(serviceCategoryRoutes).find(key => serviceCategoryRoutes[key] === section.route);
   if (!category || category === 'Guides') return '';
-  const offers = catalogFor(language).filter(offer => offer.category === category && (category === 'AI'
+  const qr = section.subFilter === 'USDTQR';
+  const offers = qr ? getQrOffers(OFFERS) : catalogFor(language).filter(offer => offer.category === category && (category === 'AI'
     ? matchesCatalogFilter(offer, section.subFilter)
     : (!section.subFilter || section.subFilter === 'None' || offer.subCategory === section.subFilter || offer.subCategories?.includes(section.subFilter))));
   const orderedOffers = category === 'Antidetect' && (!section.subFilter || section.subFilter === 'None') ? orderAntidetectAllOffers(offers)
     : section.route === '/proxy-vpn' ? offers.sort(compareProxyOffers) : offers;
   return orderedOffers.map(offer => {
-    const route = offer.slug ? `${language.prefix}${serviceCategoryRoutes[category]}/${offer.slug}` : undefined;
-    const facts = getServiceSummaryFacts(offer, language.code, { vpnPrice: offer.subCategory === 'VPN' ? localizedServiceValue(vpnTerms[offer.slug]?.price, language.code) : undefined, qr: section.subFilter === 'USDTQR' });
-    const cardStats = offer.cardStats ? getServiceFacts(offer, language.code).filter(fact => ['commission', 'qrPayments'].includes(fact.key)) : [];
+    const route = offer.slug ? `${language.prefix}${serviceCategoryRoutes[offer.category]}/${offer.slug}` : undefined;
+    const qrDetails = qr && getQrTileDetails(offer);
+    const facts = qr ? Object.entries(qrCardLabels).map(([key, label]) => ({
+      label: getLanguage(label, language), value: getLanguage(qrDetails[key], language),
+    })) : getServiceSummaryFacts(offer, language.code, { vpnPrice: offer.subCategory === 'VPN' ? localizedServiceValue(vpnTerms[offer.slug]?.price, language.code) : undefined });
+    const cardStats = !qr && offer.cardStats ? getServiceFacts(offer, language.code).filter(fact => ['commission', 'qrPayments'].includes(fact.key)) : [];
+    const description = qr && offer.id === 'zarub' ? getLanguage(zarubQrDescription, language) : getOfferDescription(offer, language);
     return `<section data-service-summary="${escapeHtml(offer.id)}"><h2>${route ? renderLink({ href: route, label: offer.name }) : escapeHtml(offer.name)}</h2>
-      ${category !== 'AI' ? `<p>${escapeHtml(getOfferDescription(offer, language))}</p>` : ''}
+      ${category !== 'AI' ? `<p>${escapeHtml(description)}</p>` : ''}
       ${facts.length ? `<p data-summary-facts>${facts.map(fact => `<span>${escapeHtml(fact.label)}: ${escapeHtml(fact.value)}</span>`).join(' · ')}</p>` : ''}
       ${cardStats.length ? `<dl data-summary-card-stats>${cardStats.map(fact => `<dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd>`).join('')}</dl>` : ''}
-      ${offer.promoCode ? `<p>${language.code === 'ru' ? 'Промокод' : 'Promo code'}: <code>${escapeHtml(offer.promoCode)}</code>${offer.promoDiscount ? ` ${escapeHtml(localizedServiceValue(offer.promoDiscount, language.code))}` : ''}</p>` : ''}
+      ${!qr && offer.promoCode ? `<p>${language.code === 'ru' ? 'Промокод' : 'Promo code'}: <code>${escapeHtml(offer.promoCode)}</code>${offer.promoDiscount ? ` ${escapeHtml(localizedServiceValue(offer.promoDiscount, language.code))}` : ''}</p>` : ''}
       ${route ? `<p>${renderLink({ href: route, label: language.code === 'ru' ? 'Подробнее о сервисе' : 'More about the service' })}</p>` : ''}
     </section>`;
   }).join('\n');

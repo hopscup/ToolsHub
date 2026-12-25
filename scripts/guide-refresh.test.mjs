@@ -16,7 +16,7 @@ const hash = value => createHash('sha256').update(JSON.stringify(value)).digest(
 
 test('four-guide refresh preserves the approved Discord, card and Gmail instructions', () => {
   assert.equal(hash(discordTokenArticle.blocks), '9bafc489a31880a14032febd6b46c9b412522f614566eb93e0f012a48823a402');
-  assert.equal(hash(foreignCardArticle), '8c617e3ac19bc5c54a9f54d0c7c645541ccc6c3ba4cb9fefe59b25c64a6b4cd3');
+  assert.equal(hash(foreignCardArticle), 'c760806023eb2dfd1f26d3c5853b18935cbc11cd9265a4ce3fe87a319c0057c5');
   const gmail = articleFallbackContent.gmail;
   assert.equal(hash([gmail.before, gmail.sections, gmail.result]), 'ea5117e5d34e975e6cb644068b8bb2e9205083e6a61a66b8c4f8830802234d30');
   assert.deepEqual(content['guide-discord-token'].blocks.slice(0, -1), discordTokenArticle.blocks);
@@ -56,7 +56,7 @@ test('four guides use fixed Git-based publication dates and the requested titles
   for (const [id, meta] of Object.entries(guideRefreshMeta)) {
     const page = guidePages.find(page => page.id === id);
     assert.equal(page.datePublished, meta.datePublished);
-    assert.equal(page.dateModified, id === 'guide-foreign-cards' ? '2026-11-16' : '2026-11-10');
+    assert.equal(page.dateModified, id === 'guide-foreign-cards' ? '2026-12-26' : '2026-11-10');
   }
   assert.equal(guidePages.find(page => page.id === 'guide-discord-token').title.ru, 'Как войти в Discord по токену: расширение и F12 | Hopscup');
   assert.equal(guidePages.find(page => page.id === 'guide-uids-addresses').title.ru, 'Много UID и адресов на OKX: субаккаунты | Hopscup');

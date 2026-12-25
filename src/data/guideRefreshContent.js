@@ -14,7 +14,7 @@ export const guideRefreshCovers = {
 export const guideRefreshMeta = {
   'guide-gmail-forwarding': { cover: guideRefreshCovers['guide-gmail-forwarding'], datePublished: '2026-08-30T01:39:58+03:00', dateModified: '2026-11-10' },
   'guide-discord-token': { cover: guideRefreshCovers['guide-discord-token'], datePublished: '2026-10-26T17:38:30+03:00', dateModified: '2026-11-10', title: 'Как войти в Discord по токену: расширение и F12 | Hopscup' },
-  'guide-foreign-cards': { cover: guideRefreshCovers['guide-foreign-cards'], datePublished: '2026-10-14T16:08:38+03:00', dateModified: '2026-11-16' },
+  'guide-foreign-cards': { cover: guideRefreshCovers['guide-foreign-cards'], datePublished: '2026-10-14T16:08:38+03:00', dateModified: '2026-12-26' },
   'guide-uids-addresses': { cover: guideRefreshCovers['guide-uids-addresses'], datePublished: exchangeUidsArticle.datePublished, dateModified: exchangeUidsArticle.dateModified, title: exchangeUidsArticle.seoTitle, heading: exchangeUidsArticle.title, intro: exchangeUidsArticle.intro },
 };
 

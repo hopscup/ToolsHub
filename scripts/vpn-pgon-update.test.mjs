@@ -166,7 +166,7 @@ test('only the foreign card guide receives the extra PGON sentence and a new fix
   const blocks = content['guide-foreign-cards'].blocks;
   assert.equal(blocks.filter(block => block.content?.some(part => part.text === pgonQrAbroad.articleSentence)).length, 1);
   assert.equal(guideRefreshMeta['guide-foreign-cards'].datePublished, '2026-10-14T16:08:38+03:00');
-  assert.equal(guideRefreshMeta['guide-foreign-cards'].dateModified, '2026-11-16');
+  assert.equal(guideRefreshMeta['guide-foreign-cards'].dateModified, '2026-12-26');
   for (const id of ['guide-gmail-forwarding', 'guide-discord-token', 'guide-uids-addresses']) {
     assert.equal(guideRefreshMeta[id].dateModified, '2026-11-10');
     assert.ok(!content[id].blocks.some(block => block.content?.some(part => part.text === pgonQrAbroad.articleSentence)));

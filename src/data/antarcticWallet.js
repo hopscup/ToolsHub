@@ -144,11 +144,13 @@ const qrLandingPoints = localized([
   'Antarctic Wallet: оплата по QR в РФ с USDT-баланса после KYC «Расширенный».',
   'QR2Pay: оплата по QR без KYC, комиссия 3%, до 150 000 ₽ за операцию.',
   'Prosto Exchange: QR-оплата без KYC, стоимость заложена в курс USDT (по заявлению сервиса, октябрь 2026).',
+  'Zarub: оплата по QR за границей, 13 стран: Таиланд, Вьетнам, Филиппины, Бразилия, Аргентина и другие. В России не работает.',
 ], [
   'PGON: SBP/NSPK QR payments in Russia.',
   'Antarctic Wallet: QR payments in Russia from a USDT balance after Advanced KYC.',
   'QR2Pay: QR payments without KYC, a 3% fee, up to RUB 150,000 per transaction.',
   'Prosto Exchange: QR payments without KYC, with the cost included in the USDT rate (according to the service, October 2026).',
+  'Zarub: QR payments abroad in 13 countries, including Thailand, Vietnam, the Philippines, Brazil and Argentina. Not available in Russia.',
 ]);
 
 export const cryptoQrLanding = {
@@ -168,11 +170,13 @@ export const cryptoQrLanding = {
     'Antarctic Wallet: QR payments from a USDT balance after Advanced KYC in Russia, Kazakhstan, Thailand, Vietnam, the Philippines, Cambodia, Laos and Mongolia.',
     'QR2Pay: Russia only, no KYC, a 3% fee, up to RUB 150,000 per payment.',
     qrLandingPoints.en[3],
+    qrLandingPoints.en[4],
   ] },
   keywords: localized('оплата криптой по QR, QR СБП, USDT в магазинах России, PGON, Antarctic Wallet, QR2Pay, Prosto Exchange', 'crypto QR payments, SBP QR, USDT in Russian stores, PGON, Antarctic Wallet, QR2Pay, Prosto Exchange'),
   linkLabel: localized('Выбрать сервис для оплаты по QR', 'Choose a QR payment service'),
-  items: ['Prosto Exchange', 'Antarctic Wallet', 'QR2Pay', 'PGON'],
+  items: ['Prosto Exchange', 'Antarctic Wallet', 'QR2Pay', 'PGON', 'Zarub'],
   serviceLinks: {
+    Zarub: '/foreign-cards/zarub',
     PGON: '/crypto-exchange/pgon',
     'Antarctic Wallet': '/crypto-exchange/antarctic-wallet',
     QR2Pay: '/crypto-exchange/qr2pay',

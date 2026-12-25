@@ -14,6 +14,8 @@ import { guidePages } from '../src/data/guidePages.js';
 import { guideCatalog, indexableGuideCatalog } from '../src/data/guideCatalog.js';
 import { isAffiliateUrl } from '../src/lib/externalLinks.js';
 import { matchesCatalogFilter } from '../src/lib/catalogCounts.js';
+import { qrCardLabels, zarubQrDescription } from '../src/data/cryptoQrDetails.js';
+import { getQrOffers, getQrTileDetails } from '../src/lib/qrCatalog.js';
 import { legacyIndexedRoutes } from '../src/data/legacyIndexedRoutes.js';
 import { isIndexablePath, indexablePaths, getCanonicalPath, getIndexAlternates, getLanguageSwitchPath, absoluteIndexUrl } from '../src/data/indexPolicy.js';
 import { loadOffers } from './load-offers.mjs';
@@ -175,7 +177,8 @@ const checkSectionSummaries = (html, language, route) => {
   const landing = seoLandingPages.find(page => page.route === route);
   const category = landing?.category || Object.keys(serviceCategoryRoutes).find(key => serviceCategoryRoutes[key] === route);
   if (!category || category === 'Guides') return;
-  const offers = OFFERS.filter(offer => isCatalogOfferVisible(offer, language.hrefLang) && offer.category === category && (category === 'AI'
+  const qr = landing?.subFilter === 'USDTQR';
+  const offers = qr ? getQrOffers(OFFERS) : OFFERS.filter(offer => isCatalogOfferVisible(offer, language.hrefLang) && offer.category === category && (category === 'AI'
     ? matchesCatalogFilter(offer, landing?.subFilter)
     : (!landing?.subFilter || landing.subFilter === 'None' || offer.subCategory === landing.subFilter || offer.subCategories?.includes(landing.subFilter))));
   const content = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
@@ -186,13 +189,20 @@ const checkSectionSummaries = (html, language, route) => {
     if (!offer) { errors.push(`Unexpected service summary: ${route}: ${id}`); continue; }
     if (/data-service-(?:content|alternatives|group|cta)|href="https?:\/\//.test(summary)) errors.push(`Section summary contains full or external service content: ${route}: ${id}`);
     const facts = summary.match(/<p data-summary-facts>([\s\S]*?)<\/p>/)?.[1] || '';
-    const limit = (category === 'AI' || id === 'vps-aeza') && localizedServiceValue(offer.details?.price, language.hrefLang) ? 4 : 3;
+    const limit = qr || ((category === 'AI' || id === 'vps-aeza') && localizedServiceValue(offer.details?.price, language.hrefLang)) ? 4 : 3;
     if (matches(facts, /<span>/g).length > limit) errors.push(`Too many service summary facts: ${route}: ${id}`);
-    const description = escapeHtml(localizedServiceValue(offer.description, language.hrefLang));
+    if (qr) {
+      const details = getQrTileDetails(offer);
+      for (const [key, label] of Object.entries(qrCardLabels)) {
+        const row = [label, details[key]].map(value => escapeHtml(localizedServiceValue(value, language.hrefLang))).join(': ');
+        if (!facts.includes(`<span>${row}</span>`)) errors.push(`Missing QR fact: ${route}: ${id}: ${key}`);
+      }
+    }
+    const description = escapeHtml(localizedServiceValue(qr && id === 'zarub' ? zarubQrDescription : offer.description, language.hrefLang));
     if (category === 'AI' && summary.includes(description)) errors.push(`AI preview contains editorial introduction: ${route}: ${id}`);
     if (category !== 'AI' && !summary.includes(description)) errors.push(`Missing short service description: ${route}: ${id}`);
     if (offer.slug) {
-      const href = `${language.prefix}${serviceCategoryRoutes[category]}/${offer.slug}`;
+      const href = `${language.prefix}${serviceCategoryRoutes[offer.category]}/${offer.slug}`;
       if (matches(summary, /<a\b/g).length !== 2 || !summary.includes(`<h2><a href="${href}">`)) errors.push(`Wrong internal service summary links: ${route}: ${id}`);
     }
   }

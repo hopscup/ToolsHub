@@ -29,7 +29,7 @@ for (const [name, expression] of fragments) {
       import React from 'react';
       import {renderToStaticMarkup} from 'react-dom/server';
       import {Check, Copy} from 'lucide-react';
-      export const render = (${name}, language) => {
+      export const render = (${name}, language, qr = null) => {
         const l = value => value?.[language] ?? value?.en ?? value ?? '';
         const tx = l;
         const t = new Proxy({}, {get: (_, key) => String(key)});

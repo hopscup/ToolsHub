@@ -7,6 +7,8 @@ export const qrCardLabels = {
   limit: localized('Лимит', 'Limit'),
 };
 
+export const zarubQrDescription = localized('С баланса Zarub можно платить по местным QR-кодам за границей. Баланс пополняется через СБП или USDT. В России оплата по QR не работает.', 'Pay local QR codes abroad from your Zarub balance. You can top it up with USDT. QR payments do not work in Russia.');
+
 export const qrPaymentDetailsById = {
   'pgon-exchange': {
     countries: localized('Россия', 'Russia'),
