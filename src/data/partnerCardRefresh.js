@@ -642,7 +642,7 @@ export const partnerEditorialById = {
     ],
   },
   'bot-lachuga': {
-    description: l('Несмотря на нейминг автора, Лачуга оказалась очень даже рабочей лошадкой.\n\nЭто Telegram-магазин с дешёвыми подписками и аккаунтами: Gemini, ChatGPT, Claude, CapCut, Canva и другие сервисы. Покупка идёт прямо через бота, а на часть товаров дают гарантию.\n\nЯ брал тут и Gemini, и Claude, всё работает.', 'Despite the creator\'s naming choice, Lachuga has proved useful for me.\n\nIt is a Telegram shop for discounted Gemini, ChatGPT, Claude, CapCut, Canva and other subscriptions and accounts. You buy inside the bot, and some products include a warranty.\n\nI have bought both Gemini and Claude here, and they work.'),
+    description: l('Лачуга - это Telegram-магазин с дешёвыми подписками, api токенами и аккаунтами: Gemini, ChatGPT, Claude, CapCut, Canva и другие сервисы. Покупка идёт прямо через бота, а на часть товаров дают гарантию.\n\nЯ брал тут и Gemini, и Claude, всё работает отлично.', 'Lachuga is a Telegram shop for low-cost subscriptions, API tokens and accounts for Gemini, ChatGPT, Claude, CapCut, Canva and other services. You buy directly through the bot, and some items come with a warranty.\n\nI bought both Gemini and Claude here, and both work great.'),
     capabilities: l([
       'Подписки на нейросети: Gemini, ChatGPT, Claude и другие.',
       'CapCut, Canva и похожие сервисы для контента.',
@@ -658,11 +658,11 @@ export const partnerEditorialById = {
     ]),
     pricing: l([
       'Я взял себе и друзьям 4 аккаунта Gemini на 18 месяцев примерно за 5$, а официально один месяц стоит 20$. Внутри чат, Nano Banana Pro, Veo 3 и все другие ИИ-продукты Google.',
-      'Claude Pro на месяц брал примерно за 2500 ₽, когда надоело биться с верификацией при оплате.',
+      'Claude Pro на месяц брал примерно за 2500 ₽, когда работала схема с оплатой по CDK.',
       'Цены часто меняются, актуальные смотрите в боте.',
     ], [
       'I bought four 18-month Gemini accounts for myself and friends for about $5, compared with an official price of $20 for one month. That included chat, Nano Banana Pro, Veo 3 and Google\'s other AI tools.',
-      'I paid roughly RUB 2,500 for a month of Claude Pro after getting tired of verification problems at checkout.',
+      'I paid roughly RUB 2,500 for a month of Claude Pro back when the CDK payment method worked.',
       'Prices change often; check the bot for current offers.',
     ]),
     bestFor: l([
