@@ -297,7 +297,11 @@
       "type": "paragraph",
       "content": [
         {
-          "text": "When you have a lot of accounts, tapping airplane mode by hand gets old fast. Then I take proxies: datacenter, ISP or mobile."
+          "text": "When you have a lot of accounts, tapping airplane mode by hand gets old fast. Then I take proxies: "
+        },
+        { "text": "datacenter, ISP or mobile", "href": "/en/proxy-vpn/luchshie-proksi" },
+        {
+          "text": "."
         }
       ]
     },

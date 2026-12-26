@@ -23,7 +23,7 @@ import { youtubeFarmGuideLink } from '../data/contextualGuideLinks.js';
 import { ArticleSocialFooter } from './ArticleSocialFooter';
 import { ArticleChecklist } from './ArticleChecklist';
 import { ArticleImageLink } from './ArticleImageLink';
-import { proxyProviders, proxyTypes, proxyCopy, proxyGuideMeta, proxyComparison, proxyCatalogueCta, proxyChecklist, proxySetupContent } from '../data/proxyGuideContent.js';
+import { getProxyGuide } from '../data/proxyGuideContent.js';
 import { trackAnalyticsEvent } from '../analytics';
 
 type Provider = {
@@ -38,12 +38,9 @@ type Provider = {
   promoDiscount?: string;
 };
 
-const providers: Provider[] = proxyProviders;
-
-
-const ArticleScreenshot = ({ src, alt, caption, width, height, className = '' }: { src: string; alt: string; caption: string; width?: number; height?: number; className?: string }) => (
+const ArticleScreenshot = ({ english, src, alt, caption, width, height, className = '' }: { english: boolean; src: string; alt: string; caption: string; width?: number; height?: number; className?: string }) => (
   <figure className={`my-8 min-w-0 ${className}`}>
-    <ArticleImageLink
+    <ArticleImageLink english={english}
       src={src} alt={alt} caption={caption}
       className="block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition-colors hover:border-brand-purple/40"
     >
@@ -53,7 +50,7 @@ const ArticleScreenshot = ({ src, alt, caption, width, height, className = '' }:
   </figure>
 );
 
-const OutboundButton = ({ provider }: { provider: Provider }) => (
+const OutboundButton = ({ provider, english }: { provider: Provider; english: boolean }) => (
   <a
     href={provider.url}
     target="_blank"
@@ -65,21 +62,20 @@ const OutboundButton = ({ provider }: { provider: Provider }) => (
       destination: 'website',
       link_url: provider.url,
       placement: 'article_cta',
-      language: 'ru',
+      language: english ? 'en' : 'ru',
       promo_code: provider.promoCode,
       promo_discount: provider.promoDiscount,
     })}
     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-purple px-5 py-3 text-xs font-black uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand-purple"
   >
-    Перейти
+    {english ? 'Visit' : 'Перейти'}
     <ExternalLink className="h-4 w-4" />
   </a>
 );
 
-type ArticleTheme = 'dark' | 'light';
-
-
-export const ProxyGuideArticle = () => {
+export const ProxyGuideArticle = ({ offers, english }: { offers: {id: string}[]; english: boolean }) => {
+  const { proxyProviders: providers, proxyCopy, proxyGuideMeta, proxyComparison, proxySetupContent,
+    proxyTypes, proxyChecklist, proxyCatalogueCta, images, en } = getProxyGuide(offers, english);
   const [copiedProvider, setCopiedProvider] = useState<string | null>(null);
   const copyPromo = async (provider: Provider, placement = 'article_card') => {
     if (!provider.promoCode) return;
@@ -99,7 +95,7 @@ export const ProxyGuideArticle = () => {
     setCopiedProvider(provider.id);
     trackAnalyticsEvent('promo_copy', {
       service_name: provider.name, service_id: provider.id, category: 'Proxy',
-      placement, language: 'ru', promo_code: provider.promoCode,
+      placement, language: english ? 'en' : 'ru', promo_code: provider.promoCode,
       promo_discount: provider.promoDiscount,
     });
     window.setTimeout(() => setCopiedProvider(current => current === provider.id ? null : current), 1800);
@@ -126,25 +122,25 @@ export const ProxyGuideArticle = () => {
 
     <header className="article-header sticky top-0 z-40 border-b border-white/[0.07] bg-bg-dark/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <a href="/" aria-label="Hopscup's Tools Hub" className="flex items-center gap-3">
+        <a href={english ? '/en' : '/'} aria-label="Hopscup's Tools Hub" className="flex items-center gap-3">
           <img src="/logo.webp" alt="Hopscup" className="h-10 w-10 rounded-xl border border-white/10 object-cover" />
           <span className="hidden font-display text-sm font-bold text-white/80 sm:block">Hopscup's Tools Hub</span>
         </a>
         <div className="site-header-actions flex items-center gap-2">
-          <a href="/proxy-vpn" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white">
+          <a href={english ? '/en/proxy-vpn' : '/proxy-vpn'} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold text-white/60 transition-colors hover:border-brand-purple/40 hover:text-white">
             <ArrowLeft className="h-4 w-4" />
-            К сервисам
+            {english ? en.article.returnLabel : 'К сервисам'}
           </a>
           <button
             type="button"
             onClick={() => setTheme(isLight ? 'dark' : 'light')}
-            {...themeButtonLabels(isLight)}
+            {...themeButtonLabels(isLight, english)}
             className="article-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-brand-purple/40 hover:text-brand-purple"
           >
             {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
           <ArticleLanguageLink />
-          <MobileNavigation/>
+          <MobileNavigation english={english} />
         </div>
       </div>
     </header>
@@ -153,7 +149,7 @@ export const ProxyGuideArticle = () => {
       <section className="mx-auto max-w-5xl px-5 pb-12 pt-14 text-center md:px-8 md:pb-16 md:pt-20">
         <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-brand-purple/25 bg-brand-purple/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">
           <ShieldCheck className="h-4 w-4" />
-          Личный опыт Hopscup
+          {english ? en.article.badge : 'Личный опыт Hopscup'}
         </div>
         <h1 className="mx-auto max-w-4xl font-display text-4xl font-black leading-[1.08] tracking-tight text-white md:text-6xl">
           {proxyGuideMeta.heading}
@@ -167,13 +163,14 @@ export const ProxyGuideArticle = () => {
           <span className="rounded-lg border border-white/10 bg-white/[0.035] px-3 py-2">Residential</span>
           <span className="rounded-lg border border-white/10 bg-white/[0.035] px-3 py-2">Mobile</span>
         </div>
-        <ArticleImageLink src={proxyGuideMeta.cover.src} alt={proxyGuideMeta.cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
+        <ArticleImageLink english={english} src={proxyGuideMeta.cover.src} alt={proxyGuideMeta.cover.alt} className="mx-auto mt-8 block max-w-3xl overflow-hidden rounded-2xl border border-white/10">
           <img src={proxyGuideMeta.cover.src} alt={proxyGuideMeta.cover.alt} width={proxyGuideMeta.cover.width} height={proxyGuideMeta.cover.height} fetchPriority="high" decoding="async" className="block h-auto w-full" />
         </ArticleImageLink>
+        {english && <p className="mt-5 text-xs font-semibold text-white/30">{en.article.updated}</p>}
       </section>
 
       <div className="mx-auto grid max-w-6xl gap-8 px-5 md:px-8 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-center">
-        <ArticleToc items={[
+        <ArticleToc items={english ? en.toc : [
               ['#korotko', 'Короткий ответ'],
               ['#types', 'Типы прокси'],
               ['#services', 'Сервисы'],
@@ -181,11 +178,11 @@ export const ProxyGuideArticle = () => {
               ['#cost', 'Что выгоднее'],
               ['#check', 'Как проверить IP'],
               ['#start', 'Коротко: что делать'],
-            ].map(([href, label]) => ({ id: href.slice(1), label }))} />
+            ].map(([href, label]) => ({ id: href.slice(1), label }))} english={english} />
 
         <article className="article-card min-w-0 rounded-[1.5rem] border border-white/[0.08] bg-[#0d0d0d]/90 px-5 py-7 shadow-2xl backdrop-blur-xl md:px-9 md:py-10">
           <section id="korotko" className="scroll-mt-28">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">Если совсем коротко</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">{english ? en.labels.short : 'Если совсем коротко'}</p>
             <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{proxyCopy.shortHeading}</h2>
             <p className="mt-4 text-sm font-medium leading-7 text-white/65 md:text-base">
               {proxyCopy.short}
@@ -193,14 +190,14 @@ export const ProxyGuideArticle = () => {
           </section>
 
           <section className="mt-12 border-t border-white/[0.08] pt-10">
-            <h2 className="font-display text-2xl font-black text-white md:text-3xl">Быстрое сравнение</h2>
+            <h2 className="font-display text-2xl font-black text-white md:text-3xl">{english ? en.headings.comparison : 'Быстрое сравнение'}</h2>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-white/[0.08]">
               <table className="w-full min-w-[620px] border-collapse text-left">
                 <thead className="bg-white/[0.05] text-[10px] font-black uppercase tracking-wider text-white/35">
                   <tr>
-                    <th className="px-4 py-4">Сервис</th>
-                    <th className="px-4 py-4">Типы</th>
-                    <th className="px-4 py-4">Когда смотреть</th>
+                    <th className="px-4 py-4">{english ? en.columns[0] : 'Сервис'}</th>
+                    <th className="px-4 py-4">{english ? en.columns[1] : 'Типы'}</th>
+                    <th className="px-4 py-4">{english ? en.columns[2] : 'Когда смотреть'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.07] text-xs font-semibold text-white/60">
@@ -218,7 +215,7 @@ export const ProxyGuideArticle = () => {
                             destination: 'website',
                             link_url: provider.url,
                             placement: 'article_table',
-                            language: 'ru',
+                            language: english ? 'en' : 'ru',
                             promo_code: provider.promoCode,
                             promo_discount: provider.promoDiscount,
                           })}
@@ -238,8 +235,8 @@ export const ProxyGuideArticle = () => {
           </section>
 
           <section id="types" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">Не переплачиваем просто так</p>
-            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">Какой тип прокси выбрать</h2>
+            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">{english ? en.labels.types : 'Не переплачиваем просто так'}</p>
+            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{english ? en.headings.types : 'Какой тип прокси выбрать'}</h2>
             <div className="mt-6 space-y-3">
               {proxyTypes.map((type, index) => (
                 <div key={type.name} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
@@ -258,19 +255,19 @@ export const ProxyGuideArticle = () => {
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-                <h3 className="flex items-center gap-2 text-sm font-bold text-white"><Layers className="h-4 w-4 text-brand-purple" /> SOCKS5 или HTTP</h3>
+                <h3 className="flex items-center gap-2 text-sm font-bold text-white"><Layers className="h-4 w-4 text-brand-purple" /> {english ? en.headings.socks : 'SOCKS5 или HTTP'}</h3>
                 <p className="mt-3 text-sm leading-6 text-white/50">{proxyCopy.socks}</p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-                <h3 className="flex items-center gap-2 text-sm font-bold text-white"><Zap className="h-4 w-4 text-brand-purple" /> Что насчет IPv6</h3>
+                <h3 className="flex items-center gap-2 text-sm font-bold text-white"><Zap className="h-4 w-4 text-brand-purple" /> {english ? en.headings.ipv6 : 'Что насчет IPv6'}</h3>
                 <p className="mt-3 text-sm leading-6 text-white/50">{proxyCopy.ipv6}</p>
               </div>
             </div>
           </section>
 
           <section id="services" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">Мои варианты</p>
-            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">Семь сервисов, которыми я пользуюсь</h2>
+            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">{english ? en.labels.services : 'Мои варианты'}</p>
+            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{english ? en.headings.services : 'Семь сервисов, которыми я пользуюсь'}</h2>
             <p className="mt-4 text-sm font-medium leading-7 text-white/55">
               {proxyCopy.services}
             </p>
@@ -282,24 +279,24 @@ export const ProxyGuideArticle = () => {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/25">{index + 1} из {providers.length}</p>
+                          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/25">{index + 1} {english ? 'of' : 'из'} {providers.length}</p>
                           <h3 className="mt-1 font-display text-xl font-black text-white">{provider.name}</h3>
                         </div>
                         <span className="rounded-lg border border-brand-purple/20 bg-brand-purple/[0.08] px-3 py-2 text-[10px] font-black uppercase tracking-wider text-brand-purple">{provider.choice}</span>
                       </div>
                       <p className="mt-4 text-sm font-medium leading-6 text-white/57">{provider.note}</p>
                       {provider.promoCode && (
-                        <button type="button" onClick={() => void copyPromo(provider)} aria-label={`Скопировать промокод ${provider.name}`}
+                        <button type="button" onClick={() => void copyPromo(provider)} aria-label={`${english ? 'Copy promo code for' : 'Скопировать промокод'} ${provider.name}`}
                           className="mt-4 inline-flex min-h-11 max-w-full items-center gap-3 rounded-xl border border-brand-purple/30 bg-brand-purple/10 px-4 py-3 text-sm font-bold text-brand-purple transition-colors hover:bg-brand-purple/20">
                           {copiedProvider === provider.id ? <Check className="h-4 w-4 shrink-0" /> : <Copy className="h-4 w-4 shrink-0" />}
                           <span>{provider.promoCode}</span>
                           {provider.promoDiscount && <span>{provider.promoDiscount}</span>}
-                          <span className="sr-only" aria-live="polite">{copiedProvider === provider.id ? 'Скопировано' : ''}</span>
+                          <span className="sr-only" aria-live="polite">{copiedProvider === provider.id ? (english ? 'Copied' : 'Скопировано') : ''}</span>
                         </button>
                       )}
                       <div className="mt-5 flex flex-col gap-4 border-t border-white/[0.07] pt-5 sm:flex-row sm:items-center sm:justify-between">
                         <span className="text-xs font-semibold text-white/35">{provider.types}</span>
-                        <OutboundButton provider={provider} />
+                        <OutboundButton english={english} provider={provider} />
                       </div>
                     </div>
                   </div>
@@ -307,23 +304,14 @@ export const ProxyGuideArticle = () => {
               ))}
             </div>
             <div className="mt-8 grid items-start gap-5 md:grid-cols-2">
-              <ArticleScreenshot
-                src="/article/proxy/proxywing-dashboard.png"
-                alt="Выбор типа и страны прокси в кабинете ProxyWing"
-                caption="ProxyWing: выбор типа прокси, страны и тарифа."
+              <ArticleScreenshot english={english} {...images['proxywing-dashboard']}
                 className="my-0"
               />
-              <ArticleScreenshot
-                src="/article/proxy/proxy-seller-dashboard.png"
-                alt="Расчет IPv4 в кабинете Proxy-Seller"
-                caption="Proxy-Seller: быстрый расчет IPv4 по стране, сроку и количеству."
+              <ArticleScreenshot english={english} {...images['proxy-seller-dashboard']}
                 className="my-0"
               />
             </div>
-            <ArticleScreenshot
-              src="/article/proxy/proxyline-calculator.png"
-              alt="Калькулятор стоимости выделенных IPv4 в Proxyline"
-              caption="Proxyline: расчет 50 выделенных IPv4 на 30 дней."
+            <ArticleScreenshot english={english} {...images['proxyline-calculator']}
             />
             <p className="mt-4 text-sm font-medium leading-7 text-white/60">
               {proxyCatalogueCta.map((part, index) => part.href
@@ -333,50 +321,34 @@ export const ProxyGuideArticle = () => {
           </section>
 
           <section id="setup" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">После покупки</p>
-            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">Как подключить прокси</h2>
+            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">{english ? en.labels.setup : 'После покупки'}</p>
+            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{english ? en.headings.setup : 'Как подключить прокси'}</h2>
             <p className="mt-4 text-sm font-medium leading-7 text-white/60">
               {proxySetupContent.map((part, index) => part.href
                 ? <a key={index} href={part.href} className="font-bold text-brand-purple underline underline-offset-4">{part.text}</a>
                 : <span key={index}>{part.text}</span>)}
             </p>
-            <ArticleScreenshot
-              src="/article/proxy/proxyshard-issued-proxy.webp"
-              width={574}
-              height={220}
-              alt="Выдача купленного IPv4 в кабинете ShardX"
-              caption="ShardX: формат IP:порт:логин:пароль. Чувствительные значения частично скрыты."
+            <ArticleScreenshot english={english} {...images['proxyshard-issued-proxy']}
             />
             <p className="text-sm font-medium leading-7 text-white/60">
               {proxyCopy.example}
             </p>
-            <ArticleScreenshot
-              src="/article/proxy/adspower-socks5-test-cropped.webp"
-              width={710}
-              height={402}
-              alt="Настройка SOCKS5 и успешная проверка соединения в AdsPower"
-              caption="SOCKS5 добавлен в AdsPower, проверка соединения пройдена."
+            <ArticleScreenshot english={english} {...images['adspower-socks5-test-cropped']}
             />
             <p className="text-sm font-medium leading-7 text-white/60">
               {proxyCopy.mobileSetup}
             </p>
-            <a href="/proxy-vpn/luchshie-mobilnye-proksi" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-purple transition-colors hover:text-white">
-              Сравнить мобильные прокси <ArrowRight className="h-4 w-4" />
+            <a href={english ? '/en/proxy-vpn/luchshie-mobilnye-proksi' : '/proxy-vpn/luchshie-mobilnye-proksi'} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-purple transition-colors hover:text-white">
+              {english ? en.labels.mobile : 'Сравнить мобильные прокси'} <ArrowRight className="h-4 w-4" />
             </a>
-            <p className="mt-4 text-sm font-medium leading-7 text-white/60">
+            {!english && <p className="mt-4 text-sm font-medium leading-7 text-white/60">
               <a href={youtubeFarmGuideLink.href} className="font-bold text-brand-purple underline underline-offset-4">{youtubeFarmGuideLink.label.ru}</a>
-            </p>
+            </p>}
             <div className="mt-8 grid items-start gap-5 md:grid-cols-2">
-              <ArticleScreenshot
-                src="/article/proxy/mobileproxy-copy-formats.png"
-                alt="Форматы копирования HTTP и SOCKS5 в MobileProxy"
-                caption="Готовую строку можно скопировать в нужном формате HTTP или SOCKS5."
+              <ArticleScreenshot english={english} {...images['mobileproxy-copy-formats']}
                 className="my-0"
               />
-              <ArticleScreenshot
-                src="/article/proxy/mobileproxy-change-ip.png"
-                alt="Кнопка смены IP в кабинете MobileProxy"
-                caption="IP меняется по отдельной ссылке в кабинете MobileProxy."
+              <ArticleScreenshot english={english} {...images['mobileproxy-change-ip']}
                 className="my-0"
               />
             </div>
@@ -384,13 +356,13 @@ export const ProxyGuideArticle = () => {
 
           <section id="cost" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
             <h2 className="font-display text-2xl font-black text-white md:text-3xl">{proxyComparison.heading}</h2>
-            <ArticleScreenshot {...proxyComparison.image} />
+            <ArticleScreenshot english={english} {...proxyComparison.image} />
             {proxyComparison.paragraphs.map((content, index) => (
               <p key={index} className="mt-4 text-sm font-medium leading-7 text-white/65 md:text-base">
                 {content.map((part, partIndex) => {
                   if (part.promoCode) return (
                     <button key={partIndex} type="button" onClick={() => void copyPromo(proxyComparison.provider, 'article_compare')}
-                      aria-label="Скопировать промокод MobileProxy (сравнение)"
+                      aria-label={english ? 'Copy MobileProxy promo code' : 'Скопировать промокод MobileProxy (сравнение)'}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-brand-purple/30 bg-brand-purple/10 px-2 py-1 align-middle font-bold text-brand-purple transition-colors hover:bg-brand-purple/20">
                       {copiedProvider === proxyComparison.provider.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                       {part.text}
@@ -402,7 +374,7 @@ export const ProxyGuideArticle = () => {
                       {...(external ? { target: '_blank', rel: getExternalLinkRel(part.href), onClick: () => trackAnalyticsEvent('service_click', {
                         service_name: proxyComparison.provider.name, service_id: proxyComparison.provider.id,
                         category: 'Proxy', destination: 'website', link_url: part.href, placement: 'article_compare',
-                        language: 'ru', promo_code: proxyComparison.provider.promoCode, promo_discount: proxyComparison.provider.promoDiscount,
+                        language: english ? 'en' : 'ru', promo_code: proxyComparison.provider.promoCode, promo_discount: proxyComparison.provider.promoDiscount,
                       }) } : {})}
                       className="font-bold text-brand-purple underline underline-offset-4">{part.text}</a>;
                   }
@@ -413,8 +385,8 @@ export const ProxyGuideArticle = () => {
           </section>
 
           <section id="check" className="mt-12 scroll-mt-28 border-t border-white/[0.08] pt-10">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">Если сомневаетесь в адресе</p>
-            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">Как проверить IP</h2>
+            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-brand-purple">{english ? en.labels.check : 'Если сомневаетесь в адресе'}</p>
+            <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">{english ? en.headings.check : 'Как проверить IP'}</h2>
             <p className="mt-4 text-sm font-medium leading-7 text-white/60">
               {proxyCopy.check}
             </p>
@@ -435,16 +407,10 @@ export const ProxyGuideArticle = () => {
               </a>
             </div>
             <div className="mt-8 grid items-start gap-5 md:grid-cols-2">
-              <ArticleScreenshot
-                src="/article/proxy/scamalytics-low-risk.png"
-                alt="Низкий Fraud Score в Scamalytics"
-                caption="Scamalytics: Fraud Score 0, низкий риск."
+              <ArticleScreenshot english={english} {...images['scamalytics-low-risk']}
                 className="my-0"
               />
-              <ArticleScreenshot
-                src="/article/proxy/ipqs-high-risk.png"
-                alt="Высокий Fraud Score в IPQualityScore"
-                caption="IPQualityScore: Fraud Score 68, IP определяется как VPN и proxy."
+              <ArticleScreenshot english={english} {...images['ipqs-high-risk']}
                 className="my-0"
               />
             </div>
@@ -453,32 +419,32 @@ export const ProxyGuideArticle = () => {
           <section className="mt-12 border-t border-white/[0.08] pt-10">
             <div className="rounded-2xl border border-brand-purple/25 bg-brand-purple/[0.08] p-6 md:p-7">
               <Smartphone className="h-6 w-6 text-brand-purple" />
-              <h2 className="mt-4 font-display text-xl font-black text-white md:text-2xl">Когда можно вообще обойтись без прокси</h2>
+              <h2 className="mt-4 font-display text-xl font-black text-white md:text-2xl">{english ? en.headings.phone : 'Когда можно вообще обойтись без прокси'}</h2>
               <p className="mt-4 text-sm font-medium leading-7 text-white/60">
                 {proxyCopy.phone}
               </p>
-              <a href="/guides/mobile-ip-airplane-mode" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-purple transition-colors hover:text-white">
-                Гайд по смене IP с телефона <ArrowRight className="h-4 w-4" />
+              <a href={english ? '/en/guides/mobile-ip-airplane-mode' : '/guides/mobile-ip-airplane-mode'} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-purple transition-colors hover:text-white">
+                {english ? en.labels.phone : 'Гайд по смене IP с телефона'} <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </section>
 
           <ArticleChecklist {...proxyChecklist} onExternalClick={href => {
-            const provider = proxyProviders.find(provider => provider.url === href);
+            const provider = providers.find(provider => provider.url === href);
             if (!provider) return;
             trackAnalyticsEvent('service_click', {
               service_name: provider.name, service_id: provider.id,
               category: 'Proxy', destination: 'website', link_url: href, placement: 'article_summary',
-              language: 'ru', promo_code: provider.promoCode, promo_discount: provider.promoDiscount,
+              language: english ? 'en' : 'ru', promo_code: provider.promoCode, promo_discount: provider.promoDiscount,
             });
           }} />
-          <ArticleSocialFooter variant="compact" />
+          <ArticleSocialFooter english={english} variant="compact" />
         </article>
       </div>
     </main>
 
     <footer className="relative z-10 border-t border-white/[0.06] py-10 text-center">
-      <a href="/" className="inline-flex flex-col items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-white/25 transition-colors hover:text-brand-purple">
+      <a href={english ? '/en' : '/'} className="inline-flex flex-col items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-white/25 transition-colors hover:text-brand-purple">
         <img src="/logo.webp" alt="Hopscup" className="h-11 w-11 object-contain opacity-70" />
         © 2026 Hopscup Crew
       </a>

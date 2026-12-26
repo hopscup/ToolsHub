@@ -22,7 +22,7 @@ import { loadOffers } from './load-offers.mjs';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, plainSeoText, normalizeServiceText } from '../src/data/servicePresentation.js';
 import { getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible, localizeOffer } from '../src/lib/catalogLanguagePolicy.js';
 import { siteDateModified } from '../src/data/buildDate.js';
-import { proxyGuideMeta } from '../src/data/proxyGuideContent.js';
+import { proxyGuideMeta, proxyGuideEnglishMeta, getProxyGuide } from '../src/data/proxyGuideContent.js';
 import { mobileIpGuideMeta } from '../src/data/mobileIpGuideContent.js';
 import { isServiceMetaDescription } from '../src/data/servicePresentation.js';
 import { seoLandingPages } from '../src/data/seoLandingPages.js';
@@ -342,6 +342,15 @@ const checkArticleContent = (html, route, localizedRoute) => {
     for (const part of text) if (!content.includes(escapeHtml(part))) errors.push(`Missing recovery article text: ${localizedRoute}: ${part}`);
     if (matches(content, /<pre\b/g).length !== 8 || !content.includes('<table')) errors.push(`Missing recovery article prompts or table: ${localizedRoute}`);
   }
+  if (route === '/proxy-vpn/luchshie-proksi' && localizedRoute !== route) {
+    const { proxyProviders, proxyGuideMeta: meta, images } = getProxyGuide(OFFERS, true);
+    const body = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
+    for (const value of [meta.heading, meta.intro, meta.cover.src, ...proxyProviders.flatMap(p => [p.note, p.url, p.promoCode]),
+      ...Object.values(images).flatMap(image => [image.src, image.alt, image.caption])]) {
+      if (!body.includes(escapeHtml(value))) errors.push(`Missing English proxy guide content: ${localizedRoute}: ${value}`);
+    }
+    return;
+  }
   const comparison = route === '/proxy-vpn/luchshie-mobilnye-proksi' && getMobileProxyComparison(OFFERS, localizedRoute !== route);
   const article = comparison ? comparison.article : setupGuide || articleFallbackByRoute[route];
   if (!article) return;
@@ -502,7 +511,7 @@ for (const language of languages) {
       const fixedServiceDate = pageType === 'WebPage' ? Object.values(partnerMetadataById).find(page => page.route === route)?.dateModified : undefined;
       const expectedDateModified = fixedServiceDate || siteDateModified;
       if (pageType !== 'Article' && structuredData.find(item => item['@type'] === pageType)?.dateModified !== expectedDateModified) errors.push(`Wrong dateModified (expected ${expectedDateModified}): ${localizedRoute}`);
-      const articleMeta = ({ '/proxy-vpn/luchshie-proksi': proxyGuideMeta, '/proxy-vpn/luchshie-mobilnye-proksi': localizedRoute === route ? mobileProxyMeta : mobileProxyEnglishMeta, '/guides/mobile-ip-airplane-mode': mobileIpGuideMeta, '/guides/kak-nastroit-antidetect-brauzer': antidetectSetupMeta, '/guides/account-farm': accountFarmArticle, '/guides/claude-iz-rossii-bez-bana': claudeGuideArticle })[route];
+      const articleMeta = ({ '/proxy-vpn/luchshie-proksi': localizedRoute === route ? proxyGuideMeta : proxyGuideEnglishMeta, '/proxy-vpn/luchshie-mobilnye-proksi': localizedRoute === route ? mobileProxyMeta : mobileProxyEnglishMeta, '/guides/mobile-ip-airplane-mode': mobileIpGuideMeta, '/guides/kak-nastroit-antidetect-brauzer': antidetectSetupMeta, '/guides/account-farm': accountFarmArticle, '/guides/claude-iz-rossii-bez-bana': claudeGuideArticle })[route];
       if (articleMeta && structuredData.find(item => item['@type'] === 'Article')?.dateModified !== articleMeta.dateModified) errors.push(`Wrong fixed article dateModified: ${localizedRoute}`);
       if (route === '/guides/claude-iz-rossii-bez-bana' && structuredData.find(item => item['@type'] === 'Article')?.datePublished !== claudeGuideArticle.datePublished) errors.push(`Wrong Claude article datePublished: ${localizedRoute}`);
     } catch {

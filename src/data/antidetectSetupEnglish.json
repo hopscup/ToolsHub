@@ -196,7 +196,9 @@
         { "text": "The site sees your proxy's IP, not your computer's real IP." }
       ],
       [
-        { "text": "If you use a datacenter proxy (IPv4) and the checker says Proxy/VPN detected, that is normal. It recognized a datacenter IP by its provider and address range, it did not find a leak of your real IP. For most ordinary tasks these proxies are fine. But on platforms with strong anti-fraud (betting sites, exchanges and so on) use only ISP, residential or mobile IPs." }
+        { "text": "If you use a datacenter proxy (IPv4) and the checker says Proxy/VPN detected, that is normal. It recognized a datacenter IP by its provider and address range, it did not find a leak of your real IP. For most ordinary tasks these proxies are fine. But on platforms with strong anti-fraud (betting sites, exchanges and so on) use only " },
+        { "text": "ISP, residential or mobile IPs", "href": "/en/proxy-vpn/luchshie-proksi" },
+        { "text": "." }
       ],
       [
         { "text": "Country, timezone, geolocation and language match your geo." }

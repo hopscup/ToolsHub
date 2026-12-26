@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Best proxies for multiple accounts in 2026 | Hopscup",
+    "heading": "Best proxies for multiple accounts in 2026",
+    "description": "Best proxies for multiple accounts in 2026: IPv4 from $1, ISP, residential and mobile. Seven services I use, with prices, promo codes and tips.",
+    "keywords": "best proxies for multiple accounts, best proxy services, proxies for antidetect browser, buy ipv4 proxy, isp proxies, residential proxies, mobile vs isp proxies, proxy promo code",
+    "intro": "Seven services I use myself. Let's work out when a regular IPv4 is enough and when it makes sense to take ISP, residential or mobile.",
+    "cover": {
+      "src": "/article/proxy/cover-en.webp",
+      "previewSrc": "/article/proxy/cover-preview-en.webp",
+      "alt": "Which proxies to choose: IPv4, ISP, residential and mobile",
+      "width": 1280,
+      "height": 720
+    },
+    "dateModified": "2026-12-23"
+  },
+  "article": {
+    "title": "Best proxies for multiple accounts in 2026",
+    "intro": "Seven services I use myself. Let's work out when a regular IPv4 is enough and when it makes sense to take ISP, residential or mobile.",
+    "badge": "From my own experience",
+    "updated": "Updated 23 December 2026",
+    "returnHref": "/en/proxy-vpn",
+    "returnLabel": "Back to services"
+  },
+  "toc": [
+    {
+      "id": "korotko",
+      "label": "Short answer"
+    },
+    {
+      "id": "types",
+      "label": "Proxy types"
+    },
+    {
+      "id": "services",
+      "label": "Services"
+    },
+    {
+      "id": "setup",
+      "label": "How to connect"
+    },
+    {
+      "id": "cost",
+      "label": "What is cheaper"
+    },
+    {
+      "id": "check",
+      "label": "How to check an IP"
+    },
+    {
+      "id": "start",
+      "label": "In short: what to do"
+    }
+  ],
+  "labels": {
+    "short": "The very short version",
+    "types": "No need to overpay",
+    "services": "My picks",
+    "setup": "After you buy",
+    "check": "If you have doubts about an address",
+    "mobile": "Compare mobile proxies",
+    "phone": "How to change your IP from a phone"
+  },
+  "columns": [
+    "Service",
+    "Types",
+    "When to pick it"
+  ],
+  "headings": {
+    "comparison": "Quick comparison",
+    "types": "Which proxy type to choose",
+    "socks": "SOCKS5 or HTTP",
+    "ipv6": "What about IPv6",
+    "services": "Seven services I use",
+    "setup": "How to connect a proxy",
+    "cost": "What is cheaper: mobile proxies or ISP / datacenter",
+    "check": "How to check an IP",
+    "phone": "When you can do without a proxy"
+  },
+  "copy": {
+    "intro": "Seven services I use myself. Let's work out when a regular IPv4 is enough and when it makes sense to take ISP, residential or mobile.",
+    "shortHeading": "Try a regular datacenter proxy first",
+    "short": "Start with regular datacenter IPv4 at $1-2. For Gmail, X, Discord, Telegram, YouTube, AI tools and antidetect browsers they are enough in 95% of cases. I mostly use datacenter and ISP proxies, and sometimes mobile. If a datacenter IPv4 costs about $2 per IP a month, you can go straight for ISP: the quality is better. If a platform starts rejecting datacenter IPs, that is when you look at ISP, residential or mobile.",
+    "socks": "I always use SOCKS5. It is the most versatile option for antidetect browsers.",
+    "ipv6": "They are cheap, but some websites and apps still do not work well with them. If you are not sure, take IPv4.",
+    "services": "I have tried all seven myself. Each one has its own job: cheap IPv4 in one place, mobile or residential in another. Promo code hopscup works almost everywhere.",
+    "example": "A proxy usually looks like this: IP:port:login:password, for example 185.12.34.47:8000:user12:Kx7p9q (made-up details). In an antidetect browser these four values go into separate fields or in one line.",
+    "mobileSetup": "Mobile proxies work differently. You usually connect the proxy once and then get a new IP with a button in the service's dashboard. After the address changes, reload or restart the profile.",
+    "check": "After you buy an IP, you can check it with IPQualityScore or Scamalytics. A Fraud Score of up to 10-20 usually looks fine, 20-30 is still acceptable for basic tasks, and a high score is a reason to check another address or ask for a replacement.",
+    "checkNote": "IPv4 proxies are often detected as a VPN or proxy simply because they are datacenter IPs. That does not make them bad. I rarely check regular IPv4 if they work fine on the platform I need.",
+    "phone": "If you only have a few accounts, a regular mobile SIM is sometimes enough. Turn airplane mode on, turn it off, and you get a new mobile IP. Just watch the location and do not try to keep many profiles on different addresses at the same time."
+  },
+  "types": [
+    {
+      "name": "IPv4",
+      "price": "$1-2 per IP a month",
+      "text": "My default choice for Gmail, X, Discord, Telegram, YouTube, AI tools and antidetect browsers. If a checker says it is a proxy or VPN, that is normal: this is how datacenter IPs are detected."
+    },
+    {
+      "name": "ISP",
+      "price": "usually $1.5-2.5 per IP a month",
+      "text": "I take them for ad accounts, browser nodes, exchanges and some AI services: regular IPv4 is accepted less willingly there."
+    },
+    {
+      "name": "Residential",
+      "price": "usually $1.5-3.5 per GB",
+      "text": "They look like a home internet connection. Handy when you need high trust, but the profile is not open all the time and does not use many gigabytes."
+    },
+    {
+      "name": "Mobile",
+      "price": "from $30-50 a month, unlimited traffic",
+      "text": "The most trusted ones: IPs from mobile carriers that change by button. Good for picky platforms and large sets of accounts, but profiles have to run one after another."
+    }
+  ],
+  "providers": {
+    "p3": {
+      "choice": "All-round option",
+      "note": "I have been on their ISP proxies since early 2025, after a recommendation in our chat. Germany and France have been stable. I suggest starting with IPv4, and if a platform does not like them, you can take ISP, residential or mobile in the same dashboard. You pay by card or crypto.",
+      "types": "IPv4, ISP, Residential, Mobile"
+    },
+    "p4": {
+      "choice": "Quality and a big choice",
+      "note": "I go here when I need a big choice: over 220 countries and all the main types, from IPv4 to mobile. I especially like their residential proxies. For YouTube and Gmail, regular IPv4 from here is enough for me and my friends.",
+      "types": "IPv4, IPv6, ISP, Residential, Mobile"
+    },
+    "p6": {
+      "choice": "Mobile proxies",
+      "note": "I have used it for over three years. Traffic is unlimited, the IP changes by button every 10 seconds, and you can pick the location down to the city. The downside: all profiles share one IP, so they run one after another. There is a free 3-hour trial.",
+      "types": "Mobile, IPv4 Data center"
+    },
+    "p1": {
+      "choice": "Balance of price and quality",
+      "note": "A service from the team behind the free ShardX antidetect browser. It has SOCKS5 with UDP on every proxy type, so these proxies work best with ShardX. Deposits start at $5, by crypto, Visa or PayPal.",
+      "types": "IPv4, ISP, Residential, Mobile"
+    },
+    "p2": {
+      "choice": "Cheap IPv4",
+      "note": "A classic for IPv4: I used to buy here in 90% of cases. Sometimes a European IP shows up as US, but support replaces it quickly.",
+      "types": "IPv4, IPv6"
+    },
+    "p5": {
+      "choice": "Many IPs without overpaying",
+      "note": "Lots of cheap IPv4 for everyday tasks and automation. Do not take Shared for serious work: the same address may have been sold to several people.",
+      "types": "IPv4, IPv6, Shared IPv4, MTProto"
+    },
+    "p7": {
+      "choice": "Wide choice of formats",
+      "note": "Formerly Proxys.io. I tested regular IPv4 and residential here, and both worked well. There are rotating proxies and plenty of payment methods. The main site is in Russian, so use browser translation if you need it.",
+      "types": "IPv4, IPv6, ISP, Residential, Mobile"
+    }
+  },
+  "images": {
+    "proxywing-dashboard": {
+      "alt": "Choosing the proxy type and country in the ProxyWing dashboard",
+      "caption": "ProxyWing: choosing the proxy type, country and plan."
+    },
+    "proxy-seller-dashboard": {
+      "alt": "IPv4 price calculation in Proxy-Seller",
+      "caption": "Proxy-Seller: a quick IPv4 price by country, term and quantity."
+    },
+    "proxyline-calculator": {
+      "alt": "Dedicated IPv4 price calculator in Proxyline",
+      "caption": "Proxyline: the price of 50 dedicated IPv4 for 30 days."
+    },
+    "proxyshard-issued-proxy": {
+      "alt": "A purchased IPv4 proxy in the ShardX dashboard",
+      "caption": "ShardX: the IP:port:login:password format. Sensitive values are partly hidden."
+    },
+    "adspower-socks5-test-cropped": {
+      "alt": "SOCKS5 settings and a successful connection check in AdsPower",
+      "caption": "SOCKS5 added in AdsPower, the connection check passed."
+    },
+    "mobileproxy-copy-formats": {
+      "alt": "HTTP and SOCKS5 copy formats in MobileProxy",
+      "caption": "You can copy a ready string in the HTTP or SOCKS5 format you need."
+    },
+    "mobileproxy-change-ip": {
+      "alt": "The IP change button in the MobileProxy dashboard",
+      "caption": "The IP changes through a separate link in the MobileProxy dashboard."
+    },
+    "mobile-vs-isp": {
+      "alt": "Mobile proxies compared with ISP and datacenter: price, number of accounts, pros and cons",
+      "caption": "Up to 20 accounts, ISP or datacenter is cheaper. From 30 accounts, mobile wins."
+    },
+    "scamalytics-low-risk": {
+      "alt": "A low Fraud Score in Scamalytics",
+      "caption": "Scamalytics: Fraud Score 0, low risk."
+    },
+    "ipqs-high-risk": {
+      "alt": "A high Fraud Score in IPQualityScore",
+      "caption": "IPQualityScore: Fraud Score 68, the IP is detected as a VPN and proxy."
+    }
+  },
+  "setup": [
+    {
+      "text": "Usually the service gives you an IP, a port, a login and a password. In your "
+    },
+    {
+      "text": "antidetect browser",
+      "href": "/en/guides/kak-nastroit-antidetect-brauzer"
+    },
+    {
+      "text": " choose SOCKS5, paste the details into the matching fields and run the check. If the check passes, save the profile and get to work."
+    }
+  ],
+  "cta": [
+    {
+      "text": "👉 More proxies with prices and types are in my "
+    },
+    {
+      "text": "Proxies and VPN",
+      "href": "/en/proxy-vpn"
+    },
+    {
+      "text": " section."
+    }
+  ],
+  "cost": [
+    [
+      {
+        "text": "It all comes down to two questions: how many accounts you have and how many profiles you need open at the same time."
+      }
+    ],
+    [
+      {
+        "text": "If you have up to 20 accounts,",
+        "strong": true
+      },
+      {
+        "text": " it is easier and cheaper to take regular datacenter (IPv4) or ISP proxies. They cost $1.5-2.5 each per month, and the scheme is simple: one proxy per account. The upside is that all profiles can run at the same time, each with its own IP."
+      }
+    ],
+    [
+      {
+        "text": "If you have more accounts,",
+        "strong": true
+      },
+      {
+        "text": " let's do the math. 30 accounts on $1.5 proxies is already $45 a month, and the bill grows with every new account. Mobile proxies, for example in Kyrgyzstan or Singapore, cost about the same $40-45. But you can keep 100 or even 1,000 accounts on them, and the IP changes by button as often as you like."
+      }
+    ],
+    [
+      {
+        "text": "Mobile proxies have one downside, but it matters: one mobile proxy gives you one IP at a time. So you work with profiles in turn: open a profile, do the work, change the IP, open the next one. You cannot use them all at once, because every profile would have the same IP. If you need three profiles in parallel, take three mobile proxies."
+      }
+    ],
+    [
+      {
+        "text": "If you have 20-30 accounts,",
+        "strong": true
+      },
+      {
+        "text": " it is a gray zone, and the way you work matters more than the number. If you need many profiles open at once (automation, nodes, background tasks), take ISP or datacenter. If you log in to accounts one by one, mobile is cheaper and more reliable."
+      }
+    ]
+  ],
+  "comparisonNote": [
+    {
+      "text": "I have been on mobile proxies from "
+    },
+    {
+      "text": "MobileProxy",
+      "provider": true
+    },
+    {
+      "text": " for several years myself. There is a free 3-hour trial, and promo code "
+    },
+    {
+      "promoCode": true
+    },
+    {
+      "text": " gives "
+    },
+    {
+      "discount": true
+    }
+  ],
+  "otherServices": [
+    {
+      "text": "For ISP and datacenter proxies, see "
+    },
+    {
+      "text": "ProxyWing",
+      "href": "#services"
+    },
+    {
+      "text": ", "
+    },
+    {
+      "text": "Proxy-Seller",
+      "href": "#services"
+    },
+    {
+      "text": " and "
+    },
+    {
+      "text": "ShardX (formerly ProxyShard)",
+      "href": "#services"
+    },
+    {
+      "text": " in the list above."
+    }
+  ],
+  "checklist": {
+    "heading": "In short: what to do",
+    "sourcesHeading": "Where to buy:",
+    "items": [
+      [
+        {
+          "text": "A couple of accounts: do not pay at all, "
+        },
+        {
+          "text": "airplane mode",
+          "href": "/en/guides/mobile-ip-airplane-mode"
+        },
+        {
+          "text": " is enough."
+        }
+      ],
+      [
+        {
+          "text": "Up to 20 accounts: IPv4 at $1-2, a separate one for each account."
+        }
+      ],
+      [
+        {
+          "text": "The platform rejects IPv4: take ISP."
+        }
+      ],
+      [
+        {
+          "text": "30+ accounts and you work with them one by one: mobile, they are cheaper and more trusted."
+        }
+      ],
+      [
+        {
+          "text": "Shared proxies: skip them if the accounts matter."
+        }
+      ]
+    ],
+    "action": {
+      "label": "All proxies on the site",
+      "href": "/en/proxy-vpn"
+    }
+  },
+  "sources": [
+    "IPv4 and ISP",
+    "Mobile",
+    "Residential"
+  ]
+}

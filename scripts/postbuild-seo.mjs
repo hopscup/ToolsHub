@@ -19,7 +19,7 @@ import { foreignCardPages } from '../src/data/foreignCardPages.js';
 import { guidePages } from '../src/data/guidePages.js';
 import { indexableGuideCatalog, guideCardMeta, guideTopicLabels } from '../src/data/guideCatalog.js';
 import { getExternalLinkRel } from '../src/lib/externalLinks.js';
-import { proxyGuideMeta, proxyGuideBlocks, proxyProviders, proxyTypes, proxyCopy, proxyChecklist } from '../src/data/proxyGuideContent.js';
+import { proxyGuideMeta, getProxyGuide, proxyCopy } from '../src/data/proxyGuideContent.js';
 import { proxysWorld, proxyWingSeoDescription } from '../src/data/proxyPartnerUpdates.js';
 import { withProxyEnglishMetadata } from '../src/data/proxyEnglish.js';
 import { getMobileIpGuide, mobileIpEnglishMeta } from '../src/data/mobileIpGuideContent.js';
@@ -1779,14 +1779,22 @@ const renderMobileIpGuideBody = ({ blocks, checklist, provider, cta }) => blocks
   return renderGuideBlocks([block], block.type === 'heading' ? { [block.text]: block.id } : {});
 }).join('\n');
 
-const renderProxyGuideBody = () => proxyGuideBlocks.map(block => {
-  const linkedName = provider => renderLink({ href: provider.url, label: provider.name });
-  if (block.type === 'provider-table') return `<div style="overflow-x:auto"><table><thead><tr><th>Сервис</th><th>Типы</th><th>Когда смотреть</th></tr></thead><tbody>${proxyProviders.map(provider => `<tr><td>${linkedName(provider)}</td><td>${escapeHtml(provider.types)}</td><td>${escapeHtml(provider.choice)}</td></tr>`).join('')}</tbody></table></div>`;
-  if (block.type === 'providers') return proxyProviders.map(provider => `<section><h3>${escapeHtml(provider.name)}</h3><p>${escapeHtml(provider.choice)}</p><p>${escapeHtml(provider.note)}</p><p>${escapeHtml(provider.types)}</p>${provider.promoCode ? `<p>Промокод: <code>${escapeHtml(provider.promoCode)}</code>${provider.promoDiscount ? ` ${escapeHtml(provider.promoDiscount)}` : ''}</p>` : ''}<p>${renderLink({ href: provider.url, label: 'Перейти' })}</p></section>`).join('');
-  if (block.type === 'proxy-types') return proxyTypes.map(type => `<section><h3>${escapeHtml(type.name)}</h3><p>${escapeHtml(type.price)}</p><p>${type.href ? `${escapeHtml(type.text.split(type.linkText)[0])}${renderLink({ href: type.href, label: type.linkText })}${escapeHtml(type.text.split(type.linkText)[1])}` : escapeHtml(type.text)}</p></section>`).join('');
-  if (block.type === 'checklist') return renderChecklist(proxyChecklist);
-  return renderGuideBlocks([block], block.type === 'heading' ? { [block.text]: block.id } : {});
-}).join('\n');
+const renderProxyGuideBody = english => {
+  const { blocks, proxyProviders, proxyTypes, proxyChecklist, en } = getProxyGuide(OFFERS, english);
+  const columns = english ? en.columns : ['Сервис', 'Типы', 'Когда смотреть'];
+  return blocks.map(block => {
+    if (english && block.type === 'heading' && Object.hasOwn(en.labels, block.id) && block.id !== 'phone') {
+      return `<p>${escapeHtml(en.labels[block.id])}</p>${renderGuideBlocks([block], { [block.text]: block.id })}`;
+    }
+    if (english && block.id === 'korotko') return `<p>${escapeHtml(en.labels.short)}</p>${renderGuideBlocks([block], { [block.text]: block.id })}`;
+    const linkedName = provider => renderLink({ href: provider.url, label: provider.name });
+    if (block.type === 'provider-table') return `<div style="overflow-x:auto"><table><thead><tr>${columns.map(label => `<th>${escapeHtml(label)}</th>`).join('')}</tr></thead><tbody>${proxyProviders.map(provider => `<tr><td>${linkedName(provider)}</td><td>${escapeHtml(provider.types)}</td><td>${escapeHtml(provider.choice)}</td></tr>`).join('')}</tbody></table></div>`;
+    if (block.type === 'providers') return proxyProviders.map((provider, i) => `<section>${english ? `<p>${i + 1} of ${proxyProviders.length}</p>` : ''}<h3>${escapeHtml(provider.name)}</h3><p>${escapeHtml(provider.choice)}</p><p>${escapeHtml(provider.note)}</p><p>${escapeHtml(provider.types)}</p>${provider.promoCode ? `<p>${english ? '' : 'Промокод: '}<code>${escapeHtml(provider.promoCode)}</code>${provider.promoDiscount ? ` ${escapeHtml(provider.promoDiscount)}` : ''}</p>` : ''}<p>${renderLink({ href: provider.url, label: english ? 'Visit' : 'Перейти' })}</p></section>`).join('');
+    if (block.type === 'proxy-types') return proxyTypes.map((type, i) => `<section>${english ? `<span>${i+1}</span>` : ''}<h3>${escapeHtml(type.name)}</h3><p>${escapeHtml(type.price)}</p><p>${type.href ? `${escapeHtml(type.text.split(type.linkText)[0])}${renderLink({ href: type.href, label: type.linkText })}${escapeHtml(type.text.split(type.linkText)[1])}` : escapeHtml(type.text)}</p></section>`).join('');
+    if (block.type === 'checklist') return renderChecklist(proxyChecklist);
+    return renderGuideBlocks([block], block.type === 'heading' ? { [block.text]: block.id } : {});
+  }).join('\n');
+};
 
 const renderArticleSocialFooter = (compact = false, english = false) => {
   const { heading, navigation, links: articleSocialLinks, banner: articleSocialBanner } = articleFooterCopy(english);
@@ -2021,14 +2029,14 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
           ${section.articleVideoPoster ? `<figure><a href="${escapeHtml(section.articleVideo.url)}" rel="noopener noreferrer"><img src="${section.articleVideoPoster.src}" alt="${escapeHtml(section.articleVideoPoster.alt)}" width="${section.articleVideoPoster.width}" height="${section.articleVideoPoster.height}" /></a></figure>` : ''}
           ${section.guideLink ? `<p>${renderLink({ href: `${language.prefix}${section.guideLink.href}`, label: getLanguage(section.guideLink.label, language) })}</p>` : ''}
           ${getSectionContextualGuideLinks(section.route).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: getLanguage(item.label, language) })}</p>`).join('')}
-          ${section.cover ? `<a href="${escapeHtml(section.cover.src)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(section.cover.src)}" alt="${escapeHtml(section.cover.alt)}" width="${section.cover.width}" height="${section.cover.height}" /></a>` : ''}
+          ${section.id === 'guide-best-proxies' && language.code === 'en' ? '<p>IPv4 ISP Residential Mobile</p>' : ''}${section.cover ? `<a href="${escapeHtml(section.cover.src)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(section.cover.src)}" alt="${escapeHtml(section.cover.alt)}" width="${section.cover.width}" height="${section.cover.height}" /></a>` : ''}
           ${article?.updated ? `<p class="fallback-updated">${escapeHtml(article.updated)}</p>` : ''}
         </header>
         ${section.id === 'ai-less-restricted' ? `<section data-ai-less-restricted-disclaimer>${getLanguage(lessRestrictedDisclaimer, language).map(text => `<p>${escapeHtml(text)}</p>`).join('')}</section>` : ''}
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
-        ${section.articleToc ? `<nav aria-label="Содержание статьи"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
-        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody()}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route, language.code === 'en')}</div>` : `
+        ${section.articleToc ? `<nav aria-label="${section.id === 'guide-best-proxies' && language.code === 'en' ? 'Table of contents' : 'Содержание статьи'}"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
+        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody(language.code === 'en')}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route, language.code === 'en')}</div>` : `
         ${amlResults ? `
         ${splitServiceParagraphs(intro).map(text => `<p>${escapeHtml(text)}</p>`).join('')}
         <section><h2>How to check</h2><ol>${points.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ol></section>
@@ -2211,8 +2219,10 @@ const englishGuideContent = {
   [freeAntidetectArticle.id]: createAntidetectOverviewContent(freeAntidetectArticle, OFFERS, 'en'),
 };
 const renderPage = (baseHtml, section, language) => {
-  if (section.id === 'guide-best-mobile-proxies' && language.code !== 'ru') {
-    const {article: comparison, meta} = getMobileProxyComparison(OFFERS, true);
+  if (['guide-best-proxies', 'guide-best-mobile-proxies'].includes(section.id) && language.code !== 'ru') {
+    const best = section.id === 'guide-best-proxies' ? getProxyGuide(OFFERS, true) : null;
+    const {article: comparison, meta} = best ? best.en : getMobileProxyComparison(OFFERS, true);
+    if (best) section = { ...section, articleToc: best.en.toc };
     section = {
       ...section, comparison, russianOnly: false, catalogueLanguage: language.code,
       title: {en: meta.title}, heading: {en: meta.heading}, description: {en: meta.description},

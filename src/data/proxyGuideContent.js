@@ -1,5 +1,6 @@
 import { youtubeFarmGuideLink } from './contextualGuideLinks.js';
 import { mobileProxyTypes, proxysWorld } from './proxyPartnerUpdates.js';
+import en from './proxyGuideEnglish.json' with { type: 'json' };
 
 export const proxyGuideMeta = {
   cover: {
@@ -95,12 +96,12 @@ export const proxyProviders = [
 export const proxyTypes = [
   {
     "name": "IPv4",
-    "price": "от 1–2$ за IP в месяц",
+    "price": "от 1-2$ за IP в месяц",
     "text": "Мой базовый выбор для Gmail, Twitter, Discord, Telegram, YouTube, нейронок и антидетектов. Если чекер пишет, что это прокси или VPN, это нормально: серверные IP так и определяются."
   },
   {
     "name": "ISP",
-    "price": "1,5–2,5$ за IP в месяц",
+    "price": "1,5-2,5$ за IP в месяц",
     "text": "Беру для рекламных кабинетов, браузерных нод, бирж и Claude: там обычные IPv4 принимают хуже.",
     "linkText": "Claude",
     "href": "/guides/claude-iz-rossii-bez-bana"
@@ -112,7 +113,7 @@ export const proxyTypes = [
   },
   {
     "name": "Mobile",
-    "price": "от 30–50$ в месяц, безлимит",
+    "price": "от 30-50$ в месяц, безлимит",
     "text": "Самые трастовые: IP от сотовых операторов, меняется по кнопке. Хороши для капризных площадок и больших ферм, но профили запускаются по очереди."
   }
 ];
@@ -120,7 +121,7 @@ export const proxyTypes = [
 export const proxyCopy = {
   "intro": "Семь сервисов, которыми я пользуюсь сам. Разбираемся, когда хватит обычного IPv4, а когда есть смысл брать ISP, Residential или Mobile.",
   "shortHeading": "Сначала попробуйте обычный Data Center",
-  "short": "Начинайте с обычных IPv4 Data Center за 1–2$. Для Gmail, Twitter, Discord, Telegram, YouTube, нейронок и антидетектов их хватает в 95% случаев. Я обычно использую только DT, ISP и иногда Mobile. Если IPv4 Data Center стоит около 2$ за IP в месяц, можно сразу брать ISP: они качественнее. Если площадка начинает принимать их плохо, тогда уже смотрите ISP, Residential или Mobile.",
+  "short": "Начинайте с обычных IPv4 Data Center за 1-2$. Для Gmail, Twitter, Discord, Telegram, YouTube, нейронок и антидетектов их хватает в 95% случаев. Я обычно использую только DT, ISP и иногда Mobile. Если IPv4 Data Center стоит около 2$ за IP в месяц, можно сразу брать ISP: они качественнее. Если площадка начинает принимать их плохо, тогда уже смотрите ISP, Residential или Mobile.",
   "socks": "Я всегда ставлю SOCKS5. Для антидетектов это самый универсальный вариант.",
   "ipv6": "Они дешевые, но некоторые сайты и программы до сих пор работают с ними нестабильно. Если не уверены, берите IPv4.",
   "services": "Все семь пробовал сам. У каждого своя задача: где-то дешёвые IPv4, где-то мобильные или Residential. Промокод hopscup работает почти везде.",
@@ -153,15 +154,15 @@ export const proxyComparison = {
     [{ text: 'Тут всё упирается в два вопроса: сколько у вас аккаунтов и сколько профилей нужно держать открытыми одновременно.' }],
     [
       { text: 'Если аккаунтов до 20,', strong: true },
-      { text: ' проще и дешевле взять обычные датацентровые (IPv4) или ISP-прокси. Цена 1,5–2,5$ за штуку в месяц, схема простая: одна прокси на один аккаунт. Плюс в том, что все профили можно запускать одновременно, у каждого свой айпи.' },
+      { text: ' проще и дешевле взять обычные датацентровые (IPv4) или ISP-прокси. Цена 1,5-2,5$ за штуку в месяц, схема простая: одна прокси на один аккаунт. Плюс в том, что все профили можно запускать одновременно, у каждого свой айпи.' },
     ],
     [
       { text: 'Если аккаунтов больше,', strong: true },
-      { text: ' начинаем считать. 30 аккаунтов на прокси по 1,5$ - это уже 45$ в месяц, и с каждым новым аккаунтом счёт растёт. А мобильные прокси, например с гео Кыргызстана или Сингапура, обойдутся примерно в те же 40–45$. Только на них можно держать хоть 100, хоть 1000 аккаунтов, а айпи меняется по кнопке сколько угодно раз.' },
+      { text: ' начинаем считать. 30 аккаунтов на прокси по 1,5$ - это уже 45$ в месяц, и с каждым новым аккаунтом счёт растёт. А мобильные прокси, например с гео Кыргызстана или Сингапура, обойдутся примерно в те же 40-45$. Только на них можно держать хоть 100, хоть 1000 аккаунтов, а айпи меняется по кнопке сколько угодно раз.' },
     ],
     [{ text: 'Минус у мобильных один, зато важный: одна мобильная прокси даёт один айпи в моменте. Поэтому профили работаете по очереди: открыли профиль, поработали, сменили айпи, открыли следующий. Сидеть на них одновременно не получится, айпи у всех будет одинаковый. Нужно три профиля параллельно - берёте три мобильные прокси.' }],
     [
-      { text: 'Если у вас 20–30 аккаунтов,', strong: true },
+      { text: 'Если у вас 20-30 аккаунтов,', strong: true },
       { text: ' это серая зона, и решает уже не количество, а режим работы. Нужно, чтобы много профилей было открыто одновременно (автоматизация, ноды, фарм в фоне) - берите ISP или датацентровые. Заходите в аккаунты по очереди - мобильные выйдут дешевле и надёжнее.' },
     ],
     [
@@ -175,7 +176,7 @@ export const proxyComparison = {
       { text: 'Для ISP и датацентровых смотрите ' },
       { text: 'ProxyWing', href: '#services' }, { text: ', ' },
       { text: 'Proxy-Seller', href: '#services' }, { text: ' и ' },
-      { text: 'ShardX (бывший ProxyShard)', href: '#services' }, { text: ' в списке ниже.' },
+      { text: 'ShardX (бывший ProxyShard)', href: '#services' }, { text: ' в списке выше.' },
     ],
     proxyCatalogueCta,
   ],
@@ -220,32 +221,82 @@ const screenshot = (file, alt, caption) => ({
   ...(file === 'adspower-socks5-test-cropped.webp' ? { width: 710, height: 402 } : {}),
 });
 
-export const proxyGuideBlocks = [
-  h('korotko', proxyCopy.shortHeading), p(proxyCopy.short),
-  h('comparison', 'Быстрое сравнение'), { type: 'provider-table' },
-  h('types', 'Какой тип прокси выбрать'), { type: 'proxy-types' },
-  h('socks', 'SOCKS5 или HTTP', 3), p(proxyCopy.socks),
-  h('ipv6', 'Что насчет IPv6', 3), p(proxyCopy.ipv6),
-  h('services', 'Семь сервисов, которыми я пользуюсь'), p(proxyCopy.services), { type: 'providers' },
-  screenshot('proxywing-dashboard.png', 'Выбор типа и страны прокси в кабинете ProxyWing', 'ProxyWing: выбор типа прокси, страны и тарифа.'),
-  screenshot('proxy-seller-dashboard.png', 'Расчет IPv4 в кабинете Proxy-Seller', 'Proxy-Seller: быстрый расчет IPv4 по стране, сроку и количеству.'),
-  screenshot('proxyline-calculator.png', 'Калькулятор стоимости выделенных IPv4 в Proxyline', 'Proxyline: расчет 50 выделенных IPv4 на 30 дней.'),
-  { type: 'paragraph', content: proxyCatalogueCta },
-  h('setup', 'Как подключить прокси'), { type: 'paragraph', content: proxySetupContent },
-  screenshot('proxyshard-issued-proxy.webp', 'Выдача купленного IPv4 в кабинете ShardX', 'ShardX: формат IP:порт:логин:пароль. Чувствительные значения частично скрыты.'),
-  p(proxyCopy.example),
-  screenshot('adspower-socks5-test-cropped.webp', 'Настройка SOCKS5 и успешная проверка соединения в AdsPower', 'SOCKS5 добавлен в AdsPower, проверка соединения пройдена.'),
-  p(proxyCopy.mobileSetup), a('Сравнить мобильные прокси', '/proxy-vpn/luchshie-mobilnye-proksi'),
-  a(youtubeFarmGuideLink.label.ru, youtubeFarmGuideLink.href),
-  screenshot('mobileproxy-copy-formats.png', 'Форматы копирования HTTP и SOCKS5 в MobileProxy', 'Готовую строку можно скопировать в нужном формате HTTP или SOCKS5.'),
-  screenshot('mobileproxy-change-ip.png', 'Кнопка смены IP в кабинете MobileProxy', 'IP меняется по отдельной ссылке в кабинете MobileProxy.'),
-  h('cost', proxyComparison.heading), { type: 'image', ...proxyComparison.image },
-  ...proxyComparison.paragraphs.map(content => ({ type: 'paragraph', content })),
-  h('check', 'Как проверить IP'), p(proxyCopy.check), p(proxyCopy.checkNote),
-  a('IPQualityScore', 'https://www.ipqualityscore.com/'), a('Scamalytics', 'https://scamalytics.com/'),
-  screenshot('scamalytics-low-risk.png', 'Низкий Fraud Score в Scamalytics', 'Scamalytics: Fraud Score 0, низкий риск.'),
-  screenshot('ipqs-high-risk.png', 'Высокий Fraud Score в IPQualityScore', 'IPQualityScore: Fraud Score 68, IP определяется как VPN и proxy.'),
-  h('phone', 'Когда можно вообще обойтись без прокси'), p(proxyCopy.phone),
-  a('Гайд по смене IP с телефона', '/guides/mobile-ip-airplane-mode'),
-  { type: 'checklist' },
-];
+export const proxyGuideEnglishMeta = { ...en.meta, datePublished: proxyGuideMeta.datePublished };
+const russianGuide = { proxyGuideMeta, proxyProviders, proxyCopy, proxyComparison, proxySetupContent,
+  proxyCatalogueCta, proxyTypes, proxyChecklist };
+
+const buildBlocks = ({ proxyCopy, proxyComparison, proxySetupContent, proxyCatalogueCta }, english) => {
+  const title = (id, ru, level) => h(id, english ? en.headings[id] : ru, level);
+  const image = (file, alt, caption) => {
+    const original = screenshot(file, alt, caption);
+    if (!english) return original;
+    const key = file.split('.')[0];
+    const localized = ['mobileproxy-copy-formats', 'mobileproxy-change-ip', 'adspower-socks5-test-cropped'].includes(key);
+    return { ...original, ...en.images[key], src: localized ? `/article/proxy/${key}-en.webp` : original.src };
+  };
+  return [
+    h('korotko', proxyCopy.shortHeading), p(proxyCopy.short),
+    title('comparison', 'Быстрое сравнение'), { type: 'provider-table' },
+    title('types', 'Какой тип прокси выбрать'), { type: 'proxy-types' },
+    title('socks', 'SOCKS5 или HTTP', 3), p(proxyCopy.socks),
+    title('ipv6', 'Что насчет IPv6', 3), p(proxyCopy.ipv6),
+    title('services', 'Семь сервисов, которыми я пользуюсь'), p(proxyCopy.services), { type: 'providers' },
+    image('proxywing-dashboard.png', 'Выбор типа и страны прокси в кабинете ProxyWing', 'ProxyWing: выбор типа прокси, страны и тарифа.'),
+    image('proxy-seller-dashboard.png', 'Расчет IPv4 в кабинете Proxy-Seller', 'Proxy-Seller: быстрый расчет IPv4 по стране, сроку и количеству.'),
+    image('proxyline-calculator.png', 'Калькулятор стоимости выделенных IPv4 в Proxyline', 'Proxyline: расчет 50 выделенных IPv4 на 30 дней.'),
+    { type: 'paragraph', content: proxyCatalogueCta },
+    title('setup', 'Как подключить прокси'), { type: 'paragraph', content: proxySetupContent },
+    image('proxyshard-issued-proxy.webp', 'Выдача купленного IPv4 в кабинете ShardX', 'ShardX: формат IP:порт:логин:пароль. Чувствительные значения частично скрыты.'),
+    p(proxyCopy.example),
+    image('adspower-socks5-test-cropped.webp', 'Настройка SOCKS5 и успешная проверка соединения в AdsPower', 'SOCKS5 добавлен в AdsPower, проверка соединения пройдена.'),
+    p(proxyCopy.mobileSetup), english ? a(en.labels.mobile, '/en/proxy-vpn/luchshie-mobilnye-proksi') : a('Сравнить мобильные прокси', '/proxy-vpn/luchshie-mobilnye-proksi'),
+    ...(english ? [] : [a(youtubeFarmGuideLink.label.ru, youtubeFarmGuideLink.href)]),
+    image('mobileproxy-copy-formats.png', 'Форматы копирования HTTP и SOCKS5 в MobileProxy', 'Готовую строку можно скопировать в нужном формате HTTP или SOCKS5.'),
+    image('mobileproxy-change-ip.png', 'Кнопка смены IP в кабинете MobileProxy', 'IP меняется по отдельной ссылке в кабинете MobileProxy.'),
+    title('cost', proxyComparison.heading), { type: 'image', ...proxyComparison.image },
+    ...proxyComparison.paragraphs.map(content => ({ type: 'paragraph', content })),
+    title('check', 'Как проверить IP'), p(proxyCopy.check), p(proxyCopy.checkNote),
+    a('IPQualityScore', 'https://www.ipqualityscore.com/'), a('Scamalytics', 'https://scamalytics.com/'),
+    image('scamalytics-low-risk.png', 'Низкий Fraud Score в Scamalytics', 'Scamalytics: Fraud Score 0, низкий риск.'),
+    image('ipqs-high-risk.png', 'Высокий Fraud Score в IPQualityScore', 'IPQualityScore: Fraud Score 68, IP определяется как VPN и proxy.'),
+    title('phone', 'Когда можно вообще обойтись без прокси'), p(proxyCopy.phone),
+    english ? a(en.labels.phone, '/en/guides/mobile-ip-airplane-mode') : a('Гайд по смене IP с телефона', '/guides/mobile-ip-airplane-mode'),
+    { type: 'checklist' },
+  ];
+};
+export const proxyGuideBlocks = buildBlocks(russianGuide, false);
+
+export function getProxyGuide(offers, english = false) {
+  const providers = proxyProviders.map(provider => {
+    const {url, promoCode, promoDiscount} = offers.find(offer => offer.id === provider.id);
+    return { ...provider, ...(english ? en.providers[provider.id] : {}), url, promoCode,
+      promoDiscount: promoDiscount?.[english ? 'en' : 'ru'] };
+  });
+  const mobile = providers.find(provider => provider.id === 'p6');
+  const guide = english ? {
+    proxyGuideMeta: proxyGuideEnglishMeta, proxyCopy: en.copy, proxyTypes: en.types,
+    proxySetupContent: en.setup, proxyCatalogueCta: en.cta,
+    proxyComparison: {
+      heading: en.headings.cost, provider: mobile,
+      image: { ...proxyComparison.image, ...en.images['mobile-vs-isp'], src: '/article/proxy/mobile-vs-isp-en.webp' },
+      paragraphs: [...en.cost, en.comparisonNote.map(part => {
+        if (part.provider) return { text: part.text, href: mobile.url };
+        if (part.promoCode) return { text: mobile.promoCode, promoCode: true };
+        if (part.discount) return { text: mobile.promoDiscount + '.' };
+        return part;
+      }), en.otherServices, en.cta],
+    },
+    proxyChecklist: {
+      ...en.checklist,
+      sources: proxyChecklist.sources.map((source, i) => ({
+        label: en.sources[i],
+        links: source.links.map(({text}) => ({ text, href: providers.find(p => p.name === text).url })),
+      })),
+      note: [{text: 'Promo code '}, {text: mobile.promoCode, strong: true}, {text: ' works almost everywhere.'}],
+    },
+  } : russianGuide;
+  const blocks = english ? buildBlocks(guide, true) : proxyGuideBlocks;
+  const images = Object.fromEntries(blocks.filter(block => block.type === 'image')
+    .map(image => [image.src.split('/').pop().split('.')[0].replace(/-en$/, ''), image]));
+  return { ...guide, proxyProviders: providers, images, blocks, en };
+}

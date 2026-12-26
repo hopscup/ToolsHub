@@ -23,8 +23,8 @@ test('mobile proxy comparison has an English source and three noindex fallbacks'
       assert.ok(html.includes(value), path + ': ' + value);
     }
     const content = body(html);
-    assert.doesNotMatch(content, /[\u0400-\u04ff\u2013\u2014]|luchshie-proksi/);
-    for (const href of ['/en/proxy-vpn/mobileproxy', '/en/proxy-vpn', '/en/guides/mobile-ip-airplane-mode']) {
+    assert.doesNotMatch(content, /[\u0400-\u04ff\u2013\u2014]/);
+    for (const href of ['/en/proxy-vpn/mobileproxy', '/en/proxy-vpn/luchshie-proksi', '/en/guides/mobile-ip-airplane-mode']) {
       assert.ok(content.includes('href="' + href + '"'));
     }
     const links = content.match(/<a [^>]+>/g);

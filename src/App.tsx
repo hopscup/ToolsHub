@@ -72,7 +72,7 @@ const desktopGuides = [
   { meta: antigravityMeta, Article: AntigravityGuideArticle },
 ];
 import { claudeRecoveryArticle } from './data/claudeRecoveryArticle.js';
-import { proxyGuideMeta } from './data/proxyGuideContent.js';
+import { proxyGuideMeta, proxyGuideEnglishMeta } from './data/proxyGuideContent.js';
 import { mobileProxyMeta, mobileProxyEnglishMeta } from './data/articleFallbackContent.js';
 import { RecommendedBadge } from './components/RecommendedBadge';
 import { accountShopPages } from './data/accountShopPages.js';
@@ -5398,6 +5398,7 @@ function SiteContent() {
   const initialCategory = getCategoryFromPath();
   const currentSeoLanding = getSeoLandingFromPath();
   const [lang, setLang] = useState<Language>(getLanguageFromPath());
+  const bestProxyMeta = lang === 'ru' ? proxyGuideMeta : proxyGuideEnglishMeta;
   const [activeCategory, setActiveCategory] = useState<CategoryType>(initialCategory);
   const [isHomeRoute, setIsHomeRoute] = useState(
     () => stripLanguagePrefix(window.location.pathname) === '/',
@@ -5647,8 +5648,8 @@ function SiteContent() {
       (page) => stripLanguagePrefix(window.location.pathname) === `/guides/${page.slug}`,
     );
     const comparisonMeta = lang === 'ru' ? mobileProxyMeta : mobileProxyEnglishMeta;
-    const translatedGuide = mobileProxyComparisonArticle || guideArticle && 'hasEnglish' in guideArticle && guideArticle.hasEnglish;
-    const russianOnlyArticle = proxyGuideArticle || Boolean(guideArticle && !translatedGuide);
+    const translatedGuide = proxyGuideArticle || mobileProxyComparisonArticle || guideArticle && 'hasEnglish' in guideArticle && guideArticle.hasEnglish;
+    const russianOnlyArticle = Boolean(guideArticle && !translatedGuide);
     const guideLanguage = translatedGuide && lang !== 'ru' ? 'en' : 'ru';
     const seoLanding = selectedOffer ? undefined : getSeoLandingFromPath();
     const sectionSeo = seoLanding || SECTION_SEO[activeCategory];
@@ -5657,7 +5658,7 @@ function SiteContent() {
     const canonicalUrl = absoluteIndexUrl(getCanonicalPath(window.location.pathname), SITE_URL);
     const runtimeSeo = seoLanding || isHomeRoute ? undefined : RUNTIME_SEO_TRANSLATIONS[activeCategory]?.[lang];
     const rawTitle = proxyGuideArticle
-      ? proxyGuideMeta.title
+      ? bestProxyMeta.title
       : mobileProxyComparisonArticle
         ? comparisonMeta.title
       : guideArticle
@@ -5674,7 +5675,7 @@ function SiteContent() {
       ? getLocalizedValue<string>(partnerMetadataById[selectedOffer.id].title, lang)
       : compactSeoTitle(sectionTitle ? l(sectionTitle) + ' | Hopscup' : rawTitle, currentRoute, lang), lang);
     const baseDescription = proxyGuideArticle
-      ? proxyGuideMeta.description
+      ? bestProxyMeta.description
       : mobileProxyComparisonArticle
         ? comparisonMeta.description
       : guideArticle
@@ -5717,7 +5718,7 @@ function SiteContent() {
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', russianOnlyArticle ? 'ru_RU' : currentLanguageOption?.ogLocale || 'en_US');
     const translatedCover = guideLanguage === 'en' && guideArticle && 'englishCover' in guideArticle
       ? guideArticle.englishCover : undefined;
-    const articleCover = proxyGuideArticle ? proxyGuideMeta.cover : mobileProxyComparisonArticle ? comparisonMeta.cover : translatedCover || guideArticle?.cover;
+    const articleCover = proxyGuideArticle ? bestProxyMeta.cover : mobileProxyComparisonArticle ? comparisonMeta.cover : translatedCover || guideArticle?.cover;
     setMeta('meta[property="og:image"]', 'property', 'og:image', `${SITE_URL}${articleCover?.src || '/logo.png'}`);
     setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(articleCover?.width || 400));
     setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(articleCover?.height || 400));
@@ -5774,7 +5775,7 @@ function SiteContent() {
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: baseTitle,
-          ...(proxyGuideArticle ? { datePublished: proxyGuideMeta.datePublished, dateModified: proxyGuideMeta.dateModified }
+          ...(proxyGuideArticle ? { datePublished: bestProxyMeta.datePublished, dateModified: bestProxyMeta.dateModified }
             : mobileProxyComparisonArticle ? { datePublished: comparisonMeta.datePublished, dateModified: comparisonMeta.dateModified, image: `${SITE_URL}${comparisonMeta.cover.src}` }
             : guideArticle?.datePublished ? { datePublished: guideArticle.datePublished, dateModified: guideArticle.dateModified } : {}),
           description: baseDescription,
@@ -5951,7 +5952,7 @@ function SiteContent() {
     return <Icon className={className} />;
   };
 
-  const hasFeaturedProxyGuide = lang === 'ru';
+  const hasFeaturedProxyGuide = lang === 'ru' || lang === 'en';
   const guideTopicCounts = filteredOffers.filter(offer => offer.category === 'Guides').reduce((counts, offer) => {
     counts.all += 1;
     counts[GUIDE_CARD_META[offer.id]?.topic || 'accounts'] += 1;
@@ -6731,7 +6732,7 @@ function SiteContent() {
   });
 
   if (isProxyGuideArticle) {
-    return <ProxyGuideArticle />;
+    return <ProxyGuideArticle offers={OFFERS} english={lang !== 'ru'} />;
   }
 
   if (isMobileProxyComparisonArticle) {
@@ -7316,26 +7317,26 @@ function SiteContent() {
 
                 {hasFeaturedProxyGuide && (guideTopicFilter === 'all' || guideTopicFilter === 'proxy') && (
                   <motion.a
-                    href={guideCatalogById['guide-best-proxies'].route}
+                    href={(lang === 'ru' ? '' : '/en') + guideCatalogById['guide-best-proxies'].route}
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4 }}
                     onClick={() => trackGuideOpen('proxy_services_article')}
                     className="group relative mb-4 flex min-h-[156px] w-full flex-col items-start gap-5 overflow-hidden rounded-2xl border border-brand-purple/30 bg-brand-purple/[0.08] px-5 py-6 shadow-[0_18px_70px_rgba(129,28,254,0.12)] backdrop-blur-xl transition-all duration-300 hover:border-brand-purple/60 hover:bg-brand-purple/[0.12] md:flex-row md:items-center md:px-7"
                   >
-                    <img src={proxyGuideMeta.cover.previewSrc} alt={proxyGuideMeta.cover.alt} width={proxyGuideMeta.cover.width} height={proxyGuideMeta.cover.height}
+                    <img src={bestProxyMeta.cover.previewSrc} alt={bestProxyMeta.cover.alt} width={bestProxyMeta.cover.width} height={bestProxyMeta.cover.height}
                       loading="lazy" decoding="async" className="block h-auto w-full shrink-0 rounded-lg object-contain md:w-60" />
                     <div className="min-w-0 flex-1">
                       <div className="mb-2 flex items-center gap-3 text-[10px] font-black uppercase text-brand-purple">
-                        <span>Большой гайд</span>
+                        <span>{lang === 'ru' ? 'Большой гайд' : 'In-depth guide'}</span>
                         <span className="h-1 w-1 rounded-full bg-white/20" />
-                        <span className="flex items-center gap-1 text-white/35"><Clock className="h-3 w-3" /> 15 мин</span>
+                        <span className="flex items-center gap-1 text-white/35"><Clock className="h-3 w-3" /> 15 {lang === 'ru' ? 'мин' : 'min'}</span>
                       </div>
                       <h3 className="font-display text-xl font-bold leading-snug text-white md:text-2xl">
-                        {guideCatalogById['guide-best-proxies'].title.ru}
+                        {guideCatalogById['guide-best-proxies'].title[lang === 'ru' ? 'ru' : 'en']}
                       </h3>
                       <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-white/50">
-                        {guideCatalogById['guide-best-proxies'].description.ru}
+                        {guideCatalogById['guide-best-proxies'].description[lang === 'ru' ? 'ru' : 'en']}
                       </p>
                     </div>
                     <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/35 transition-all group-hover:border-brand-purple/50 group-hover:text-brand-purple md:flex">

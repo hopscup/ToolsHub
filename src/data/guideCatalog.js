@@ -1,6 +1,6 @@
 import { guidePages } from './guidePages.js';
 import { articleFallbackByRoute, mobileProxyEnglishMeta, mobileProxyMeta } from './articleFallbackContent.js';
-import { proxyGuideMeta } from './proxyGuideContent.js';
+import { proxyGuideMeta, proxyGuideEnglishMeta } from './proxyGuideContent.js';
 import { mobileIpGuideMeta, mobileIpEnglishMeta } from './mobileIpGuideContent.js';
 
 // Existing React card titles, shared with the no-JavaScript catalogue.
@@ -49,10 +49,12 @@ const cardTitles = {
 export const proxyGuideCatalogEntries = [
   {
     id: 'guide-best-proxies',
+    hasEnglish: true,
+    englishCover: proxyGuideEnglishMeta.cover,
     cover: proxyGuideMeta.cover,
     route: '/proxy-vpn/luchshie-proksi',
-    title: { ru: 'Лучшие прокси-сервисы для аккаунтов: что выбрать' },
-    description: { ru: 'Разбираем IPv4, ISP, Residential и Mobile-прокси: чем отличаются и какой тип брать под свою задачу.' },
+    title: { en: proxyGuideEnglishMeta.heading, ru: 'Лучшие прокси-сервисы для аккаунтов: что выбрать' },
+    description: { en: proxyGuideEnglishMeta.intro, ru: 'Разбираем IPv4, ISP, Residential и Mobile-прокси: чем отличаются и какой тип брать под свою задачу.' },
   },
   {
     id: 'guide-best-mobile-proxies',
