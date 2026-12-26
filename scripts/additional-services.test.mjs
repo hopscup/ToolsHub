@@ -12,6 +12,7 @@ import { homeStats } from '../src/lib/homeStats.js';
 
 const { OFFERS } = await loadOffers();
 const expected = {
+  p10: ['https://iproyal.com/?r=hopscup', true],
   p9: ['https://go.nodemaven.com/hopscup', true],
   mirocard: ['https://mirocard.com/', false],
   'vpn-kryon': ['https://kryonvpn.com/?ref=UmUIhT', true],
@@ -20,9 +21,9 @@ const expected = {
 const additions = OFFERS.filter(offer => Object.hasOwn(expected, offer.id));
 
 test('new services retain their exact URLs, referral status and payment classifications', () => {
-  assert.equal(additions.length, 4);
-  assert.deepEqual(homeStats(additions, 0), { services: 4, rub: 3, guides: 0 });
-  assert.deepEqual(getVisibleCatalogOffers(additions, 'en').map(o => o.id), ['p8', 'p9', 'vpn-kryon']);
+  assert.equal(additions.length, 5);
+  assert.deepEqual(homeStats(additions, 0), { services: 5, rub: 3, guides: 0 });
+  assert.deepEqual(getVisibleCatalogOffers(additions, 'en').map(o => o.id), ['p8', 'p9', 'p10', 'vpn-kryon']);
   for (const offer of additions) {
     assert.deepEqual([offer.url, isAffiliateUrl(offer.url)], expected[offer.id]);
     assert.ok(!offer.promoCode && !offer.cardStats?.cashback && !offer.details?.pros);

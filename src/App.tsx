@@ -110,7 +110,7 @@ import { homeStats } from './lib/homeStats.js';
 import { homeSeo, homeGuideEnglish, homeGuideLink, getHomeSelections } from './data/homePage.js';
 import { allVpnPros, allVpnSummary, impVpnPage, vpnTerms } from './data/vpnDetails.js';
 import { additionalServicePages } from './data/additionalServicePages.js';
-import { mirocardOffer, kryonOffer, webshareOffer, nodemavenOffer } from './data/additionalServiceOffers.js';
+import { mirocardOffer, kryonOffer, webshareOffer, nodemavenOffer, iproyalOffer } from './data/additionalServiceOffers.js';
 import { newVpnOffers, vpnEditorialAdditions } from './data/vpnUpdates.js';
 import { pgonQrAbroad } from './data/pgonQrAbroad.js';
 import {
@@ -2520,6 +2520,7 @@ const OFFERS: Offer[] = ([
   },
   webshareOffer as Offer,
   nodemavenOffer as Offer,
+  iproyalOffer as Offer,
   {
     id: 'p5',
     category: 'Proxy',

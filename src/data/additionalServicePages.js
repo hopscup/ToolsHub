@@ -60,4 +60,12 @@ export const additionalServicePages = [
     description: englishFallback('Отзыв о NodeMaven: резидентские и мобильные прокси от 4.25$ за ГБ, тест 750 МБ за 3.50$, оплата МИР, ЮMoney и криптой. Мой тест и нюансы.', 'NodeMaven review: residential and mobile proxies from $4.25 per GB, a 750 MB trial for $3.50, sticky sessions up to 24 hours, my own test and the limits.'),
     keywords: englishFallback('nodemaven, nodemaven отзывы, nodemaven прокси, nodemaven промокод, резидентские прокси, мобильные прокси за гб', 'nodemaven, nodemaven review, nodemaven pricing, nodemaven trial, residential proxies, mobile proxies per gb'),
   },
+  {
+    id: 'p10',
+    route: '/proxy-vpn/iproyal',
+    title: englishFallback('IPRoyal: обзор, цены на прокси и ограничения | Hopscup', 'IPRoyal review: pricing, limits and payment | Hopscup'),
+    heading: englishFallback('IPRoyal: прокси, где трафик не сгорает', 'IPRoyal: proxies with traffic that never expires'),
+    description: englishFallback('Обзор IPRoyal: резидентские прокси от 1 ГБ без срока, ISP, мобильные и серверные. Цены, оплата криптой и какие сайты закрыты без проверки личности.', 'IPRoyal review: residential proxies from 1 GB with no expiry, plus ISP, mobile and datacenter plans. Real prices, crypto payment and which sites need KYC.'),
+    keywords: englishFallback('iproyal, iproyal отзывы, iproyal прокси, резидентские прокси, купить резидентские прокси, isp прокси', 'iproyal, iproyal review, iproyal pricing, residential proxies, isp proxies, iproyal kyc'),
+  },
 ];

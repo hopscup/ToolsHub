@@ -503,3 +503,125 @@ export const nodemavenOffer = {
     ],
   },
 };
+
+export const iproyalOffer = {
+  id: 'p10',
+  category: 'Proxy',
+  subCategory: 'Proxy',
+  slug: 'iproyal',
+  name: 'IPRoyal',
+  description: englishFallback('Большой сервис, где есть все типы прокси. Резидентские можно взять от 1 ГБ, и трафик не сгорает. Оплата зарубежной картой или криптой. Часть сайтов закрыта, пока не подтвердите личность.', 'A big provider with every proxy type. Residential traffic starts at 1 GB and never expires. Pay by card, crypto or PayPal. Some websites stay blocked until you verify your identity.'),
+  url: 'https://iproyal.com/?r=hopscup',
+  logoUrl: '/iproyal.webp',
+  details: {
+    geo: englishFallback('195+ стран', '195+ countries'),
+    types: englishFallback('Residential, ISP, Mobile, Datacenter', 'Residential, ISP, Mobile, Datacenter'),
+    paymentMethods: englishFallback('Visa/Mastercard, Криптовалюта, PayPal', 'Visa/Mastercard, Crypto, PayPal'),
+    price: englishFallback('от 7$ за 1 ГБ', 'from $7 for 1 GB'),
+  },
+  editorial: {
+    ...metadata('p10'),
+    description: englishFallback(
+      'IPRoyal это крупный сервис, где собраны резидентские, ISP, мобильные и серверные прокси. Он регулярно попадает в зарубежные рейтинги прокси.\n\nГлавный плюс в том, что резидентский трафик не сгорает. Можно взять 1 ГБ, потратить половину сейчас, а остальное через пару месяцев.',
+      'IPRoyal is a large provider with residential, ISP, mobile and datacenter proxies in one place. It regularly appears in proxy rankings.\n\nThe main advantage is that residential traffic never expires. You can buy 1 GB, use half of it now and the rest a couple of months later.',
+    ),
+    capabilities: englishFallback(
+      [
+        'Резидентские прокси в 195+ странах. Один айпи держится до 7 дней или меняется на каждый запрос.',
+        'ISP-прокси в 31 стране: постоянный айпи, можно взять на сутки, 30, 60 или 90 дней.',
+        'Мобильные прокси двух видов: с оплатой за трафик или выделенные, где айпи только ваши.',
+        'Серверные прокси в 60+ странах.',
+        'HTTP и SOCKS5. У ISP и серверных работает UDP.',
+        'Вход по логину и паролю или по своему айпи.',
+      ],
+      [
+        'Residential proxies in 195+ countries. Keep one IP for up to 7 days or get a new one for every request.',
+        'ISP proxies in 31 countries: a fixed IP for a day, 30, 60 or 90 days.',
+        'Two kinds of mobile proxies: pay by traffic, or dedicated ones where the IPs are only yours.',
+        'Datacenter proxies in 60+ countries.',
+        'HTTP and SOCKS5. ISP and datacenter proxies support UDP.',
+        'Log in with a username and password or by whitelisting your IP.',
+      ],
+    ),
+    pricing: englishFallback(
+      [
+        'Резидентские по подписке: 1 ГБ за 7$, от 2 ГБ по 5.95$ за ГБ, от 10 ГБ по 5.25$.',
+        'Резидентские без подписки: 1 ГБ за 7.35$, от 2 ГБ по 6.25$ за ГБ.',
+        'ISP: 5 штук за 10$ на сутки или за 15$ на 30 дней.',
+        'Серверные: 5 штук за 9$ на 30 дней.',
+        'Мобильные: от 6.80$ за ГБ, если брать 2 ГБ. Выделенные от 10.11$ в день или от 130$ в месяц.',
+        'На сайте написано «от 1.75$ за ГБ», но такая цена только при покупке 10 ТБ.',
+        'Цены за декабрь 2026.',
+      ],
+      [
+        'Residential, subscription: 1 GB for $7, from 2 GB at $5.95 per GB, from 10 GB at $5.25.',
+        'Residential, pay as you go: 1 GB for $7.35, from 2 GB at $6.25 per GB.',
+        'ISP: 5 proxies for $10 for one day or $15 for 30 days.',
+        'Datacenter: 5 proxies for $9 for 30 days.',
+        'Mobile: from $6.80 per GB when you buy 2 GB. Dedicated from $10.11 a day or $130 a month.',
+        'The website says "from $1.75/GB", but you only get that price at 10 TB.',
+        'Prices as of December 2026.',
+      ],
+    ),
+    gettingStarted: englishFallback(
+      [
+        'Регистрируетесь по ссылке, хватит почты.',
+        'Проверяете, не закрыт ли ваш сайт без подтверждения личности. Список ниже в «Учтите».',
+        'Берёте 1 ГБ резидентских или 5 ISP на сутки и пробуете на своей задаче.',
+        'Вставляете прокси в профиль антидетекта и проверяете айпи на чекере.',
+      ],
+      [
+        'Sign up through the link. An email address is enough.',
+        'Check that the website you need is not blocked for unverified accounts. The list is below in "What to consider".',
+        'Take 1 GB of residential traffic or 5 ISP proxies for a day and try them on your task.',
+        'Add the proxy to your antidetect browser profile and check the IP.',
+      ],
+    ),
+    bestFor: englishFallback(
+      [
+        'Редким задачам, где трафик нужен время от времени.',
+        'Аккаунтам, которым нужен постоянный айпи на месяц: берите ISP.',
+        'Парсингу и проверке сайтов из разных стран.',
+        'Если хотите сначала взять немного и посмотреть, как пойдёт.',
+      ],
+      [
+        'Occasional tasks where you only need traffic from time to time.',
+        'Accounts that need the same IP all month: take ISP.',
+        'Web scraping and checking websites from other countries.',
+        'Buying a small amount first to see how it goes.',
+      ],
+    ),
+    considerations: englishFallback(
+      [
+        'Без подтверждения личности на резидентских и мобильных закрыты криптобиржи, банки, платёжные сервисы, стриминги, ставки, игровые магазины и продажа билетов. Чтобы открыть их, нужен документ и селфи.',
+        'У ISP и серверных ограничений меньше: по справке закрыты сайты банков и госорганов.',
+        'Бесплатного теста резидентских прокси для обычных клиентов нет.',
+        'Если платили криптой, деньги не вернут. При оплате картой возврат возможен, только если прокси не работают и поддержка не справилась за сутки.',
+        'Чтобы платить через PayPal, тоже нужно подтвердить личность.',
+        'Минимальное пополнение баланса 10$. Сервис может добавить сбор, поэтому смотрите на итоговую сумму перед оплатой.',
+        'Правила запрещают фейковые аккаунты, накрутку и спам.',
+      ],
+      [
+        'Without identity verification, residential and mobile proxies block crypto exchanges, banks, payment services, streaming, betting, game stores and ticket sites. Unlocking them takes an ID and a selfie.',
+        'ISP and datacenter proxies have fewer limits: the help center lists banking and government websites as blocked.',
+        'There is no free trial of residential proxies for regular customers.',
+        'Crypto payments are not refunded. Card payments can be refunded only if the proxies do not work and support cannot fix them within 24 hours.',
+        'Paying with PayPal also requires identity verification.',
+        'The minimum deposit is $10. A service fee may be added, so check the total before you pay.',
+        'Fake accounts, fake engagement and spam are against the rules.',
+      ],
+    ),
+    verdict: englishFallback(
+      'Нормальный выбор, если трафик нужен понемногу и без срока. Для криптобирж без подтверждения личности не подойдёт: на резидентских и мобильных они закрыты.',
+      'A solid choice if you need a little traffic now and then with no expiry date. It does not suit crypto exchanges without ID verification: residential and mobile proxies block them.',
+    ),
+    inlineLinks: englishFallback(
+      [{text: 'антидетекта', href: '/antidetect', wholeWord: {}}],
+      [{text: 'antidetect browser', href: '/antidetect', wholeWord: {}}],
+    ),
+    links: [
+      {href: '/proxy-vpn/luchshie-proksi', label: englishFallback('Какие прокси выбрать под задачу', 'Which proxies to choose')},
+      {href: '/proxy-vpn', label: englishFallback('Все прокси и VPN', 'Compare proxy services')},
+    ],
+  },
+};
