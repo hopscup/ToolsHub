@@ -34,6 +34,12 @@ export const indexableUrlWhitelist = {
     '/sms-activators/sms-fast', '/sms-activators/herosms', '/account-shop/lachuga-skamera', '/account-shop/apel0sin',
   ],
   en: [
+    '/en/guides/besplatnye-antidetekt-brauzery',
+    '/en/guides/antidetekt-na-telefone',
+    '/en/guides/kak-nastroit-antidetect-brauzer',
+    '/en/guides/mobile-ip-airplane-mode',
+    '/en/proxy-vpn/luchshie-mobilnye-proksi',
+    '/en/proxy-vpn/luchshie-proksi',
     '/en', '/en/proxy-vpn', '/en/antidetect', '/en/account-shop', '/en/sms-activators',
     '/en/proxy-vpn/mobileproxy', '/en/proxy-vpn/proxywing', '/en/proxy-vpn/proxy-seller',
     '/en/proxy-vpn/proxyshard', '/en/account-shop/darkstore',
@@ -68,7 +74,7 @@ export const isIndexablePath = path => {
   const normalized = normalizeIndexPath(path);
   const { language, route } = splitLanguage(normalized);
   const guide = guideByRoute.get(route);
-  return guide ? language === 'ru' && guide.indexable !== false : allowed.has(normalized);
+  return guide && language === 'ru' ? guide.indexable !== false : allowed.has(normalized);
 };
 
 export const indexablePaths = [...new Set([...allowed, ...guidePages.filter(page => page.indexable !== false).map(page => `/guides/${page.slug}`)])].filter(isIndexablePath);

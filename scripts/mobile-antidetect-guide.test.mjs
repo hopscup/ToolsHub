@@ -67,7 +67,7 @@ test('English guide and fallback copies use approved text, metadata and EN desti
     const html = await readFile(`dist/${lang}/guides/${article.slug}/index.html`, 'utf8');
     assert.ok(html.includes('<html lang="en"'));
     assert.ok(html.includes(`<link rel="canonical" href="https://hopscup.tools${route}"`));
-    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(html.includes((lang === 'en' ? 'name="robots" content="index, follow,' : 'name="robots" content="noindex, follow"')));
     assert.ok(html.includes(`<title>${en.seoTitle}</title>`));
     assert.ok(html.includes(`name="description" content="${en.description}"`));
     assert.ok(html.includes(`name="keywords" content="${en.keywords}"`));

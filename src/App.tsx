@@ -6970,7 +6970,7 @@ function SiteContent() {
       </header>
 
       {/* Hero Section */}
-      {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount } : HOME_STATS}
+      {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount, categories: catalogCategories.filter(cat => cat.id !== 'Guides').length } : HOME_STATS}
         youtubeUrl={lang === 'ru' ? 'https://www.youtube.com/@hopscup' : 'https://www.youtube.com/@Hopscup_eng'}
         getOfferHref={offer => getLocalizedOfferRoute(offer, lang)}
         onOpenOffer={handleOfferOpen} onCopyPromo={copyToClipboard} copiedPromoId={copiedPromoId}
@@ -7435,7 +7435,7 @@ function SiteContent() {
               {currentSeoLanding?.guideLink && <p className="mt-4 text-sm leading-relaxed">
                 <a href={`${LANGUAGE_PREFIXES[lang]}${currentSeoLanding.guideLink.href}`} className="text-brand-purple underline underline-offset-4 hover:text-white">{l(currentSeoLanding.guideLink.label)}</a>
               </p>}
-              {getSectionContextualGuideLinks(currentSeoLanding?.route || CATEGORY_ROUTES[activeCategory], subFilter).map(item => <p key={item.href} className="mt-4 text-sm leading-relaxed">
+              {getSectionContextualGuideLinks(currentSeoLanding?.route || CATEGORY_ROUTES[activeCategory], subFilter, lang).map(item => <p key={item.href} className="mt-4 text-sm leading-relaxed">
                 <a href={`${LANGUAGE_PREFIXES[lang]}${item.href}`} className="text-brand-purple underline underline-offset-4 hover:text-white">{l(item.label)}</a>
               </p>)}
             </div>

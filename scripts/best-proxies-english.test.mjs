@@ -21,10 +21,10 @@ test('best proxies: translated copies, offer data, language switches and indexin
     const path = prefix + route;
     const html = await read(path);
     assert.equal(getCanonicalPath(path), target);
-    assert.equal(isIndexablePath(path), false);
+    assert.equal(isIndexablePath(path), prefix === '/en');
     for (const value of ['<html lang="en">', '<title>' + meta.title + '</title>', '<h1>' + meta.heading + '</h1>',
       'name="description" content="' + meta.description + '"', 'name="keywords" content="' + meta.keywords + '"',
-      'name="robots" content="noindex, follow"', 'rel="canonical" href="https://hopscup.tools' + target + '"']) {
+      (prefix === '/en' ? 'name="robots" content="index, follow,' : 'name="robots" content="noindex, follow"'), 'rel="canonical" href="https://hopscup.tools' + target + '"']) {
       assert.ok(html.includes(value), path + ': ' + value);
     }
     const content = body(html);

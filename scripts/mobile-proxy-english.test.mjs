@@ -16,10 +16,10 @@ test('mobile proxy comparison has an English source and three noindex fallbacks'
     const path = '/' + language + route;
     const html = await read(path);
     assert.equal(getCanonicalPath(path), '/en' + route);
-    assert.equal(isIndexablePath(path), false);
+    assert.equal(isIndexablePath(path), language === 'en');
     for (const value of ['<html lang="en">', '<title>' + meta.title + '</title>', '<h1>' + meta.heading + '</h1>',
       'name="description" content="' + meta.description + '"', 'name="keywords" content="' + meta.keywords + '"',
-      'name="robots" content="noindex, follow"', 'rel="canonical" href="https://hopscup.tools/en' + route + '"']) {
+      (language === 'en' ? 'name="robots" content="index, follow,' : 'name="robots" content="noindex, follow"'), 'rel="canonical" href="https://hopscup.tools/en' + route + '"']) {
       assert.ok(html.includes(value), path + ': ' + value);
     }
     const content = body(html);

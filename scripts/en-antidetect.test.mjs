@@ -47,7 +47,7 @@ test('EN antidetect cards use the exact approved editorial and SEO copy', () => 
 
 test('published HTML for all 19 cards has the new metadata, blocks and EN links, but remains noindex', async () => {
   const sitemap = await collectSitemapUrls({ origin:'https://hopscup.tools', sitemapDir:'dist' });
-  assert.equal(sitemap.length,90);
+  assert.equal(sitemap.length,96);
   for (const [id, copy] of Object.entries(copyById)) for (const locale of locales) {
     const route = `/${locale}/antidetect/${offers[id].slug}`;
     const html = await read(route);

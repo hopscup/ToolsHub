@@ -8,7 +8,7 @@ import { claudeDesktopToc, createClaudeDesktopContent } from '../src/data/claude
 import { claudeDesktopMeta } from '../src/data/claudeDesktopMeta.js';
 import { antigravityMeta } from '../src/data/antigravityMeta.js';
 import antigravityArticle from '../src/data/antigravityArticle.json' with { type: 'json' };
-import { getServiceEditorialSections, splitServiceText } from '../src/data/servicePresentation.js';
+import { vpnNameOverride, getServiceEditorialSections, splitServiceText } from '../src/data/servicePresentation.js';
 import { getHeadPageLabel, getRuBreadcrumbs, getRuHeadMetadata } from '../src/lib/ruHeadMetadata.js';
 import { getEnBreadcrumbs } from '../src/lib/breadcrumbs.js';
 import { antidetectPages } from '../src/data/antidetectPages.js';
@@ -1933,7 +1933,7 @@ const renderSectionOffers = (section, language) => {
     })) : getServiceSummaryFacts(offer, language.code, { vpnPrice: offer.subCategory === 'VPN' ? localizedServiceValue(vpnTerms[offer.slug]?.price, language.code) : undefined });
     const cardStats = !qr && offer.cardStats ? getServiceFacts(offer, language.code).filter(fact => ['commission', 'qrPayments'].includes(fact.key)) : [];
     const description = qr && offer.id === 'zarub' ? getLanguage(zarubQrDescription, language) : getOfferDescription(offer, language);
-    return `<section data-service-summary="${escapeHtml(offer.id)}"><h2>${route ? renderLink({ href: route, label: offer.name }) : escapeHtml(offer.name)}</h2>
+    return `<section data-service-summary="${escapeHtml(offer.id)}"><h2>${route ? renderLink({ href: route, label: language.code === 'en' && section.route === '/proxy-vpn' ? vpnNameOverride(offer.id, 'en') ?? offer.name : offer.name }) : escapeHtml(offer.name)}</h2>
       ${category !== 'AI' ? `<p>${escapeHtml(description)}</p>` : ''}
       ${facts.length ? `<p data-summary-facts>${facts.map(fact => `<span>${escapeHtml(fact.label)}: ${escapeHtml(fact.value)}</span>`).join(' · ')}</p>` : ''}
       ${cardStats.length ? `<dl data-summary-card-stats>${cardStats.map(fact => `<dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd>`).join('')}</dl>` : ''}
@@ -1951,7 +1951,7 @@ const renderHomeStatic = language => {
   const offers = catalogFor(language);
   const selection = homeFor(language);
   const stats = homeStats(offers, selection.guideCount);
-  const statistics = code === 'en' ? [stats.services, stats.guides, '100%'] : [stats.services, stats.rub, stats.guides, '100%'];
+  const statistics = code === 'en' ? [stats.services, stats.guides, Object.keys(serviceCategoryRoutes).filter(id => id !== 'Guides' && isCatalogCategoryVisible(id, code)).length] : [stats.services, stats.rub, stats.guides, '100%'];
   const heroTasks = homeHeroCopy.tasks.filter(task => offers.some(offer => offer.id === task.offerId));
   return `<article class="seo-fallback" data-home-hub aria-label="${escapeHtml(text(homeSeo.title))}">
     <nav data-language-switcher aria-label="Language"><a href="/" lang="ru">RU</a> <a href="/en" lang="en">EN</a></nav>
@@ -2028,7 +2028,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
           ${section.articleVideo ? `<p>${renderLink({ href: section.articleVideo.url, label: section.articleVideo.caption })}</p>` : ''}
           ${section.articleVideoPoster ? `<figure><a href="${escapeHtml(section.articleVideo.url)}" rel="noopener noreferrer"><img src="${section.articleVideoPoster.src}" alt="${escapeHtml(section.articleVideoPoster.alt)}" width="${section.articleVideoPoster.width}" height="${section.articleVideoPoster.height}" /></a></figure>` : ''}
           ${section.guideLink ? `<p>${renderLink({ href: `${language.prefix}${section.guideLink.href}`, label: getLanguage(section.guideLink.label, language) })}</p>` : ''}
-          ${getSectionContextualGuideLinks(section.route).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: getLanguage(item.label, language) })}</p>`).join('')}
+          ${getSectionContextualGuideLinks(section.route, undefined, language.code).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: getLanguage(item.label, language) })}</p>`).join('')}
           ${section.id === 'guide-best-proxies' && language.code === 'en' ? '<p>IPv4 ISP Residential Mobile</p>' : ''}${section.cover ? `<a href="${escapeHtml(section.cover.src)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(section.cover.src)}" alt="${escapeHtml(section.cover.alt)}" width="${section.cover.width}" height="${section.cover.height}" /></a>` : ''}
           ${article?.updated ? `<p class="fallback-updated">${escapeHtml(article.updated)}</p>` : ''}
         </header>
@@ -2155,6 +2155,7 @@ const stripSeoFallback = (html) =>
   html.replace(/\s*<article class="seo-fallback"[\s\S]*?<\/article>\s*/g, '');
 
 const replaceHead = (html, section, language) => {
+  const routeLanguage = languages.find(item => item.code === section.catalogueLanguage) || language;
   const contentLanguage = section.russianOnly ? languages[0] : language;
   const baseMetadata = { title: getLanguage(section.title, contentLanguage), description: getLanguage(section.description, contentLanguage) };
   const metadata = language.code === 'ru' ? getRuHeadMetadata(section.route, baseMetadata) : baseMetadata;
@@ -2174,7 +2175,7 @@ const replaceHead = (html, section, language) => {
     section.heroHeading && getLanguage(section.heroHeading, contentLanguage),
   );
   const breadcrumbs = language.code === 'ru' ? getRuBreadcrumbs(section.route, breadcrumbHeading, siteUrl)
-    : language.code === 'en' && isIndexablePath(localizedPath(section, language))
+    : language.code === 'en' && isIndexablePath(localizedPath(section, routeLanguage))
       && getEnBreadcrumbs(section.route, breadcrumbHeading, siteUrl);
   if (breadcrumbs) structuredData.push(breadcrumbs);
 
@@ -2188,10 +2189,10 @@ const replaceHead = (html, section, language) => {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
     .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${description}" />`)
     .replace(/<meta name="keywords" content=".*?" \/>/, `<meta name="keywords" content="${keywords}" />`)
-    .replace(/<meta name="robots" content=".*?" \/>/, `<meta name="robots" content="${!isIndexablePath(localizedPath(section, language)) ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large'}" />`)
+    .replace(/<meta name="robots" content=".*?" \/>/, `<meta name="robots" content="${!isIndexablePath(localizedPath(section, routeLanguage)) ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large'}" />`)
     .replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${url}" />`)
     .replace(/\n\s*<link rel="alternate" hreflang=".*?" href=".*?" \/>/g, '')
-    .replace(/<link rel="canonical" href=".*?" \/>/, (canonical) => `${canonical}\n    ${alternateLinks(section, language)}`)
+    .replace(/<link rel="canonical" href=".*?" \/>/, (canonical) => `${canonical}\n    ${alternateLinks(section, routeLanguage)}`)
     .replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${title}" />`)
     .replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${description}" />`)
     .replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${url}" />`)
@@ -2251,7 +2252,7 @@ const renderPage = (baseHtml, section, language) => {
       articleHeadingIds: article.headingIds,
       articleIntroParagraphs: article.introParagraphs,
       articleVideo: article.video,
-      articleVideoPoster: article.videoPoster,
+      articleVideoPoster: article.cover ? undefined : article.videoPoster,
       cover: article.cover,
       articleChecklist: checklist,
     };

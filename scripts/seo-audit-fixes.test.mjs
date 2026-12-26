@@ -7,6 +7,7 @@ import { indexablePaths } from '../src/data/indexPolicy.js';
 
 const origin = 'https://hopscup.tools';
 const englishSections = {
+  '/en/guides': 'Useful Guides',
   '/en/proxy-vpn': 'Proxy / VPN',
   '/en/antidetect': 'Antidetect',
   '/en/account-shop': 'Account Shop',

@@ -7,19 +7,19 @@ import { isGuideVisible, isCatalogRouteVisible } from '../lib/catalogLanguagePol
 export const homeSeo = {
   title: {
     ru: 'Hopscup Tools: VPN, прокси, антидетекты и нейросети',
-    en: 'Hopscup Tools: VPNs, proxies, antidetect browsers and AI',
+    en: 'Hopscup Tools: proxies, antidetect browsers, SMS and AI',
   },
   description: {
     ru: 'Сервисы, которыми я пользуюсь сам: VPN, который работает на 4G, прокси, антидетекты, номера для регистрации, зарубежные карты и нейросети из России. Промокоды и гайды.',
-    en: 'Services I use myself: proxies, antidetect browsers, SMS verification numbers, AI tools, VPNs that work in Russia and crypto payments. Promo codes and guides.',
+    en: 'Proxies, antidetect browsers, SMS verification numbers, AI tools and VPS: prices, payment methods, promo codes and step-by-step guides in one place.',
   },
 };
 
 const tasks = [
   {
     id: 'vpn', icon: 'shield',
-    title: { ru: 'VPN, который не отваливается', en: 'A VPN that stays connected' },
-    text: { ru: 'Белые списки на 4G, Happ на айфоне и что делать, если не открывается вообще ничего.', en: 'Mobile-data allowlists, Happ on iPhone, and what to try when nothing will load.' },
+    title: { ru: 'VPN, который не отваливается', en: 'A VPN for Russia' },
+    text: { ru: 'Белые списки на 4G, Happ на айфоне и что делать, если не открывается вообще ничего.', en: 'For trips to Russia: VPNs with an allowlist mode for mobile data, and Happ on iPhone.' },
     links: [
       { href: '/proxy-vpn', label: { ru: 'Все VPN', en: 'All VPNs' } },
       { href: '/guides/vpn-ne-rabotaet-na-4g', label: { ru: 'VPN не работает на 4G', en: 'VPN not working on 4G' } },
@@ -30,7 +30,7 @@ const tasks = [
     title: { ru: 'Прокси под аккаунты', en: 'Proxies for your accounts' },
     text: { ru: 'Какие брать под YouTube, Claude и фермы, и когда переплачивать за мобильные.', en: 'What I use for YouTube, Claude and account farms, and when mobile proxies are worth the extra cost.' },
     links: [
-      { href: '/proxy-vpn/luchshie-proksi', label: { ru: 'Какие прокси выбрать', en: 'Choosing proxies' } },
+      { href: '/proxy-vpn/luchshie-proksi', label: { ru: 'Какие прокси выбрать', en: 'Which proxies to choose' } },
       { href: '/proxy-vpn/luchshie-mobilnye-proksi', label: { ru: 'Мобильные прокси', en: 'Mobile proxies' } },
     ],
   },
@@ -91,7 +91,7 @@ const tasks = [
   {
     id: 'steam', icon: 'gamepad',
     title: { ru: 'Пополнить Steam', en: 'Top up Steam' },
-    text: { ru: 'Где пополнить из России без лишних комиссий.', en: 'Top up Steam by login for Russian and CIS accounts, or through CS2 skins for any region.' },
+    text: { ru: 'Где пополнить из России без лишних комиссий.', en: 'Top up through CS2 skins in any region, or by login for Russian and CIS accounts.' },
     links: [
       { href: '/steam-topup', label: { ru: 'Пополнение Steam', en: 'Steam top-ups' } },
       { href: '/steam-topup/kak-vygodno-popolnit-steam', label: { ru: 'Как выгодно пополнить', en: 'Finding a better rate' } },
@@ -107,7 +107,7 @@ export const homeCopy = {
   guidesTitle: { ru: 'Свежие гайды', en: 'Latest guides' },
   allGuides: { ru: 'Все гайды', en: 'All guides' },
   selectionTitle: { ru: 'Как я отбираю сервисы', en: 'How I choose services' },
-  selectionText: { ru: 'Все сервисы на сайте я тестировал сам и оставляю только те, что реально работают.', en: 'I have tested the services on this site myself and keep only the ones that actually work.' },
+  selectionText: { ru: 'Все сервисы на сайте я тестировал сам и оставляю только те, что реально работают.', en: 'I use many of these services myself. For the rest, I check prices, payment and limits on their official websites.' },
   selectionPoints: {
     ru: ['Большинство принимают рубли или крипту и работают из России.', 'В каждой карточке расписаны все нюансы: цены, оплата, ограничения.', 'Ссылки ведут только на официальные сайты и ботов.', 'Цены и условия обновляю, когда они меняются.'],
     en: ['Most accept crypto or international cards, and I note every payment caveat in the card.', 'Every card explains pricing, payment options and limitations.', 'Links go only to official websites and bots.', 'I update prices and terms when they change.'],
@@ -118,11 +118,11 @@ export const homeCopy = {
 // Shared by the static home page and the hero.
 export const homeHeroCopy = {
   wordmark: 'Hopscup’s Tools Hub',
-  eyebrow: {ru:'Проверено лично',en:'Personally tested'},
+  eyebrow: {ru:'Проверено лично',en:'Prices, payment, caveats'},
   subtitle: {ru:'Прокси, антидетекты и сервисы для работы с аккаунтами',en:'Proxies, antidetect browsers and tools for account work'},
   lead: {
     ru:'Всё, чем пользуюсь сам: прокси, антидетекты, аккаунты, номера и зарубежные карты. В каждой карточке собрал всё, что нужно знать до покупки: цены, оплату, промокоды и все нюансы.',
-    en:'Everything I use myself: proxies, antidetect browsers, accounts, SMS numbers and AI tools. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.',
+    en:'Proxies, antidetect browsers, accounts, SMS numbers and AI tools in one place. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.',
   },
   choose: {ru:'Подобрать под задачу',en:'Find by task'},
   youtube: {ru:'Смотреть на YouTube',en:'Watch on YouTube'},
@@ -132,7 +132,7 @@ export const homeHeroCopy = {
   discount: {ru:'до −20%',en:'up to −20%'},
   statsLabels: {
     ru:['сервисов на сайте','принимают рубли или СБП','пошаговых гайдов','проверено лично мной'],
-    en:['services listed','step-by-step guides','personally tested'],
+    en:['services listed','step-by-step guides','service categories'],
   },
   tasks: [
     {offerId:'p6',title:{ru:'Прокси для аккаунтов и фермы',en:'Proxies for accounts and farms'}},
@@ -146,6 +146,7 @@ export const homeHeroCopy = {
 export const homeFeaturedIds = ['p6', 'p3', 'st-dark', 'zarub', 'vpn-all', 'ant-shardx'];
 export const getHomeTasks = language => language !== 'en' ? homeCopy.tasks : homeCopy.tasks
   .filter(task => task.id !== 'cards')
+  .sort((a, b) => Number(a.id === 'vpn') - Number(b.id === 'vpn'))
   .map(task => {
     const links = task.links.filter(({ href }) => {
       const guide = guideCatalog.find(item => item.route === href);
@@ -176,7 +177,7 @@ export function getHomeSelections(offers, language = 'ru') {
   return {
     serviceCount: offers.filter(offer => offer.category !== 'Guides').length,
     guideCount: datedGuides.length,
-    featured: homeFeaturedIds.map(id => offers.find(offer => offer.id === id)).filter(Boolean),
+    featured: (language === 'en' ? ['p6', 'p3', 'ant-shardx', 'st-dark', 'sms-hero'] : homeFeaturedIds).map(id => offers.find(offer => offer.id === id)).filter(Boolean),
     guides,
   };
 }

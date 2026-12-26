@@ -17,7 +17,7 @@ type Localized = { ru: string; en: string };
 export type HomeHeroProps = {
   lang: 'ru' | 'en' | string;
   offers: Offer[];                       // все OFFERS
-  stats: { services: number; rub: number; guides: number };
+  stats: { services: number; rub: number; categories?: number; guides: number };
   youtubeUrl: string;
   getOfferHref: (offer: Offer) => string;
   onOpenOffer: (offer: Offer) => void;         // handleOfferOpen из App.tsx
@@ -151,7 +151,7 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, getOfferHref, onOpen
         <div><dt>{ru ? 'сервисов на сайте' : 'services listed'}</dt><dd>{stats.services}</dd></div>
         {ru && <div><dt>принимают рубли или СБП</dt><dd>{stats.rub}</dd></div>}
         <div><dt>{ru ? 'пошаговых гайдов' : 'step-by-step guides'}</dt><dd>{stats.guides}</dd></div>
-        <div><dt>{ru ? 'проверено лично мной' : 'personally tested'}</dt><dd>100%</dd></div>
+        <div><dt>{ru ? 'проверено лично мной' : 'service categories'}</dt><dd>{ru ? '100%' : stats.categories}</dd></div>
       </dl>
     </section>
   );

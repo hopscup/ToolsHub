@@ -81,12 +81,19 @@ test('new editorial and metadata explicitly use English fallback on ES ZH KO',()
   }
 });
 
+const additions = ['/proxy-vpn/quattro-vpn',
+  '/en/guides/besplatnye-antidetekt-brauzery',
+  '/en/guides/antidetekt-na-telefone',
+  '/en/guides/kak-nastroit-antidetect-brauzer',
+  '/en/guides/mobile-ip-airplane-mode',
+  '/en/proxy-vpn/luchshie-mobilnye-proksi',
+  '/en/proxy-vpn/luchshie-proksi'];
 const retiredEnglishCards = ['/en/foreign-cards', '/en/foreign-cards/pgon', '/en/foreign-cards/zarub'];
 
 test('RU Quattro stays indexed while Taynik, translations and retired EN cards stay closed',()=>{
-  assert.deepEqual(indexablePaths.filter(path=>!snapshot.indexablePaths.includes(path)),['/proxy-vpn/quattro-vpn']);
+  assert.deepEqual(indexablePaths.filter(path=>!snapshot.indexablePaths.includes(path)),additions);
   assert.deepEqual(snapshot.indexablePaths.filter(path=>!indexablePaths.includes(path)),retiredEnglishCards);
-  assert.equal(indexablePaths.length,90);
+  assert.equal(indexablePaths.length,96);
   for(const prefix of ['', '/en','/es','/zh','/ko']){
     assert.equal(isIndexablePath(prefix+'/proxy-vpn/quattro-vpn'),prefix==='');
     assert.equal(isIndexablePath(prefix+'/proxy-vpn/taynik-vpn'),false);
@@ -110,7 +117,7 @@ test('Dollar homepage remains linked with unchanged inlineLinks when its protoco
 test('static fifth-batch cards include full copy, single links, fixed dates, original H1 and approved index status',async()=>{
   const sitemap=(await Promise.all(['money','core','services'].map(name=>readFile('dist/sitemap-'+name+'.xml','utf8')))).join('');
   const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname).map(path=>path==='/'?'/':path.replace(/\/$/,''));
-  assert.deepEqual(urls.sort(),[...snapshot.indexablePaths.filter(route=>!retiredEnglishCards.includes(route)),'/proxy-vpn/quattro-vpn'].sort());
+  assert.deepEqual(urls.sort(),[...snapshot.indexablePaths.filter(route=>!retiredEnglishCards.includes(route)),...additions].sort());
   for(const page of approved)for(const prefix of ['', '/en','/es','/zh','/ko']){
     const language=prefix?'en':'ru',offer=OFFERS.find(item=>item.id===page.id);
     const html=await readFile('dist'+prefix+page.route+'/index.html','utf8');

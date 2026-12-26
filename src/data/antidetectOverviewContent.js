@@ -6,12 +6,17 @@ import { createOfferGuideContent } from './offerGuideContent.js';
 export { freeAntidetectArticle, shardxReviewArticle };
 export const antidetectOverviewArticles = [freeAntidetectArticle, shardxReviewArticle];
 
+const englishCover = {
+  src: '/article/free-antidetect/en/cover.webp', previewSrc: '/article/free-antidetect/en/preview.webp',
+  width: 1280, height: 720, alt: 'Free antidetect browsers in 2026: Dolphin, AdsPower, GoLogin, ShardX and Donut',
+};
+
 export const freeAntidetectEnglish = {
   ...freeAntidetectArticle,
   ...english,
   video: { ...freeAntidetectArticle.video, caption: english.videoCaption },
-  cover: { ...freeAntidetectArticle.cover, alt: english.title },
-  catalogCover: { ...freeAntidetectArticle.catalogCover, alt: english.title },
+  cover: englishCover,
+  catalogCover: { ...englishCover, src: englishCover.previewSrc, width: 640, height: 360 },
 };
 
 export const createAntidetectOverviewContent = (source, offers, language = 'ru') => {

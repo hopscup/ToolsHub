@@ -48,7 +48,7 @@ test('translated setup guide matches approved copy, assets and canonical across 
     const html = await readFile(`dist/${language}/guides/${page.slug}/index.html`, 'utf8');
     assert.ok(html.includes('<html lang="en"'));
     assert.ok(html.includes('<link rel="canonical" href="https://hopscup.tools' + route + '"'));
-    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(html.includes((language === 'en' ? 'name="robots" content="index, follow,' : 'name="robots" content="noindex, follow"')));
     assert.ok(html.includes('<title>' + english.seoTitle + '</title>'));
     assert.ok(html.includes('name="keywords" content="' + english.keywords + '"'));
     assert.ok(html.includes('name="description" content="' + english.description + '"'));

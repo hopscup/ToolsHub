@@ -13,7 +13,7 @@ test('airplane mode guide: approved copy, artwork, affiliate links and EN fallba
     const html = await readFile('dist/' + language + '/guides/mobile-ip-airplane-mode/index.html', 'utf8');
     assert.ok(html.includes('<html lang="en"'));
     assert.ok(html.includes('rel="canonical" href="https://hopscup.tools' + route + '"'));
-    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(html.includes((language === 'en' ? 'name="robots" content="index, follow,' : 'name="robots" content="noindex, follow"')));
     assert.ok(html.includes('<title>' + english.title + '</title>'));
     for (const key of ['description', 'keywords']) {
       assert.ok(html.includes('name="' + key + '" content="' + english[key] + '"'));

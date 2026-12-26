@@ -54,6 +54,7 @@ export const guidePages = [
     const en = english || article;
     return {
       hasEnglish: Boolean(english),
+      englishCover: english?.cover,
       id: article.id,
       indexable: true,
       slug: article.slug,

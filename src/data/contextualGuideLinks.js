@@ -32,7 +32,10 @@ export const sectionContextualGuideLinks = {
   }],
 };
 
-export const getSectionContextualGuideLinks = (route, subFilter) => [
+export const getSectionContextualGuideLinks = (route, subFilter, language = 'ru') => [
+  ...(route === '/proxy-vpn' && language === 'en' ? [{
+    href: '/guides/mobile-ip-airplane-mode', label: { en: 'How to change your IP with airplane mode on a phone and PC' },
+  }] : []),
   ...(sectionContextualGuideLinks[route] || []),
   ...(route === '/proxy-vpn' && (subFilter === undefined || subFilter === 'VPN') ? [happRoutingGuideLink, vpn4gGuideLink] : []),
 ];

@@ -125,7 +125,7 @@ test('free guide uses approved English copy, fallback canonicals and live referr
     const html = await readFile(`dist/${lang}/guides/${source.slug}/index.html`, 'utf8');
     assert.ok(html.includes('<html lang="en"'));
     assert.ok(html.includes(`<link rel="canonical" href="https://hopscup.tools${route}"`));
-    assert.ok(html.includes('name="robots" content="noindex, follow"'));
+    assert.ok(html.includes((lang === 'en' ? 'name="robots" content="index, follow,' : 'name="robots" content="noindex, follow"')));
     assert.ok(html.includes(`<title>${article.seoTitle}</title>`));
     assert.ok(html.includes(`name="description" content="${article.description}"`));
     assert.ok(html.includes(`name="keywords" content="${article.keywords}"`));

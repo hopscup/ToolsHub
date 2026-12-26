@@ -12,18 +12,18 @@ import { serviceCategoryRoutes } from '../src/data/servicePresentation.js';
 
 const { OFFERS } = await loadOffers();
 
-test('index policy has the approved 61 RU and 10 EN whitelist entries plus RU guides', () => {
+test('index policy has the approved 61 RU and 16 EN whitelist entries plus RU guides', () => {
   assert.equal(indexableUrlWhitelist.ru.length, 61);
-  assert.equal(indexableUrlWhitelist.en.length, 10);
-  assert.equal(new Set(Object.values(indexableUrlWhitelist).flat()).size, 71);
+  assert.equal(indexableUrlWhitelist.en.length, 16);
+  assert.equal(new Set(Object.values(indexableUrlWhitelist).flat()).size, 77);
   assert.equal(indexablePaths.filter(path => !path.startsWith('/en')).length, 80);
-  assert.equal(indexablePaths.filter(path => path.startsWith('/en')).length, 10);
-  assert.equal(new Set(indexablePaths).size, 90);
+  assert.equal(indexablePaths.filter(path => path.startsWith('/en')).length, 16);
+  assert.equal(new Set(indexablePaths).size, 96);
   for (const path of indexablePaths) assert.equal(isIndexablePath(path), true);
   for (const guide of guidePages) {
     const route = '/guides/' + guide.slug;
     assert.equal(isIndexablePath(route), guide.indexable !== false);
-    for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(isIndexablePath('/' + language + route), false);
+    for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(isIndexablePath('/' + language + route), language === 'en' && Boolean(guide.hasEnglish));
   }
 });
 
@@ -55,7 +55,7 @@ test('guide canonicals follow the available translations, independently of index
     const english = prefix && page.hasEnglish;
     assert.equal(getCanonicalPath(prefix + route), english ? '/en' + route : route);
   }
-  assert.deepEqual(getIndexAlternates('/en/guides/antidetekt-na-telefone'), []);
+  assert.deepEqual(getIndexAlternates('/en/guides/antidetekt-na-telefone').map(a=>a.language), ['ru','en','x-default']);
   assert.equal(getLanguageSwitchPath('/guides/antidetekt-na-telefone', 'en'), '/en/guides/antidetekt-na-telefone');
   for (const path of indexablePaths) assert.equal(getCanonicalPath(path), path);
 });
