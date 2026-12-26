@@ -9,6 +9,7 @@ import { ArticleLanguageLink } from './ArticleLanguageLink';
 import { RelatedGuides } from './RelatedGuides';
 import type { RelatedGuide } from './RelatedGuides';
 import { getExternalLinkRel } from '../lib/externalLinks.js';
+import { guideTableAttributes } from '../lib/guideTable.js';
 import { ArticleSocialFooter } from './ArticleSocialFooter';
 import { ArticleChecklist } from './ArticleChecklist';
 import { ArticleImageLink } from './ArticleImageLink';
@@ -307,12 +308,15 @@ export const ImportedGuideArticle = ({
                   <p className="mt-3 text-sm leading-6 text-white/75"><InlineContent content={card.content} sourceAnchors={sourceAnchors} /></p>
                 </section>)}
               </div>;
-              if (block.type === 'table') return <div key={`table-${blockIndex}`} className="my-7 overflow-x-auto rounded-lg border border-white/10">
-                <table className={`w-full border-collapse text-left text-sm leading-6 text-white/65 ${block.headers.length === 4 ? 'min-w-[640px]' : ''}`}>
-                  <thead className="bg-white/[0.04] text-white/85"><tr>{block.headers.map((cell, index) => <th key={index} scope="col" className="border-b border-white/10 px-4 py-3 font-bold"><InlineContent content={cell} sourceAnchors={sourceAnchors} /></th>)}</tr></thead>
-                  <tbody>{block.rows.map((row, index) => <tr key={index} className="border-b border-white/[0.07] last:border-0">{row.map((cell, cellIndex) => <td key={cellIndex} className="px-4 py-3 align-top"><InlineContent content={cell} sourceAnchors={sourceAnchors} /></td>)}</tr>)}</tbody>
-                </table>
-              </div>;
+              if (block.type === 'table') {
+                const attrs = guideTableAttributes(english, block.headers);
+                return <div key={`table-${blockIndex}`} className="my-7 overflow-x-auto rounded-lg border border-white/10">
+                  <table {...attrs.table} className={`w-full border-collapse text-left text-sm leading-6 text-white/65 ${block.headers.length === 4 ? 'min-w-[640px]' : ''}`}>
+                    <thead className="bg-white/[0.04] text-white/85"><tr {...attrs.row}>{block.headers.map((cell, index) => <th {...attrs.heading} key={index} scope="col" className="border-b border-white/10 px-4 py-3 font-bold"><InlineContent content={cell} sourceAnchors={sourceAnchors} /></th>)}</tr></thead>
+                    <tbody>{block.rows.map((row, index) => <tr {...attrs.row} key={index} className="border-b border-white/[0.07] last:border-0">{row.map((cell, cellIndex) => <td {...attrs.cell(cellIndex, cell)} key={cellIndex} className="px-4 py-3 align-top"><InlineContent content={cell} sourceAnchors={sourceAnchors} /></td>)}</tr>)}</tbody>
+                  </table>
+                </div>;
+              }
               if (block.type === 'image') {
                 const currentImageIndex = imageIndex;
                 imageIndex += 1;

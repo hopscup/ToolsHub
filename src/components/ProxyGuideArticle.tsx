@@ -1,5 +1,6 @@
 import { ArticleToc } from './ArticleToc';
 import { getExternalLinkRel } from '../lib/externalLinks.js';
+import { guideTableAttributes } from '../lib/guideTable.js';
 import {
   ArrowLeft,
   ArrowRight,
@@ -76,6 +77,7 @@ const OutboundButton = ({ provider, english }: { provider: Provider; english: bo
 export const ProxyGuideArticle = ({ offers, english }: { offers: {id: string}[]; english: boolean }) => {
   const { proxyProviders: providers, proxyCopy, proxyGuideMeta, proxyComparison, proxySetupContent,
     proxyTypes, proxyChecklist, proxyCatalogueCta, images, en } = getProxyGuide(offers, english);
+  const tableAttrs = guideTableAttributes(english, english ? en.columns : []);
   const [copiedProvider, setCopiedProvider] = useState<string | null>(null);
   const copyPromo = async (provider: Provider, placement = 'article_card') => {
     if (!provider.promoCode) return;
@@ -192,18 +194,18 @@ export const ProxyGuideArticle = ({ offers, english }: { offers: {id: string}[];
           <section className="mt-12 border-t border-white/[0.08] pt-10">
             <h2 className="font-display text-2xl font-black text-white md:text-3xl">{english ? en.headings.comparison : 'Быстрое сравнение'}</h2>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-white/[0.08]">
-              <table className="w-full min-w-[620px] border-collapse text-left">
+              <table {...tableAttrs.table} className="w-full min-w-[620px] border-collapse text-left">
                 <thead className="bg-white/[0.05] text-[10px] font-black uppercase tracking-wider text-white/35">
-                  <tr>
-                    <th className="px-4 py-4">{english ? en.columns[0] : 'Сервис'}</th>
-                    <th className="px-4 py-4">{english ? en.columns[1] : 'Типы'}</th>
-                    <th className="px-4 py-4">{english ? en.columns[2] : 'Когда смотреть'}</th>
+                  <tr {...tableAttrs.row}>
+                    <th {...tableAttrs.heading} className="px-4 py-4">{english ? en.columns[0] : 'Сервис'}</th>
+                    <th {...tableAttrs.heading} className="px-4 py-4">{english ? en.columns[1] : 'Типы'}</th>
+                    <th {...tableAttrs.heading} className="px-4 py-4">{english ? en.columns[2] : 'Когда смотреть'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.07] text-xs font-semibold text-white/60">
                   {providers.map((provider) => (
-                    <tr key={provider.name} className="transition-colors hover:bg-white/[0.025]">
-                      <td className="px-4 py-4 font-bold text-white">
+                    <tr {...tableAttrs.row} key={provider.name} className="transition-colors hover:bg-white/[0.025]">
+                      <td {...tableAttrs.cell(0, provider.name)} className="px-4 py-4 font-bold text-white">
                         <a
                           href={provider.url}
                           target="_blank"
@@ -225,8 +227,8 @@ export const ProxyGuideArticle = ({ offers, english }: { offers: {id: string}[];
                           <ExternalLink className="h-3 w-3 opacity-50" />
                         </a>
                       </td>
-                      <td className="px-4 py-4">{provider.types}</td>
-                      <td className="px-4 py-4">{provider.choice}</td>
+                      <td {...tableAttrs.cell(1)} className="px-4 py-4">{provider.types}</td>
+                      <td {...tableAttrs.cell(2)} className="px-4 py-4">{provider.choice}</td>
                     </tr>
                   ))}
                 </tbody>

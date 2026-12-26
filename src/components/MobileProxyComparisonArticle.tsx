@@ -1,5 +1,6 @@
 import { ArticleToc } from './ArticleToc';
 import { getExternalLinkRel } from '../lib/externalLinks.js';
+import { guideTableAttributes } from '../lib/guideTable.js';
 import {
   ArrowLeft,
   Check,
@@ -56,6 +57,8 @@ const ArticleScreenshot = ({ src, alt, caption, english }: { english: boolean; k
 
 export const MobileProxyComparisonArticle = ({offers, english = false}: {offers: Offer[]; english?: boolean}) => {
   const {article, meta, labels, copy, providers, checklist} = getMobileProxyComparison(offers, english);
+  const providerAttrs = guideTableAttributes(english, copy.providerColumns);
+  const typeAttrs = guideTableAttributes(english, copy.typeColumns);
   const [theme, setTheme] = useSiteTheme();
   const [copiedProvider, setCopiedProvider] = useState<string | null>(null);
 
@@ -202,24 +205,24 @@ export const MobileProxyComparisonArticle = ({offers, english = false}: {offers:
                 {copy.comparison}
               </p>
               <div className="mt-6 overflow-x-auto rounded-2xl border border-white/[0.08]">
-                <table className="w-full min-w-[760px] border-collapse text-left">
+                <table {...providerAttrs.table} className="w-full min-w-[760px] border-collapse text-left">
                   <thead className="bg-white/[0.05] text-[10px] font-black uppercase tracking-wider text-white/35">
-                    <tr>
-                      {copy.providerColumns.map(column => <th key={column} className="px-4 py-4">{column}</th>)}
+                    <tr {...providerAttrs.row}>
+                      {copy.providerColumns.map(column => <th {...providerAttrs.heading} key={column} className="px-4 py-4">{column}</th>)}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/[0.07] text-xs font-semibold text-white/60">
                     {providers.map((provider) => (
-                      <tr key={provider.id} className="transition-colors hover:bg-white/[0.025]">
-                        <td className="px-4 py-4 font-bold text-white">
+                      <tr {...providerAttrs.row} key={provider.id} className="transition-colors hover:bg-white/[0.025]">
+                        <td {...providerAttrs.cell(0, provider.name)} className="px-4 py-4 font-bold text-white">
                           <a href={provider.url} target="_blank" rel={getExternalLinkRel(provider.url)} onClick={() => trackProviderClick(provider, 'article_table')} className="inline-flex items-center gap-1.5 hover:text-brand-purple">
                             {provider.name}<ExternalLink className="h-3 w-3 opacity-50" />
                           </a>
                         </td>
-                        <td className="px-4 py-4">{provider.locations}</td>
-                        <td className="px-4 py-4">{provider.rotation}</td>
-                        <td className="px-4 py-4">{provider.billing}</td>
-                        <td className="px-4 py-4">{provider.entryPrice}</td>
+                        <td {...providerAttrs.cell(1)} className="px-4 py-4">{provider.locations}</td>
+                        <td {...providerAttrs.cell(2)} className="px-4 py-4">{provider.rotation}</td>
+                        <td {...providerAttrs.cell(3)} className="px-4 py-4">{provider.billing}</td>
+                        <td {...providerAttrs.cell(4)} className="px-4 py-4">{provider.entryPrice}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -321,12 +324,12 @@ export const MobileProxyComparisonArticle = ({offers, english = false}: {offers:
             <section className="mt-12 border-t border-white/[0.08] pt-10">
               <h2 className="font-display text-2xl font-black text-white md:text-3xl">{labels.types}</h2>
               <div className="mt-6 overflow-x-auto rounded-2xl border border-white/[0.08]">
-                <table className="w-full min-w-[720px] border-collapse text-left">
+                <table {...typeAttrs.table} className="w-full min-w-[720px] border-collapse text-left">
                   <thead className="bg-white/[0.05] text-[10px] font-black uppercase tracking-wider text-white/35">
-                    <tr>{copy.typeColumns.map(column => <th key={column} className="px-4 py-4">{column}</th>)}</tr>
+                    <tr {...typeAttrs.row}>{copy.typeColumns.map(column => <th {...typeAttrs.heading} key={column} className="px-4 py-4">{column}</th>)}</tr>
                   </thead>
                   <tbody className="divide-y divide-white/[0.07] text-xs font-semibold text-white/60">
-                    {copy.typeRows.map((row) => <tr key={row[0]}>{row.map((cell, index) => <td key={cell} className={`px-4 py-4 ${index === 0 ? 'font-bold text-white' : ''}`}>{cell}</td>)}</tr>)}
+                    {copy.typeRows.map((row) => <tr {...typeAttrs.row} key={row[0]}>{row.map((cell, index) => <td {...typeAttrs.cell(index, cell)} key={cell} className={`px-4 py-4 ${index === 0 ? 'font-bold text-white' : ''}`}>{cell}</td>)}</tr>)}
                   </tbody>
                 </table>
               </div>

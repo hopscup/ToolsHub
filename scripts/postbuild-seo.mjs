@@ -18,6 +18,7 @@ import { cryptoExchangePages } from '../src/data/cryptoExchangePages.js';
 import { foreignCardPages } from '../src/data/foreignCardPages.js';
 import { guidePages } from '../src/data/guidePages.js';
 import { indexableGuideCatalog, guideCardMeta, guideTopicLabels } from '../src/data/guideCatalog.js';
+import { guideTableAttributes } from '../src/lib/guideTable.js';
 import { getExternalLinkRel } from '../src/lib/externalLinks.js';
 import { proxyGuideMeta, getProxyGuide, proxyCopy } from '../src/data/proxyGuideContent.js';
 import { proxysWorld, proxyWingSeoDescription } from '../src/data/proxyPartnerUpdates.js';
@@ -1736,7 +1737,22 @@ const renderServiceRichText = (text, offer, language) => splitServiceText(text, 
     ? renderLink({ href: `${part.href.startsWith('/') ? language.prefix : ''}${part.href}`, label: part.text })
     : escapeHtml(part.text)).join('');
 
-const renderGuideBlocks = (blocks, headingIds = {}) => {
+const renderGuideTable = (english, columns, rows, { renderHeader = escapeHtml, renderCell = value => value, scope = true, styled = false } = {}) => {
+  const attrs = guideTableAttributes(english, columns);
+  const htmlAttrs = values => Object.entries(values).map(([key, value]) => ` ${key}="${escapeHtml(value)}"`).join('');
+  const tr = `<tr${htmlAttrs(attrs.row)}>`;
+  const th = `<th${htmlAttrs(attrs.heading)}${scope ? ' scope="col"' : ''}${styled ? ' class="border-b border-white/10 px-4 py-3"' : ''}>`;
+  const tableClass = styled ? ' class="w-full border-collapse text-left text-sm leading-6"' : '';
+  const cellClass = styled ? ' class="border-b border-white/10 px-4 py-3 align-top"' : '';
+  const head = columns.map(column => `${th}${renderHeader(column)}</th>`).join('');
+  const body = rows.map(row => {
+    const cells = row.map((cell, index) => `<td${htmlAttrs(attrs.cell(index, cell))}${cellClass}>${renderCell(cell)}</td>`).join('');
+    return `${tr}${cells}</tr>`;
+  }).join('');
+  return `<div style="overflow-x:auto"><table${htmlAttrs(attrs.table)}${tableClass}><thead>${tr}${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+};
+
+const renderGuideBlocks = (blocks, headingIds = {}, english = false) => {
   const inline = (segments) => segments.map((segment) => {
     let text = segment.href ? renderLink({ href: segment.href, label: segment.text }) : escapeHtml(segment.text);
     if (segment.code) text = `<code>${text}</code>`;
@@ -1755,7 +1771,7 @@ const renderGuideBlocks = (blocks, headingIds = {}) => {
     }
     if (block.type === 'serviceCta') return `<p>${renderLink({ href: block.href, label: block.text })}</p>`;
     if (block.type === 'quickPick') return `<div data-quick-pick>${block.cards.map(card => `<section><h3>${escapeHtml(card.title)}</h3><p>${inline(card.content)}</p></section>`).join('')}</div>`;
-    if (block.type === 'table') return `<div style="overflow-x:auto"><table class="w-full border-collapse text-left text-sm leading-6"><thead><tr>${block.headers.map(cell => `<th scope="col" class="border-b border-white/10 px-4 py-3">${inline(cell)}</th>`).join('')}</tr></thead><tbody>${block.rows.map(row => `<tr>${row.map(cell => `<td class="border-b border-white/10 px-4 py-3 align-top">${inline(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (block.type === 'table') return renderGuideTable(english, block.headers, block.rows, { renderHeader: inline, renderCell: inline, styled: true });
     if (block.type === 'heading') {
       const tag = block.level === 3 ? 'h3' : 'h2';
       const id = headingIds[block.text];
@@ -1794,7 +1810,9 @@ const renderProxyGuideBody = english => {
     }
     if (english && block.id === 'korotko') return `<p>${escapeHtml(en.labels.short)}</p>${renderGuideBlocks([block], { [block.text]: block.id })}`;
     const linkedName = provider => renderLink({ href: provider.url, label: provider.name });
-    if (block.type === 'provider-table') return `<div style="overflow-x:auto"><table><thead><tr>${columns.map(label => `<th>${escapeHtml(label)}</th>`).join('')}</tr></thead><tbody>${proxyProviders.map(provider => `<tr><td>${linkedName(provider)}</td><td>${escapeHtml(provider.types)}</td><td>${escapeHtml(provider.choice)}</td></tr>`).join('')}</tbody></table></div>`;
+    if (block.type === 'provider-table') return renderGuideTable(english, columns, proxyProviders.map(provider => [
+      linkedName(provider), escapeHtml(provider.types), escapeHtml(provider.choice),
+    ]), { scope: false });
     if (block.type === 'providers') return proxyProviders.map((provider, i) => `<section>${english ? `<p>${i + 1} of ${proxyProviders.length}</p>` : ''}<h3>${escapeHtml(provider.name)}</h3><p>${escapeHtml(provider.choice)}</p><p>${escapeHtml(provider.note)}</p><p>${escapeHtml(provider.types)}</p>${provider.promoCode ? `<p>${english ? '' : 'Промокод: '}<code>${escapeHtml(provider.promoCode)}</code>${provider.promoDiscount ? ` ${escapeHtml(provider.promoDiscount)}` : ''}</p>` : ''}<p>${renderLink({ href: provider.url, label: english ? 'Visit' : 'Перейти' })}</p></section>`).join('');
     if (block.type === 'proxy-types') return proxyTypes.map((type, i) => `<section>${english ? `<span>${i+1}</span>` : ''}<h3>${escapeHtml(type.name)}</h3><p>${escapeHtml(type.price)}</p><p>${type.href ? `${escapeHtml(type.text.split(type.linkText)[0])}${renderLink({ href: type.href, label: type.linkText })}${escapeHtml(type.text.split(type.linkText)[1])}` : escapeHtml(type.text)}</p>${type.guide ? `<p>${renderLink(type.guide)}</p>` : ''}</section>`).join('');
     if (block.type === 'checklist') return renderChecklist(proxyChecklist);
@@ -1811,7 +1829,7 @@ const renderArticleSocialFooter = (compact = false, english = false) => {
 
 const renderMobileProxyBody = english => {
   const {providers: mobileProxyProviders, copy: mobileProxyCopy, checklist: mobileProxyChecklist, labels} = getMobileProxyComparison(OFFERS, english);
-  const table = (columns, rows) => `<div style="overflow-x:auto"><table><thead><tr>${columns.map(column => `<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const table = (columns, rows) => renderGuideTable(english, columns, rows);
   const list = (items, ordered = false) => renderGuideBlocks([{ type: 'list', ordered, items: items.map(text => [{ text }]) }]);
   const providerRows = mobileProxyProviders.map(provider => [
     renderLink({ href: provider.url, label: provider.name }),
@@ -2043,7 +2061,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
         ${section.articleToc ? `<nav aria-label="${section.id === 'guide-best-proxies' && language.code === 'en' ? 'Table of contents' : 'Содержание статьи'}"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
-        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody(language.code === 'en')}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds)}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route, language.code === 'en')}</div>` : `
+        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody(language.code === 'en')}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds, language.code === 'en')}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route, language.code === 'en')}</div>` : `
         ${amlResults ? `
         ${splitServiceParagraphs(intro).map(text => `<p>${escapeHtml(text)}</p>`).join('')}
         <section><h2>How to check</h2><ol>${points.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ol></section>
