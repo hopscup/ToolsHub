@@ -140,7 +140,7 @@ const qrLandingIntro = {
   en: 'Pay local QR codes with USDT in Thailand, Vietnam, Russia and other countries: the service converts crypto to local currency at the checkout.',
 };
 const qrLandingPoints = localized([
-  'PGON: оплата по QR СБП/НСПК в России.',
+  'PGON: оплата криптой по QR в России и за границей, включая Таиланд, Вьетнам и Индонезию, через Telegram-бота.',
   'Antarctic Wallet: оплата по QR в РФ с USDT-баланса после KYC «Расширенный».',
   'QR2Pay: оплата по QR без KYC, комиссия 3%, до 150 000 ₽ за операцию.',
   'Prosto Exchange: QR-оплата без KYC, стоимость заложена в курс USDT (по заявлению сервиса, октябрь 2026).',

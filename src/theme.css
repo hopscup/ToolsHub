@@ -47,7 +47,7 @@ html[data-site-theme="light"] { color-scheme:light;--site-link:#6520c7;--site-su
 html[data-site-theme="light"] body { background:#fff;color:#1d1d1f; }
 html[data-site-theme="light"] :is(.bg-bg-dark,[class*="bg-bg-dark/"],.proxy-guide-article) { background-color:#fff !important; }
 html[data-site-theme="light"] :is([class*="bg-[#111111]"],[class*="bg-[#0d0d0d]"],[class*="bg-[#0c0911]"],[class*="bg-[#111014]"],.article-card,.article-toc) { background-color:rgb(255 255 255 / 90%) !important; }
-html[data-site-theme="light"] [class*="bg-white/"] { background-color:rgb(29 29 31 / 3.5%) !important; }
+html[data-site-theme="light"] :is([class*="bg-white/"],.glass) { background-color:rgb(29 29 31 / 3.5%) !important; }
 html[data-site-theme="light"] [class*="bg-black/"]:not(.absolute) { background-color:#f5f5f7 !important; }
 html[data-site-theme="light"] [class~="text-white"] { color:#1d1d1f !important; }
 html[data-site-theme="light"] [class*="text-white/"] { color:#626268 !important; }
@@ -55,7 +55,7 @@ html[data-site-theme="light"] :is([class*="text-green-"],[class*="text-emerald-"
 html[data-site-theme="light"] :is([class*="text-amber-"],[class*="text-yellow-"],[class*="text-orange-"]) { color:#945200; }
 html[data-site-theme="light"] :is([class*="text-cyan-"],[class*="text-sky-"]) { color:#126c7c; }
 html[data-site-theme="light"] [data-article-image-viewer] button { background:#fff;color:#1d1d1f;border-color:var(--site-line); }
-html[data-site-theme="light"] :is([class*="border-white/"],[class*="divide-white/"]) { border-color:var(--site-line) !important; }
+html[data-site-theme="light"] :is([class*="border-white/"],[class*="divide-white/"],.glass) { border-color:var(--site-line) !important; }
 html[data-site-theme="light"] :is(.site-section-navigation a:not([aria-current="page"]),.site-filter-chip:not([aria-pressed="true"]),.site-guide-topic[aria-pressed="false"],.site-search-field,[data-catalog-card],.article-card,[role="dialog"]) { border-color:var(--site-outline) !important; }
 html[data-site-theme="light"] :is(.site-section-navigation a:not([aria-current="page"]),.site-filter-chip:not([aria-pressed="true"]),.site-guide-topic[aria-pressed="false"]):hover { border-color:#9299a9 !important; }
 html[data-site-theme="light"] .catalog-tool-title { background-image:none;color:var(--site-text); }
