@@ -377,3 +377,129 @@ export const webshareOffer = {
     linksByLanguage: {en: [{href: '/proxy-vpn', label: {en: 'Compare proxy services'}}]},
   },
 };
+
+export const nodemavenOffer = {
+  id: 'p9',
+  category: 'Proxy',
+  subCategory: 'Proxy',
+  slug: 'nodemaven',
+  name: 'NodeMaven',
+  description: englishFallback('Резидентские и мобильные прокси с фильтром плохих айпи. Трафик общий на оба типа, 190+ стран. Есть тест за 3.50$, можно платить картой МИР, через ЮMoney и криптой.', 'Residential and mobile proxies with a filter for bad IPs. One traffic balance covers both types in 190+ countries. There is a $3.50 trial, and you can pay by card or crypto.'),
+  url: 'https://go.nodemaven.com/hopscup',
+  logoUrl: '/nodemaven.webp',
+  details: {
+    geo: englishFallback('190+ стран', '190+ countries'),
+    types: englishFallback('Residential, Mobile, ISP, Datacenter', 'Residential, Mobile, ISP, Datacenter'),
+    paymentMethods: englishFallback('Visa/Mastercard, МИР, ЮMoney, Криптовалюта', 'Visa/Mastercard, Crypto'),
+    price: englishFallback('от 4.25$ за ГБ', 'from $4.25 per GB'),
+  },
+  editorial: {
+    ...metadata('p9'),
+    description: englishFallback(
+      'NodeMaven продаёт резидентские и мобильные прокси с оплатой за трафик. Главная фишка в фильтре: сервис отсеивает айпи с плохой репутацией и только потом выдаёт вам адрес.\n\nВ декабре 2024 я тестировал его на трёх профилях под Grass. Приложение показывало качество айпи 100%, а мой домашний интернет давал только 75%. В других DePin-проектах всё тоже работало нормально.',
+      'NodeMaven sells residential and mobile proxies by traffic. What sets it apart is the filter: it removes IPs with a bad reputation before giving you an address.\n\nIn December 2024 I tested it on three profiles with Grass. The app rated the IPs at 100% quality, while my home internet only got 75%. Other DePin apps worked fine too.',
+    ),
+    capabilities: englishFallback(
+      [
+        'Резидентские и мобильные айпи в 190+ странах. Трафик общий: купили гигабайты и тратите на любой из двух типов.',
+        'Выбор страны, региона, города и провайдера.',
+        'Липкий айпи: один адрес держится до 24 часов. Если нужен новый на каждый запрос, включаете ротацию.',
+        'Фильтр айпи: можно выбрать, что важнее, чистота, скорость или количество адресов.',
+        'ISP-прокси с безлимитным трафиком, когда айпи не должен меняться весь месяц.',
+        'HTTP и SOCKS5. UDP есть у резидентских и ISP, у мобильных его нет.',
+      ],
+      [
+        'Residential and mobile IPs in 190+ countries. They share one balance: buy traffic once and spend it on either type.',
+        'Pick a country, region, city and provider.',
+        'Sticky sessions keep one IP for up to 24 hours. Turn on rotation if you need a new IP for every request.',
+        'IP filter: choose what matters most, clean IPs, speed or a bigger pool.',
+        'ISP proxies with unlimited traffic, for when the IP must stay the same all month.',
+        'HTTP and SOCKS5. Residential and ISP proxies support UDP, mobile ones do not.',
+      ],
+    ),
+    pricing: englishFallback(
+      [
+        'Тест: 750 МБ за 3.50$. Один раз на аккаунт, по сроку не сгорает.',
+        'По подписке: 2 ГБ за 8.50$ в месяц, 8 ГБ за 32$, 40 ГБ за 138$.',
+        'Без подписки: 2 ГБ за 10$, 8 ГБ за 39$. Такой трафик тоже не сгорает.',
+        'ISP: 3 айпи за 9.60$ на 30 дней.',
+        'Datacenter: от 0.52$ за ГБ, если брать 10 ГБ по подписке.',
+        'Цены за декабрь 2026. Перед покупкой посмотрите на сайте, нет ли скидки.',
+      ],
+      [
+        'Trial: 750 MB for $3.50. One per account, with no expiry date.',
+        'Monthly plan: 2 GB for $8.50, 8 GB for $32, 40 GB for $138.',
+        'Pay as you go: 2 GB for $10, 8 GB for $39. This traffic does not expire either.',
+        'ISP: 3 IPs for $9.60 for 30 days.',
+        'Datacenter: from $0.52 per GB on the 10 GB monthly plan.',
+        'Prices as of December 2026. Check the website for discounts before you buy.',
+      ],
+    ),
+    gettingStarted: englishFallback(
+      [
+        'Регистрируетесь по ссылке и берёте тест за 3.50$.',
+        'В кабинете открываете Residential & Mobile и выбираете страну. Тип сессии оставляете Sticky, это и есть липкий айпи.',
+        'Копируете строку прокси и вставляете в профиль антидетекта.',
+        'Проверяете айпи на чекере и смотрите, сколько трафика уходит за день. После этого выбираете пакет.',
+      ],
+      [
+        'Sign up through the link and take the $3.50 trial.',
+        'In the dashboard, open Residential & Mobile and choose a country. Leave the session type on Sticky so your IP stays the same.',
+        'Copy the proxy string into your antidetect browser profile.',
+        'Check the IP and see how much traffic you use in a day. Then pick a plan.',
+      ],
+    ),
+    bestFor: englishFallback(
+      [
+        'Соцсетям, рекламе и крипте, где обычный серверный айпи уже не проходит.',
+        'Grass и другим DePin-проектам, где важно качество айпи.',
+        'Если нужен конкретный город или провайдер.',
+        'Если удобнее платить картой МИР или криптой.',
+      ],
+      [
+        'Social networks, ads and crypto, where a regular datacenter IP no longer works.',
+        'Grass and other DePin apps that rate your IP quality.',
+        'Tasks that need a specific city or provider.',
+        'Trying residential proxies without paying for a big plan.',
+      ],
+    ),
+    considerations: englishFallback(
+      [
+        'Трафик считается в обе стороны. Видео и тяжёлые сайты быстро съедают гигабайты, для них выгоднее безлимит: IPv4 или мобильные MobileProxy.',
+        'Липкий айпи держится не больше суток. Если аккаунту нужен один адрес на месяц, берите ISP.',
+        'По подписке остаток переносится на следующий месяц. Не продлили, трафик замораживается до новой подписки. А если отменить подписку и перейти на разовые пакеты, остаток сгорит.',
+        'Сами продлеваются только платежи с Visa и Mastercard. С МИР, ЮMoney и криптой каждый раз платите вручную.',
+        'Сайты банков, платёжных систем, госорганов, новостей и учебных заведений через эти прокси не открываются.',
+        'Для регистрации нужна только почта, но по правилам сервис может запросить документы. Фейковые аккаунты и массовые регистрации там запрещены.',
+        'Крипту отправляйте с обычного кошелька и в той сети, которая указана при оплате.',
+      ],
+      [
+        'Traffic counts both ways. Video and heavy websites use up gigabytes fast, so unlimited IPv4 or MobileProxy mobile proxies are cheaper for them.',
+        'A sticky IP lasts 24 hours at most. If an account needs the same address all month, take ISP.',
+        'Unused traffic on a monthly plan rolls over. If you do not renew, it freezes until your next subscription. If you cancel and switch to pay as you go, you lose what is left.',
+        'Only card payments renew automatically. With crypto you pay for each month yourself.',
+        'Banks, payment services, government, news and education websites do not open through these proxies.',
+        'You only need an email to sign up, but the terms let NodeMaven ask for documents. Fake accounts and mass registration are against its rules.',
+        'Send crypto from a regular wallet and on the network shown at checkout.',
+      ],
+    ),
+    verdict: englishFallback(
+      'Хороший вариант, когда дешёвые IPv4 уже не проходят. Начните с теста за 3.50$ и проверьте на своей задаче, а большой пакет берите потом.',
+      'A good choice when cheap IPv4 no longer works. Start with the $3.50 trial, test it on your own task, and buy a bigger plan later.',
+    ),
+    inlineLinks: englishFallback(
+      [
+        {text: 'IPv4', href: '/proxy-vpn/luchshie-proksi', precededBy: 'безлимит: '},
+        {text: 'MobileProxy', href: '/proxy-vpn/mobileproxy', wholeWord: {}},
+      ],
+      [
+        {text: 'IPv4', href: '/proxy-vpn/luchshie-proksi', precededBy: 'unlimited '},
+        {text: 'MobileProxy', href: '/proxy-vpn/mobileproxy', wholeWord: {}},
+      ],
+    ),
+    links: [
+      {href: '/proxy-vpn/luchshie-proksi', label: englishFallback('Какие прокси выбрать под задачу', 'Which proxies to choose')},
+      {href: '/proxy-vpn', label: englishFallback('Все прокси и VPN', 'Compare proxy services')},
+    ],
+  },
+};

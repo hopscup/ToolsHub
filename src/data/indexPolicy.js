@@ -22,7 +22,7 @@ export const indexableUrlWhitelist = {
     '/proxy-vpn/dlya-akkauntov', '/sms-activators/virtualnye-nomera', '/foreign-cards/oplatit-zarubezhnye-servisy',
     '/account-shop/podpiski-neyrosetey', '/crypto-exchange/obmen-kripty', '/crypto-exchange/qr-sbp',
     '/crypto-exchange/koshelki', '/steam-topup/kak-vygodno-popolnit-steam', '/vps/kakoy-vps-vybrat',
-    '/proxy-vpn/mobileproxy', '/proxy-vpn/proxywing', '/proxy-vpn/proxy-seller', '/proxy-vpn/proxyshard',
+    '/proxy-vpn/mobileproxy', '/proxy-vpn/proxywing', '/proxy-vpn/nodemaven', '/proxy-vpn/proxy-seller', '/proxy-vpn/proxyshard',
     '/proxy-vpn/prostovpn', '/proxy-vpn/ppl-vpn', '/proxy-vpn/imp-vpn', '/proxy-vpn/all-vpn',
     '/proxy-vpn/giga-vpn', '/proxy-vpn/giga-dollar-vpn', '/proxy-vpn/tochka-g',
     '/proxy-vpn/quattro-vpn',
@@ -41,7 +41,7 @@ export const indexableUrlWhitelist = {
     '/en/proxy-vpn/luchshie-mobilnye-proksi',
     '/en/proxy-vpn/luchshie-proksi',
     '/en', '/en/proxy-vpn', '/en/antidetect', '/en/account-shop', '/en/sms-activators',
-    '/en/proxy-vpn/mobileproxy', '/en/proxy-vpn/proxywing', '/en/proxy-vpn/proxy-seller',
+    '/en/proxy-vpn/mobileproxy', '/en/proxy-vpn/proxywing', '/en/proxy-vpn/nodemaven', '/en/proxy-vpn/proxy-seller',
     '/en/proxy-vpn/proxyshard', '/en/account-shop/darkstore',
   ],
 };

@@ -6,6 +6,7 @@ const affiliateParameters = new Set([
 
 // These existing referrals encode the partner in a path or a generic parameter.
 const affiliatePaths = {
+  'go.nodemaven.com': /^\/hopscup\/?$/,
   'syntx.ai': /^\/welcome\/[^/]+/,
   'lumean.app': /^\/r\/[^/]+/,
   'app.omnirouter.cloud': /^\/invite\/[^/]+/,

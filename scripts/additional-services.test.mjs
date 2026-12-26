@@ -12,6 +12,7 @@ import { homeStats } from '../src/lib/homeStats.js';
 
 const { OFFERS } = await loadOffers();
 const expected = {
+  p9: ['https://go.nodemaven.com/hopscup', true],
   mirocard: ['https://mirocard.com/', false],
   'vpn-kryon': ['https://kryonvpn.com/?ref=UmUIhT', true],
   p8: ['https://www.webshare.io/?referral_code=yqhm3k5yrtxy', true],
@@ -19,9 +20,9 @@ const expected = {
 const additions = OFFERS.filter(offer => Object.hasOwn(expected, offer.id));
 
 test('new services retain their exact URLs, referral status and payment classifications', () => {
-  assert.equal(additions.length, 3);
-  assert.deepEqual(homeStats(additions, 0), { services: 3, rub: 2, guides: 0 });
-  assert.deepEqual(getVisibleCatalogOffers(additions, 'en').map(o => o.id), ['p8', 'vpn-kryon']);
+  assert.equal(additions.length, 4);
+  assert.deepEqual(homeStats(additions, 0), { services: 4, rub: 3, guides: 0 });
+  assert.deepEqual(getVisibleCatalogOffers(additions, 'en').map(o => o.id), ['p8', 'p9', 'vpn-kryon']);
   for (const offer of additions) {
     assert.deepEqual([offer.url, isAffiliateUrl(offer.url)], expected[offer.id]);
     assert.ok(!offer.promoCode && !offer.cardStats?.cashback && !offer.details?.pros);
@@ -32,14 +33,15 @@ test('new services retain their exact URLs, referral status and payment classifi
   assert.match(getServiceFacts(kryon, 'ru').find(f => f.key === 'platforms').value, /браузеры$/);
 });
 
-test('direct pages use the full author introduction once, preserve English fallback and stay noindex', async () => {
+test('direct pages use the full author introduction once, preserve English fallback and match the indexing policy', async () => {
   for (const { id, route, heading } of additionalServicePages) {
     const offer = additions.find(o => o.id === id);
     for (const lang of ['ru', 'en', 'es', 'zh', 'ko']) {
       const path = lang === 'ru' ? route : '/' + lang + route;
       const html = await readFile('dist' + path + '/index.html', 'utf8');
-      assert.ok(!isIndexablePath(path));
-      assert.match(html, /<meta name="robots" content="noindex,\s*follow/);
+      const indexed = id === 'p9' && ['ru', 'en'].includes(lang);
+      assert.equal(isIndexablePath(path), indexed);
+      assert.ok(html.includes('<meta name="robots" content="' + (indexed ? 'index' : 'noindex') + ', follow'), path);
       assert.ok(html.includes('<h1>' + heading[lang] + '</h1>'), path);
       const full = getPartnerIntroduction(offer, lang);
       assert.equal(full, offer.editorial.description[lang === 'ru' ? 'ru' : 'en']);

@@ -52,4 +52,12 @@ export const additionalServicePages = [
       'Webshare, Webshare proxies, Webshare review, cheap proxies, free proxies, bulk proxies',
     ),
   },
+  {
+    id: 'p9',
+    route: '/proxy-vpn/nodemaven',
+    title: englishFallback('NodeMaven: отзыв, цены, тест и оплата МИР | Hopscup', 'NodeMaven review: pricing and $3.50 trial | Hopscup'),
+    heading: englishFallback('NodeMaven: резидентские и мобильные прокси', 'NodeMaven: residential and mobile proxies'),
+    description: englishFallback('Отзыв о NodeMaven: резидентские и мобильные прокси от 4.25$ за ГБ, тест 750 МБ за 3.50$, оплата МИР, ЮMoney и криптой. Мой тест и нюансы.', 'NodeMaven review: residential and mobile proxies from $4.25 per GB, a 750 MB trial for $3.50, sticky sessions up to 24 hours, my own test and the limits.'),
+    keywords: englishFallback('nodemaven, nodemaven отзывы, nodemaven прокси, nodemaven промокод, резидентские прокси, мобильные прокси за гб', 'nodemaven, nodemaven review, nodemaven pricing, nodemaven trial, residential proxies, mobile proxies per gb'),
+  },
 ];

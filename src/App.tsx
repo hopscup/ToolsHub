@@ -110,7 +110,7 @@ import { homeStats } from './lib/homeStats.js';
 import { homeSeo, homeGuideEnglish, homeGuideLink, getHomeSelections } from './data/homePage.js';
 import { allVpnPros, allVpnSummary, impVpnPage, vpnTerms } from './data/vpnDetails.js';
 import { additionalServicePages } from './data/additionalServicePages.js';
-import { mirocardOffer, kryonOffer, webshareOffer } from './data/additionalServiceOffers.js';
+import { mirocardOffer, kryonOffer, webshareOffer, nodemavenOffer } from './data/additionalServiceOffers.js';
 import { newVpnOffers, vpnEditorialAdditions } from './data/vpnUpdates.js';
 import { pgonQrAbroad } from './data/pgonQrAbroad.js';
 import {
@@ -2519,6 +2519,7 @@ const OFFERS: Offer[] = ([
     editorial: withPartnerEditorial(ADDITIONAL_PROXY_EDITORIALS['proxy-seller'], 'p4'),
   },
   webshareOffer as Offer,
+  nodemavenOffer as Offer,
   {
     id: 'p5',
     category: 'Proxy',
@@ -6643,7 +6644,7 @@ function SiteContent() {
                             <InfoRow icon={Cpu} label={modelFactLabel(offer, lang)} value={l(offer.details?.models)} />
                             <InfoRow icon={Monitor} label={t.platforms} value={offer.platforms && localizedServiceValue(offer.platforms, lang).join(', ')} />
                             <InfoRow icon={Coins} label={l(offer.details?.models) ? tx({ru:'Оплата',en:'Payment'}) : t.paymentMethods} value={catalogPaymentText(l(offer.details?.paymentMethods), lang, offer.id)} />
-                            {(offer.category === 'AI' || offer.id === 'p8' || offer.id === 'vps-aeza' && lang !== 'ru') && <InfoRow icon={CreditCard} label={tx({ru:'Цена',en:'Price'})} value={l(offer.details?.price)} />}
+                            {(offer.category === 'AI' || offer.subCategory === 'Proxy' || offer.id === 'vps-aeza' && lang !== 'ru') && <InfoRow icon={CreditCard} label={tx({ru:'Цена',en:'Price'})} value={l(offer.details?.price)} />}
                           </>
                         )}
                       </div>

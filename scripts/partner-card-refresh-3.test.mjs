@@ -23,7 +23,7 @@ const snapshot = {
     "ant-shardx": "3a99a06a80a74fc9433906f81eadf72863ee794750403b4793ccfe1b9b78d7b4",
     "bot-lachuga": "956f17ae9ffb52e074f9328ca338f67f4ddb9308794f18c2e4574c2e5992a8a8"
   },
-  "others": "dd4379ebec1e958bf38629c25e2f4c76355b50bb158582979baed61a8ab76111",
+  "others": "662f7b24f389e41f44c5c5aa943f302f8aa72448a1ae618d7ac4198e5c687586",
   "guideDates": "4882965fc0cae9c30538bac9fecb75d9e9afe2564bfb9ed85fac216792be5b1b",
   "headings": [
     {
