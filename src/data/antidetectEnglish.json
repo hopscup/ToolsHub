@@ -146,8 +146,8 @@
       ],
       "pricing": [
         "Free forever: 2 profiles, 2 users, API and synchronizer included.",
-        "Base: from $9 a month for 10 profiles, more profiles can be added.",
-        "Pro: from $10 a month with 1,200 cloud phone minutes included.",
+        "Base: 10 profiles for $9 a month, 20 for $15, 50 for $25, 100 for $35.",
+        "Pro: from $10 a month with 100 cloud phone minutes, or 1,200 minutes if you pay for a year.",
         "Cloud phones: $0.006 a minute capped at $1.5 a day, or $23-25 per 30 days.",
         "New accounts get 100 minutes of cloud phone time. 30% off yearly. PayPal, cards and crypto via Coinbase."
       ],
@@ -164,7 +164,7 @@
       "gettingStarted": [
         "Sign up through the link: you get 2 free profiles and 100 cloud phone minutes.",
         "Create a browser profile or a cloud phone and add a proxy.",
-        "If you need more, take Pro for the included minutes."
+        "If your phones often stand idle, take Pro: it has no storage fee."
       ],
       "verdict": "A good all-in-one option when you need browser profiles and real Android apps in the same place. The free minutes are enough for a real test.",
       "links": [
@@ -177,7 +177,7 @@
           "label": "GeeLark"
         },
         {
-          "href": "/antidetect/kakoy-vybrat",
+          "href": "/guides/best-cloud-phones",
           "label": "Cloud phones compared"
         }
       ]
@@ -197,7 +197,7 @@
       "pricing": [
         "$0.006 a minute, capped at $1.5 a day per phone.",
         "Or $23-25 per phone for 30 days.",
-        "The Pro plan from $10 a month includes 1,200 minutes.",
+        "The Pro plan from $10 a month includes 100 minutes, or 1,200 if you pay for a year.",
         "100 free minutes for new accounts."
       ],
       "bestFor": [
@@ -250,8 +250,8 @@
       ],
       "pricing": [
         "There is a free plan for a first test.",
-        "Paid plans depend on the number of profiles and cloud phone runtime.",
-        "Yearly billing is cheaper. Check the current prices on the site, they change often."
+        "Base: 5 profiles for $5 a month, 20 for $13. Running time costs $0.007 a minute, but no more than $1.20 a day per phone.",
+        "A phone without counting minutes costs $29.90 a month. You save 25% if you pay for a year."
       ],
       "bestFor": [
         "TikTok and Instagram farms where the app matters.",
@@ -279,7 +279,7 @@
           "label": "Octo"
         },
         {
-          "href": "/antidetect/kakoy-vybrat",
+          "href": "/guides/best-cloud-phones",
           "label": "Cloud phones compared"
         }
       ]
@@ -298,7 +298,7 @@
       ],
       "pricing": [
         "Free trial: 1 cloud phone for 30 days with 30 minutes of runtime.",
-        "Runtime is billed separately from $0.0042 a minute, or as a monthly startup plan from about $17.",
+        "Runtime is billed separately: $0.007 a minute, less if you buy more. Or $19.90 a month for one phone without counting minutes.",
         "15% off with yearly billing."
       ],
       "bestFor": [
@@ -309,7 +309,8 @@
       "considerations": [
         "Each phone needs its own proxy.",
         "Phone fee and runtime are billed separately, so watch the total.",
-        "Android only, no iOS phones."
+        "Android only, no iOS phones.",
+        "No refund after you buy a phone."
       ],
       "gettingStarted": [
         "Sign up and claim the free phone for 30 days.",

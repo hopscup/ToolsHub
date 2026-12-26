@@ -26,6 +26,8 @@ const loadCatalogToolsDialogs = createPreloader(() => importWithRecovery(() => i
 const ServiceModal = lazy(loadServiceModal);
 let initialServiceModal:typeof import('./components/ServiceModal').ServiceModal|undefined;
 const CatalogToolsDialogs = lazy(loadCatalogToolsDialogs);
+const GologinAlternativesArticle = lazy(() => importWithRecovery(() => import('./components/GologinAlternativesArticle')));
+const CloudPhonesArticle = lazy(() => importWithRecovery(() => import('./components/CloudPhonesArticle')));
 const SmsAlternativesArticle = lazy(() => importWithRecovery(() => import('./components/SmsAlternativesArticle')));
 const ResidentialProxiesArticle = lazy(() => importWithRecovery(() => import('./components/ResidentialProxiesArticle')));
 const AntidetectComparisonArticle = lazy(() => importWithRecovery(() => import('./components/AntidetectComparisonArticle')));
@@ -3182,7 +3184,7 @@ const OFFERS: Offer[] = ([
     },
     details: {
       types: { ru: 'Облачные Android-телефоны', en: 'Cloud Android phones', es: 'Teléfonos Android en la nube', zh: '云端 Android 手机', ko: '클라우드 Android 폰' },
-      paymentMethods: { ru: 'Актуальные способы на сайте', en: 'Current methods on the website', es: 'Métodos actuales en el sitio', zh: '请在网站查看当前方式', ko: '현재 결제 방식은 사이트에서 확인' },
+      paymentMethods: { ru: 'Visa/MC, PayPal, Apple Pay, Google Pay', en: 'Visa/MC, PayPal, Apple Pay, Google Pay', es: 'Métodos actuales en el sitio', zh: '请在网站查看当前方式', ko: '현재 결제 방식은 사이트에서 확인' },
     },
   },
   {
@@ -3216,7 +3218,7 @@ const OFFERS: Offer[] = ([
     description: ANTIDETECT_PAGE_BY_ID['ant-duoplus'].editorial.description,
     url: 'https://www.duoplus.net/',
     logoUrl: '/duoplus.webp',
-    tariffStartPrice: { ru: 'от $2/мес + время запуска', en: 'from $2/mo plus runtime', es: 'desde $2/mes más tiempo de uso', zh: '$2/月起，另计运行时长', ko: '$2/월부터, 실행 시간 별도' },
+    tariffStartPrice: { ru: 'от $1.7/мес + время запуска', en: 'from $1.70/mo plus runtime', es: 'desde $2/mes más tiempo de uso', zh: '$2/月起，另计运行时长', ko: '$2/월부터, 실행 시간 별도' },
     mobileDetails: {
       control: { ru: 'С телефона или ПК в браузере', en: 'From a phone or computer in a browser', es: 'Desde móvil o PC en el navegador', zh: '通过手机或电脑浏览器', ko: '스마트폰 또는 PC 브라우저에서' },
       format: { ru: 'Облачный Android с приложениями', en: 'Cloud Android with apps', es: 'Android en la nube con aplicaciones', zh: '可安装应用的云端 Android', ko: '앱 설치가 가능한 클라우드 Android' },
@@ -3273,6 +3275,7 @@ const OFFERS: Offer[] = ([
     name: 'Donut Browser',
     description: ANTIDETECT_PAGE_BY_ID['ant-donut'].editorial.description,
     url: 'https://donutbrowser.com/ru/',
+    enUrl: 'https://donutbrowser.com/',
     logoUrl: '/donut-browser.svg',
     freeProfiles: { ru: 'Без ограничений', en: 'Unlimited', es: 'Ilimitados', zh: '无限', ko: '무제한' },
     tariffStartPrice: { ru: '0$', en: '$0', es: '0 $', zh: '0 美元', ko: '0달러' },
@@ -6816,9 +6819,11 @@ function SiteContent() {
     return <MobileAntidetectGuideArticle offers={OFFERS} language={lang} />;
   }
   if (serviceOverviewArticle) {
+    if (serviceOverviewArticle.id === 'guide-gologin-alternatives') return <GologinAlternativesArticle offers={OFFERS} />;
+    if (serviceOverviewArticle.id === 'guide-best-cloud-phones') return <CloudPhonesArticle offers={OFFERS} />;
     if (serviceOverviewArticle.id === 'guide-sms-activate-alternatives') return <SmsAlternativesArticle offers={OFFERS} />;
     if (serviceOverviewArticle.id === 'guide-cheapest-residential-proxies') return <ResidentialProxiesArticle offers={OFFERS} />;
-    if (serviceOverviewArticle.id === 'guide-antidetect-comparison') return <AntidetectComparisonArticle offers={OFFERS} />;
+    if (serviceOverviewArticle.id === 'guide-antidetect-comparison') return <AntidetectComparisonArticle offers={OFFERS} language={lang} />;
     return serviceOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} language={lang} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
   }
 
@@ -6978,7 +6983,7 @@ function SiteContent() {
       </header>
 
       {/* Hero Section */}
-      {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount, categories: catalogCategories.filter(cat => cat.id !== 'Guides').length } : HOME_STATS}
+      {isHomeHub ? <HomeHero lang={lang} offers={catalogOffers} stats={{ ...HOME_STATS, ...(lang === 'en' ? { services: home.serviceCount, guides: home.guideCount } : {}), categories: catalogCategories.filter(cat => cat.id !== 'Guides').length }}
         youtubeUrl={lang === 'ru' ? 'https://www.youtube.com/@hopscup' : 'https://www.youtube.com/@Hopscup_eng'}
         getOfferHref={offer => getLocalizedOfferRoute(offer, lang)}
         onOpenOffer={handleOfferOpen} onCopyPromo={copyToClipboard} copiedPromoId={copiedPromoId}

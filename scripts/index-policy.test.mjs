@@ -12,13 +12,13 @@ import { serviceCategoryRoutes } from '../src/data/servicePresentation.js';
 
 const { OFFERS } = await loadOffers();
 
-test('index policy has the approved 62 RU and 20 EN whitelist entries plus RU guides', () => {
+test('index policy has the approved 62 RU and 22 EN whitelist entries plus RU guides', () => {
   assert.equal(indexableUrlWhitelist.ru.length, 62);
-  assert.equal(indexableUrlWhitelist.en.length, 20);
-  assert.equal(new Set(Object.values(indexableUrlWhitelist).flat()).size, 82);
+  assert.equal(indexableUrlWhitelist.en.length, 22);
+  assert.equal(new Set(Object.values(indexableUrlWhitelist).flat()).size, 84);
   assert.equal(indexablePaths.filter(path => !path.startsWith('/en')).length, 81);
-  assert.equal(indexablePaths.filter(path => path.startsWith('/en')).length, 20);
-  assert.equal(new Set(indexablePaths).size, 101);
+  assert.equal(indexablePaths.filter(path => path.startsWith('/en')).length, 22);
+  assert.equal(new Set(indexablePaths).size, 103);
   for (const path of indexablePaths) assert.equal(isIndexablePath(path), true);
   for (const guide of guidePages) {
     const route = '/guides/' + guide.slug;

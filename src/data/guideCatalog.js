@@ -86,6 +86,8 @@ export const guideCatalogById = Object.fromEntries(guideCatalog.map((guide) => [
 export const indexableGuideCatalog = guideCatalog.filter(guide => guide.indexable !== false);
 
 export const guideCardMeta = {
+  'guide-gologin-alternatives': { topic: 'antidetect', minutes: 5 },
+  'guide-best-cloud-phones': { topic: 'antidetect', minutes: 6 },
   'guide-sms-activate-alternatives': { topic: 'accounts', minutes: 5 },
   'guide-cheapest-residential-proxies': { topic: 'proxy', minutes: 6 },
   'guide-antidetect-comparison': { topic: 'antidetect', minutes: 7 },

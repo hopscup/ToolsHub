@@ -20,7 +20,7 @@ import { legacyIndexedRoutes } from '../src/data/legacyIndexedRoutes.js';
 import { isIndexablePath, indexablePaths, getCanonicalPath, getIndexAlternates, getLanguageSwitchPath, absoluteIndexUrl } from '../src/data/indexPolicy.js';
 import { loadOffers } from './load-offers.mjs';
 import { getServiceAlternatives, getServiceFacts, getServiceTextGroups, localizedServiceValue, serviceCategoryRoutes, plainSeoText, normalizeServiceText } from '../src/data/servicePresentation.js';
-import { getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible, localizeOffer } from '../src/lib/catalogLanguagePolicy.js';
+import { isGuideVisible, getVisibleCatalogOffers, isCatalogCategoryVisible, isCatalogOfferVisible, localizeOffer } from '../src/lib/catalogLanguagePolicy.js';
 import { siteDateModified } from '../src/data/buildDate.js';
 import { proxyGuideMeta, proxyGuideEnglishMeta, getProxyGuide } from '../src/data/proxyGuideContent.js';
 import { mobileIpGuideMeta } from '../src/data/mobileIpGuideContent.js';
@@ -210,13 +210,14 @@ const checkSectionSummaries = (html, language, route) => {
 };
 
 const checkArticleContent = (html, route, localizedRoute) => {
+  const locale = localizedRoute === route ? 'ru' : localizedRoute.split('/')[1];
   const numberGuide = route === `/guides/${virtualNumberArticle.slug}` ? createVirtualNumberContent(OFFERS)
     : route === `/guides/${happRoutingArticle.slug}` ? createHappRoutingContent(OFFERS)
     : route === `/guides/${vpn4gArticle.slug}` ? createVpn4gContent(OFFERS)
     : route === `/guides/${rfNumbersArticle.slug}` ? createRfNumbersContent(OFFERS)
     : route === `/guides/${youtubeFarmArticle.slug}` ? createYoutubeFarmContent(OFFERS)
     : route === `/guides/${aiSubscriptionsArticle.slug}` ? createAiSubscriptionsContent(OFFERS)
-    : route === `/guides/${mobileAntidetectArticle.slug}` ? createMobileAntidetectContent(OFFERS, localizedRoute !== route ? 'en' : 'ru')
+    : route === `/guides/${mobileAntidetectArticle.slug}` ? createMobileAntidetectContent(OFFERS, locale)
     : route === `/guides/${a6apiArticle.slug}` ? createA6apiContent(OFFERS) : undefined;
   if (numberGuide) {
     const { article, checklist } = numberGuide;
@@ -260,7 +261,7 @@ const checkArticleContent = (html, route, localizedRoute) => {
   }
   const overview = serviceOverviewArticles.find(article => `/guides/${article.slug}` === route);
   if (overview) {
-    const { article, checklist } = createAntidetectOverviewContent(overview, OFFERS, localizedRoute !== route ? 'en' : 'ru');
+    const { article, checklist } = createAntidetectOverviewContent(overview, OFFERS, locale);
     const content = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';
     const visit = value => {
       if (Array.isArray(value)) return value.forEach(visit);
@@ -269,8 +270,9 @@ const checkArticleContent = (html, route, localizedRoute) => {
       if (value.href && !content.includes(`href="${escapeHtml(value.href)}"`)) errors.push(`Missing antidetect overview link: ${localizedRoute}: ${value.href}`);
       Object.values(value).forEach(visit);
     };
-    visit([article.blocks, checklist, ...article.introParagraphs.filter(Array.isArray)]);
-    for (const text of [article.intro, ...article.introParagraphs.filter(item => typeof item === 'string'), article.video?.caption, checklist?.action?.label].filter(Boolean)) {
+    const introduction = [article.intro, ...article.introParagraphs, article.introNote];
+    visit([article.blocks, checklist, ...introduction.filter(Array.isArray)]);
+    for (const text of [...introduction.filter(item => typeof item === 'string'), article.video?.caption, checklist?.action?.label].filter(Boolean)) {
       if (!content.includes(escapeHtml(text))) errors.push(`Incomplete antidetect overview: ${localizedRoute}: ${text}`);
     }
     if (!content.includes(`<h1>${escapeHtml(article.title)}</h1>`) || !content.includes('<table') || (checklist && !content.includes('data-article-checklist')) || (article.video && !content.includes(`href="${article.video.url}"`)) || !content.includes(`src="${article.cover.src}"`)) errors.push(`Missing antidetect overview structure: ${localizedRoute}`);
@@ -430,7 +432,7 @@ const checkGuideCatalog = (html, language) => {
   if (indexableGuideCatalog.length < 10) errors.push('Static guide catalogue must contain at least 10 indexable guides');
   for (const guide of guideCatalog) {
     const href = `${language.prefix}${guide.route}`;
-    if (guide.indexable === false || !isCatalogOfferVisible(guide, code) || (code === 'en' && !guide.hasEnglish) || (code === 'ru' && guide.enOnly)) {
+    if (guide.indexable === false || !isCatalogOfferVisible(guide, code) || !isGuideVisible(guide, code)) {
       if (hrefs.has(href)) errors.push(`Excluded guide must not appear in static catalogue: ${href}`);
       continue;
     }

@@ -17,7 +17,7 @@ type Localized = { ru: string; en: string };
 export type HomeHeroProps = {
   lang: 'ru' | 'en' | string;
   offers: Offer[];                       // все OFFERS
-  stats: { services: number; rub: number; categories?: number; guides: number };
+  stats: { services: number; rub: number; categories: number; guides: number };
   youtubeUrl: string;
   getOfferHref: (offer: Offer) => string;
   onOpenOffer: (offer: Offer) => void;         // handleOfferOpen из App.tsx
@@ -86,15 +86,13 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, getOfferHref, onOpen
     <section id="main-content" tabIndex={-1} className="home-hero" data-home-hero aria-labelledby="hero-title">
       <div className="home-hero-panel">
         <div className="home-hero-copy">
-          <p className="home-hero-eyebrow"><span aria-hidden="true" />{ru ? 'Проверено лично' : 'Personally tested'}</p>
+          <p className="home-hero-eyebrow"><span aria-hidden="true" />{ru ? homeHeroCopy.eyebrow.ru : homeHeroCopy.eyebrow.en}</p>
           <h1 id="hero-title" className="home-hero-title">
             <span className="home-hero-wordmark">Hopscup’s<br />Tools Hub</span>
             <span className="home-hero-sub">{ru ? 'Прокси, антидетекты и сервисы для работы с аккаунтами' : 'Proxies, antidetect browsers and tools for account work'}</span>
           </h1>
           <p className="home-hero-lead">
-            {ru
-              ? 'Всё, чем пользуюсь сам: прокси, антидетекты, аккаунты, номера и зарубежные карты. В каждой карточке собрал всё, что нужно знать до покупки: цены, оплату, промокоды и все нюансы.'
-              : homeHeroCopy.lead.en}
+            {ru ? homeHeroCopy.lead.ru : homeHeroCopy.lead.en}
           </p>
           <div className="home-hero-ctas">
             <button type="button" className="home-hero-btn home-hero-btn--primary" onClick={onPickTask}>
@@ -151,7 +149,7 @@ export function HomeHero({ lang, offers, stats, youtubeUrl, getOfferHref, onOpen
         <div><dt>{ru ? 'сервисов на сайте' : 'services listed'}</dt><dd>{stats.services}</dd></div>
         {ru && <div><dt>принимают рубли или СБП</dt><dd>{stats.rub}</dd></div>}
         <div><dt>{ru ? 'пошаговых гайдов' : 'step-by-step guides'}</dt><dd>{stats.guides}</dd></div>
-        <div><dt>{ru ? 'проверено лично мной' : 'service categories'}</dt><dd>{ru ? '100%' : stats.categories}</dd></div>
+        <div><dt>{ru ? homeHeroCopy.statsLabels.ru[3] : 'service categories'}</dt><dd>{stats.categories}</dd></div>
       </dl>
     </section>
   );

@@ -63,7 +63,7 @@ test('EN homepage and catalogue only list translated guides, including task link
     ...getHomeSelections(OFFERS,'en').guides.map(guide=>'/en'+guide.route),
     ...getHomeTasks('en').flatMap(task=>task.links.map(link=>'/en'+link.href)).filter(url=>expected.has(url)),
   ]);
-  assert.equal(expected.size,9);
+  assert.equal(expected.size,11);
   assert.deepEqual(targets,dir==='en' ? homeTargets : expected);
  }
 });
@@ -74,7 +74,7 @@ test('homepage composes the existing service and guide renderers and leaves inac
  assert.ok(app.includes('const isActive = !isHomeHub && activeCategory === cat.id'));
  assert.ok(app.includes('!isHomeHub && Boolean(activeCategoryData'));
  assert.ok(app.includes('isHomeHub ? <HomeHero'));
- assert.ok(app.includes("stats={lang === 'en' ? { ...HOME_STATS, services: home.serviceCount, guides: home.guideCount, categories: catalogCategories.filter(cat => cat.id !== 'Guides').length } : HOME_STATS}"));
+ assert.ok(app.includes("categories: catalogCategories.filter(cat => cat.id !== 'Guides').length"));
  assert.deepEqual(HOME_STATS,homeStats(OFFERS,home.guideCount));
  assert.ok(hub.includes('id="home-tasks"'));
  assert.ok(!hub.includes('<style'));assert.ok(!hub.includes('animate='));
@@ -87,7 +87,7 @@ test('hero markup, styles and stats retain the approved locale-specific layout',
  const hero=await readFile('src/components/HomeHero.tsx','utf8');
  const layout=hero.slice(hero.indexOf('export function HomeHero')).replace('homeHeroCopy.lead.en', "'Everything I use myself: proxies, antidetect browsers, accounts, numbers and foreign cards. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.'");
  assert.ok(layout.includes('<a className="home-hero-task" href={getOfferHref(offer)}'));
- assert.equal(hash(layout),'5fb91abe9ee7e7a696ae659076b57e94fdb6e7f049285fa1af7efe4c91a1f1a3');
+ assert.equal(hash(layout),'79db97bde7247fb0abf665c72d41ef66afbcb7c7be0c3b9f1a36d080e697313a');
  assert.equal(hash(await readFile('src/components/home-hero.css','utf8')),'0252951a7ea3b9c77d71f6a08a1d58ba993e5e6dff57ffaf58cbdf8745009d86');
  assert.ok(!hero.includes('prefers-reduced-motion'));
  const hashes={

@@ -1,7 +1,7 @@
 import freeAntidetectArticle from './freeAntidetectArticle.json' with { type: 'json' };
 import english from './freeAntidetectEnglish.json' with { type: 'json' };
 import shardxReviewArticle from './shardxReviewArticle.json' with { type: 'json' };
-import { createOfferGuideContent } from './offerGuideContent.js';
+import { createOfferGuideContent, guideBlocksForLanguage } from './offerGuideContent.js';
 
 import comparison from './antidetectComparison.json' with { type: 'json' };
 
@@ -24,7 +24,7 @@ export const freeAntidetectEnglish = {
 export const createAntidetectOverviewContent = (source, offers, language = 'ru') => {
   const translated = language !== 'ru' && source.id === freeAntidetectArticle.id;
   return createOfferGuideContent(
-    translated ? freeAntidetectEnglish : source,
+    translated ? freeAntidetectEnglish : { ...source, blocks: guideBlocksForLanguage(source.blocks, source.enOnly && language === 'ru' ? 'en' : language) },
     offers,
     'antidetect overview article',
     translated || source.enOnly ? '/en' : '',

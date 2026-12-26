@@ -33,6 +33,7 @@ import {getMobileProxyComparison} from '../src/data/mobileProxyComparison.js';
 import { loadOffers } from './load-offers.mjs';
 import { createAccountFarmContent } from '../src/data/accountFarmContent.js';
 import { serviceOverviewArticles } from '../src/data/serviceOverviewArticles.js';
+import { guideBlocksForLanguage } from '../src/data/offerGuideContent.js';
 import { createAntidetectOverviewContent, freeAntidetectArticle } from '../src/data/antidetectOverviewContent.js';
 import { virtualNumberArticle, createVirtualNumberContent } from '../src/data/virtualNumberContent.js';
 import { rfNumbersArticle, createRfNumbersContent } from '../src/data/rfNumbersContent.js';
@@ -1956,7 +1957,8 @@ const renderHomeStatic = language => {
   const offers = catalogFor(language);
   const selection = homeFor(language);
   const stats = homeStats(offers, selection.guideCount);
-  const statistics = code === 'en' ? [stats.services, stats.guides, Object.keys(serviceCategoryRoutes).filter(id => id !== 'Guides' && isCatalogCategoryVisible(id, code)).length] : [stats.services, stats.rub, stats.guides, '100%'];
+  const categories = Object.keys(serviceCategoryRoutes).filter(id => id !== 'Guides' && isCatalogCategoryVisible(id, code)).length;
+  const statistics = code === 'en' ? [stats.services, stats.guides, categories] : [stats.services, stats.rub, stats.guides, categories];
   const heroTasks = homeHeroCopy.tasks.filter(task => offers.some(offer => offer.id === task.offerId));
   return `<article class="seo-fallback" data-home-hub aria-label="${escapeHtml(text(homeSeo.title))}">
     <nav data-language-switcher aria-label="Language"><a href="/" lang="ru">RU</a> <a href="/en" lang="en">EN</a></nav>
@@ -2027,7 +2029,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         <header class="fallback-hero">
           ${article ? `<p class="fallback-badge">${escapeHtml(article.badge)}</p>` : ''}
           <h1>${escapeHtml(heroTitle)}</h1>
-          ${section.id === 'ai' || offer?.category === 'AI' ? '' : (offer ? splitServiceParagraphs(heroIntro) : [heroIntro]).map(text => `<p>${offer && !article && language.code !== 'ru' && offer.editorial?.inlineLinks ? renderServiceRichText(text, offer, language) : escapeHtml(text)}</p>`).join('')}
+          ${section.articleIntroSegments ? renderGuideBlocks([{ type: 'paragraph', content: section.articleIntroSegments }]) : section.id === 'ai' || offer?.category === 'AI' ? '' : (offer ? splitServiceParagraphs(heroIntro) : [heroIntro]).map(text => `<p>${offer && !article && language.code !== 'ru' && offer.editorial?.inlineLinks ? renderServiceRichText(text, offer, language) : escapeHtml(text)}</p>`).join('')}
           ${(section.articleIntroParagraphs || []).map(paragraph => typeof paragraph === 'string' ? `<p>${escapeHtml(paragraph)}</p>` : renderGuideBlocks([{ type: 'paragraph', content: paragraph }])).join('')}
           ${section.articleIntroCallout ? renderGuideBlocks([{ type: 'callout', level: 2, ...section.articleIntroCallout }]) : ''}
           ${section.articleVideo ? `<p>${renderLink({ href: section.articleVideo.url, label: section.articleVideo.caption })}</p>` : ''}
@@ -2254,9 +2256,10 @@ const renderPage = (baseHtml, section, language) => {
       ...section,
       russianOnly: false,
       catalogueLanguage: language.code,
-      articleBlocks: article.blocks,
+      articleBlocks: guideBlocksForLanguage(article.blocks, language.code),
       articleHeadingIds: article.headingIds,
-      articleIntroParagraphs: article.introParagraphs,
+      articleIntroSegments: Array.isArray(article.intro) ? article.intro : undefined,
+      articleIntroParagraphs: article.introNote ? [...article.introParagraphs, article.introNote] : article.introParagraphs,
       articleVideo: article.video,
       articleVideoPoster: article.cover ? undefined : article.videoPoster,
       cover: article.cover,

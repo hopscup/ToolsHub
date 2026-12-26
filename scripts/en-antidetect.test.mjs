@@ -18,6 +18,7 @@ const attr = (node, key) => node.attrs?.find(item => item.name === key)?.value;
 const text = node => node.value ?? (node.childNodes || []).map(text).join('');
 const read = route => readFile('dist' + route + '/index.html', 'utf8');
 const fallback = html => descendants(parseFragment(html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]));
+const expectedHref = (href, locale) => locale !== 'en' && href === '/guides/best-cloud-phones' ? '/antidetect/kakoy-vybrat' : href;
 const locales = ['en', 'es', 'zh', 'ko'];
 
 test('EN antidetect cards use the exact approved editorial and SEO copy', () => {
@@ -25,7 +26,7 @@ test('EN antidetect cards use the exact approved editorial and SEO copy', () => 
   assert.equal(Object.keys(copyById).length, 19);
   assert.equal(Object.values(copyById).filter(copy => copy.editorial).length, 11);
   assert.doesNotMatch(json, /[\u2013\u2014]/u);
-  assert.equal(createHash('sha256').update(json).digest('hex'), '6decf40c489ed582b1bde8008ffca3df80b687c03f7d4df43c7627c718c16a60');
+  assert.equal(createHash('sha256').update(json).digest('hex'), '86df0690114185060a3147847d7318321e8aa57f12fcb2b507e546d78e0c6e90');
   for (const [id, copy] of Object.entries(copyById)) {
     const page = antidetectPages.find(page => page.id === id);
     assert.ok(copy.title.length <= 60 && copy.description.length <= 160, id);
@@ -35,7 +36,7 @@ test('EN antidetect cards use the exact approved editorial and SEO copy', () => 
       if (!copy.editorial) continue;
       const { links, ...fields } = copy.editorial;
       for (const [field, value] of Object.entries(fields)) assert.deepEqual(offers[id].editorial[field][locale], value, id + ' ' + field);
-      assert.deepEqual(getLocalizedEditorialLinks(offers[id], locale).map(({ href, label }) => ({ href, label:label.en })), links);
+      assert.deepEqual(getLocalizedEditorialLinks(offers[id], locale).map(({ href, label }) => ({ href, label:label.en })), links.map(link => ({ ...link, href: expectedHref(link.href, locale) })));
       for (const key of ['capabilities','pricing','gettingStarted']) assert.deepEqual(offers[id].editorial[key].ru, []);
       assert.equal(getLocalizedEditorialLinks(offers[id], 'ru'), undefined);
     }
@@ -47,7 +48,7 @@ test('EN antidetect cards use the exact approved editorial and SEO copy', () => 
 
 test('published HTML for all 19 cards has the new metadata, blocks and EN links, but remains noindex', async () => {
   const sitemap = await collectSitemapUrls({ origin:'https://hopscup.tools', sitemapDir:'dist' });
-  assert.equal(sitemap.length,101);
+  assert.equal(sitemap.length,103);
   for (const [id, copy] of Object.entries(copyById)) for (const locale of locales) {
     const route = `/${locale}/antidetect/${offers[id].slug}`;
     const html = await read(route);
@@ -70,7 +71,7 @@ test('published HTML for all 19 cards has the new metadata, blocks and EN links,
     }
     for (const { href,label } of copy.editorial.links) {
       const link = body.find(node => node.tagName === 'a' && text(node) === label);
-      assert.equal(attr(link,'href'), '/en' + href, route + ' ' + label);
+      assert.equal(attr(link,'href'), '/en' + expectedHref(href, locale), route + ' ' + label);
       assert.ok(!attr(link,'rel')?.includes('sponsored'));
     }
   }

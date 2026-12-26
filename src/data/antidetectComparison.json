@@ -820,6 +820,13 @@
       ]
     },
     {
+      "type": "paragraph",
+      "enLinkOnly": true,
+      "content": [
+        { "text": "Not sure about GoLogin? Here are 7 GoLogin alternatives.", "href": "/en/guides/gologin-alternatives" }
+      ]
+    },
+    {
       "type": "heading",
       "level": 2,
       "text": "Multilogin"

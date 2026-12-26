@@ -42,6 +42,7 @@ export type ArticleBlock =
 export type ArticleData = {
   title: string;
   sourceUrl: string;
+  introNote?: InlineSegment[];
   introParagraphs?: (string | InlineSegment[])[];
   introCallout?: { text: string; warning?: boolean };
   tocItems?: { id: string; label: string }[];
@@ -54,7 +55,7 @@ export type ArticleData = {
 type ImportedGuideArticleProps = {
   data: ArticleData;
   title: string;
-  description: string;
+  description: string | InlineSegment[];
   eyebrow: string;
   english?: boolean;
   headingIds: Record<string, string>;
@@ -270,8 +271,9 @@ export const ImportedGuideArticle = ({
             {eyebrow}
           </div>
           <h1 className="mx-auto max-w-5xl font-display text-3xl font-black leading-[1.1] text-white md:text-5xl">{title}</h1>
-          <p className="mx-auto mt-6 max-w-3xl text-base font-medium leading-relaxed text-white/55 md:text-lg">{description}</p>
+          <p className="mx-auto mt-6 max-w-3xl text-base font-medium leading-relaxed text-white/55 md:text-lg">{typeof description === 'string' ? description : <InlineContent content={description} sourceAnchors={sourceAnchors} />}</p>
           {data.introParagraphs?.map((paragraph, index) => <p key={index} className="mx-auto mt-5 max-w-3xl text-base font-medium leading-relaxed text-white/55 md:text-lg">{typeof paragraph === 'string' ? paragraph : <InlineContent content={paragraph} sourceAnchors={sourceAnchors} />}</p>)}
+          {data.introNote && <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/55"><InlineContent content={data.introNote} sourceAnchors={sourceAnchors} /></p>}
           {data.introCallout && <aside data-warning={data.introCallout.warning || undefined} className={`mx-auto my-7 max-w-3xl rounded-r-lg border-l-2 px-5 py-4 text-left text-sm font-bold leading-7 text-white/70 md:text-base ${data.introCallout.warning ? 'border-orange-400 bg-orange-400/[0.08]' : 'border-brand-purple bg-brand-purple/[0.08]'}`}>
             <p>{data.introCallout.text}</p>
           </aside>}

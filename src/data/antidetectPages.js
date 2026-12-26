@@ -649,7 +649,7 @@ export const antidetectPages = [
         ko: ['한 기기에 묶이지 않는 실제 Android 앱.', '스마트폰 또는 PC에서 클라우드 폰 관리.', '여러 모바일 계정 테스트.'],
       },
       considerations: {
-        ru: ['Каждому облачному телефону нужен отдельный прокси.', 'Оплата состоит из стоимости телефона и времени его запуска.', 'Сервис не поддерживает iOS-телефоны, внутри работает Android.'],
+        ru: ['Каждому облачному телефону нужен отдельный прокси.', 'Оплата состоит из стоимости телефона и времени его запуска.', 'Сервис не поддерживает iOS-телефоны, внутри работает Android.', 'После покупки телефона деньги не возвращают, сначала проверьте всё на бесплатном.'],
         en: ['Each cloud phone needs a separate proxy.', 'Pricing combines the phone fee with runtime.', 'The service provides Android cloud phones, not iOS phones.'],
         es: ['Cada teléfono necesita su propio proxy.', 'El precio combina la cuota del teléfono y el tiempo de uso.', 'El servicio ofrece Android, no teléfonos iOS.'],
         zh: ['每台云手机需要独立代理。', '费用由云手机本身和运行时长组成。', '提供的是 Android 云手机，不支持 iOS 云手机。'],

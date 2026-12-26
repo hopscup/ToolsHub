@@ -78,7 +78,7 @@ test('English guide and fallback copies use approved text, metadata and EN desti
     // en-antidetekt-na-telefone.txt from H1 through the button, without markup or link notes.
     const copy = body.replace(/<\/(p|h1|h2|h3|li|aside|blockquote)>/g, ' ').replace(/<[^>]+>/g, '')
       .replaceAll('&#39;', "'").trim().replace(/\s+/g, ' ');
-    assert.equal(createHash('sha256').update(copy).digest('hex'), '16fe78e9bc16cb5cb482fd47ee151e34b058d2cc8ab0cf842a8af34a4e3e4474');
+    assert.equal(createHash('sha256').update(copy).digest('hex'), lang === 'en' ? 'dcc00671d2f75e679dc8820441749c98b2c1e1fa2792109233819ba1303f9f6a' : '16fe78e9bc16cb5cb482fd47ee151e34b058d2cc8ab0cf842a8af34a4e3e4474');
   }
 });
 

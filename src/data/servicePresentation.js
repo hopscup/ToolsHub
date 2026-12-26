@@ -79,8 +79,13 @@ export const localizedServiceValue = (value, language) => {
   return typeof value === 'object' && !Array.isArray(value) ? value[language] ?? value.en ?? value.ru ?? '' : value;
 };
 
-export const getLocalizedEditorialLinks = (offer, language) => language === 'ru'
-  ? undefined : localizedServiceValue(offer.editorial?.linksByLanguage, language) || undefined;
+export const getLocalizedEditorialLinks = (offer, language) => {
+  if (language === 'ru') return;
+  const links = localizedServiceValue(offer.editorial?.linksByLanguage, language) || undefined;
+  if (!links || language === 'en') return links;
+  return links.map(link => link.href === '/guides/best-cloud-phones'
+    ? { ...link, href: '/antidetect/kakoy-vybrat' } : link);
+};
 
 export const getServiceEditorialLinks = (offer, language) => {
   const links = getLocalizedEditorialLinks(offer, language) || offer.editorial?.links || [];

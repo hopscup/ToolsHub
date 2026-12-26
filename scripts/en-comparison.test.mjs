@@ -23,7 +23,8 @@ test('English-only comparison has a single indexable URL and no Russian copy', (
     assert.doesNotMatch(page, /hreflang=|[\u2013\u2014а-яё]/iu);
     assert.equal(page.match(/<table/g)?.length, 3);
   }
-  for (const path of ['', '/guides', '/antidetect', '/antidetect/kakoy-vybrat', '/guides/besplatnye-antidetekt-brauzery',
+  // The homepage lists only the four newest articles.
+  for (const path of ['/guides', '/antidetect', '/antidetect/kakoy-vybrat', '/guides/besplatnye-antidetekt-brauzery',
     ...['gologin', 'adspower', 'multilogin', 'dolphin-anty'].map(slug => '/antidetect/' + slug)]) {
     assert.ok(!html(path).includes(comparison.slug), path);
     assert.ok(html('/en' + path).includes('href="/en' + route + '"'), '/en' + path);

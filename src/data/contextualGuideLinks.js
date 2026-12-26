@@ -24,6 +24,14 @@ const residentialGuide = {
   href: '/guides/cheapest-residential-proxies',
   label: { en: 'Cheapest residential proxies per GB' },
 };
+const goLoginGuide = {
+  href: '/guides/gologin-alternatives',
+  label: { en: 'GoLogin alternatives' },
+};
+const cloudPhoneGuide = {
+  href: '/guides/best-cloud-phones',
+  label: { en: 'Best cloud phones for TikTok and multiple accounts' },
+};
 const comparisonLink = {
   href: '/guides/adspower-vs-gologin-vs-multilogin-vs-dolphin-anty',
   label: { en: 'AdsPower vs GoLogin vs Multilogin vs Dolphin Anty' },
@@ -33,6 +41,8 @@ export const getServiceContextualGuideLinks = (offer, language = 'ru') => [
   ...(language === 'en' && ['sms-hero', 'sms-fast', 'sms-pool', 'sms-grizzly', 'sms-tiger', 'sms-365', 'sms-numera'].includes(offer.id) ? [smsGuide] : []),
   ...(language === 'en' && ['p1', 'p3', 'p4', 'p9', 'p8', 'p7', 'p10'].includes(offer.id) ? [residentialGuide] : []),
   ...(language === 'en' && ['ant-adspower', 'ant-gologin', 'ant-multilogin', 'ant-dolphin'].includes(offer.id) ? [comparisonLink] : []),
+  ...(language === 'en' && ['ant-gologin', 'ant-gologin-mobile'].includes(offer.id) ? [goLoginGuide] : []),
+  ...(language === 'en' && ['ant-vmos-cloud', 'ant-duoplus', 'ant-morelogin-mobile'].includes(offer.id) ? [cloudPhoneGuide] : []),
   ...(serviceContextualGuideLinks[offer.id] || []),
   ...(offer.subCategory === 'VPN' && /\b(?:happ|incy)\b/i.test(JSON.stringify([offer.description, offer.editorial, offer.details])) ? [happRoutingGuideLink] : []),
 ].filter(link => !offer.editorial?.links?.some(item => item.href === link.href));
@@ -54,6 +64,7 @@ export const getSectionContextualGuideLinks = (route, subFilter, language = 'ru'
     href: '/guides/mobile-ip-airplane-mode', label: { en: 'How to change your IP with airplane mode on a phone and PC' },
   }] : []),
   ...(language === 'en' && ['/antidetect', '/antidetect/kakoy-vybrat'].includes(route) ? [comparisonLink] : []),
+  ...(language === 'en' && route === '/antidetect' ? [goLoginGuide, cloudPhoneGuide] : []),
   ...(sectionContextualGuideLinks[route] || []),
   ...(route === '/proxy-vpn' && (subFilter === undefined || subFilter === 'VPN') ? [happRoutingGuideLink, vpn4gGuideLink] : []),
 ];

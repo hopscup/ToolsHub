@@ -1,6 +1,6 @@
 import mobileAntidetectArticle from './mobileAntidetectArticle.json' with { type: 'json' };
 import english from './mobileAntidetectEnglish.json' with { type: 'json' };
-import { createOfferGuideContent } from './offerGuideContent.js';
+import { createOfferGuideContent, guideBlocksForLanguage } from './offerGuideContent.js';
 
 export { mobileAntidetectArticle };
 
@@ -19,7 +19,7 @@ export const mobileAntidetectEnglish = {
 };
 
 export const createMobileAntidetectContent = (offers, language = 'ru') => createOfferGuideContent(
-  language === 'ru' ? mobileAntidetectArticle : mobileAntidetectEnglish,
+  language === 'ru' ? mobileAntidetectArticle : { ...mobileAntidetectEnglish, blocks: guideBlocksForLanguage(mobileAntidetectEnglish.blocks, language) },
   offers,
   'mobile antidetect article',
   language === 'ru' ? '' : '/en',

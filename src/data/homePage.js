@@ -107,7 +107,7 @@ export const homeCopy = {
   guidesTitle: { ru: 'Свежие гайды', en: 'Latest guides' },
   allGuides: { ru: 'Все гайды', en: 'All guides' },
   selectionTitle: { ru: 'Как я отбираю сервисы', en: 'How I choose services' },
-  selectionText: { ru: 'Все сервисы на сайте я тестировал сам и оставляю только те, что реально работают.', en: 'I use many of these services myself. For the rest, I check prices, payment and limits on their official websites.' },
+  selectionText: { ru: 'Многими сервисами пользуюсь сам. У остальных сверяю цены, оплату и ограничения с официальными сайтами.', en: 'I use many of these services myself. For the rest, I check prices, payment and limits on their official websites.' },
   selectionPoints: {
     ru: ['Большинство принимают рубли или крипту и работают из России.', 'В каждой карточке расписаны все нюансы: цены, оплата, ограничения.', 'Ссылки ведут только на официальные сайты и ботов.', 'Цены и условия обновляю, когда они меняются.'],
     en: ['Most accept crypto or international cards, and I note every payment caveat in the card.', 'Every card explains pricing, payment options and limitations.', 'Links go only to official websites and bots.', 'I update prices and terms when they change.'],
@@ -118,10 +118,10 @@ export const homeCopy = {
 // Shared by the static home page and the hero.
 export const homeHeroCopy = {
   wordmark: 'Hopscup’s Tools Hub',
-  eyebrow: {ru:'Проверено лично',en:'Prices, payment, caveats'},
+  eyebrow: {ru:'Цены, оплата, нюансы',en:'Prices, payment, caveats'},
   subtitle: {ru:'Прокси, антидетекты и сервисы для работы с аккаунтами',en:'Proxies, antidetect browsers and tools for account work'},
   lead: {
-    ru:'Всё, чем пользуюсь сам: прокси, антидетекты, аккаунты, номера и зарубежные карты. В каждой карточке собрал всё, что нужно знать до покупки: цены, оплату, промокоды и все нюансы.',
+    ru:'Прокси, антидетекты, аккаунты, номера и зарубежные карты в одном месте. В каждой карточке собрал всё, что нужно знать до покупки: цены, оплату, промокоды и все нюансы.',
     en:'Proxies, antidetect browsers, accounts, SMS numbers and AI tools in one place. Each card covers what you need to know before buying: prices, payment, promo codes and every caveat.',
   },
   choose: {ru:'Подобрать под задачу',en:'Find by task'},
@@ -131,7 +131,7 @@ export const homeHeroCopy = {
   promo: {ru:'Промокод',en:'Promo code'},
   discount: {ru:'до −20%',en:'up to −20%'},
   statsLabels: {
-    ru:['сервисов на сайте','принимают рубли или СБП','пошаговых гайдов','проверено лично мной'],
+    ru:['сервисов на сайте','принимают рубли или СБП','пошаговых гайдов','категорий сервисов'],
     en:['services listed','step-by-step guides','service categories'],
   },
   tasks: [
