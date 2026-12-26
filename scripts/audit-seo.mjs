@@ -268,11 +268,11 @@ const checkArticleContent = (html, route, localizedRoute) => {
       if (value.href && !content.includes(`href="${escapeHtml(value.href)}"`)) errors.push(`Missing antidetect overview link: ${localizedRoute}: ${value.href}`);
       Object.values(value).forEach(visit);
     };
-    visit([article.blocks, checklist.items, checklist.sources, checklist.note]);
-    for (const text of [article.intro, ...article.introParagraphs, article.video.caption, checklist.action.label]) {
+    visit([article.blocks, checklist, ...article.introParagraphs.filter(Array.isArray)]);
+    for (const text of [article.intro, ...article.introParagraphs.filter(item => typeof item === 'string'), article.video?.caption, checklist?.action?.label].filter(Boolean)) {
       if (!content.includes(escapeHtml(text))) errors.push(`Incomplete antidetect overview: ${localizedRoute}: ${text}`);
     }
-    if (!content.includes(`<h1>${escapeHtml(article.title)}</h1>`) || !content.includes('<table') || !content.includes('data-article-checklist') || !content.includes(`href="${article.video.url}"`) || !content.includes(`src="${article.cover.src}"`)) errors.push(`Missing antidetect overview structure: ${localizedRoute}`);
+    if (!content.includes(`<h1>${escapeHtml(article.title)}</h1>`) || !content.includes('<table') || (checklist && !content.includes('data-article-checklist')) || (article.video && !content.includes(`href="${article.video.url}"`)) || !content.includes(`src="${article.cover.src}"`)) errors.push(`Missing antidetect overview structure: ${localizedRoute}`);
     if (overview.id === 'guide-free-antidetect' && !content.includes('<blockquote>')) errors.push(`Missing MCP prompt quote: ${localizedRoute}`);
     if (/FAQPage|Похожие статьи|data-related-guides|[—–]/.test(content) || html.includes('"@type":"FAQPage"')) errors.push(`Unrequested antidetect overview blocks or punctuation: ${localizedRoute}`);
     const schema = JSON.parse(html.match(/<script[^>]*id="structured-data"[^>]*>([\s\S]*?)<\/script>/)?.[1] || '[]').find(item => item['@type'] === 'Article');
@@ -429,7 +429,7 @@ const checkGuideCatalog = (html, language) => {
   if (indexableGuideCatalog.length < 10) errors.push('Static guide catalogue must contain at least 10 indexable guides');
   for (const guide of guideCatalog) {
     const href = `${language.prefix}${guide.route}`;
-    if (guide.indexable === false || !isCatalogOfferVisible(guide, code) || (code === 'en' && !guide.hasEnglish)) {
+    if (guide.indexable === false || !isCatalogOfferVisible(guide, code) || (code === 'en' && !guide.hasEnglish) || (code === 'ru' && guide.enOnly)) {
       if (hrefs.has(href)) errors.push(`Excluded guide must not appear in static catalogue: ${href}`);
       continue;
     }
@@ -444,6 +444,7 @@ const checkGuideCatalog = (html, language) => {
 
 for (const language of languages) {
   for (const route of routes) {
+    if (!language.prefix && guideCatalog.some(guide => guide.enOnly && guide.route === route)) continue;
     const localizedRoute = `${language.prefix}${route}`;
     const file = path.join(localizedRoute, 'index.html');
     let html;
@@ -575,7 +576,7 @@ if (errors.length) {
   errors.forEach((error) => console.error(`- ${error}`));
   process.exitCode = 1;
 } else {
-  console.log(`SEO audit passed: ${languages.length * (routes.length + 1)} rendered pages, ${expectedSitemapUrls} canonical sitemap URLs, robots.txt, and 404.html.`);
+  console.log(`SEO audit passed: ${languages.length * (routes.length + 1) - guideCatalog.filter(guide => guide.enOnly).length} rendered pages, ${expectedSitemapUrls} canonical sitemap URLs, robots.txt, and 404.html.`);
   if (process.env.SEO_AUDIT_BROWSER_MODULE) {
     const { auditIndexPolicyBrowser } = await import('./audit-index-policy-browser.mjs');
     await auditIndexPolicyBrowser();

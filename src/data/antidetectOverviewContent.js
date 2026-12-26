@@ -3,8 +3,10 @@ import english from './freeAntidetectEnglish.json' with { type: 'json' };
 import shardxReviewArticle from './shardxReviewArticle.json' with { type: 'json' };
 import { createOfferGuideContent } from './offerGuideContent.js';
 
-export { freeAntidetectArticle, shardxReviewArticle };
-export const antidetectOverviewArticles = [freeAntidetectArticle, shardxReviewArticle];
+import comparison from './antidetectComparison.json' with { type: 'json' };
+
+export { comparison, freeAntidetectArticle, shardxReviewArticle };
+export const antidetectOverviewArticles = [comparison, freeAntidetectArticle, shardxReviewArticle];
 
 const englishCover = {
   src: '/article/free-antidetect/en/cover.webp', previewSrc: '/article/free-antidetect/en/preview.webp',
@@ -25,6 +27,6 @@ export const createAntidetectOverviewContent = (source, offers, language = 'ru')
     translated ? freeAntidetectEnglish : source,
     offers,
     'antidetect overview article',
-    translated ? '/en' : '',
+    translated || source.enOnly ? '/en' : '',
   );
 };

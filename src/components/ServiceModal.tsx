@@ -71,7 +71,7 @@ export function ServiceModal({PROXY_ANTIDETECT_VIDEO_URL,LANGUAGE_PREFIXES,getLo
                       </p>)}
                     </div>
                   )}
-                  {getServiceContextualGuideLinks(selectedOffer).map(item => <p key={item.href} className="text-sm leading-relaxed text-white/70">
+                  {getServiceContextualGuideLinks(selectedOffer, lang).map(item => <p key={item.href} className="text-sm leading-relaxed text-white/70">
                     <a href={`${LANGUAGE_PREFIXES[lang]}${item.href}`} className="text-brand-purple hover:underline">{l(item.label)}</a>
                   </p>)}
                   {selectedAlternatives.length > 0 && <section data-service-alternatives className="min-w-0 space-y-4">

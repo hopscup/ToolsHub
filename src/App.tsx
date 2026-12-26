@@ -26,6 +26,7 @@ const loadCatalogToolsDialogs = createPreloader(() => importWithRecovery(() => i
 const ServiceModal = lazy(loadServiceModal);
 let initialServiceModal:typeof import('./components/ServiceModal').ServiceModal|undefined;
 const CatalogToolsDialogs = lazy(loadCatalogToolsDialogs);
+const AntidetectComparisonArticle = lazy(() => importWithRecovery(() => import('./components/AntidetectComparisonArticle')));
 const FreeAntidetectGuideArticle = lazy(() => importWithRecovery(() => import('./components/FreeAntidetectGuideArticle')).then(module => ({default: module.FreeAntidetectGuideArticle})));
 const ShardxReviewGuideArticle = lazy(() => importWithRecovery(() => import('./components/ShardxReviewGuideArticle')).then(module => ({default: module.ShardxReviewGuideArticle})));
 const VirtualNumberGuideArticle = lazy(() => importWithRecovery(() => import('./components/VirtualNumberGuideArticle')).then(module => ({default: module.VirtualNumberGuideArticle})));
@@ -2993,8 +2994,8 @@ const OFFERS: Offer[] = ([
     logoUrl: '/adspower.webp',
     isPopular: true,
     freeProfiles: { ru: '2', en: '2' },
-    tariffStartPrice: { ru: 'от ≈ $9.9/мес', en: 'from ≈ $9.9/mo', es: 'desde ≈ $9.9/mes', zh: '约 $9.9/月起', ko: '약 $9.9/월부터' },
-    profiles100Price: { ru: '≈ $36-45/мес', en: '≈ $36-45/mo', es: '≈ $36-45/mes', zh: '约 $36-45/月', ko: '약 $36-45/월' },
+    tariffStartPrice: { ru: 'от $9/мес', en: 'from $9/mo', es: 'desde ≈ $9.9/mes', zh: '约 $9.9/月起', ko: '약 $9.9/월부터' },
+    profiles100Price: { ru: '$36/мес', en: '$36/mo', es: '≈ $36-45/mes', zh: '约 $36-45/月', ko: '약 $36-45/월' },
     catalogExtraFacts: ['profiles100Price'],
     platforms: ['Windows', 'macOS', 'Linux'],
     details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, Crypto', zh: 'Visa/MC, Crypto', ko: 'Visa/MC, Crypto' } }
@@ -3089,8 +3090,8 @@ const OFFERS: Offer[] = ([
     url: 'https://gologin.com/join/gologin-IKNNLII',
     logoUrl: '/gologin.webp',
     freeProfiles: { ru: '3', en: '3' },
-    tariffStartPrice: { ru: 'от ≈ $24/мес', en: 'from ≈ $24/mo', es: 'desde ≈ $24/mes', zh: '约 $24/月起', ko: '약 $24/월부터' },
-    profiles100Price: { ru: '≈ $49/мес', en: '≈ $49/mo', es: '≈ $49/mes', zh: '约 $49/月', ko: '약 $49/월' },
+    tariffStartPrice: { ru: 'от $9/мес', en: 'from $9/mo', es: 'desde ≈ $24/mes', zh: '约 $24/月起', ko: '약 $24/월부터' },
+    profiles100Price: { ru: '$39/мес', en: '$39/mo', es: '≈ $49/mes', zh: '约 $49/月', ko: '약 $49/월' },
     platforms: ['Windows', 'macOS', 'Linux'],
     details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, cripto', zh: 'Visa/MC、加密货币', ko: 'Visa/MC, 암호화폐' } }
   },
@@ -6618,7 +6619,7 @@ function SiteContent() {
                               <InfoRow icon={Clock} label={t.trial} value={l(offer.details?.freeTrial)} />
                             )}
                             <InfoRow icon={CreditCard} label={t.tariffStart} value={l(offer.tariffStartPrice)} />
-                            {(offer.id === 'ant-dolphin' || offer.catalogExtraFacts?.includes('profiles100Price')) && (
+                            {(offer.id === 'ant-dolphin' || (offer.id === 'ant-gologin' && isActiveLanguage(lang)) || offer.catalogExtraFacts?.includes('profiles100Price')) && (
                               <InfoRow icon={CreditCard} label={l(offer.profilesPriceLabel) || tx({ ru: 'Цена за 100 профилей', en: 'Price for 100 profiles' })} value={l(offer.profiles100Price)} />
                             )}
                             <InfoRow icon={Percent} label={t.rate} value={l(offer.details?.rate)} />
@@ -6813,6 +6814,7 @@ function SiteContent() {
     return <MobileAntidetectGuideArticle offers={OFFERS} language={lang} />;
   }
   if (antidetectOverviewArticle) {
+    if (antidetectOverviewArticle.id === 'guide-antidetect-comparison') return <AntidetectComparisonArticle offers={OFFERS} />;
     return antidetectOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} language={lang} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
   }
 

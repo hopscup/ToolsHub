@@ -16,7 +16,13 @@ export const vpn4gGuideLink = {
   label: { ru: 'Почему VPN не работает на 4G и что делать', en: 'Why VPN does not work on 4G and what to do' },
 };
 
-export const getServiceContextualGuideLinks = offer => [
+const comparisonLink = {
+  href: '/guides/adspower-vs-gologin-vs-multilogin-vs-dolphin-anty',
+  label: { en: 'AdsPower vs GoLogin vs Multilogin vs Dolphin Anty' },
+};
+
+export const getServiceContextualGuideLinks = (offer, language = 'ru') => [
+  ...(language === 'en' && ['ant-adspower', 'ant-gologin', 'ant-multilogin', 'ant-dolphin'].includes(offer.id) ? [comparisonLink] : []),
   ...(serviceContextualGuideLinks[offer.id] || []),
   ...(offer.subCategory === 'VPN' && /\b(?:happ|incy)\b/i.test(JSON.stringify([offer.description, offer.editorial, offer.details])) ? [happRoutingGuideLink] : []),
 ].filter(link => !offer.editorial?.links?.some(item => item.href === link.href));
@@ -36,6 +42,7 @@ export const getSectionContextualGuideLinks = (route, subFilter, language = 'ru'
   ...(route === '/proxy-vpn' && language === 'en' ? [{
     href: '/guides/mobile-ip-airplane-mode', label: { en: 'How to change your IP with airplane mode on a phone and PC' },
   }] : []),
+  ...(language === 'en' && ['/antidetect', '/antidetect/kakoy-vybrat'].includes(route) ? [comparisonLink] : []),
   ...(sectionContextualGuideLinks[route] || []),
   ...(route === '/proxy-vpn' && (subFilter === undefined || subFilter === 'VPN') ? [happRoutingGuideLink, vpn4gGuideLink] : []),
 ];

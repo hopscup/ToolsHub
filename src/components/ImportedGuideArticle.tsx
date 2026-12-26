@@ -34,6 +34,7 @@ export type ArticleBlock =
   | { type: 'code'; label: string; text: string }
   | { type: 'attachment'; label: string; href: string }
   | ({ type: 'video' } & Pick<ComponentProps<typeof ArticleVideo>, 'video' | 'poster'>)
+  | { type: 'serviceCta'; text: string; href: string }
   | { type: 'quickPick'; cards: { title: string; content: InlineSegment[] }[] }
   | { type: 'table'; headers: InlineSegment[][]; rows: InlineSegment[][][] }
   | { type: 'image'; src: string; alt: string; caption: string; width?: number; height?: number; maxWidth?: number };
@@ -297,7 +298,8 @@ export const ImportedGuideArticle = ({
               if (block.type === 'code') return <ImportedCode key={`code-${blockIndex}`} label={block.label} text={block.text} />;
               if (block.type === 'attachment') return <ArticleAttachment key={`attachment-${blockIndex}`} label={block.label} href={block.href} />;
               if (block.type === 'video') return <ArticleVideo key={`video-${blockIndex}`} video={block.video} poster={block.poster} lazyPoster />;
-              if (block.type === 'quickPick') return <div key={blockIndex} data-quick-pick className="mt-6 grid gap-3 md:grid-cols-3">
+              if (block.type === 'serviceCta') return <a key={blockIndex} href={block.href} rel={getExternalLinkRel(block.href)} target="_blank" className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-brand-purple px-6 font-bold text-white">{block.text}</a>;
+              if (block.type === 'quickPick') return <div key={blockIndex} data-quick-pick className={block.cards.length === 4 ? 'mt-6 grid gap-3 md:grid-cols-2' : 'mt-6 grid gap-3 md:grid-cols-3'}>
                 {block.cards.map(card => <section key={card.title} className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
                   <h3 className="text-base font-bold leading-snug text-white">{card.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-white/75"><InlineContent content={card.content} sourceAnchors={sourceAnchors} /></p>

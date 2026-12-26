@@ -34,6 +34,7 @@ export const indexableUrlWhitelist = {
     '/sms-activators/sms-fast', '/sms-activators/herosms', '/account-shop/lachuga-skamera', '/account-shop/apel0sin',
   ],
   en: [
+    '/en/guides/adspower-vs-gologin-vs-multilogin-vs-dolphin-anty',
     '/en/guides/besplatnye-antidetekt-brauzery',
     '/en/guides/antidetekt-na-telefone',
     '/en/guides/kak-nastroit-antidetect-brauzer',
@@ -74,7 +75,7 @@ export const isIndexablePath = path => {
   const normalized = normalizeIndexPath(path);
   const { language, route } = splitLanguage(normalized);
   const guide = guideByRoute.get(route);
-  return guide && language === 'ru' ? guide.indexable !== false : allowed.has(normalized);
+  return guide && language === 'ru' ? !guide.enOnly && guide.indexable !== false : allowed.has(normalized);
 };
 
 export const indexablePaths = [...new Set([...allowed, ...guidePages.filter(page => page.indexable !== false).map(page => `/guides/${page.slug}`)])].filter(isIndexablePath);
@@ -88,12 +89,14 @@ export const getCanonicalPath = path => {
 export const getIndexAlternates = path => {
   if (!isIndexablePath(path)) return [];
   const { route } = splitLanguage(path);
+  if (guideByRoute.get(route)?.enOnly) return [];
   const variants = ['ru', 'en'].map(language => ({ language, path: localizedPath(route, language) })).filter(item => isIndexablePath(item.path));
   return [...variants, { language: 'x-default', path: variants.find(item => item.language === 'ru')?.path || variants[0].path }];
 };
 
 export const getLanguageSwitchPath = (path, language) => {
   const { route } = splitLanguage(path);
+  if (language === 'ru' && guideByRoute.get(route)?.enOnly) return '/guides';
   const exists = existingRoutes.has(route) && (language === 'ru' || !russianOnlyRoutes.has(route));
   return exists ? localizedPath(route, language) : language === 'ru' ? '/' : '/en';
 };

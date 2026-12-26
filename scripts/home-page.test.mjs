@@ -13,7 +13,7 @@ const {OFFERS,HOME_STATS}=await loadOffers({extraNames:['HOME_STATS']}),home=get
 
 test('homepage counts and featured services use live data without modifying the offer order',()=>{
  assert.equal(home.serviceCount,OFFERS.filter(offer=>offer.category!=='Guides').length);
- assert.equal(home.guideCount,guideCatalog.filter(guide=>guide.indexable!==false).length);
+ assert.equal(home.guideCount,guideCatalog.filter(guide=>!guide.enOnly&&guide.indexable!==false).length);
  assert.deepEqual(home.featured.map(offer=>offer.id),homeFeaturedIds);
  assert.deepEqual(homeFeaturedIds,['p6','p3','st-dark','zarub','vpn-all','ant-shardx']);
  const dates=Object.fromEntries(guidePages.map(page=>[page.id,page.datePublished]));
@@ -63,7 +63,7 @@ test('EN homepage and catalogue only list translated guides, including task link
     ...getHomeSelections(OFFERS,'en').guides.map(guide=>'/en'+guide.route),
     ...getHomeTasks('en').flatMap(task=>task.links.map(link=>'/en'+link.href)).filter(url=>expected.has(url)),
   ]);
-  assert.equal(expected.size,6);
+  assert.equal(expected.size,7);
   assert.deepEqual(targets,dir==='en' ? homeTargets : expected);
  }
 });

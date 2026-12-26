@@ -25,7 +25,7 @@ test('EN antidetect cards use the exact approved editorial and SEO copy', () => 
   assert.equal(Object.keys(copyById).length, 19);
   assert.equal(Object.values(copyById).filter(copy => copy.editorial).length, 11);
   assert.doesNotMatch(json, /[\u2013\u2014]/u);
-  assert.equal(createHash('sha256').update(json).digest('hex'), 'e6b780236c9e97163ca0f06d6bbf5ab48540a2d1c82d97051d092d11cef5126f');
+  assert.equal(createHash('sha256').update(json).digest('hex'), '6decf40c489ed582b1bde8008ffca3df80b687c03f7d4df43c7627c718c16a60');
   for (const [id, copy] of Object.entries(copyById)) {
     const page = antidetectPages.find(page => page.id === id);
     assert.ok(copy.title.length <= 60 && copy.description.length <= 160, id);
@@ -47,7 +47,7 @@ test('EN antidetect cards use the exact approved editorial and SEO copy', () => 
 
 test('published HTML for all 19 cards has the new metadata, blocks and EN links, but remains noindex', async () => {
   const sitemap = await collectSitemapUrls({ origin:'https://hopscup.tools', sitemapDir:'dist' });
-  assert.equal(sitemap.length,98);
+  assert.equal(sitemap.length,99);
   for (const [id, copy] of Object.entries(copyById)) for (const locale of locales) {
     const route = `/${locale}/antidetect/${offers[id].slug}`;
     const html = await read(route);
@@ -106,7 +106,7 @@ test('antidetect catalogue facts keep the intended scope', () => {
 
 test('AdsPower and desktop Octo Browser display the existing 100-profile prices on their tiles', () => {
   for (const [id, ru, en] of [
-    ['ant-adspower', '≈ $36-45/мес', '≈ $36-45/mo'],
+    ['ant-adspower', '$36/мес', '$36/mo'],
     ['ant-octo', '≈ €79/мес', '≈ €79/mo'],
   ]) {
     const offer = offers[id];

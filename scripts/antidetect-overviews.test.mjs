@@ -22,7 +22,7 @@ test('ShardX service card links to the detailed review through shared editorial 
   assert.deepEqual(antidetectPages.find(page => page.id === 'ant-shardx').editorial.setupGuide, expected);
   assert.deepEqual(OFFERS.find(offer => offer.id === 'ant-shardx').editorial.setupGuide, expected);
 });
-for (const source of antidetectOverviewArticles) {
+for (const source of antidetectOverviewArticles.filter(page => !page.enOnly)) {
   test(`${source.id}: shared metadata, full content and catalogue route`, () => {
     const page = guidePages.find(page => page.id === source.id);
     assert.equal(page.title.ru, source.seoTitle);
@@ -62,7 +62,7 @@ for (const source of antidetectOverviewArticles) {
 }
 
 test('free comparison table links all nine services and preserves the prompt and ShardX video', () => {
-  const { article } = createAntidetectOverviewContent(antidetectOverviewArticles[0], OFFERS);
+  const { article } = createAntidetectOverviewContent(antidetectOverviewArticles.find(page => page.id === 'guide-free-antidetect'), OFFERS);
   const table = article.blocks.find(block => block.type === 'table');
   assert.equal(table.rows.length, 9);
   const rows = table.rows.map(row => row.map(cell => cell[0].text));
@@ -85,7 +85,7 @@ test('free comparison table links all nine services and preserves the prompt and
 });
 
 test('ShardX table keeps the empty Dolphin storage cell and cross-links both guides', () => {
-  const { article } = createAntidetectOverviewContent(antidetectOverviewArticles[1], OFFERS);
+  const { article } = createAntidetectOverviewContent(antidetectOverviewArticles.find(page => page.id === 'guide-shardx-review'), OFFERS);
   const table = article.blocks.find(block => block.type === 'table');
   assert.equal(table.rows.length, 5);
   assert.equal(table.rows[3][3][0].text, '');
@@ -137,7 +137,7 @@ test('free guide uses approved English copy, fallback canonicals and live referr
     // en-besplatnye-antidetekty.txt + v2, H1 through the button without markup or link notes.
     const copy = body.replace(/<\/(p|h1|h2|h3|li|aside|blockquote|th|td)>/g, ' ').replace(/<[^>]+>/g, '')
       .replaceAll('&#39;', "'").replaceAll('&quot;', '"').trim().replace(/\s+/g, ' ');
-    assert.equal(createHash('sha256').update(copy).digest('hex'), '03418bdeb2c164e0b574578b242d748cd74e2b1b00a3e15663aff6ea18da4cc8');
+    assert.equal(createHash('sha256').update(copy).digest('hex'), '45dd98b2d97adf821ead9707a2a57c8f23ea1b9fba95cf652d8798579683d7a9');
   }
 });
 

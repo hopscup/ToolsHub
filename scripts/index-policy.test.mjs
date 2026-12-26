@@ -12,17 +12,17 @@ import { serviceCategoryRoutes } from '../src/data/servicePresentation.js';
 
 const { OFFERS } = await loadOffers();
 
-test('index policy has the approved 62 RU and 17 EN whitelist entries plus RU guides', () => {
+test('index policy has the approved 62 RU and 18 EN whitelist entries plus RU guides', () => {
   assert.equal(indexableUrlWhitelist.ru.length, 62);
-  assert.equal(indexableUrlWhitelist.en.length, 17);
-  assert.equal(new Set(Object.values(indexableUrlWhitelist).flat()).size, 79);
+  assert.equal(indexableUrlWhitelist.en.length, 18);
+  assert.equal(new Set(Object.values(indexableUrlWhitelist).flat()).size, 80);
   assert.equal(indexablePaths.filter(path => !path.startsWith('/en')).length, 81);
-  assert.equal(indexablePaths.filter(path => path.startsWith('/en')).length, 17);
-  assert.equal(new Set(indexablePaths).size, 98);
+  assert.equal(indexablePaths.filter(path => path.startsWith('/en')).length, 18);
+  assert.equal(new Set(indexablePaths).size, 99);
   for (const path of indexablePaths) assert.equal(isIndexablePath(path), true);
   for (const guide of guidePages) {
     const route = '/guides/' + guide.slug;
-    assert.equal(isIndexablePath(route), guide.indexable !== false);
+    assert.equal(isIndexablePath(route), !guide.enOnly && guide.indexable !== false);
     for (const language of ['en', 'es', 'zh', 'ko']) assert.equal(isIndexablePath('/' + language + route), language === 'en' && Boolean(guide.hasEnglish));
   }
 });

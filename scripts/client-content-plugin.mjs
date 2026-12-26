@@ -7,7 +7,7 @@ import {loadOffers} from './load-offers.mjs';
 const languages = ['ru', 'en', 'es', 'zh', 'ko'];
 const roots = ['OFFERS', 'HOME_STATS', 'OFFER_DESCRIPTION_TRANSLATIONS', 'SEO_LANDING_PAGES', 'SERVICE_PAGE_SEO_BY_ID', 'SECTION_SEO', 'RUNTIME_SEO_TRANSLATIONS'];
 const liveModules = new Set(['indexPolicy', 'servicePresentation', 'contextualGuideLinks', 'homePage']);
-const metadataFields = new Set(['hasEnglish', 'id', 'slug', 'name', 'title', 'description', 'heading', 'intro', 'cover', 'englishCover', 'catalogCover', 'datePublished', 'dateModified', 'indexable']);
+const metadataFields = new Set(['enOnly', 'hasEnglish', 'id', 'slug', 'name', 'title', 'description', 'heading', 'intro', 'cover', 'englishCover', 'catalogCover', 'datePublished', 'dateModified', 'indexable']);
 const metadata = value => Array.isArray(value) ? value.map(metadata) : value && typeof value === 'object'
   ? Object.fromEntries(Object.entries(value).filter(([key]) => metadataFields.has(key))) : value;
 
@@ -108,7 +108,7 @@ export function clientContentPlugin() {
     const languageData = {};
     const services = {};
     const guideMetadata = Object.fromEntries(modules.guidePages.guidePages.map(page => [page.slug,page]));
-    const guideRoutes = modules.guidePages.guidePages.map(({id,slug,hasEnglish,indexable,datePublished,dateModified}) => ({id,slug,hasEnglish,indexable,datePublished,dateModified}));
+    const guideRoutes = modules.guidePages.guidePages.map(({id,slug,hasEnglish,enOnly,indexable,datePublished,dateModified}) => ({id,slug,hasEnglish,enOnly,indexable,datePublished,dateModified}));
     for (const language of languages) {
       languageData[language] = projectLanguage({constants: Object.fromEntries(roots.map(name => [name, name === 'OFFERS' ? data.OFFERS.map(compactOffer) : name === 'SERVICE_PAGE_SEO_BY_ID' ? {} : data[name]])), modules}, language);
       // Keep translation availability for canonical URLs even before guide metadata loads.

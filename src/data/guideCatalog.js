@@ -73,6 +73,7 @@ export const guideCatalog = [
     id: page.id,
     route: `/guides/${page.slug}`,
     hasEnglish: page.hasEnglish,
+    enOnly: page.enOnly,
     title: cardTitles[page.id] || (page.hasEnglish ? page.name : { ru: page.name.ru }),
     description: page.editorial.description,
     cover: page.catalogCover || page.cover,
@@ -85,6 +86,7 @@ export const guideCatalogById = Object.fromEntries(guideCatalog.map((guide) => [
 export const indexableGuideCatalog = guideCatalog.filter(guide => guide.indexable !== false);
 
 export const guideCardMeta = {
+  'guide-antidetect-comparison': { topic: 'antidetect', minutes: 7 },
   'guide-antigravity-windows': { topic: 'ai', minutes: 7 },
   'guide-claude-desktop-proxy': { topic: 'ai', minutes: 5 },
   'guide-happ-routing': { topic: 'proxy', minutes: 5 },

@@ -50,10 +50,11 @@ export const guidePages = [
     },
   })),
   ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle, ...antidetectOverviewArticles].map(article => {
-    const english = englishGuides.get(article.id);
+    const english = article.enOnly ? article : englishGuides.get(article.id);
     const en = english || article;
     return {
       hasEnglish: Boolean(english),
+      enOnly: article.enOnly,
       englishCover: english?.cover,
       id: article.id,
       indexable: true,

@@ -1,0 +1,1142 @@
+{
+  "id": "guide-antidetect-comparison",
+  "slug": "adspower-vs-gologin-vs-multilogin-vs-dolphin-anty",
+  "enOnly": true,
+  "title": "AdsPower vs GoLogin vs Multilogin vs Dolphin Anty: which one to choose",
+  "seoTitle": "AdsPower vs GoLogin vs Multilogin vs Dolphin Anty (2026)",
+  "description": "AdsPower, GoLogin, Multilogin and Dolphin Anty compared: free profiles, prices for 10 to 300 profiles, team costs, refunds and which one I use myself.",
+  "keywords": "adspower vs gologin, gologin vs multilogin, adspower vs multilogin, dolphin anty vs adspower, dolphin anty vs gologin, dolphin anty vs multilogin, antidetect browser comparison",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "cover": {
+    "src": "/article/antidetect-comparison/cover.webp",
+    "previewSrc": "/article/antidetect-comparison/preview.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "AdsPower, GoLogin, Multilogin and Dolphin Anty compared"
+  },
+  "intro": "All four do the same basic job: they keep your accounts in separate browser profiles, each with its own cookies, fingerprint and proxy. The real difference is the price at your number of profiles, the team cost and what happens if you want your money back.",
+  "introParagraphs": [
+    [
+      {
+        "text": "AdsPower",
+        "serviceId": "ant-adspower",
+        "internal": true
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "Dolphin Anty",
+        "serviceId": "ant-dolphin",
+        "internal": true
+      },
+      {
+        "text": " are the two I use most. I tested "
+      },
+      {
+        "text": "GoLogin",
+        "serviceId": "ant-gologin",
+        "internal": true
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "on Android",
+        "href": "/en/antidetect/gologin-mobile"
+      },
+      {
+        "text": ". For "
+      },
+      {
+        "text": "Multilogin",
+        "serviceId": "ant-multilogin",
+        "internal": true
+      },
+      {
+        "text": " I compare its official terms, not my own experience."
+      }
+    ],
+    "Prices checked on official websites: December 2026. AdsPower, GoLogin and Dolphin Anty links are affiliate links, the Multilogin link is not."
+  ],
+  "headingIds": {
+    "Quick pick": "quick-pick",
+    "How much do they cost?": "how-much-do-they-cost",
+    "How much does a team pay?": "how-much-does-a-team-pay",
+    "What is the catch in the free plans?": "what-is-the-catch-in-the-free-plans",
+    "Phones, proxies, payment and refunds": "phones-proxies-payment-and-refunds",
+    "AdsPower": "adspower",
+    "GoLogin": "gologin",
+    "Multilogin": "multilogin",
+    "Dolphin Anty": "dolphin-anty",
+    "AdsPower vs GoLogin": "adspower-vs-gologin",
+    "AdsPower vs Multilogin": "adspower-vs-multilogin",
+    "GoLogin vs Multilogin": "gologin-vs-multilogin",
+    "Dolphin Anty vs AdsPower": "dolphin-anty-vs-adspower",
+    "Dolphin Anty vs GoLogin": "dolphin-anty-vs-gologin",
+    "Is AdsPower safe after the hack?": "is-adspower-safe-after-the-hack",
+    "Do I still need a proxy?": "do-i-still-need-a-proxy",
+    "So which one to choose?": "so-which-one-to-choose"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Quick pick"
+    },
+    {
+      "type": "quickPick",
+      "cards": [
+        {
+          "title": "Most people: AdsPower",
+          "content": [
+            {
+              "text": "The cheapest here for 50 to 300 profiles. 100 profiles cost $36 a month. I prefer it myself."
+            }
+          ]
+        },
+        {
+          "title": "20 profiles, working alone: Dolphin Anty",
+          "content": [
+            {
+              "text": "20 profiles for $10 a month, with the synchronizer and API already included."
+            }
+          ]
+        },
+        {
+          "title": "PC and phone: GoLogin",
+          "content": [
+            {
+              "text": "I tested it on Android and it was convenient. You also get a refund window on your first purchase."
+            }
+          ]
+        },
+        {
+          "title": "A team: Multilogin",
+          "content": [
+            {
+              "text": "100 profiles for $40 a month with no extra charge per person."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How much do they cost?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Monthly price without discounts. I took the same number of profiles for each service where the plan allows it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          {
+            "text": "Profiles"
+          }
+        ],
+        [
+          {
+            "text": "AdsPower"
+          }
+        ],
+        [
+          {
+            "text": "GoLogin"
+          }
+        ],
+        [
+          {
+            "text": "Multilogin"
+          }
+        ],
+        [
+          {
+            "text": "Dolphin Anty"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "Free"
+            }
+          ],
+          [
+            {
+              "text": "2"
+            }
+          ],
+          [
+            {
+              "text": "3"
+            }
+          ],
+          [
+            {
+              "text": "5"
+            }
+          ],
+          [
+            {
+              "text": "3"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "10"
+            }
+          ],
+          [
+            {
+              "text": "$9"
+            }
+          ],
+          [
+            {
+              "text": "$9"
+            }
+          ],
+          [
+            {
+              "text": "$11"
+            }
+          ],
+          [
+            {
+              "text": "$10 for 20"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "20"
+            }
+          ],
+          [
+            {
+              "text": "$12"
+            }
+          ],
+          [
+            {
+              "text": "$19 for 25"
+            }
+          ],
+          [
+            {
+              "text": "$19"
+            }
+          ],
+          [
+            {
+              "text": "$10"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "50"
+            }
+          ],
+          [
+            {
+              "text": "$21"
+            }
+          ],
+          [
+            {
+              "text": "$29"
+            }
+          ],
+          [
+            {
+              "text": "$29"
+            }
+          ],
+          [
+            {
+              "text": "$40"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "100"
+            }
+          ],
+          [
+            {
+              "text": "$36"
+            }
+          ],
+          [
+            {
+              "text": "$39"
+            }
+          ],
+          [
+            {
+              "text": "$40"
+            }
+          ],
+          [
+            {
+              "text": "$89"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "300"
+            }
+          ],
+          [
+            {
+              "text": "$86"
+            }
+          ],
+          [
+            {
+              "text": "$99"
+            }
+          ],
+          [
+            {
+              "text": "$89"
+            }
+          ],
+          [
+            {
+              "text": "$159"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "For 20 profiles, Dolphin is the best deal. After that it gets expensive fast: each extra 10 profiles on Starter add $10 a month, and 100 profiles already cost $89."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "If you pay for a year, AdsPower and GoLogin take 50% off, Dolphin 40% and Multilogin 30%. I would not start with a year. Pay for one month and see if it works for you."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How much does a team pay?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Say there are three of you and you need 100 profiles."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          {
+            "text": "Service"
+          }
+        ],
+        [
+          {
+            "text": "100 profiles, 3 people"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "Multilogin"
+            }
+          ],
+          [
+            {
+              "text": "$40 a month"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "AdsPower"
+            }
+          ],
+          [
+            {
+              "text": "$46 a month"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "GoLogin"
+            }
+          ],
+          [
+            {
+              "text": "$59 a month"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Dolphin Anty"
+            }
+          ],
+          [
+            {
+              "text": "$109 a month"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Multilogin does not charge per person on its Business plan. AdsPower adds $5 for each extra member, GoLogin and Dolphin add $10."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What is the catch in the free plans?"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "AdsPower:",
+            "strong": true
+          },
+          {
+            "text": " 2 profiles, no team members and no sync between computers."
+          }
+        ],
+        [
+          {
+            "text": "GoLogin:",
+            "strong": true
+          },
+          {
+            "text": " 3 profiles with no time limit, but no API and no cloud launches."
+          }
+        ],
+        [
+          {
+            "text": "Multilogin:",
+            "strong": true
+          },
+          {
+            "text": " 5 profiles, but all of them are deleted if you do not start any for 7 days in a row. Support cannot restore them."
+          }
+        ],
+        [
+          {
+            "text": "Dolphin Anty:",
+            "strong": true
+          },
+          {
+            "text": " 3 profiles and up to 20 new ones a month. Deleted profiles count too."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Need more free profiles? Here are "
+        },
+        {
+          "text": "all the free antidetect browsers",
+          "href": "/en/guides/besplatnye-antidetekt-brauzery"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Phones, proxies, payment and refunds"
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          {
+            "text": ""
+          }
+        ],
+        [
+          {
+            "text": "AdsPower"
+          }
+        ],
+        [
+          {
+            "text": "GoLogin"
+          }
+        ],
+        [
+          {
+            "text": "Multilogin"
+          }
+        ],
+        [
+          {
+            "text": "Dolphin Anty"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "Computer"
+            }
+          ],
+          [
+            {
+              "text": "Windows, macOS, Linux"
+            }
+          ],
+          [
+            {
+              "text": "Windows, macOS, Linux"
+            }
+          ],
+          [
+            {
+              "text": "Windows, macOS, Linux"
+            }
+          ],
+          [
+            {
+              "text": "Windows, macOS, Linux"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Phone"
+            }
+          ],
+          [
+            {
+              "text": "Android and iPhone apps, the iPhone app opens only iOS profiles"
+            }
+          ],
+          [
+            {
+              "text": "Android and iPhone apps"
+            }
+          ],
+          [
+            {
+              "text": "cloud Android phones"
+            }
+          ],
+          [
+            {
+              "text": "no app"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxy traffic in the plan"
+            }
+          ],
+          [
+            {
+              "text": "no"
+            }
+          ],
+          [
+            {
+              "text": "paid extra"
+            }
+          ],
+          [
+            {
+              "text": "1 to 5 GB a month"
+            }
+          ],
+          [
+            {
+              "text": "no"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Payment"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Refund"
+            }
+          ],
+          [
+            {
+              "text": "no refunds"
+            }
+          ],
+          [
+            {
+              "text": "7 days, 14 in the EU and US"
+            }
+          ],
+          [
+            {
+              "text": "for outages, the rest is up to them"
+            }
+          ],
+          [
+            {
+              "text": "for outages, the rest is up to them"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "GoLogin refunds only the first purchase, not renewals, and may refuse if you paid with crypto. Multilogin does not accept PayPal or American Express."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "AdsPower"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try AdsPower",
+      "serviceId": "ant-adspower"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "My main antidetect browser together with Dolphin. When you open a profile, it shows the IP and location right away, so you do not need a separate website for a basic check."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "The lowest price of the four for 50 to 300 profiles."
+          }
+        ],
+        [
+          {
+            "text": "Chrome and Firefox engines."
+          }
+        ],
+        [
+          {
+            "text": "Synchronizer and no-code automation (RPA)."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "No refunds after you pay. Try the free plan first."
+          }
+        ],
+        [
+          {
+            "text": "In January 2025 hackers replaced a crypto wallet extension inside AdsPower. More on that below."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "GoLogin"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try GoLogin",
+      "serviceId": "ant-gologin"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I tested it on Android, and it is the most convenient antidetect I have used directly from a phone. Profiles are stored in the cloud, so you can start on a PC and continue on your phone."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Apps for Android and iPhone."
+          }
+        ],
+        [
+          {
+            "text": "A 7-day trial with paid features."
+          }
+        ],
+        [
+          {
+            "text": "The clearest refund rules of the four."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Plenty of negative reviews, so test your own tasks during the trial."
+          }
+        ],
+        [
+          {
+            "text": "These are browser profiles: you cannot install Android apps inside them."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Multilogin"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Visit Multilogin",
+      "serviceId": "ant-multilogin"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "It used to be the expensive one. Now 100 profiles cost $40 a month, about the same as GoLogin, and a team does not pay per person."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Unlimited team members on the Business plan."
+          }
+        ],
+        [
+          {
+            "text": "Cloud Android phones next to browser profiles."
+          }
+        ],
+        [
+          {
+            "text": "Some proxy traffic is included in paid plans."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Free profiles are deleted after 7 days without a launch."
+          }
+        ],
+        [
+          {
+            "text": "For 10 to 20 simple accounts you overpay compared with Dolphin or AdsPower."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Dolphin Anty"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Dolphin Anty",
+      "serviceId": "ant-dolphin"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The second browser I use all the time. It is not magic, but it handles most of my work: Gmail, Twitter, Discord, Telegram."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "20 profiles for $10 a month."
+          }
+        ],
+        [
+          {
+            "text": "Synchronizer, scenario builder and API already on the cheapest paid plan."
+          }
+        ],
+        [
+          {
+            "text": "Works with AI agents through MCP."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "100 profiles cost more than twice as much as in AdsPower."
+          }
+        ],
+        [
+          {
+            "text": "No team members on Starter, you need Base for $89."
+          }
+        ],
+        [
+          {
+            "text": "No phone app."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "AdsPower vs GoLogin"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "For 10 profiles the price is the same: $9 a month. For 100 profiles AdsPower is $3 cheaper. Take AdsPower for everyday work on a PC, and GoLogin if you want a refund option or often work from your phone. AdsPower has phone apps too, but on iPhone it opens only iOS profiles."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "AdsPower vs Multilogin"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "If you work alone, AdsPower is cheaper up to 300 profiles. At 500 it is the other way round: $126 against $115. With a team of three and 100 profiles, Multilogin already costs less: $40 against $46."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "GoLogin vs Multilogin"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "At 100 profiles they cost almost the same: $39 and $40. GoLogin has phone apps and accepts PayPal. Multilogin has cloud Android phones and does not charge for team members."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Dolphin Anty vs AdsPower"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "For 20 profiles Dolphin is cheaper: $10 against $12. At 50 profiles AdsPower costs about half as much: $21 against $40. I keep both, but for a large number of profiles I would take AdsPower."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Dolphin Anty vs GoLogin"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "For 20 profiles take Dolphin: $10 against $19 for 25 profiles in GoLogin. From 50 profiles GoLogin is cheaper, and it works on a phone."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Is AdsPower safe after the hack?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "From January 21 to 24, 2025, hackers replaced a crypto wallet extension that users downloaded inside AdsPower. According to "
+        },
+        {
+          "text": "Halborn",
+          "href": "https://www.halborn.com/blog/post/explained-the-adspower-hack-january-2025"
+        },
+        {
+          "text": ", about $4.7 million was stolen from five wallets. AdsPower replaced the extension and reported it to the police in Singapore."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I still use AdsPower. But the lesson works for any antidetect browser: do not keep a wallet with serious money inside a browser profile. Use a hardware wallet for that."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Do I still need a proxy?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Yes. An antidetect browser changes the fingerprint, not the IP. If ten profiles go online from one home IP, a website can link them. Give each account its own proxy."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Which proxies to choose for accounts",
+          "href": "/en/proxy-vpn/luchshie-proksi"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "How to set up an antidetect profile without leaks",
+          "href": "/en/guides/kak-nastroit-antidetect-brauzer"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "So which one to choose?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Need 2 or 3 profiles: take any free plan except Multilogin, unless you open it every week."
+          }
+        ],
+        [
+          {
+            "text": "Need about 20 and work alone: Dolphin Anty for $10."
+          }
+        ],
+        [
+          {
+            "text": "Need 50 to 300: AdsPower."
+          }
+        ],
+        [
+          {
+            "text": "Work from a phone too: GoLogin."
+          }
+        ],
+        [
+          {
+            "text": "Work as a team: compare Multilogin and AdsPower, they are the cheapest here."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Whatever you choose, start with the free plan or one month. Test it on your own websites first."
+        }
+      ]
+    }
+  ]
+}

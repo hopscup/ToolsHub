@@ -40,7 +40,7 @@
             { "text": "GoLogin", "serviceId": "ant-gologin", "internal": true },
             { "text": " and " },
             { "text": "Dolphin Anty", "serviceId": "ant-dolphin", "internal": true },
-            { "text": " give 3. No card needed. Profiles live in your account, so you can open them on another PC." }
+            { "text": " give 3. No card needed. AdsPower does not sync free profiles between computers, so use them on the same PC." }
           ]
         },
         {
@@ -172,7 +172,7 @@
             { "text": "no time limit, basic features" }
           ],
           [
-            { "text": "from about $24 a month" }
+            { "text": "from $9 a month" }
           ]
         ],
         [
@@ -254,6 +254,14 @@
       "type": "paragraph",
       "content": [
         { "text": "So it all depends on the task. If you have 3 accounts, say on YouTube, free plans are more than enough. If you have a team and several hundred accounts, that is a different story." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "text": "Prices for 10 to 300 profiles: " },
+        { "text": "AdsPower vs GoLogin vs Multilogin vs Dolphin Anty", "href": "/en/guides/adspower-vs-gologin-vs-multilogin-vs-dolphin-anty" },
+        { "text": "." }
       ]
     },
     {

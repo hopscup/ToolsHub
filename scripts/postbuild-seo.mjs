@@ -81,6 +81,9 @@ const catalogFor = language => language.code === 'en' ? englishCatalog : OFFERS;
 const homeFor = language => language.code === 'en' ? englishHome : home;
 const collectionItems = (section, language) => {
   const items = Array.isArray(section.items) ? section.items : section.items?.[language.code] || section.items?.en || [];
+  if (section.route === '/guides' && language.code === 'en') {
+    return indexableGuideCatalog.filter(guide => isGuideVisible(guide, 'en')).map(guide => guide.title.en);
+  }
   if (language.code !== 'en' || section.subFilter === 'USDTQR') return items;
   if (section.route === '/account-shop') return englishCatalog.filter(offer => offer.category === 'Stores').map(offer => offer.name);
   if (section.route === '/vps') return englishCatalog.filter(offer => offer.category === 'VPS').map(offer => offer.name);
@@ -589,8 +592,8 @@ const sections = [
       zh: ['可以从换 IP 和 Gmail 转发指南开始。', '账号农场指南涵盖邮箱、代理和反检测。', '加密货币指南帮助处理 UID、地址和验证。'],
       ko: ['IP 변경과 Gmail 포워딩 가이드부터 시작할 수 있습니다.', '계정 팜 가이드는 이메일, 프록시, 안티디텍트를 다룹니다.', '암호화폐 가이드는 UID, 주소, 인증에 도움이 됩니다.'],
     },
-    items: indexableGuideCatalog.map((guide) => guide.title.ru),
-    serviceLinks: Object.fromEntries(indexableGuideCatalog.map((guide) => [guide.title.ru, guide.route])),
+    items: indexableGuideCatalog.filter(guide => !guide.enOnly).map((guide) => guide.title.ru),
+    serviceLinks: Object.fromEntries(indexableGuideCatalog.filter(guide => !guide.enOnly).map((guide) => [guide.title.ru, guide.route])),
   },
 ];
 
@@ -1748,6 +1751,7 @@ const renderGuideBlocks = (blocks, headingIds = {}) => {
       const thumbnail = poster ? `<a href="${escapeHtml(video.url)}" rel="noopener noreferrer"><img src="${escapeHtml(poster.src)}" alt="${escapeHtml(poster.alt)}" width="${poster.width}" height="${poster.height}" loading="lazy" /></a>` : '';
       return `<figure data-article-video>${thumbnail}<figcaption>${renderLink({ href: video.url, label: video.caption })}</figcaption></figure>`;
     }
+    if (block.type === 'serviceCta') return `<p>${renderLink({ href: block.href, label: block.text })}</p>`;
     if (block.type === 'quickPick') return `<div data-quick-pick>${block.cards.map(card => `<section><h3>${escapeHtml(card.title)}</h3><p>${inline(card.content)}</p></section>`).join('')}</div>`;
     if (block.type === 'table') return `<div style="overflow-x:auto"><table class="w-full border-collapse text-left text-sm leading-6"><thead><tr>${block.headers.map(cell => `<th scope="col" class="border-b border-white/10 px-4 py-3">${inline(cell)}</th>`).join('')}</tr></thead><tbody>${block.rows.map(row => `<tr>${row.map(cell => `<td class="border-b border-white/10 px-4 py-3 align-top">${inline(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     if (block.type === 'heading') {
@@ -1904,7 +1908,7 @@ const renderServiceContent = (offer, language, metaDescription, introduction) =>
     }).join('')}
     ${groups.map(group => `<section data-service-group="${group.key}">${heading(group.heading)}<ul>${group.items.map(text => `<li>${richText(text)}</li>`).join('')}</ul></section>`).join('')}
     ${!localizedLinks && offer.editorial?.setupGuide ? `<p data-setup-guide>${renderLink({ href: `${language.prefix}${offer.editorial.setupGuide.href}`, label: value(offer.editorial.setupGuide.label) })}</p>` : ''}
-    ${getServiceContextualGuideLinks(offer).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
+    ${getServiceContextualGuideLinks(offer, language.code).map(item => `<p>${renderLink({ href: `${language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
     ${offer.details?.targetAudience && !isServiceMetaDescription(value(offer.details.targetAudience), metaDescription) ? `<section>${heading(ru ? 'Для кого' : 'Who it is for')}<p>${escapeHtml(value(offer.details.targetAudience))}</p></section>` : ''}
     ${value(offer.editorial?.verdict) && !isServiceMetaDescription(value(offer.editorial.verdict), metaDescription) ? `<section>${heading(ru ? 'Если коротко' : localizedLinks ? 'Verdict' : 'In short')}${splitServiceParagraphs(value(offer.editorial.verdict)).map(text => `<p>${richText(text)}</p>`).join('')}</section>` : ''}
     ${getServiceEditorialLinks(offer, language.code).map(item => `<p>${renderLink({ href: `${localizedLinks ? '/en' : language.prefix}${item.href}`, label: value(item.label) })}</p>`).join('')}
@@ -2216,6 +2220,7 @@ const replaceRootContent = (html, section, language) =>
 
 const setupGuides = { ru: getSetupGuide(OFFERS, false), en: getSetupGuide(OFFERS, true) };
 const englishGuideContent = {
+  ...Object.fromEntries(antidetectOverviewArticles.filter(page => page.enOnly).map(page => [page.id, linkedGuideContent[page.id]])),
   [mobileAntidetectArticle.id]: createMobileAntidetectContent(OFFERS, 'en'),
   [freeAntidetectArticle.id]: createAntidetectOverviewContent(freeAntidetectArticle, OFFERS, 'en'),
 };
@@ -2298,6 +2303,7 @@ const defaultLanguage = languages.find((language) => language.code === 'ru');
 await Promise.all(
   languages.flatMap((language) =>
     indexablePages.map(async (section) => {
+      if (language.code === 'ru' && guidePages.some(page => page.enOnly && page.id === section.id)) return;
       const pagePath = localizedPath(section, language);
       const routeDir = path.join(distDir, pagePath);
       await mkdir(routeDir, { recursive: true });
