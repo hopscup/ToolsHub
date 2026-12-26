@@ -103,6 +103,7 @@
     },
     {
       "name": "Residential",
+      "guide": { "href": "/en/guides/cheapest-residential-proxies", "label": "Prices for 1 GB and 10 GB: cheapest residential proxies." },
       "price": "usually $1.5-3.5 per GB",
       "text": "They look like a home internet connection. Handy when you need high trust, but the profile is not open all the time and does not use many gigabytes."
     },

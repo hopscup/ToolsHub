@@ -9,7 +9,8 @@ import setupEnglish from './antidetectSetupEnglish.json' with { type: 'json' };
 import { antidetectSetupMeta } from './antidetectSetupContent.js';
 import { accountFarmArticle } from './accountFarmContent.js';
 import { guideRefreshMeta } from './guideRefreshContent.js';
-import { antidetectOverviewArticles, freeAntidetectEnglish } from './antidetectOverviewContent.js';
+import { serviceOverviewArticles } from './serviceOverviewArticles.js';
+import { freeAntidetectEnglish } from './antidetectOverviewContent.js';
 import { virtualNumberArticle } from './virtualNumberContent.js';
 import { rfNumbersArticle } from './rfNumbersContent.js';
 import { happRoutingArticle } from './happRoutingContent.js';
@@ -49,7 +50,7 @@ export const guidePages = [
       verdict: { ru: '', en: '' },
     },
   })),
-  ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle, ...antidetectOverviewArticles].map(article => {
+  ...[vpn4gArticle, happRoutingArticle, a6apiArticle, mobileAntidetectArticle, aiSubscriptionsArticle, youtubeFarmArticle, rfNumbersArticle, virtualNumberArticle, ...serviceOverviewArticles].map(article => {
     const english = article.enOnly ? article : englishGuides.get(article.id);
     const en = english || article;
     return {

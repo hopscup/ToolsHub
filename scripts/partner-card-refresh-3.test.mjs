@@ -23,8 +23,8 @@ const snapshot = {
     "ant-shardx": "3a99a06a80a74fc9433906f81eadf72863ee794750403b4793ccfe1b9b78d7b4",
     "bot-lachuga": "956f17ae9ffb52e074f9328ca338f67f4ddb9308794f18c2e4574c2e5992a8a8"
   },
-  "others": "2893ffbd4b528e7a44d370e3146f4d57100825c5266a2e597d4a9dec0f0f443f",
-  "guideDates": "093506b047340e36a6530bb1660c115a5f2f422b73a657dc0fd7db2452428cb4",
+  "others": "ecfa21cebf4572d7549ad76ef279536a6e95415d285585a065c25a066e5b7844",
+  "guideDates": "7660f574ca9d76bf89a6f9b88a7d742f29533fabe10099bf5c189bb6ef5d9a3b",
   "headings": [
     {
       "route": "/account-shop/lachuga-skamera",

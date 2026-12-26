@@ -250,6 +250,7 @@ export const ProxyGuideArticle = ({ offers, english }: { offers: {id: string}[];
                   <p className="mt-4 text-sm font-medium leading-6 text-white/55">
                     {type.href ? <>{type.text.split(type.linkText)[0]}<a href={type.href} className="font-bold text-brand-purple underline underline-offset-4">{type.linkText}</a>{type.text.split(type.linkText)[1]}</> : type.text}
                   </p>
+                  {type.guide && <a href={type.guide.href} className="mt-3 block text-sm font-bold text-brand-purple underline underline-offset-4">{type.guide.label}</a>}
                 </div>
               ))}
             </div>

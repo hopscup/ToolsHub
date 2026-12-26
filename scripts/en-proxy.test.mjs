@@ -27,7 +27,7 @@ test('proxy heads use the exact approved titles and descriptions, with no change
   assert.equal(createHash('sha256').update(json).digest('hex'),'ed9b55da1b9d0d84f4ef03b7d630d72a7561b82480f46811f4cb7934715daa8e');
   const origin = 'https://hopscup.tools';
   const urls = await collectSitemapUrls({origin,sitemapDir:'dist'});
-  assert.equal(urls.length,99);
+  assert.equal(urls.length,101);
   for (const [id,copy] of Object.entries(copyById)) for (const language of languages) {
     const route = `/${language}/proxy-vpn/${offers[id].slug}`;
     const page = await read(route);

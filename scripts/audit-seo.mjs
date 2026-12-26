@@ -35,7 +35,8 @@ import {getMobileProxyComparison} from '../src/data/mobileProxyComparison.js';
 import { claudeRecoveryArticle } from '../src/data/claudeRecoveryArticle.js';
 import { claudeGuideArticle } from '../src/data/claudeGuideArticle.js';
 import { accountFarmArticle, createAccountFarmContent } from '../src/data/accountFarmContent.js';
-import { antidetectOverviewArticles, createAntidetectOverviewContent } from '../src/data/antidetectOverviewContent.js';
+import { serviceOverviewArticles } from '../src/data/serviceOverviewArticles.js';
+import { createAntidetectOverviewContent } from '../src/data/antidetectOverviewContent.js';
 import { virtualNumberArticle, createVirtualNumberContent } from '../src/data/virtualNumberContent.js';
 import { rfNumbersArticle, createRfNumbersContent } from '../src/data/rfNumbersContent.js';
 import { happRoutingArticle, createHappRoutingContent } from '../src/data/happRoutingContent.js';
@@ -257,7 +258,7 @@ const checkArticleContent = (html, route, localizedRoute) => {
     const prefix = localizedRoute.slice(0, -route.length);
     if (!html.includes(`href="${prefix}/guides/${aiSubscriptionsArticle.slug}"`)) errors.push(`Missing subscriptions guide landing link: ${localizedRoute}`);
   }
-  const overview = antidetectOverviewArticles.find(article => `/guides/${article.slug}` === route);
+  const overview = serviceOverviewArticles.find(article => `/guides/${article.slug}` === route);
   if (overview) {
     const { article, checklist } = createAntidetectOverviewContent(overview, OFFERS, localizedRoute !== route ? 'en' : 'ru');
     const content = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || '';

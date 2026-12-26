@@ -26,6 +26,8 @@ const loadCatalogToolsDialogs = createPreloader(() => importWithRecovery(() => i
 const ServiceModal = lazy(loadServiceModal);
 let initialServiceModal:typeof import('./components/ServiceModal').ServiceModal|undefined;
 const CatalogToolsDialogs = lazy(loadCatalogToolsDialogs);
+const SmsAlternativesArticle = lazy(() => importWithRecovery(() => import('./components/SmsAlternativesArticle')));
+const ResidentialProxiesArticle = lazy(() => importWithRecovery(() => import('./components/ResidentialProxiesArticle')));
 const AntidetectComparisonArticle = lazy(() => importWithRecovery(() => import('./components/AntidetectComparisonArticle')));
 const FreeAntidetectGuideArticle = lazy(() => importWithRecovery(() => import('./components/FreeAntidetectGuideArticle')).then(module => ({default: module.FreeAntidetectGuideArticle})));
 const ShardxReviewGuideArticle = lazy(() => importWithRecovery(() => import('./components/ShardxReviewGuideArticle')).then(module => ({default: module.ShardxReviewGuideArticle})));
@@ -55,7 +57,7 @@ const MobileAntidetectGuideArticle = lazy(() => importWithRecovery(() => import(
 import { mobileAntidetectArticle } from './data/mobileAntidetectContent.js';
 import { isIndexablePath, getCanonicalPath, getIndexAlternates, getLanguageSwitchPath, absoluteIndexUrl } from './data/indexPolicy.js';
 import { getServiceContextualGuideLinks, getSectionContextualGuideLinks } from './data/contextualGuideLinks.js';
-import { antidetectOverviewArticles } from './data/antidetectOverviewContent.js';
+import { serviceOverviewArticles } from './data/serviceOverviewArticles.js';
 const OtcKycGuideArticle = lazy(() => importWithRecovery(() => import('./components/OtcKycGuideArticle')).then(module => ({default: module.OtcKycGuideArticle})));
 const ExchangeUidsGuideArticle = lazy(() => importWithRecovery(() => import('./components/ExchangeUidsGuideArticle')).then(module => ({default: module.ExchangeUidsGuideArticle})));
 const AntidetectSetupGuideArticle = lazy(() => importWithRecovery(() => import('./components/AntidetectSetupGuideArticle')).then(module => ({default: module.AntidetectSetupGuideArticle})));
@@ -2085,7 +2087,7 @@ const OFFERS: Offer[] = ([
     description: GUIDE_PAGE_BY_ID[virtualNumberArticle.id].editorial.description,
     url: `/guides/${virtualNumberArticle.slug}`,
   },
-  ...antidetectOverviewArticles.map(article => ({
+  ...serviceOverviewArticles.map(article => ({
     id: article.id,
     category: 'Guides' as const,
     name: guideCatalogById[article.id].title.ru,
@@ -2997,7 +2999,7 @@ const OFFERS: Offer[] = ([
     tariffStartPrice: { ru: 'от $9/мес', en: 'from $9/mo', es: 'desde ≈ $9.9/mes', zh: '约 $9.9/月起', ko: '약 $9.9/월부터' },
     profiles100Price: { ru: '$36/мес', en: '$36/mo', es: '≈ $36-45/mes', zh: '约 $36-45/月', ko: '약 $36-45/월' },
     catalogExtraFacts: ['profiles100Price'],
-    platforms: ['Windows', 'macOS', 'Linux'],
+    platforms: ['Windows', 'macOS', 'Linux', 'Android', 'iOS'],
     details: { paymentMethods: { ru: 'Visa/MC, Крипта', en: 'Visa/MC, Crypto', es: 'Visa/MC, Crypto', zh: 'Visa/MC, Crypto', ko: 'Visa/MC, Crypto' } }
   },
   {
@@ -6305,7 +6307,7 @@ function SiteContent() {
       || isExchangeUidsGuideArticlePath()
       || isAntidetectSetupGuideArticlePath()
       || isDiscordTokenGuideArticlePath()
-      || antidetectOverviewArticles.some(article => stripLanguagePrefix(window.location.pathname) === `/guides/${article.slug}`)
+      || serviceOverviewArticles.some(article => stripLanguagePrefix(window.location.pathname) === `/guides/${article.slug}`)
       || stripLanguagePrefix(window.location.pathname) === `/guides/${virtualNumberArticle.slug}`
       || stripLanguagePrefix(window.location.pathname) === `/guides/${rfNumbersArticle.slug}`
       || stripLanguagePrefix(window.location.pathname) === `/guides/${happRoutingArticle.slug}`
@@ -6788,7 +6790,7 @@ function SiteContent() {
   if (stripLanguagePrefix(window.location.pathname) === `/guides/${claudeRecoveryArticle.slug}`) {
     return <ClaudeRecoveryGuideArticle />;
   }
-  const antidetectOverviewArticle = antidetectOverviewArticles.find(article => stripLanguagePrefix(window.location.pathname) === `/guides/${article.slug}`);
+  const serviceOverviewArticle = serviceOverviewArticles.find(article => stripLanguagePrefix(window.location.pathname) === `/guides/${article.slug}`);
   if (stripLanguagePrefix(window.location.pathname) === `/guides/${virtualNumberArticle.slug}`) {
     return <VirtualNumberGuideArticle offers={OFFERS} />;
   }
@@ -6813,9 +6815,11 @@ function SiteContent() {
   if (stripLanguagePrefix(window.location.pathname) === `/guides/${mobileAntidetectArticle.slug}`) {
     return <MobileAntidetectGuideArticle offers={OFFERS} language={lang} />;
   }
-  if (antidetectOverviewArticle) {
-    if (antidetectOverviewArticle.id === 'guide-antidetect-comparison') return <AntidetectComparisonArticle offers={OFFERS} />;
-    return antidetectOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} language={lang} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
+  if (serviceOverviewArticle) {
+    if (serviceOverviewArticle.id === 'guide-sms-activate-alternatives') return <SmsAlternativesArticle offers={OFFERS} />;
+    if (serviceOverviewArticle.id === 'guide-cheapest-residential-proxies') return <ResidentialProxiesArticle offers={OFFERS} />;
+    if (serviceOverviewArticle.id === 'guide-antidetect-comparison') return <AntidetectComparisonArticle offers={OFFERS} />;
+    return serviceOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} language={lang} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
   }
 
   if (stripLanguagePrefix(window.location.pathname) === '/guides/zarubezhnaya-karta-s-popolneniem-rublyami') {
@@ -6845,7 +6849,7 @@ function SiteContent() {
           || offer.id === aiSubscriptionsArticle.id
           || offer.id === a6apiArticle.id
           || offer.id === mobileAntidetectArticle.id
-          || antidetectOverviewArticles.some(article => article.id === offer.id)
+          || serviceOverviewArticles.some(article => article.id === offer.id)
           || offer.id === 'guide-mobile-ip'
           || offer.id === 'guide-claude-recovery'
           || offer.id === 'guide-claude-russia'

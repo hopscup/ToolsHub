@@ -37,8 +37,8 @@ test('rebrand leaves all remaining author sections and the antidetect GitHub lin
  assert.equal(antidetect.editorial.setupGuide.href,'/guides/shardx-obzor');
  assert.ok(antidetect.editorial.description.ru.startsWith('ShardX это полностью бесплатный антидетект от одноимённого прокси-сервиса ShardX, раньше он назывался ProxyShard.'));
  for(const offer of [proxy,antidetect])assert.equal(offer.editorial.dateModified,'2026-11-19');
- assert.equal(hash(guidePages.map(page=>({id:page.id,datePublished:page.datePublished,dateModified:page.dateModified}))),'093506b047340e36a6530bb1660c115a5f2f422b73a657dc0fd7db2452428cb4');
- assert.equal(indexablePaths.length,99);
+ assert.equal(hash(guidePages.map(page=>({id:page.id,datePublished:page.datePublished,dateModified:page.dateModified}))),'7660f574ca9d76bf89a6f9b88a7d742f29533fabe10099bf5c189bb6ef5d9a3b');
+ assert.equal(indexablePaths.length,101);
 });
 test('every guide introduces the proxy former name once and preserves later short mentions',async()=>{
  for(const route of ['/guides/account-farm','/guides/besplatnye-antidetekt-brauzery','/guides/shardx-obzor','/guides/virtualnyj-nomer-dlya-registracii','/guides/youtube-ferma','/guides/claude-iz-rossii-bez-bana','/guides/kak-nastroit-antidetect-brauzer','/proxy-vpn/luchshie-proksi']){

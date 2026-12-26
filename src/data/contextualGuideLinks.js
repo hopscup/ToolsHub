@@ -16,12 +16,22 @@ export const vpn4gGuideLink = {
   label: { ru: 'Почему VPN не работает на 4G и что делать', en: 'Why VPN does not work on 4G and what to do' },
 };
 
+const smsGuide = {
+  href: '/guides/sms-activate-alternatives',
+  label: { en: 'SMS-Activate alternatives compared' },
+};
+const residentialGuide = {
+  href: '/guides/cheapest-residential-proxies',
+  label: { en: 'Cheapest residential proxies per GB' },
+};
 const comparisonLink = {
   href: '/guides/adspower-vs-gologin-vs-multilogin-vs-dolphin-anty',
   label: { en: 'AdsPower vs GoLogin vs Multilogin vs Dolphin Anty' },
 };
 
 export const getServiceContextualGuideLinks = (offer, language = 'ru') => [
+  ...(language === 'en' && ['sms-hero', 'sms-fast', 'sms-pool', 'sms-grizzly', 'sms-tiger', 'sms-365', 'sms-numera'].includes(offer.id) ? [smsGuide] : []),
+  ...(language === 'en' && ['p1', 'p3', 'p4', 'p9', 'p8', 'p7', 'p10'].includes(offer.id) ? [residentialGuide] : []),
   ...(language === 'en' && ['ant-adspower', 'ant-gologin', 'ant-multilogin', 'ant-dolphin'].includes(offer.id) ? [comparisonLink] : []),
   ...(serviceContextualGuideLinks[offer.id] || []),
   ...(offer.subCategory === 'VPN' && /\b(?:happ|incy)\b/i.test(JSON.stringify([offer.description, offer.editorial, offer.details])) ? [happRoutingGuideLink] : []),
@@ -39,7 +49,8 @@ export const sectionContextualGuideLinks = {
 };
 
 export const getSectionContextualGuideLinks = (route, subFilter, language = 'ru') => [
-  ...(route === '/proxy-vpn' && language === 'en' ? [{
+  ...(route === '/sms-activators' && language === 'en' ? [smsGuide] : []),
+  ...(route === '/proxy-vpn' && language === 'en' ? [residentialGuide, {
     href: '/guides/mobile-ip-airplane-mode', label: { en: 'How to change your IP with airplane mode on a phone and PC' },
   }] : []),
   ...(language === 'en' && ['/antidetect', '/antidetect/kakoy-vybrat'].includes(route) ? [comparisonLink] : []),

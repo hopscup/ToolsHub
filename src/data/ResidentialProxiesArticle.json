@@ -1,0 +1,1123 @@
+{
+  "id": "guide-cheapest-residential-proxies",
+  "slug": "cheapest-residential-proxies",
+  "enOnly": true,
+  "title": "Cheapest residential proxies: what 1 GB and 10 GB really cost",
+  "seoTitle": "Cheapest residential proxies per GB in 2026 | Hopscup",
+  "description": "Cheapest residential proxies compared by the price of 1 GB and 10 GB, not by the \"from\" price. Seven services, traffic expiry, trials, crypto and PayPal.",
+  "keywords": "cheapest residential proxies, cheap residential proxies, cheapest residential proxies per gb, residential proxies pay as you go, residential proxies free trial, cheap residential proxies crypto",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "cover": {
+    "src": "/article/cheapest-residential-proxies/cover.webp",
+    "previewSrc": "/article/cheapest-residential-proxies/preview.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Cheapest residential proxies compared by the price of 1 GB"
+  },
+  "intro": "Almost every proxy website says \"from $1 per GB\". Then you open the price list and see that this price starts at 10,000 GB.",
+  "introParagraphs": [
+    "So I compared what a regular person pays: the price of 1 GB and 10 GB. I also checked whether the traffic expires and how you can pay.",
+    "Prices checked on official websites: December 2026, without promo codes. Links to the services are affiliate links."
+  ],
+  "headingIds": {
+    "Quick pick": "quick-pick",
+    "How much do 1 GB and 10 GB cost?": "how-much-do-1-gb-and-10-gb-cost",
+    "Why \"from $1 per GB\" means nothing": "why-from-1-per-gb-means-nothing",
+    "ShardX": "shardx",
+    "ProxyWing": "proxywing",
+    "Proxy-Seller": "proxy-seller",
+    "NodeMaven": "nodemaven",
+    "Webshare": "webshare",
+    "Proxys World": "proxys-world",
+    "IPRoyal": "iproyal",
+    "Are there free residential proxies?": "are-there-free-residential-proxies",
+    "Maybe you do not need residential proxies at all": "maybe-you-do-not-need-residential-proxies-at-all",
+    "How to use less traffic": "how-to-use-less-traffic",
+    "So which one to choose?": "so-which-one-to-choose"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Quick pick"
+    },
+    {
+      "type": "quickPick",
+      "cards": [
+        {
+          "title": "Lowest price: ShardX",
+          "content": [
+            {
+              "text": "$2 per GB, starting from 1 GB. The minimum deposit is $5."
+            }
+          ]
+        },
+        {
+          "title": "Traffic that never expires: ProxyWing",
+          "content": [
+            {
+              "text": "1 GB for $2.50. Use it today or in three months."
+            }
+          ]
+        },
+        {
+          "title": "Test before you buy: NodeMaven",
+          "content": [
+            {
+              "text": "750 MB for $3.50, with no expiry date."
+            }
+          ]
+        },
+        {
+          "title": "A service I have used for years: Proxy-Seller",
+          "content": [
+            {
+              "text": "1 GB for $3.50. I like its residential proxies, but the traffic is valid for 30 days."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How much do 1 GB and 10 GB cost?"
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          {
+            "text": "Service"
+          }
+        ],
+        [
+          {
+            "text": "1 GB"
+          }
+        ],
+        [
+          {
+            "text": "10 GB"
+          }
+        ],
+        [
+          {
+            "text": "Does it expire?"
+          }
+        ],
+        [
+          {
+            "text": "Payment"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "ShardX"
+            }
+          ],
+          [
+            {
+              "text": "$2"
+            }
+          ],
+          [
+            {
+              "text": "$20"
+            }
+          ],
+          [
+            {
+              "text": "not stated on the price page"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "ProxyWing"
+            }
+          ],
+          [
+            {
+              "text": "$2.50"
+            }
+          ],
+          [
+            {
+              "text": "$21.30"
+            }
+          ],
+          [
+            {
+              "text": "never"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Webshare"
+            }
+          ],
+          [
+            {
+              "text": "$3.50 a month"
+            }
+          ],
+          [
+            {
+              "text": "$27.50 a month"
+            }
+          ],
+          [
+            {
+              "text": "monthly plan"
+            }
+          ],
+          [
+            {
+              "text": "card only"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxy-Seller"
+            }
+          ],
+          [
+            {
+              "text": "$3.50"
+            }
+          ],
+          [
+            {
+              "text": "$27"
+            }
+          ],
+          [
+            {
+              "text": "after 30 days"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxys World"
+            }
+          ],
+          [
+            {
+              "text": "$4"
+            }
+          ],
+          [
+            {
+              "text": "cheaper per GB, check on the website"
+            }
+          ],
+          [
+            {
+              "text": "after 30 days"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "NodeMaven"
+            }
+          ],
+          [
+            {
+              "text": "$3.50 for a 750 MB trial"
+            }
+          ],
+          [
+            {
+              "text": "$32 a month for 8 GB"
+            }
+          ],
+          [
+            {
+              "text": "trial and pay as you go never expire"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "IPRoyal"
+            }
+          ],
+          [
+            {
+              "text": "$7.35"
+            }
+          ],
+          [
+            {
+              "text": "$52.50 on subscription"
+            }
+          ],
+          [
+            {
+              "text": "never"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "IPRoyal costs $7 for 1 GB if you subscribe. NodeMaven sells 2 GB for $8.50 on a monthly plan or for $10 without one."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why \"from $1 per GB\" means nothing"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "That price is for huge volumes:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "ProxyWing charges $1 per GB from 10,000 GB. The first gigabyte costs $2.50."
+          }
+        ],
+        [
+          {
+            "text": "Webshare charges $1.40 at 3,000 GB. The first one costs $3.50."
+          }
+        ],
+        [
+          {
+            "text": "Proxy-Seller charges $1.45 at 1,000 GB. The first one costs $3.50."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "So look at the total for the amount you need, not at the number in the ad."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "ShardX"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try ShardX",
+      "serviceId": "p1"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p1",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The lowest price here if you need just a few gigabytes. There are two pools: Standard at $2 per GB with 500,000+ IPs, and Premium at $3 with 40 million+ IPs."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "The same price for 1 GB and for 100 GB, so no need to buy more than you need."
+          }
+        ],
+        [
+          {
+            "text": "A free residential trial."
+          }
+        ],
+        [
+          {
+            "text": "UDP support on the Standard pool."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "The Standard pool is small. If a website does not like those IPs, try Premium."
+          }
+        ],
+        [
+          {
+            "text": "A $5 minimum deposit."
+          }
+        ],
+        [
+          {
+            "text": "Bulk discounts start only at 500 GB."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I buy regular IPv4 and ISP proxies here, so test the residential ones on your own task first."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "ProxyWing"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try ProxyWing",
+      "serviceId": "p3"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p3",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "My pick if you do not know how fast you will use the traffic. It never expires, so an unused gigabyte is not lost at the end of the month."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "You can buy just 1 GB for $2.50."
+          }
+        ],
+        [
+          {
+            "text": "Static sessions: up to 1,000 minutes on Standard, up to 7 days on Premium."
+          }
+        ],
+        [
+          {
+            "text": "You can choose the country, city and provider at no extra cost."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Premium costs $6 per GB, more than twice as much."
+          }
+        ],
+        [
+          {
+            "text": "No free trial."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Proxy-Seller"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Proxy-Seller",
+      "serviceId": "p4"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p4",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I have used Proxy-Seller for years and like its residential proxies. The choice of countries is big: over 220."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Pay by card, PayPal or crypto."
+          }
+        ],
+        [
+          {
+            "text": "A bigger pack costs less: 5 GB for $14.50, 10 GB for $27."
+          }
+        ],
+        [
+          {
+            "text": "You can ask for a refund or replacement within 24 hours."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Traffic is valid for 30 days. Do not buy more than you will use."
+          }
+        ],
+        [
+          {
+            "text": "No free trial."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "NodeMaven"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try NodeMaven",
+      "serviceId": "p9"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p9",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Not the cheapest, but it filters out IPs with a bad reputation. In December 2024 I tested it on three profiles with Grass, and the app rated the IPs at 100% quality."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "A 750 MB trial for $3.50 that does not expire."
+          }
+        ],
+        [
+          {
+            "text": "One balance for residential and mobile proxies."
+          }
+        ],
+        [
+          {
+            "text": "One IP can stay with you for up to 24 hours."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "After the trial you have to buy at least 2 GB."
+          }
+        ],
+        [
+          {
+            "text": "Banks, payment services, government and news websites do not open."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Webshare"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Webshare",
+      "serviceId": "p8"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p8",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "A good fit if you need residential traffic every month and pay by card."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "10 GB for $27.50 a month, and the price per GB keeps falling on bigger plans."
+          }
+        ],
+        [
+          {
+            "text": "10 datacenter proxies are free, so you can check how the dashboard works."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "A monthly plan, not a one-time purchase."
+          }
+        ],
+        [
+          {
+            "text": "No crypto and no PayPal."
+          }
+        ],
+        [
+          {
+            "text": "The free proxies are datacenter ones. They will not show you how the residential ones work."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Proxys World"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Proxys World",
+      "serviceId": "p7"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p7",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I tested its residential proxies, and they worked well. 1 GB costs $4 for 30 days, and the price goes down with volume."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Automatic IP change every 2 to 60 minutes."
+          }
+        ],
+        [
+          {
+            "text": "All proxy types under one account."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "The website is in Russian, so you will need browser translation."
+          }
+        ],
+        [
+          {
+            "text": "The first gigabyte costs twice as much as in ShardX."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "IPRoyal"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try IPRoyal",
+      "serviceId": "p10"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p10",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The most expensive gigabyte here. But the traffic never expires, and one IP can stay with you for up to 7 days."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Works for rare tasks: buy 1 GB and spend it over several months."
+          }
+        ],
+        [
+          {
+            "text": "195+ countries."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "$7.35 for 1 GB."
+          }
+        ],
+        [
+          {
+            "text": "Crypto exchanges, banks, streaming and some other websites stay blocked until you verify your identity."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Are there free residential proxies?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "There are trials, but no good permanent free plan that I can recommend:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "ShardX has a free residential trial."
+          }
+        ],
+        [
+          {
+            "text": "NodeMaven gives 750 MB for $3.50. Not free, but it is enough to test your task."
+          }
+        ],
+        [
+          {
+            "text": "Webshare gives 10 free proxies, but they are datacenter ones."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Stay away from random free lists. You do not know who runs those proxies, and they can see the websites you visit. Do not log in to your accounts through them."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Maybe you do not need residential proxies at all"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Residential traffic is billed by the gigabyte, and that adds up. Say one profile uses 100 MB a day. That is about 3 GB a month, or $6 even at $2 per GB. Ten profiles already cost about $60 a month."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "An ISP proxy starts at $2 a month at ShardX. You get one fixed IP that looks like a home connection, so ten profiles cost from $20."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "An account you open every day:",
+            "strong": true
+          },
+          {
+            "text": " take ISP."
+          }
+        ],
+        [
+          {
+            "text": "YouTube, Gmail, Discord, X:",
+            "strong": true
+          },
+          {
+            "text": " start with regular IPv4 for $1 to $2. It is enough for most of my tasks."
+          }
+        ],
+        [
+          {
+            "text": "Many different IPs, web scraping, a rare country or city:",
+            "strong": true
+          },
+          {
+            "text": " here residential proxies make sense."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Which proxies to choose for accounts",
+          "href": "/en/proxy-vpn/luchshie-proksi"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to use less traffic"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Do not watch videos through a residential proxy. Video uses up gigabytes fastest."
+          }
+        ],
+        [
+          {
+            "text": "Turn off image loading in the browser profile if you do not need images."
+          }
+        ],
+        [
+          {
+            "text": "Close profiles when you finish. Open tabs keep loading data in the background."
+          }
+        ],
+        [
+          {
+            "text": "Check how much one profile uses in a day, then buy a bigger pack."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "So which one to choose?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "The lowest price for a small amount: ShardX."
+          }
+        ],
+        [
+          {
+            "text": "You do not know when you will use it up: ProxyWing."
+          }
+        ],
+        [
+          {
+            "text": "You want clean IPs and a cheap test: NodeMaven."
+          }
+        ],
+        [
+          {
+            "text": "You want to pay with PayPal: ShardX or Proxy-Seller."
+          }
+        ],
+        [
+          {
+            "text": "You need the same amount every month and pay by card: Webshare."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Start with 1 GB, whatever you choose. If your website accepts those IPs, buy more."
+        }
+      ]
+    }
+  ]
+}

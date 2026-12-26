@@ -32,7 +32,8 @@ import {articleFallbackByRoute, mobileProxyMeta} from '../src/data/articleFallba
 import {getMobileProxyComparison} from '../src/data/mobileProxyComparison.js';
 import { loadOffers } from './load-offers.mjs';
 import { createAccountFarmContent } from '../src/data/accountFarmContent.js';
-import { antidetectOverviewArticles, createAntidetectOverviewContent, freeAntidetectArticle } from '../src/data/antidetectOverviewContent.js';
+import { serviceOverviewArticles } from '../src/data/serviceOverviewArticles.js';
+import { createAntidetectOverviewContent, freeAntidetectArticle } from '../src/data/antidetectOverviewContent.js';
 import { virtualNumberArticle, createVirtualNumberContent } from '../src/data/virtualNumberContent.js';
 import { rfNumbersArticle, createRfNumbersContent } from '../src/data/rfNumbersContent.js';
 import { happRoutingArticle, createHappRoutingContent } from '../src/data/happRoutingContent.js';
@@ -96,7 +97,7 @@ const linkedGuideContent = {
   [vpn4gArticle.id]: createVpn4gContent(OFFERS),
   [happRoutingArticle.id]: createHappRoutingContent(OFFERS),
   [a6apiArticle.id]: createA6apiContent(OFFERS),
-  ...Object.fromEntries(antidetectOverviewArticles.map(article => [article.id, createAntidetectOverviewContent(article, OFFERS)])),
+  ...Object.fromEntries(serviceOverviewArticles.map(article => [article.id, createAntidetectOverviewContent(article, OFFERS)])),
   [virtualNumberArticle.id]: createVirtualNumberContent(OFFERS),
   [rfNumbersArticle.id]: createRfNumbersContent(OFFERS),
   [youtubeFarmArticle.id]: createYoutubeFarmContent(OFFERS),
@@ -1794,7 +1795,7 @@ const renderProxyGuideBody = english => {
     const linkedName = provider => renderLink({ href: provider.url, label: provider.name });
     if (block.type === 'provider-table') return `<div style="overflow-x:auto"><table><thead><tr>${columns.map(label => `<th>${escapeHtml(label)}</th>`).join('')}</tr></thead><tbody>${proxyProviders.map(provider => `<tr><td>${linkedName(provider)}</td><td>${escapeHtml(provider.types)}</td><td>${escapeHtml(provider.choice)}</td></tr>`).join('')}</tbody></table></div>`;
     if (block.type === 'providers') return proxyProviders.map((provider, i) => `<section>${english ? `<p>${i + 1} of ${proxyProviders.length}</p>` : ''}<h3>${escapeHtml(provider.name)}</h3><p>${escapeHtml(provider.choice)}</p><p>${escapeHtml(provider.note)}</p><p>${escapeHtml(provider.types)}</p>${provider.promoCode ? `<p>${english ? '' : 'Промокод: '}<code>${escapeHtml(provider.promoCode)}</code>${provider.promoDiscount ? ` ${escapeHtml(provider.promoDiscount)}` : ''}</p>` : ''}<p>${renderLink({ href: provider.url, label: english ? 'Visit' : 'Перейти' })}</p></section>`).join('');
-    if (block.type === 'proxy-types') return proxyTypes.map((type, i) => `<section>${english ? `<span>${i+1}</span>` : ''}<h3>${escapeHtml(type.name)}</h3><p>${escapeHtml(type.price)}</p><p>${type.href ? `${escapeHtml(type.text.split(type.linkText)[0])}${renderLink({ href: type.href, label: type.linkText })}${escapeHtml(type.text.split(type.linkText)[1])}` : escapeHtml(type.text)}</p></section>`).join('');
+    if (block.type === 'proxy-types') return proxyTypes.map((type, i) => `<section>${english ? `<span>${i+1}</span>` : ''}<h3>${escapeHtml(type.name)}</h3><p>${escapeHtml(type.price)}</p><p>${type.href ? `${escapeHtml(type.text.split(type.linkText)[0])}${renderLink({ href: type.href, label: type.linkText })}${escapeHtml(type.text.split(type.linkText)[1])}` : escapeHtml(type.text)}</p>${type.guide ? `<p>${renderLink(type.guide)}</p>` : ''}</section>`).join('');
     if (block.type === 'checklist') return renderChecklist(proxyChecklist);
     return renderGuideBlocks([block], block.type === 'heading' ? { [block.text]: block.id } : {});
   }).join('\n');
@@ -2220,7 +2221,7 @@ const replaceRootContent = (html, section, language) =>
 
 const setupGuides = { ru: getSetupGuide(OFFERS, false), en: getSetupGuide(OFFERS, true) };
 const englishGuideContent = {
-  ...Object.fromEntries(antidetectOverviewArticles.filter(page => page.enOnly).map(page => [page.id, linkedGuideContent[page.id]])),
+  ...Object.fromEntries(serviceOverviewArticles.filter(page => page.enOnly).map(page => [page.id, linkedGuideContent[page.id]])),
   [mobileAntidetectArticle.id]: createMobileAntidetectContent(OFFERS, 'en'),
   [freeAntidetectArticle.id]: createAntidetectOverviewContent(freeAntidetectArticle, OFFERS, 'en'),
 };

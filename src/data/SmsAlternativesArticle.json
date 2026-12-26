@@ -1,0 +1,1032 @@
+{
+  "id": "guide-sms-activate-alternatives",
+  "slug": "sms-activate-alternatives",
+  "enOnly": true,
+  "title": "SMS-Activate alternatives: 7 services for SMS verification",
+  "seoTitle": "SMS-Activate alternatives in 2026: 7 services | Hopscup",
+  "description": "SMS-Activate is closed. Seven alternatives for SMS verification compared: prices, countries, refunds, rentals, payment and which two I use myself.",
+  "keywords": "sms activate alternative, sms activate alternatives, sites like sms activate, sms activate closed, hero sms alternative, 5sim alternative, best sms verification service, receive sms online for verification",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "cover": {
+    "src": "/article/sms-activate-alternatives/cover.webp",
+    "previewSrc": "/article/sms-activate-alternatives/preview.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "SMS-Activate alternatives: HeroSMS, SMS-Fast and SMSPool"
+  },
+  "intro": "SMS-Activate closed around the end of 2025. If you used it to get codes for new accounts, you need another service now.",
+  "introParagraphs": [
+    "I use two of them: HeroSMS for cheap one-time numbers and SMS-Fast as my everyday option. Below are five more and the tasks they fit.",
+    "Terms checked in December 2026. Links to the services are affiliate links."
+  ],
+  "headingIds": {
+    "Quick pick": "quick-pick",
+    "What happened to SMS-Activate?": "what-happened-to-sms-activate",
+    "7 alternatives compared": "7-alternatives-compared",
+    "HeroSMS": "herosms",
+    "SMS-Fast": "sms-fast",
+    "SMSPool": "smspool",
+    "GrizzlySMS": "grizzlysms",
+    "Tiger SMS": "tiger-sms",
+    "365-SMS": "365-sms",
+    "NumeraSMS": "numerasms",
+    "HeroSMS or SMS-Fast?": "herosms-or-sms-fast",
+    "How to get a code on the first try": "how-to-get-a-code-on-the-first-try",
+    "Can I use free public numbers?": "can-i-use-free-public-numbers",
+    "When a one-time number is a bad idea": "when-a-one-time-number-is-a-bad-idea",
+    "So which one to choose?": "so-which-one-to-choose"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Quick pick"
+    },
+    {
+      "type": "quickPick",
+      "cards": [
+        {
+          "title": "Cheap one-time numbers: HeroSMS",
+          "content": [
+            {
+              "text": "Numbers from a couple of cents. You can see which countries actually get codes right now."
+            }
+          ]
+        },
+        {
+          "title": "Every day and for rent: SMS-Fast",
+          "content": [
+            {
+              "text": "190+ countries, rental from one day to one year, payment in crypto."
+            }
+          ]
+        },
+        {
+          "title": "If virtual numbers get rejected: SMSPool",
+          "content": [
+            {
+              "text": "Real carrier numbers (non-VoIP), payment by card, Apple Pay or crypto."
+            }
+          ]
+        },
+        {
+          "title": "You had your own script: GrizzlySMS",
+          "content": [
+            {
+              "text": "Its API is compatible with the SMS-Activate API."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What happened to SMS-Activate?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The service stopped working, and its users were pointed to HeroSMS."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Stories about leftover balances differ. Some people say they moved the money to HeroSMS with a transfer code. Others say they lost it. I did not find an official statement that still opens, so I cannot promise that you will get anything back."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "One warning: do not log in or pay on websites that call themselves SMS-Activate today. When a popular service closes, copies often appear to collect passwords and money."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7 alternatives compared"
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          {
+            "text": "Service"
+          }
+        ],
+        [
+          {
+            "text": "Countries"
+          }
+        ],
+        [
+          {
+            "text": "Price from"
+          }
+        ],
+        [
+          {
+            "text": "Payment"
+          }
+        ],
+        [
+          {
+            "text": "Best for"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "HeroSMS"
+            }
+          ],
+          [
+            {
+              "text": "180+"
+            }
+          ],
+          [
+            {
+              "text": "a couple of cents"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ],
+          [
+            {
+              "text": "cheap one-time codes"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "SMS-Fast"
+            }
+          ],
+          [
+            {
+              "text": "190+"
+            }
+          ],
+          [
+            {
+              "text": "about $0.12"
+            }
+          ],
+          [
+            {
+              "text": "crypto"
+            }
+          ],
+          [
+            {
+              "text": "everyday use and rentals"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "SMSPool"
+            }
+          ],
+          [
+            {
+              "text": "150+"
+            }
+          ],
+          [
+            {
+              "text": "usually tens of cents"
+            }
+          ],
+          [
+            {
+              "text": "card, Apple Pay, Google Pay, crypto"
+            }
+          ],
+          [
+            {
+              "text": "apps that reject VoIP"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "GrizzlySMS"
+            }
+          ],
+          [
+            {
+              "text": "180+"
+            }
+          ],
+          [
+            {
+              "text": "about $0.04"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ],
+          [
+            {
+              "text": "your own scripts"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Tiger SMS"
+            }
+          ],
+          [
+            {
+              "text": "260+"
+            }
+          ],
+          [
+            {
+              "text": "about $0.03"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ],
+          [
+            {
+              "text": "rare countries"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "365-SMS"
+            }
+          ],
+          [
+            {
+              "text": "see the website"
+            }
+          ],
+          [
+            {
+              "text": "depends on the country"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ],
+          [
+            {
+              "text": "several codes in a row"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "NumeraSMS"
+            }
+          ],
+          [
+            {
+              "text": "100+"
+            }
+          ],
+          [
+            {
+              "text": "depends on the country"
+            }
+          ],
+          [
+            {
+              "text": "crypto, UPI"
+            }
+          ],
+          [
+            {
+              "text": "renting a number"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The \"from\" price is for the cheapest country and service. Telegram and WhatsApp usually cost more."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "HeroSMS"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try HeroSMS",
+      "serviceId": "sms-hero"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "sms-hero",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "My first choice for cheap signups. The Top 10 Countries button shows where codes are arriving in the last few hours. That is more useful than the lowest price."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "You only pay when the code arrives. If it does not, cancel and the money goes back to your balance."
+          }
+        ],
+        [
+          {
+            "text": "Top-ups start at about $1 to $2."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Card fees can be about 5 to 10%. Crypto is usually cheaper."
+          }
+        ],
+        [
+          {
+            "text": "The best countries change every day, so check before each purchase."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "SMS-Fast"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try SMS-Fast",
+      "serviceId": "sms-fast"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "sms-fast",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I keep it as my everyday option. The price list shows the delivery rate for every country, and you can sort by it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "One-time numbers last 20 to 90 minutes."
+          }
+        ],
+        [
+          {
+            "text": "You can rent a number for one day to one year."
+          }
+        ],
+        [
+          {
+            "text": "No code, no charge: cancel and the money goes back to your balance."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "You cannot withdraw the balance, so top up a little at a time."
+          }
+        ],
+        [
+          {
+            "text": "Outside Russia you pay with crypto: BTC or USDT."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "SMSPool"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try SMSPool",
+      "serviceId": "sms-pool"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "sms-pool",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Many apps reject virtual VoIP numbers. SMSPool has non-VoIP numbers from real carriers, so they are accepted more often."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Pay by card, Apple Pay, Google Pay or crypto."
+          }
+        ],
+        [
+          {
+            "text": "Monthly rentals."
+          }
+        ],
+        [
+          {
+            "text": "If no SMS arrives, the order is refunded to your balance."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "It does not work with Discord, Roblox, banks, crypto exchanges and government websites."
+          }
+        ],
+        [
+          {
+            "text": "No PayPal."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "GrizzlySMS"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try GrizzlySMS",
+      "serviceId": "sms-grizzly"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "sms-grizzly",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good to have as a backup, and the easiest move if you had a script for SMS-Activate. The documentation says the API is compatible, so you mostly need to change the address and the key."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "2,300+ services in 180+ countries."
+          }
+        ],
+        [
+          {
+            "text": "An API and an MCP server for AI agents."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "A number in stock does not mean the code will arrive. Buy one and test it first."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Tiger SMS"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Tiger SMS",
+      "serviceId": "sms-tiger"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "sms-tiger",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The biggest list of countries here and some of the lowest prices. Its API uses the same handler_api.php format as SMS-Activate did."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "260+ countries, numbers from about 3 cents."
+          }
+        ],
+        [
+          {
+            "text": "If the code does not arrive, you cancel and get the money back."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "No long rentals."
+          }
+        ],
+        [
+          {
+            "text": "Cheap countries often deliver worse."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "365-SMS"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try 365-SMS",
+      "serviceId": "sms-365"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "sms-365",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "You get a number for 20 minutes, and it can receive any number of SMS during that time. Handy when a service sends several codes in a row."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Unlimited SMS for 20 minutes."
+          }
+        ],
+        [
+          {
+            "text": "Discounts of up to 80% if you buy a lot."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "The website is mainly in Russian, so you will need browser translation."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "NumeraSMS"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try NumeraSMS",
+      "serviceId": "sms-numera"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "sms-numera",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I suggest it when one code is not enough and you will need the same number again."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "One-time codes and longer rentals."
+          }
+        ],
+        [
+          {
+            "text": "If no SMS arrives within 3 minutes, you can take a new number for free."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Payment only by crypto or UPI."
+          }
+        ],
+        [
+          {
+            "text": "Not every service is available."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "HeroSMS or SMS-Fast?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Both work for one-time codes. HeroSMS starts cheaper and shows which countries get codes right now. SMS-Fast is better if you may need the number again, because you can rent it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "If one of them has no number for your country, check the other."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to get a code on the first try"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Open the signup form first and buy the number last. Otherwise it may expire while you fill in the form."
+          }
+        ],
+        [
+          {
+            "text": "Choose the country by delivery rate, not by price."
+          }
+        ],
+        [
+          {
+            "text": "Wait a couple of minutes. No code? Cancel and take another country."
+          }
+        ],
+        [
+          {
+            "text": "Do not top up $50 right away. A couple of dollars is enough to test a service."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Can I use free public numbers?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Only for a throwaway test. Everybody can see the codes on those pages, and popular apps often reject such numbers."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "When a one-time number is a bad idea"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "A one-time number will not be yours tomorrow, and somebody else may get it later. If the service asks for a code again, you may lose the account."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "So never use one for your main email, bank, crypto exchange or anything with money. For an account you want to keep, rent a number or link your own later."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Also check the rules of the website where you sign up. Some of them forbid temporary numbers and can block the account."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "So which one to choose?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "One cheap code: HeroSMS."
+          }
+        ],
+        [
+          {
+            "text": "Everyday use or a rental: SMS-Fast."
+          }
+        ],
+        [
+          {
+            "text": "You want to pay by card, or the app rejects VoIP: SMSPool."
+          }
+        ],
+        [
+          {
+            "text": "You are moving a script: GrizzlySMS or Tiger SMS."
+          }
+        ],
+        [
+          {
+            "text": "You need the same number for a long time: SMS-Fast, SMSPool or NumeraSMS."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "All SMS verification services",
+          "href": "/en/sms-activators"
+        }
+      ]
+    }
+  ]
+}

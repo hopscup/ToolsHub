@@ -19,6 +19,7 @@
     "Level 2: an antidetect browser on your phone": "mobile-browser",
     "GoLogin for Android": "gologin",
     "Octo Browser for iPhone": "octo",
+    "AdsPower for Android and iPhone": "adspower",
     "Level 3: cloud phones": "cloud-phones",
     "What to choose": "choice"
   },
@@ -213,7 +214,7 @@
     {
       "type": "paragraph",
       "content": [
-        { "text": "Despite plenty of negative reviews, right now it is the only decent antidetect browser that is comfortable to use straight from an Android phone or tablet. The free plan gives you 3 profiles, and the first week is a trial without limits. Three profiles is not much, but enough to test: use a profile, delete it and create a new one." }
+        { "text": "Despite plenty of negative reviews, it is the most convenient antidetect browser I have used straight from an Android phone or tablet. The free plan gives you 3 profiles, and the first week is a trial without limits. Three profiles is not much, but enough to test: use a profile, delete it and create a new one." }
       ]
     },
     {
@@ -321,6 +322,56 @@
     },
     {
       "type": "heading",
+      "level": 3,
+      "text": "AdsPower for Android and iPhone"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "AdsPower",
+          "serviceId": "ant-adspower",
+          "internal": true
+        },
+        {
+          "text": " has phone apps too. You log in with the same account as on your computer. The details below come from the official AdsPower website."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Android:",
+            "strong": true
+          },
+          {
+            "text": " create profiles and open each one separately. Cookies and tabs can sync with your computer if you turn this on in the settings."
+          }
+        ],
+        [
+          {
+            "text": "iPhone:",
+            "strong": true
+          },
+          {
+            "text": " the app opens only iOS profiles. You will see the others in the list, but they will not start. There is no iPad version."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "This makes sense if you already keep your profiles in AdsPower and sometimes need to check them from your phone. The free plan has 2 profiles and does not sync their data between computers."
+        }
+      ]
+    },
+    {
+      "type": "heading",
       "level": 2,
       "text": "Level 3: cloud phones"
     },
@@ -394,6 +445,15 @@
           { "text": " on iPhone. Give each profile its own proxy or use " },
           { "text": "airplane mode", "href": "/en/guides/mobile-ip-airplane-mode" },
           { "text": "." }
+        ],
+        [
+          {
+            "text": "You already use AdsPower on a computer:",
+            "strong": true
+          },
+          {
+            "text": " install its phone app and log in with the same account."
+          }
         ],
         [
           { "text": "3 to 5 important accounts in the original apps:", "strong": true },

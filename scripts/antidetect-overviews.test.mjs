@@ -146,5 +146,5 @@ test('both overview articles are native React pages in the antidetect catalogue 
   const {guideCardMeta} = await import('../src/data/guideCatalog.js');
   for (const source of antidetectOverviewArticles) assert.equal(guideCardMeta[source.id].topic, 'antidetect');
   for (const component of ['FreeAntidetectGuideArticle','ShardxReviewGuideArticle']) assert.ok(app.includes(`<${component} offers={OFFERS}`));
-  assert.ok(app.includes('antidetectOverviewArticles.some(article => article.id === offer.id)'));
+  assert.ok(app.includes('serviceOverviewArticles.some(article => article.id === offer.id)'));
 });

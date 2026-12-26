@@ -33,7 +33,7 @@ test('mobile antidetect splits the two approved paragraphs without changing word
     assert.deepEqual(article.blocks.slice(start, start + expected.length).map(block => block.content), expected.map(text => [{text}]));
     assert.equal(expected.join(' ').length, [416, 415][index]);
   }
-  assert.equal(article.dateModified, '2026-12-15');
+  assert.equal(article.dateModified, '2026-12-26');
 });
 
 test('RU keeps the six approved paragraphs, the Octo update and fixed dates', async () => {
@@ -46,7 +46,7 @@ test('RU keeps the six approved paragraphs, the Octo update and fixed dates', as
     assert.equal(body.split('<p>' + text + '</p>').length - 1, 1, text);
   }
   const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match => JSON.parse(match[1]));
-  assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified, '2026-12-15');
+  assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified, '2026-12-26');
 });
 
 test('English guide and fallback copies use approved text, metadata and EN destinations', async () => {
@@ -78,7 +78,7 @@ test('English guide and fallback copies use approved text, metadata and EN desti
     // en-antidetekt-na-telefone.txt from H1 through the button, without markup or link notes.
     const copy = body.replace(/<\/(p|h1|h2|h3|li|aside|blockquote)>/g, ' ').replace(/<[^>]+>/g, '')
       .replaceAll('&#39;', "'").trim().replace(/\s+/g, ' ');
-    assert.equal(createHash('sha256').update(copy).digest('hex'), 'f48574e36f38cd4867070a0affb8f25f36327babd97aa433fd04d22808e25302');
+    assert.equal(createHash('sha256').update(copy).digest('hex'), '16fe78e9bc16cb5cb482fd47ee151e34b058d2cc8ab0cf842a8af34a4e3e4474');
   }
 });
 
@@ -103,9 +103,9 @@ test('mobile antidetect guide shares its metadata and fixed draft dates', () => 
   assert.equal(page.heading.ru, 'Антидетект на телефоне: как вести много аккаунтов на Android и iPhone');
   assert.equal(page.description.ru, article.description);
   assert.equal(page.datePublished, '2026-11-12');
-  assert.equal(page.dateModified, '2026-12-15');
+  assert.equal(page.dateModified, '2026-12-26');
   assert.equal(article.introParagraphs.length, 2);
-  assert.equal(Object.keys(article.headingIds).length, 11);
+  assert.equal(Object.keys(article.headingIds).length, 12);
   assert.ok(!/[—–]|\(Ссылки?:|ССЫЛКА НА РОЛИК|FAQ|Похожие статьи/.test(JSON.stringify(mobileAntidetectArticle)));
 });
 
@@ -138,7 +138,7 @@ test('all six internal service pages exist and cloners remain plain text', () =>
 
 test('mobile antidetect keeps the author steps, choices, callouts and checklist', () => {
   assert.deepEqual(article.blocks.filter(block => block.type === 'list' && block.ordered).map(block => block.items.length), [7, 5]);
-  assert.equal(article.blocks.filter(block => block.type === 'list' && !block.ordered).at(-1).items.length, 5);
+  assert.equal(article.blocks.filter(block => block.type === 'list' && !block.ordered).at(-1).items.length, 6);
   assert.equal(article.blocks.filter(block => block.type === 'callout' && block.warning).length, 2);
   assert.equal(checklist.items.length, 5);
   assert.deepEqual(checklist.sources.map(source => source.links.map(link => link.text)), [['GoLogin', 'Octo Browser', 'VMOS Cloud'], ['ProxyWing', 'Proxy-Seller', 'MobileProxy']]);
