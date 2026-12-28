@@ -14,7 +14,7 @@ const { OFFERS } = await loadOffers();
 const expected = {
   p10: ['https://iproyal.com/?r=hopscup', true],
   p9: ['https://go.nodemaven.com/hopscup', true],
-  mirocard: ['https://mirocard.com/', false],
+  mirocard: ['https://mirocard.com/?invite=952mx5', true],
   'vpn-kryon': ['https://kryonvpn.com/?ref=UmUIhT', true],
   p8: ['https://www.webshare.io/?referral_code=yqhm3k5yrtxy', true],
 };
@@ -44,6 +44,9 @@ test('direct pages use the full author introduction once, preserve English fallb
       assert.equal(isIndexablePath(path), indexed);
       assert.ok(html.includes('<meta name="robots" content="' + (indexed ? 'index' : 'noindex') + ', follow'), path);
       assert.ok(html.includes('<h1>' + heading[lang] + '</h1>'), path);
+      if (id === 'mirocard') {
+        assert.ok(html.includes('href="' + offer.url + '" rel="sponsored noopener noreferrer"'), path);
+      }
       const full = getPartnerIntroduction(offer, lang);
       assert.equal(full, offer.editorial.description[lang === 'ru' ? 'ru' : 'en']);
       assert.notEqual(full, offer.description[lang]);

@@ -18,7 +18,7 @@ export const mirocardOffer = {
     'Виртуальные Visa и Mastercard под подписки, рекламу и поездки. Выпуск от 5$, обслуживание бесплатное, пополнение по СБП или криптой. Баланс пополнял сам, оба способа работают.',
     'Virtual Visa and Mastercard cards for subscriptions, ads and travel. Cards start at $5 with no maintenance fee. I tested both SBP and crypto top-ups and both worked.',
   ),
-  url: 'https://mirocard.com/',
+  url: 'https://mirocard.com/?invite=952mx5',
   logoUrl: '/mirocard.webp',
   cardStats: {
     issuance: englishFallback('от 5$', 'from $5'),
