@@ -14,7 +14,7 @@ export const antarcticCardStats = {
   cashback: localized('до 5% (QR/РФ)', 'up to 5% (QR/RU)'),
   topup: localized('СБП/USDT', 'SBP/USDT'),
   commission: localized('3% + 0,5$', '3% + $0.50'),
-  type: localized('Виртуальная', 'Virtual'),
+  type: localized('Mastercard', 'Mastercard'),
 };
 
 export const antarcticCardPage = {

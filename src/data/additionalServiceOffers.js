@@ -25,9 +25,11 @@ export const mirocardOffer = {
     maintenance: englishFallback('0 $/мес', '$0/month'),
     paySystems: englishFallback('Google Pay', 'Google Pay'),
     verification: englishFallback('Не всегда', 'Not always'),
+    cashback: englishFallback('Нет', 'No'),
+    qrPayments: englishFallback('Нет', 'No'),
     topup: englishFallback('СБП/Крипта', 'SBP/Crypto'),
     commission: englishFallback('4% (подписки)', '4% (subscriptions)'),
-    type: englishFallback('Visa/Mastercard', 'Visa/Mastercard'),
+    type: englishFallback('Visa/MC', 'Visa/MC'),
   },
   editorial: {
     ...metadata('mirocard'),

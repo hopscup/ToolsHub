@@ -26,7 +26,16 @@ test('new services retain their exact URLs, referral status and payment classifi
   assert.deepEqual(getVisibleCatalogOffers(additions, 'en').map(o => o.id), ['p8', 'p9', 'p10', 'vpn-kryon']);
   for (const offer of additions) {
     assert.deepEqual([offer.url, isAffiliateUrl(offer.url)], expected[offer.id]);
-    assert.ok(!offer.promoCode && !offer.cardStats?.cashback && !offer.details?.pros);
+    assert.ok(!offer.promoCode && !offer.details?.pros);
+    if (offer.id === 'mirocard') {
+      for (const [lang, no] of Object.entries({ ru: 'Нет', en: 'No', es: 'No', zh: 'No', ko: 'No' })) {
+        assert.equal(offer.cardStats.cashback[lang], no);
+        assert.equal(offer.cardStats.qrPayments[lang], no);
+        assert.equal(offer.cardStats.type[lang], 'Visa/MC');
+      }
+    } else {
+      assert.ok(!offer.cardStats?.cashback);
+    }
     assert.doesNotMatch(JSON.stringify(offer), /[\u2013\u2014]/u);
   }
   const kryon = additions.find(o => o.id === 'vpn-kryon');
