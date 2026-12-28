@@ -26,7 +26,11 @@ export const antarcticCardPage = {
   description: localized('Обзор Antarctic Wallet: зарубежная карта от 9,99$ с Apple Pay и Google Pay, пополнение рублями по СБП или USDT, оплата по QR в России, KYC и комиссии.', 'Antarctic Wallet review: a foreign card from $9.99 with Apple Pay and Google Pay, RUB funding via SBP or USDT, QR payments in Russia, KYC, and fees.'),
   keywords: localized('Antarctic Wallet, зарубежная карта, Apple Pay, Google Pay, карта за USDT, оплата по QR СБП', 'Antarctic Wallet, foreign virtual card, Apple Pay, Google Pay, USDT card, SBP QR payments'),
   editorial: {
-    description: localized('Antarctic Wallet — кошелёк в Telegram и приложении, где можно выпустить зарубежную виртуальную карту, пополнять её рублями по СБП или USDT и платить по QR в России с крипто-баланса.', 'Antarctic Wallet is a wallet available in Telegram and an app. You can issue a foreign virtual card, fund it with RUB via SBP or USDT, and pay by QR in Russia from your crypto balance.'),
+    description: localized(
+      'Чтобы выпустить карту Antarctic Wallet, нужно пройти верификацию через Sumsub. Этим же сервисом для проверки личности пользуются Bybit и Binance.\n\nAntarctic Wallet работает в Telegram и в отдельном приложении. Здесь можно выпустить зарубежную виртуальную карту, пополнять её рублями по СБП или USDT и платить по QR в России с крипто-баланса.',
+      'To get an Antarctic Wallet card, you need to verify your identity through Sumsub. Bybit and Binance use the same provider for identity checks.\n\nAntarctic Wallet is available on Telegram and as a standalone app. You can issue a foreign virtual card, fund it with RUB via SBP or USDT, and pay by QR in Russia from your crypto balance.',
+    ),
+    inlineStrong: ['Sumsub'],
     bestFor: localized([
       'Оплата ChatGPT, Claude, Netflix и других зарубежных подписок.',
       'Покупки за границей через Apple Pay и Google Pay.',

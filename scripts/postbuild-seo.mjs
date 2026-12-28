@@ -1735,7 +1735,7 @@ const renderLink = ({ href, label }) => {
 const renderServiceRichText = (text, offer, language) => splitServiceText(text, offer, language.code)
   .map(part => part.href
     ? renderLink({ href: `${part.href.startsWith('/') ? language.prefix : ''}${part.href}`, label: part.text })
-    : escapeHtml(part.text)).join('');
+    : part.strong ? `<strong>${escapeHtml(part.text)}</strong>` : escapeHtml(part.text)).join('');
 
 const renderGuideTable = (english, columns, rows, { renderHeader = escapeHtml, renderCell = value => value, scope = true, styled = false } = {}) => {
   const attrs = guideTableAttributes(english, columns);
@@ -2047,7 +2047,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         <header class="fallback-hero">
           ${article ? `<p class="fallback-badge">${escapeHtml(article.badge)}</p>` : ''}
           <h1>${escapeHtml(heroTitle)}</h1>
-          ${section.articleIntroSegments ? renderGuideBlocks([{ type: 'paragraph', content: section.articleIntroSegments }]) : section.id === 'ai' || offer?.category === 'AI' ? '' : (offer ? splitServiceParagraphs(heroIntro) : [heroIntro]).map(text => `<p>${offer && !article && language.code !== 'ru' && offer.editorial?.inlineLinks ? renderServiceRichText(text, offer, language) : escapeHtml(text)}</p>`).join('')}
+          ${section.articleIntroSegments ? renderGuideBlocks([{ type: 'paragraph', content: section.articleIntroSegments }]) : section.id === 'ai' || offer?.category === 'AI' ? '' : (offer ? splitServiceParagraphs(heroIntro) : [heroIntro]).map(text => `<p>${offer && !article && (offer.editorial?.inlineStrong || (language.code !== 'ru' && offer.editorial?.inlineLinks)) ? renderServiceRichText(text, offer, language) : escapeHtml(text)}</p>`).join('')}
           ${(section.articleIntroParagraphs || []).map(paragraph => typeof paragraph === 'string' ? `<p>${escapeHtml(paragraph)}</p>` : renderGuideBlocks([{ type: 'paragraph', content: paragraph }])).join('')}
           ${section.articleIntroCallout ? renderGuideBlocks([{ type: 'callout', level: 2, ...section.articleIntroCallout }]) : ''}
           ${section.articleVideo ? `<p>${renderLink({ href: section.articleVideo.url, label: section.articleVideo.caption })}</p>` : ''}

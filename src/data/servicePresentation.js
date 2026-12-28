@@ -107,7 +107,11 @@ export const getServiceEditorialSections = (offer, language) => [
 })).filter(section => section.items.length);
 
 export const splitServiceText = (text, offer, language) => {
-  const configured = localizedServiceValue(offer.editorial?.inlineLinks, language) || [];
+  let configured = localizedServiceValue(offer.editorial?.inlineLinks, language) || [];
+  const strong = offer.editorial?.inlineStrong;
+  if (strong && splitServiceParagraphs(localizedServiceValue(offer.editorial.description, language)).includes(text)) {
+    configured = [...configured, ...strong.map(text => ({ text, strong: true, wholeWord: true }))];
+  }
   const links = language === 'en' && text?.includes('airplane mode')
     ? [...configured, { text: 'airplane mode', href: '/guides/mobile-ip-airplane-mode', wholeWord: true }]
     : configured;
@@ -130,7 +134,7 @@ export const splitServiceText = (text, offer, language) => {
     }).filter(link => link.index >= 0).sort((a, b) => a.index - b.index || b.text.length - a.text.length)[0];
     if (!hit) { segments.push({ text: remaining }); break; }
     if (hit.index) segments.push({ text: remaining.slice(0, hit.index) });
-    segments.push({ text: hit.text, href: hit.href });
+    segments.push(hit.strong ? { text: hit.text, strong: true } : { text: hit.text, href: hit.href });
     remaining = remaining.slice(hit.index + hit.text.length);
   }
   return segments;

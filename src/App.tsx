@@ -425,6 +425,7 @@ export interface Offer {
     gettingStarted?: Localized<string[]>;
     telegramFallback?: Localized<string[]>;
     inlineLinks?: Localized<{ text: string; href: string; wholeWord?: boolean; precededBy?: string }[]>;
+    inlineStrong?: string[];
     links?: { href: string; label: Localized }[];
     linksByLanguage?: Localized<{ href: string; label: Localized }[]>;
     video?: { id: string; url: string; caption: Localized };
@@ -5927,7 +5928,7 @@ function SiteContent() {
       return normalizedText.includes(query) || (compactQuery.length > 1 && compactText.includes(compactQuery));
     });
 
-    const cardOrder = ['Zarub', 'Mirocard', 'PGON', 'Antarctic Wallet', 'QR2Pay', 'Vezdekarta', 'Pionex', 'Cashin Out'];
+    const cardOrder = ['Zarub', 'Mirocard', 'Antarctic Wallet', 'PGON', 'QR2Pay', 'Vezdekarta', 'Pionex', 'Cashin Out'];
     const cryptoOrder = ['Prosto Exchange', 'Keine Exchange', 'PGON', 'Antarctic Wallet', 'QR2Pay', 'Hermes Exchange', 'AMLBot', 'BitOK', 'GetBlock', 'MetaMask', 'Rabby Wallet', 'Phantom', 'Backpack', 'Trust Wallet', 'TronLink'];
     if (activeCategory === 'Antidetect' && subFilter === 'None' && !hasQuery) return orderAntidetectAllOffers(offers) as Offer[];
     return offers.sort((first, second) => {
