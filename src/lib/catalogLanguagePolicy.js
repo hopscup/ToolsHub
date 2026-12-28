@@ -14,7 +14,7 @@ export const localizeOffer = (offer, language) => {
   return offer;
 };
 
-const englishListingsOnly = new Set(['guide-gologin-alternatives', 'guide-best-cloud-phones']);
+const englishListingsOnly = new Set(['guide-best-isp-proxies', 'guide-buy-proxies-with-crypto', 'guide-gologin-alternatives', 'guide-best-cloud-phones']);
 export const isGuideVisible = (guide, language) => {
   if (englishListingsOnly.has(guide?.id)) return language === 'en';
   return guide?.enOnly ? language !== 'ru' : language !== 'en' || Boolean(guide?.hasEnglish);

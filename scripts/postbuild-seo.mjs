@@ -1801,8 +1801,8 @@ const renderMobileIpGuideBody = ({ blocks, checklist, provider, cta }) => blocks
   return renderGuideBlocks([block], block.type === 'heading' ? { [block.text]: block.id } : {});
 }).join('\n');
 
-const renderProxyGuideBody = english => {
-  const { blocks, proxyProviders, proxyTypes, proxyChecklist, en } = getProxyGuide(OFFERS, english);
+const renderProxyGuideBody = (english, language) => {
+  const { blocks, proxyProviders, proxyTypes, proxyChecklist, en } = getProxyGuide(OFFERS, english, language);
   const columns = english ? en.columns : ['Сервис', 'Типы', 'Когда смотреть'];
   return blocks.map(block => {
     if (english && block.type === 'heading' && Object.hasOwn(en.labels, block.id) && block.id !== 'phone') {
@@ -2061,7 +2061,7 @@ const renderStaticContent = (section, language, pageLanguage = language) => {
         ${!offer && vpn ? `<section aria-label="${language.code === 'ru' ? 'Цена и бесплатный период' : 'Pricing and free trial'}"><dl><dt>${language.code === 'ru' ? 'Бесплатно' : 'Free trial'}</dt><dd>${escapeHtml(getLanguage(vpn.free, language))}</dd><dt>${language.code === 'ru' ? 'Цена' : 'Price'}</dt><dd>${escapeHtml(getLanguage(vpn.price, language))}</dd></dl></section>` : ''}
         ${!offer && section.cta ? `<p><a href="${escapeHtml(section.cta.href)}" target="_blank" rel="${getExternalLinkRel(section.cta.href) || 'noopener noreferrer'}">${escapeHtml(getLanguage(section.cta.label, language))}</a></p>` : ''}
         ${section.articleToc ? `<nav aria-label="${section.id === 'guide-best-proxies' && language.code === 'en' ? 'Table of contents' : 'Содержание статьи'}"><ul>${section.articleToc.map(({ label, id }) => `<li>${renderLink({ href: `#${id}`, label })}</li>`).join('')}</ul></nav>` : ''}
-        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody(language.code === 'en')}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds, language.code === 'en')}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route, language.code === 'en')}</div>` : `
+        ${offer ? renderServiceContent(offer, language, getLanguage(section.description, language), heroIntro) : section.id === 'guide-best-proxies' ? `<div class="fallback-body">${renderProxyGuideBody(language.code === 'en', section.catalogueLanguage || language.code)}</div>` : section.id === 'guide-mobile-ip' ? `<div class="fallback-body">${renderMobileIpGuideBody(getMobileIpGuide(OFFERS, language.code === 'en'))}</div>` : section.articleBlocks ? `<div class="fallback-body">${renderGuideBlocks(section.articleBlocks, section.articleHeadingIds, language.code === 'en')}${section.articleChecklist ? renderChecklist(section.articleChecklist) : ''}</div>` : article ? `<div class="fallback-body">${renderArticleBody(article, section.route, language.code === 'en')}</div>` : `
         ${amlResults ? `
         ${splitServiceParagraphs(intro).map(text => `<p>${escapeHtml(text)}</p>`).join('')}
         <section><h2>How to check</h2><ol>${points.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ol></section>

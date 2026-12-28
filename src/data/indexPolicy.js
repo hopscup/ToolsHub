@@ -34,6 +34,8 @@ export const indexableUrlWhitelist = {
     '/sms-activators/sms-fast', '/sms-activators/herosms', '/account-shop/lachuga-skamera', '/account-shop/apel0sin',
   ],
   en: [
+    '/en/guides/best-isp-proxies',
+    '/en/guides/buy-proxies-with-crypto',
     '/en/guides/gologin-alternatives',
     '/en/guides/best-cloud-phones',
     '/en/guides/sms-activate-alternatives',

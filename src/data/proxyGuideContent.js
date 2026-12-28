@@ -101,7 +101,7 @@ export const proxyTypes = [
   },
   {
     "name": "ISP",
-    "price": "1,5-2,5$ за IP в месяц",
+    "price": "2-3$ за IP в месяц",
     "text": "Беру для рекламных кабинетов, браузерных нод, бирж и Claude: там обычные IPv4 принимают хуже.",
     "linkText": "Claude",
     "href": "/guides/claude-iz-rossii-bez-bana"
@@ -266,7 +266,7 @@ const buildBlocks = ({ proxyCopy, proxyComparison, proxySetupContent, proxyCatal
 };
 export const proxyGuideBlocks = buildBlocks(russianGuide, false);
 
-export function getProxyGuide(offers, english = false) {
+export function getProxyGuide(offers, english = false, language = english ? 'en' : 'ru') {
   const providers = proxyProviders.map(provider => {
     const {url, promoCode, promoDiscount} = offers.find(offer => offer.id === provider.id);
     return { ...provider, ...(english ? en.providers[provider.id] : {}), url, promoCode,
@@ -274,7 +274,8 @@ export function getProxyGuide(offers, english = false) {
   });
   const mobile = providers.find(provider => provider.id === 'p6');
   const guide = english ? {
-    proxyGuideMeta: proxyGuideEnglishMeta, proxyCopy: en.copy, proxyTypes: en.types,
+    proxyGuideMeta: proxyGuideEnglishMeta, proxyCopy: en.copy, proxyTypes: en.types.map(type =>
+      type.guide?.enLinkOnly && language !== 'en' ? { ...type, guide: undefined } : type),
     proxySetupContent: en.setup, proxyCatalogueCta: en.cta,
     proxyComparison: {
       heading: en.headings.cost, provider: mobile,

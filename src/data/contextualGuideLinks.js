@@ -20,6 +20,14 @@ const smsGuide = {
   href: '/guides/sms-activate-alternatives',
   label: { en: 'SMS-Activate alternatives compared' },
 };
+const ispGuide = {
+  href: '/guides/best-isp-proxies',
+  label: { en: 'Best ISP proxies by price per IP' },
+};
+const cryptoProxyGuide = {
+  href: '/guides/buy-proxies-with-crypto',
+  label: { en: 'Where to buy proxies with crypto' },
+};
 const residentialGuide = {
   href: '/guides/cheapest-residential-proxies',
   label: { en: 'Cheapest residential proxies per GB' },
@@ -39,7 +47,8 @@ const comparisonLink = {
 
 export const getServiceContextualGuideLinks = (offer, language = 'ru') => [
   ...(language === 'en' && ['sms-hero', 'sms-fast', 'sms-pool', 'sms-grizzly', 'sms-tiger', 'sms-365', 'sms-numera'].includes(offer.id) ? [smsGuide] : []),
-  ...(language === 'en' && ['p1', 'p3', 'p4', 'p9', 'p8', 'p7', 'p10'].includes(offer.id) ? [residentialGuide] : []),
+  ...(language === 'en' && ['p1', 'p3', 'p4', 'p9', 'p8', 'p7', 'p10'].includes(offer.id) ? [residentialGuide, ispGuide] : []),
+  ...(language === 'en' && ['p3', 'p1', 'p4', 'p6', 'p2', 'p9', 'p7', 'p10'].includes(offer.id) ? [cryptoProxyGuide] : []),
   ...(language === 'en' && ['ant-adspower', 'ant-gologin', 'ant-multilogin', 'ant-dolphin'].includes(offer.id) ? [comparisonLink] : []),
   ...(language === 'en' && ['ant-gologin', 'ant-gologin-mobile'].includes(offer.id) ? [goLoginGuide] : []),
   ...(language === 'en' && ['ant-vmos-cloud', 'ant-duoplus', 'ant-morelogin-mobile'].includes(offer.id) ? [cloudPhoneGuide] : []),
@@ -60,7 +69,7 @@ export const sectionContextualGuideLinks = {
 
 export const getSectionContextualGuideLinks = (route, subFilter, language = 'ru') => [
   ...(route === '/sms-activators' && language === 'en' ? [smsGuide] : []),
-  ...(route === '/proxy-vpn' && language === 'en' ? [residentialGuide, {
+  ...(route === '/proxy-vpn' && language === 'en' ? [residentialGuide, ispGuide, cryptoProxyGuide, {
     href: '/guides/mobile-ip-airplane-mode', label: { en: 'How to change your IP with airplane mode on a phone and PC' },
   }] : []),
   ...(language === 'en' && ['/antidetect', '/antidetect/kakoy-vybrat'].includes(route) ? [comparisonLink] : []),

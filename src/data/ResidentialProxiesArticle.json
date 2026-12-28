@@ -1045,6 +1045,16 @@
       ]
     },
     {
+      "type": "paragraph",
+      "enLinkOnly": true,
+      "content": [
+        {
+          "text": "Best ISP proxies by price per IP",
+          "href": "/en/guides/best-isp-proxies"
+        }
+      ]
+    },
+    {
       "type": "heading",
       "level": 2,
       "text": "How to use less traffic"
@@ -1116,6 +1126,16 @@
       "content": [
         {
           "text": "Start with 1 GB, whatever you choose. If your website accepts those IPs, buy more."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "enLinkOnly": true,
+      "content": [
+        {
+          "text": "Where to buy proxies with crypto",
+          "href": "/en/guides/buy-proxies-with-crypto"
         }
       ]
     }

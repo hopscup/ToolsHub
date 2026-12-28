@@ -1,0 +1,1113 @@
+{
+  "id": "guide-best-isp-proxies",
+  "slug": "best-isp-proxies",
+  "enOnly": true,
+  "title": "Best ISP proxies: what one static IP really costs",
+  "seoTitle": "Best ISP proxies 2026: the price of one IP | Hopscup",
+  "description": "Best ISP (static residential) proxies compared by the price of one IP a month, not by the bulk price. Smallest order, traffic limits, countries and payment.",
+  "keywords": "best isp proxies, cheap isp proxies, static residential proxies, cheap static residential proxies, buy isp proxies, best isp proxies 2026",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "cover": {
+    "src": "/article/best-isp-proxies/cover.webp",
+    "previewSrc": "/article/best-isp-proxies/preview.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Best ISP proxies compared by the price of one IP"
+  },
+  "intro": "If you need one IP that stays the same all month, take ProxyWing or Proxy-Seller: both sell a single ISP proxy for about $3. If you want the lowest price per IP, look at ShardX: from $2.",
+  "introParagraphs": [
+    "I have used ISP proxies from ProxyWing since early 2025, and I also buy them from ShardX. For the other services I compare official prices and terms, not my own experience."
+  ],
+  "introNote": [
+    {
+      "text": "Prices checked on official websites: December 2026, without promo codes. Links to the services are affiliate links."
+    }
+  ],
+  "headingIds": {
+    "Quick pick": "quick-pick",
+    "What is an ISP proxy?": "what-is-an-isp-proxy",
+    "How much does one ISP proxy cost?": "how-much-does-one-isp-proxy-cost",
+    "Is the traffic really unlimited?": "is-the-traffic-really-unlimited",
+    "ProxyWing": "proxywing",
+    "ShardX": "shardx",
+    "Proxy-Seller": "proxy-seller",
+    "NodeMaven": "nodemaven",
+    "IPRoyal": "iproyal",
+    "Proxys World": "proxys-world",
+    "Webshare": "webshare",
+    "Do you need an ISP proxy at all?": "do-you-need-an-isp-proxy-at-all",
+    "How to check an ISP proxy after you buy it": "how-to-check-an-isp-proxy-after-you-buy-it",
+    "So which one to choose?": "so-which-one-to-choose"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Quick pick"
+    },
+    {
+      "type": "quickPick",
+      "cards": [
+        {
+          "title": "Just one IP: ProxyWing",
+          "content": [
+            {
+              "text": "$3 a month for the US, $2.60 for Germany or France. My main one."
+            }
+          ]
+        },
+        {
+          "title": "Lowest price per IP: ShardX",
+          "content": [
+            {
+              "text": "From $2 a month. The minimum deposit is $5."
+            }
+          ]
+        },
+        {
+          "title": "Only for a week: Proxy-Seller",
+          "content": [
+            {
+              "text": "One US IP for 7 days costs $1.50."
+            }
+          ]
+        },
+        {
+          "title": "Many cheap IPs: Webshare",
+          "content": [
+            {
+              "text": "20 shared IPs for $6 a month. Not for important accounts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What is an ISP proxy?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "It is an IP address that belongs to a home internet provider but runs on a server. Websites see a normal home connection, and you get server speed."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "You will also see the name \"static residential proxy\". It is the same thing."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The main difference from regular residential proxies: the IP does not change, and you pay for the IP, not for each gigabyte."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How much does one ISP proxy cost?"
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          {
+            "text": "Service"
+          }
+        ],
+        [
+          {
+            "text": "Smallest order"
+          }
+        ],
+        [
+          {
+            "text": "One IP a month"
+          }
+        ],
+        [
+          {
+            "text": "Payment"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "ShardX"
+            }
+          ],
+          [
+            {
+              "text": "$5 deposit"
+            }
+          ],
+          [
+            {
+              "text": "from $2"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "ProxyWing"
+            }
+          ],
+          [
+            {
+              "text": "1 IP"
+            }
+          ],
+          [
+            {
+              "text": "$3 in the US, $2.60 in Germany"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxy-Seller"
+            }
+          ],
+          [
+            {
+              "text": "1 IP"
+            }
+          ],
+          [
+            {
+              "text": "$3 in the US, $2.60 in Germany"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "NodeMaven"
+            }
+          ],
+          [
+            {
+              "text": "3 IPs for $9.60"
+            }
+          ],
+          [
+            {
+              "text": "$3.20"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "IPRoyal"
+            }
+          ],
+          [
+            {
+              "text": "5 IPs for $15"
+            }
+          ],
+          [
+            {
+              "text": "$3"
+            }
+          ],
+          [
+            {
+              "text": "card, PayPal, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxys World"
+            }
+          ],
+          [
+            {
+              "text": "see the order form"
+            }
+          ],
+          [
+            {
+              "text": "from $3"
+            }
+          ],
+          [
+            {
+              "text": "card, crypto"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Webshare, dedicated"
+            }
+          ],
+          [
+            {
+              "text": "20 IPs for $42"
+            }
+          ],
+          [
+            {
+              "text": "$2.10"
+            }
+          ],
+          [
+            {
+              "text": "card only"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Webshare, shared"
+            }
+          ],
+          [
+            {
+              "text": "20 IPs for $6"
+            }
+          ],
+          [
+            {
+              "text": "$0.30"
+            }
+          ],
+          [
+            {
+              "text": "card only"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "\"From $0.98\" and \"from $1.38\" on the websites are bulk prices. If you need one to five IPs, expect $2 to $3 for each."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Is the traffic really unlimited?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Not always. Look for \"fair use\" in the terms:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Proxy-Seller:",
+            "strong": true
+          },
+          {
+            "text": " 100 GB per IP by default."
+          }
+        ],
+        [
+          {
+            "text": "ProxyWing:",
+            "strong": true
+          },
+          {
+            "text": " no limit, but the speed drops after a certain amount."
+          }
+        ],
+        [
+          {
+            "text": "NodeMaven:",
+            "strong": true
+          },
+          {
+            "text": " unlimited traffic is included."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "For accounts this does not matter much. For video or web scraping, check it before you pay."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "ProxyWing"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try ProxyWing",
+      "serviceId": "p3"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p3",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "My main ISP provider since early 2025. I take Germany and France, and they have been stable."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "You can buy one IP."
+          }
+        ],
+        [
+          {
+            "text": "Each IP is only yours."
+          }
+        ],
+        [
+          {
+            "text": "SOCKS5 with UDP."
+          }
+        ],
+        [
+          {
+            "text": "5% off if you pay for 3 months, 10% off for a year."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Only 11 countries."
+          }
+        ],
+        [
+          {
+            "text": "Bulk discounts are small at first: 3% from 10 IPs."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "ShardX"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try ShardX",
+      "serviceId": "p1"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p1",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The lowest price for a dedicated IP here if you only need a few. I buy its ISP proxies for AI services."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "From $2 per IP, and the same IP is never sold to two people at once."
+          }
+        ],
+        [
+          {
+            "text": "UDP on every proxy type."
+          }
+        ],
+        [
+          {
+            "text": "Works well with the "
+          },
+          {
+            "text": "free ShardX antidetect browser",
+            "href": "/en/antidetect/shardx"
+          },
+          {
+            "text": " from the same team."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "You have to add at least $5 to your balance."
+          }
+        ],
+        [
+          {
+            "text": "The website shows only part of the country list. Check yours in the dashboard first."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Proxy-Seller"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Proxy-Seller",
+      "serviceId": "p4"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p4",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The best choice for a short test: you can rent one IP for a week."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "One US IP: $1.50 for a week or $3 for a month."
+          }
+        ],
+        [
+          {
+            "text": "24 countries, including Japan, Brazil, India and Turkey."
+          }
+        ],
+        [
+          {
+            "text": "You can pay with PayPal."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "100 GB of traffic per IP by default."
+          }
+        ],
+        [
+          {
+            "text": "No free trial. But you can ask for a refund or replacement within 24 hours."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "NodeMaven"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try NodeMaven",
+      "serviceId": "p9"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p9",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "It checks IPs for a bad reputation before giving them to you. That is useful if a website keeps rejecting your proxies."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "Unlimited traffic."
+          }
+        ],
+        [
+          {
+            "text": "You can pick a city for 15% more."
+          }
+        ],
+        [
+          {
+            "text": "UDP works on ISP proxies."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "The smallest pack is 3 IPs for $9.60."
+          }
+        ],
+        [
+          {
+            "text": "IPs with a perfect reputation score cost extra."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "IPRoyal"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try IPRoyal",
+      "serviceId": "p10"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p10",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good if you need a rare country or a test for one day."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "31 countries."
+          }
+        ],
+        [
+          {
+            "text": "5 IPs for 24 hours cost $10, so you can test before paying for a month."
+          }
+        ],
+        [
+          {
+            "text": "UDP support and IP replacement."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "You cannot buy fewer than 5 IPs."
+          }
+        ],
+        [
+          {
+            "text": "Banking and government websites are blocked."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Proxys World"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Proxys World",
+      "serviceId": "p7"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p7",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "One account for all proxy types, with ISP from $3 per IP."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "About 20 countries for ISP proxies."
+          }
+        ],
+        [
+          {
+            "text": "HTTP and SOCKS5 work at the same time."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "The service warns that WhatsApp, Telegram, crypto exchanges and wallets may not work well through its ISP proxies."
+          }
+        ],
+        [
+          {
+            "text": "The website is in Russian, so you will need browser translation."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Webshare"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Webshare",
+      "serviceId": "p8"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p8",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Makes sense only if you need many IPs at once."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Pros",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "20 shared IPs for $6 a month."
+          }
+        ],
+        [
+          {
+            "text": "Dedicated IPs for $2.10 each."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cons",
+          "strong": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "text": "You cannot buy fewer than 20."
+          }
+        ],
+        [
+          {
+            "text": "On the shared plan other people use the same IPs."
+          }
+        ],
+        [
+          {
+            "text": "Cards only, no crypto or PayPal."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Do you need an ISP proxy at all?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Often you do not. For Gmail, YouTube, Discord and X I start with "
+        },
+        {
+          "text": "regular IPv4",
+          "href": "/en/proxy-vpn/luchshie-proksi"
+        },
+        {
+          "text": " for $1 to $2, and it is enough in most cases."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I take ISP when a website does not like regular IPv4. For me those are ad accounts, exchanges and some AI services."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "If a website wants a new IP all the time or a rare city, look at residential proxies. You pay for traffic there."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cheapest residential proxies per GB",
+          "href": "/en/guides/cheapest-residential-proxies"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to check an ISP proxy after you buy it"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Add it to your browser profile. Choose SOCKS5 if the service gives you both options."
+          }
+        ],
+        [
+          {
+            "text": "Open an IP checker and look at the country and the provider name. You should see an internet provider, not a hosting company."
+          }
+        ],
+        [
+          {
+            "text": "If the country or provider is wrong, write to support right away. Refund and replacement windows are short."
+          }
+        ],
+        [
+          {
+            "text": "Open the website you bought it for. If it works, renew the same IP. Do not buy a new one each month."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "How to set up an antidetect browser",
+          "href": "/en/guides/kak-nastroit-antidetect-brauzer"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "So which one to choose?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "One or two IPs for accounts: ProxyWing."
+          }
+        ],
+        [
+          {
+            "text": "The lowest price for a dedicated IP: ShardX."
+          }
+        ],
+        [
+          {
+            "text": "A test for a week: Proxy-Seller."
+          }
+        ],
+        [
+          {
+            "text": "A rare country: IPRoyal or Proxy-Seller."
+          }
+        ],
+        [
+          {
+            "text": "Regular ISP proxies keep getting rejected: NodeMaven."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Buy one IP first. If your website accepts it, buy the rest."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Where to buy proxies with crypto",
+          "href": "/en/guides/buy-proxies-with-crypto"
+        }
+      ],
+      "enLinkOnly": true
+    }
+  ]
+}

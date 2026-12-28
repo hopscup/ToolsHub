@@ -23,8 +23,8 @@ const snapshot = {
     "zarub": "0e9154b2b1333aeb6ea6552814a9772236680cfde2cb834cca9514d6027419f4",
     "pgon": "1fff9af45d0c161fb2253ad02346d08432cd6949f40677482dabae6aad4b41b6"
   },
-  "others": "93677c37b14dccb2464b80545e5153f673694fba1a1180caeeecbeb5855144b0",
-  "guideDates": "dde393538650c3686bcea908c40be4feaf5facd0e3d4a2f64ffa1c9d6579537e",
+  "others": "997af3b58256f9e096d0ef470e970e61cf73dc91675d5fd0511a0a59832e8cf0",
+  "guideDates": "2c93863aa9ae60f364bb329e3ad23ad608e9d3713b783e7f75982eebd0ce9dfc",
   "headings": [
     {
       "route": "/proxy-vpn/proxy-seller",

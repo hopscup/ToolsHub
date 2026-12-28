@@ -1,0 +1,855 @@
+{
+  "id": "guide-buy-proxies-with-crypto",
+  "slug": "buy-proxies-with-crypto",
+  "enOnly": true,
+  "title": "Where to buy proxies with crypto",
+  "seoTitle": "Buy proxies with crypto: 8 services compared | Hopscup",
+  "description": "Eight proxy services that accept crypto: which coins, a small first order and proxy types. Plus how to avoid losing money on a wrong network or a high fee.",
+  "keywords": "buy proxy with crypto, buy residential proxy with crypto, buy mobile proxy with crypto, buy socks5 proxy with crypto, proxy with crypto payment",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "cover": {
+    "src": "/article/buy-proxies-with-crypto/cover.webp",
+    "previewSrc": "/article/buy-proxies-with-crypto/preview.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Where to buy proxies with crypto"
+  },
+  "intro": "Most proxy services I use accept crypto. The coin is rarely a problem. The problems are the minimum payment, the network fee and refunds.",
+  "introParagraphs": [
+    "Start with ProxyWing if you want one or two IPs, and with ShardX if you want to pay with a less common coin."
+  ],
+  "introNote": [
+    {
+      "text": "Prices and coins checked in December 2026, without promo codes. Links to the services are affiliate links."
+    }
+  ],
+  "headingIds": {
+    "Quick pick": "quick-pick",
+    "Which services accept crypto?": "which-services-accept-crypto",
+    "How to pay with crypto and not lose money": "how-to-pay-with-crypto-and-not-lose-money",
+    "ProxyWing": "proxywing",
+    "ShardX": "shardx",
+    "Proxy-Seller": "proxy-seller",
+    "MobileProxy": "mobileproxy",
+    "Proxyline": "proxyline",
+    "NodeMaven": "nodemaven",
+    "Proxys World": "proxys-world",
+    "IPRoyal": "iproyal",
+    "Does paying with crypto make a proxy anonymous?": "does-paying-with-crypto-make-a-proxy-anonymous",
+    "So which one to choose?": "so-which-one-to-choose"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Quick pick"
+    },
+    {
+      "type": "quickPick",
+      "cards": [
+        {
+          "title": "One IP for accounts: ProxyWing",
+          "content": [
+            {
+              "text": "BTC, ETH, USDT, USDC and PYUSD. Bitcoin also works through Lightning."
+            }
+          ]
+        },
+        {
+          "title": "Any coin: ShardX",
+          "content": [
+            {
+              "text": "100+ cryptocurrencies. The minimum deposit is $5."
+            }
+          ]
+        },
+        {
+          "title": "Mobile proxies: MobileProxy",
+          "content": [
+            {
+              "text": "38 cryptocurrencies and a free 3-hour trial."
+            }
+          ]
+        },
+        {
+          "title": "Residential for a small test: NodeMaven",
+          "content": [
+            {
+              "text": "750 MB for $3.50."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Which services accept crypto?"
+    },
+    {
+      "type": "table",
+      "headers": [
+        [
+          {
+            "text": "Service"
+          }
+        ],
+        [
+          {
+            "text": "Coins"
+          }
+        ],
+        [
+          {
+            "text": "A small first order"
+          }
+        ],
+        [
+          {
+            "text": "Proxy types"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "ProxyWing"
+            }
+          ],
+          [
+            {
+              "text": "BTC, ETH, USDT, USDC, PYUSD"
+            }
+          ],
+          [
+            {
+              "text": "1 GB of residential for $2.50"
+            }
+          ],
+          [
+            {
+              "text": "IPv4, ISP, residential, mobile"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "ShardX"
+            }
+          ],
+          [
+            {
+              "text": "100+"
+            }
+          ],
+          [
+            {
+              "text": "$5 deposit"
+            }
+          ],
+          [
+            {
+              "text": "IPv4, ISP, residential, mobile"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxy-Seller"
+            }
+          ],
+          [
+            {
+              "text": "BTC, ETH, USDT and others"
+            }
+          ],
+          [
+            {
+              "text": "1 US ISP proxy for a week, $1.50"
+            }
+          ],
+          [
+            {
+              "text": "IPv4, IPv6, ISP, residential, mobile"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "MobileProxy"
+            }
+          ],
+          [
+            {
+              "text": "38, including BTC, USDT and USDC"
+            }
+          ],
+          [
+            {
+              "text": "free 3-hour trial, then from $30 a month"
+            }
+          ],
+          [
+            {
+              "text": "mobile, IPv4"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxyline"
+            }
+          ],
+          [
+            {
+              "text": "BTC, ETH, LTC, USDT"
+            }
+          ],
+          [
+            {
+              "text": "1 IPv4 for 30 days, about $1.77"
+            }
+          ],
+          [
+            {
+              "text": "IPv4, IPv6"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "NodeMaven"
+            }
+          ],
+          [
+            {
+              "text": "BTC, ETH and others"
+            }
+          ],
+          [
+            {
+              "text": "750 MB for $3.50"
+            }
+          ],
+          [
+            {
+              "text": "residential, mobile, ISP, datacenter"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Proxys World"
+            }
+          ],
+          [
+            {
+              "text": "BTC, ETH, USDT"
+            }
+          ],
+          [
+            {
+              "text": "1 IPv4 for 30 days, from $1.47"
+            }
+          ],
+          [
+            {
+              "text": "IPv4, IPv6, ISP, residential, mobile"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "IPRoyal"
+            }
+          ],
+          [
+            {
+              "text": "25+"
+            }
+          ],
+          [
+            {
+              "text": "1 GB for $7.35"
+            }
+          ],
+          [
+            {
+              "text": "residential, ISP, mobile, datacenter"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Webshare",
+          "href": "/en/proxy-vpn/webshare"
+        },
+        {
+          "text": " does not accept crypto. You can pay there only by card, Google Pay or Apple Pay."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The payment page may set its own minimum for a coin. Look at the final amount before you send anything."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to pay with crypto and not lose money"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "Choose the proxy type and country first. Then top up only the amount you need."
+          }
+        ],
+        [
+          {
+            "text": "Pick a coin with a low network fee. Paying $3 for a proxy and $2 for the transfer makes no sense."
+          }
+        ],
+        [
+          {
+            "text": "Check the network. If the page says USDT TRC-20, send only through TRC-20. Money sent through another network is hard or impossible to get back."
+          }
+        ],
+        [
+          {
+            "text": "Send the exact amount shown. If your exchange takes its fee from the transfer, add it on top."
+          }
+        ],
+        [
+          {
+            "text": "Send one transfer per address. MobileProxy says directly that its address works only once."
+          }
+        ],
+        [
+          {
+            "text": "Save the transaction link. If the balance does not update, support will ask for it."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "ProxyWing"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try ProxyWing",
+      "serviceId": "p3"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p3",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "My main service for regular IPv4 and ISP proxies. One US ISP proxy costs $3 a month, one German or French IP costs $2.60."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " accounts that need the same IP every day."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " the list of coins is short. If you hold something else, exchange it first."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "ShardX"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try ShardX",
+      "serviceId": "p1"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p1",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "The widest choice of coins here. I buy IPv4 and ISP proxies from it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " any small task. IPv4 starts at $1.20, ISP at $2 a month, residential at $2 per GB."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " you need to add at least $5, even if one proxy costs $1.20. The rest stays on your balance."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Proxy-Seller"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Proxy-Seller",
+      "serviceId": "p4"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p4",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I have used it for years, mostly when I need a less common country. The proxies arrive within minutes after payment."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " a rare country or a one-week test."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " you have only 24 hours to ask for a refund or replacement, so test the proxy right away."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "MobileProxy"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try MobileProxy",
+      "serviceId": "p6"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p6",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "I have used it for over three years. Traffic is unlimited, and the IP changes by button."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " strict websites and many profiles that you open one after another."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " a crypto refund goes back to the same wallet, usually within 24 hours. If you paid from an exchange, make sure that address can still receive money."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Proxyline"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Proxyline",
+      "serviceId": "p2"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p2",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cheap regular IPv4. I used to buy most of my IPv4 here."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " simple tasks and many cheap IPs. You can rent one for 5 days."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " there are no ISP, residential or mobile proxies."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "NodeMaven"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try NodeMaven",
+      "serviceId": "p9"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p9",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Residential and mobile proxies with a filter for bad IPs. I tested it in December 2024."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " testing residential proxies without a big payment."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " the $3.50 trial is available once. After that the smallest pack is 2 GB."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Proxys World"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try Proxys World",
+      "serviceId": "p7"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read my review",
+          "serviceId": "p7",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Almost every proxy type in one account. I tested its regular IPv4 and residential proxies, and both worked well."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " different proxy types on one balance."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " the website is in Russian, so you will need browser translation."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "IPRoyal"
+    },
+    {
+      "type": "serviceCta",
+      "text": "Try IPRoyal",
+      "serviceId": "p10"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Read the review",
+          "serviceId": "p10",
+          "internal": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "A big provider that accepts crypto for every proxy type. Residential traffic never expires."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Good for:",
+          "strong": true
+        },
+        {
+          "text": " rare tasks, when you buy 1 GB and use it for months."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Keep in mind:",
+          "strong": true
+        },
+        {
+          "text": " crypto exchanges, banks and streaming stay blocked on residential and mobile proxies until you verify your identity. Paying with crypto does not change that."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Does paying with crypto make a proxy anonymous?"
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "No. The service still sees your email, the IP you signed up from and the websites you connect to. Some services can also ask for ID."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Crypto is just a convenient way to pay when your card does not work or you do not want to share its details."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "So which one to choose?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "text": "One IP for accounts: ProxyWing."
+          }
+        ],
+        [
+          {
+            "text": "A rare coin: ShardX."
+          }
+        ],
+        [
+          {
+            "text": "Mobile proxies: MobileProxy."
+          }
+        ],
+        [
+          {
+            "text": "Residential for a test: NodeMaven or ProxyWing."
+          }
+        ],
+        [
+          {
+            "text": "Many cheap IPv4: Proxyline."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Make the first payment small. Check the proxy on your website, and only then add more."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Best ISP proxies by price per IP",
+          "href": "/en/guides/best-isp-proxies"
+        }
+      ],
+      "enLinkOnly": true
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "Cheapest residential proxies per GB",
+          "href": "/en/guides/cheapest-residential-proxies"
+        }
+      ]
+    }
+  ]
+}

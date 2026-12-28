@@ -74,9 +74,10 @@ const OutboundButton = ({ provider, english }: { provider: Provider; english: bo
   </a>
 );
 
-export const ProxyGuideArticle = ({ offers, english }: { offers: {id: string}[]; english: boolean }) => {
+export const ProxyGuideArticle = ({ offers, language }: { offers: {id: string}[]; language: string }) => {
+  const english = language !== 'ru';
   const { proxyProviders: providers, proxyCopy, proxyGuideMeta, proxyComparison, proxySetupContent,
-    proxyTypes, proxyChecklist, proxyCatalogueCta, images, en } = getProxyGuide(offers, english);
+    proxyTypes, proxyChecklist, proxyCatalogueCta, images, en } = getProxyGuide(offers, english, language);
   const tableAttrs = guideTableAttributes(english, english ? en.columns : []);
   const [copiedProvider, setCopiedProvider] = useState<string | null>(null);
   const copyPromo = async (provider: Provider, placement = 'article_card') => {

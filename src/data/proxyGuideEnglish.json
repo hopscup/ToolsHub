@@ -98,7 +98,8 @@
     },
     {
       "name": "ISP",
-      "price": "usually $1.5-2.5 per IP a month",
+      "guide": { "href": "/en/guides/best-isp-proxies", "label": "Prices for one IP: best ISP proxies.", "enLinkOnly": true },
+      "price": "usually $2-3 per IP a month",
       "text": "I take them for ad accounts, browser nodes, exchanges and some AI services: regular IPv4 is accepted less willingly there."
     },
     {

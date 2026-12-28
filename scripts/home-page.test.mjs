@@ -63,7 +63,7 @@ test('EN homepage and catalogue only list translated guides, including task link
     ...getHomeSelections(OFFERS,'en').guides.map(guide=>'/en'+guide.route),
     ...getHomeTasks('en').flatMap(task=>task.links.map(link=>'/en'+link.href)).filter(url=>expected.has(url)),
   ]);
-  assert.equal(expected.size,11);
+  assert.equal(expected.size,13);
   assert.deepEqual(targets,dir==='en' ? homeTargets : expected);
  }
 });

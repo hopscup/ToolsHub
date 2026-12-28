@@ -35,7 +35,8 @@ for (const [slug, category] of [['sms-activate-alternatives', '/sms-activators']
     const page = read('/en' + path);
     const buttons = guide.blocks.filter(block => block.type === 'serviceCta');
     assert.equal(buttons.length, 7);
-    const inbound = ['', '/guides', category];
+    // The homepage rotates its four newest guides; home-page.test checks that selection.
+    const inbound = ['/guides', category];
     for (const {serviceId, text} of buttons) {
       const offer = OFFERS.find(item => item.id === serviceId);
       assert.ok(page.includes('href="' + offer.url + '" rel="sponsored noopener noreferrer">' + text + '</a>'), text);

@@ -29,6 +29,8 @@ const CatalogToolsDialogs = lazy(loadCatalogToolsDialogs);
 const GologinAlternativesArticle = lazy(() => importWithRecovery(() => import('./components/GologinAlternativesArticle')));
 const CloudPhonesArticle = lazy(() => importWithRecovery(() => import('./components/CloudPhonesArticle')));
 const SmsAlternativesArticle = lazy(() => importWithRecovery(() => import('./components/SmsAlternativesArticle')));
+const IspProxiesArticle = lazy(() => importWithRecovery(() => import('./components/IspProxiesArticle')));
+const CryptoProxiesArticle = lazy(() => importWithRecovery(() => import('./components/CryptoProxiesArticle')));
 const ResidentialProxiesArticle = lazy(() => importWithRecovery(() => import('./components/ResidentialProxiesArticle')));
 const AntidetectComparisonArticle = lazy(() => importWithRecovery(() => import('./components/AntidetectComparisonArticle')));
 const FreeAntidetectGuideArticle = lazy(() => importWithRecovery(() => import('./components/FreeAntidetectGuideArticle')).then(module => ({default: module.FreeAntidetectGuideArticle})));
@@ -1356,6 +1358,7 @@ const ADDITIONAL_PROXY_EDITORIALS: Record<string, NonNullable<Offer['editorial']
       ru: [
         'IPv6 нужен далеко не везде. Перед покупкой проверьте, поддерживает ли его нужный сервис.',
         'У Dynamic и Residential свои правила смены IP и оплаты за трафик, их лучше посмотреть заранее.',
+        'ISP-прокси могут плохо работать с WhatsApp, Telegram, криптобиржами и кошельками: сервис сам об этом предупреждает.',
       ],
       en: [
         'Choose IPv6 only when the target site or software supports it.',
@@ -6740,7 +6743,7 @@ function SiteContent() {
   });
 
   if (isProxyGuideArticle) {
-    return <ProxyGuideArticle offers={OFFERS} english={lang !== 'ru'} />;
+    return <ProxyGuideArticle offers={OFFERS} language={lang} />;
   }
 
   if (isMobileProxyComparisonArticle) {
@@ -6822,7 +6825,9 @@ function SiteContent() {
     if (serviceOverviewArticle.id === 'guide-gologin-alternatives') return <GologinAlternativesArticle offers={OFFERS} />;
     if (serviceOverviewArticle.id === 'guide-best-cloud-phones') return <CloudPhonesArticle offers={OFFERS} />;
     if (serviceOverviewArticle.id === 'guide-sms-activate-alternatives') return <SmsAlternativesArticle offers={OFFERS} />;
-    if (serviceOverviewArticle.id === 'guide-cheapest-residential-proxies') return <ResidentialProxiesArticle offers={OFFERS} />;
+    if (serviceOverviewArticle.id === 'guide-best-isp-proxies') return <IspProxiesArticle offers={OFFERS} language={lang} />;
+    if (serviceOverviewArticle.id === 'guide-buy-proxies-with-crypto') return <CryptoProxiesArticle offers={OFFERS} language={lang} />;
+    if (serviceOverviewArticle.id === 'guide-cheapest-residential-proxies') return <ResidentialProxiesArticle offers={OFFERS} language={lang} />;
     if (serviceOverviewArticle.id === 'guide-antidetect-comparison') return <AntidetectComparisonArticle offers={OFFERS} language={lang} />;
     return serviceOverviewArticle.id === 'guide-free-antidetect' ? <FreeAntidetectGuideArticle offers={OFFERS} language={lang} /> : <ShardxReviewGuideArticle offers={OFFERS} />;
   }

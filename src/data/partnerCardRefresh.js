@@ -774,7 +774,7 @@ export const partnerEditorialById = {
       'Visa/Mastercard, crypto and PayPal payments.',
     ]),
     pricing: l([
-      'IPv4 примерно от 1$ за штуку в месяц, ISP от 2$, резидентские от 3$ за гигабайт.',
+      'IPv4 примерно от 1$ за штуку в месяц, ISP 2,6-3$ за один айпи, резидентские от 3$ за гигабайт.',
       'Промокод hopscup на скидку 10%.',
     ], [
       'IPv4 starts at roughly $1 per IP per month, ISP at $2 and residential traffic at $3 per GB.',

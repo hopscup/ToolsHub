@@ -43,7 +43,8 @@
         "The main site is in Russian, so use browser translation if you need it.",
         "There is no standard free trial: first-time buyers can ask support for a test.",
         "Refunds are possible within 24 hours of purchase.",
-        "Buy IPv6 only if your target site supports it."
+        "Buy IPv6 only if your target site supports it.",
+        "WhatsApp, Telegram, crypto exchanges and wallets may not work well through its ISP proxies: the service warns about this itself."
       ],
       "gettingStarted": [
         "Register through the link and top up by card or crypto.",

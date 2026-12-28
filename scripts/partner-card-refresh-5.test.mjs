@@ -82,6 +82,8 @@ test('new editorial and metadata explicitly use English fallback on ES ZH KO',()
 });
 
 const additions = ['/proxy-vpn/nodemaven', '/proxy-vpn/quattro-vpn',
+  '/en/guides/best-isp-proxies',
+  '/en/guides/buy-proxies-with-crypto',
   '/en/guides/gologin-alternatives',
   '/en/guides/best-cloud-phones',
   '/en/guides/sms-activate-alternatives',
@@ -98,7 +100,7 @@ const retiredEnglishCards = ['/en/foreign-cards', '/en/foreign-cards/pgon', '/en
 test('RU Quattro stays indexed while Taynik, translations and retired EN cards stay closed',()=>{
   assert.deepEqual(indexablePaths.filter(path=>!snapshot.indexablePaths.includes(path)),additions);
   assert.deepEqual(snapshot.indexablePaths.filter(path=>!indexablePaths.includes(path)),retiredEnglishCards);
-  assert.equal(indexablePaths.length,103);
+  assert.equal(indexablePaths.length,105);
   for(const prefix of ['', '/en','/es','/zh','/ko']){
     assert.equal(isIndexablePath(prefix+'/proxy-vpn/quattro-vpn'),prefix==='');
     assert.equal(isIndexablePath(prefix+'/proxy-vpn/taynik-vpn'),false);

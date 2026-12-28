@@ -42,7 +42,7 @@ export const withProxyEnglish = offer => {
   } else if (offer.id === 'p6') {
     replace('capabilities', '20+ countries. Russia is the cheapest location; Poland is my usual European choice for crypto work.', '50+ countries. Poland is my usual European choice for crypto work, and Russia is the cheapest location.');
   } else if (offer.id === 'p4') {
-    replace('pricing', 'IPv4 starts at roughly $1 per IP per month, ISP at $2 and residential traffic at $3 per GB.', 'Dedicated IPv4 starts from about $0.5-1 per IP per month, ISP from about $1, residential from $3.5 per GB for small volumes and down to $1.45 per GB in bulk, mobile from $10.');
+    replace('pricing', 'IPv4 starts at roughly $1 per IP per month, ISP at $2 and residential traffic at $3 per GB.', 'Dedicated IPv4 starts from about $0.5-1 per IP per month, ISP at $3 a month for one US IP or $2.60 for a German one, residential from $3.5 per GB for small volumes and down to $1.45 per GB in bulk, mobile from $10.');
     append('considerations', 'There is no free trial, but you can ask for a refund or replacement within 24 hours of getting the proxies.');
   } else if (offer.id === 'p3') {
     replace('capabilities', '200+ countries.', '190+ countries.');
