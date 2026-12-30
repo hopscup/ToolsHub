@@ -506,6 +506,84 @@ export const nodemavenOffer = {
   },
 };
 
+export const proxyjamOffer = {
+  id: 'p11',
+  category: 'Proxy',
+  subCategory: 'Proxy',
+  slug: 'proxyjam',
+  name: 'ProxyJam',
+  description: englishFallback(
+    'Нашёл этот сервис, когда искал грузинские ISP-прокси. Есть довольно редкие гео, можно выбрать конкретного интернет-провайдера до покупки. Трафик безлимитный, IP закрепляется за вами на весь оплаченный срок.',
+    'I found ProxyJam while looking for ISP proxies in Georgia. It covers some hard-to-find locations and lets you pick the internet provider before you buy. Traffic is unlimited, and you keep the same IP for the entire rental period.',
+  ),
+  url: 'https://app.proxyjam.com/?ref=3shq2k7c',
+  logoUrl: '/proxyjam.svg',
+  details: {
+    geo: englishFallback('77 стран', '77 countries'),
+    types: englishFallback('IPv4, ISP, Mobile', 'IPv4, ISP, Mobile'),
+    paymentMethods: englishFallback('Visa/Mastercard, СБП, Криптовалюта', 'Visa/Mastercard, Crypto'),
+  },
+  editorial: {
+    ...metadata('p11'),
+    description: englishFallback(
+      'Когда искал грузинские ISP-прокси, столкнулся с тем, что у большинства популярных сервисов их попросту нет. В итоге наткнулся на ProxyJam. Здесь можно заранее посмотреть, какой интернет-провайдер будет у вашего IP.',
+      'When I was looking for ISP proxies in Georgia, most of the popular services I checked had none. Then I came across ProxyJam. You can see which internet provider your IP belongs to before you pay.',
+    ),
+    capabilities: englishFallback([
+      'Выделенные статические ISP-прокси.',
+      'Выбор интернет-провайдера перед покупкой.',
+      'Безлимитный трафик.',
+      'Поддержка HTTP, HTTPS и SOCKS5.',
+      'До 100 одновременных соединений на один прокси.',
+      'Оплата через СБП, зарубежной картой или криптой.',
+    ], [
+      'Dedicated static ISP proxies.',
+      'Choose your internet provider before you buy.',
+      'Unlimited traffic.',
+      'HTTP, HTTPS and SOCKS5 support.',
+      'Up to 100 simultaneous connections per proxy.',
+      'Pay by card or with crypto.',
+    ]),
+    pricing: englishFallback([
+      'Датацентровые: от 2,62$ в месяц.',
+      'ISP: от 4,30$ в месяц.',
+      'ISP Грузии: 5,89$ в месяц.',
+      'Мобильные: от 15$.',
+    ], [
+      'Datacenter proxies: from $2.62 a month.',
+      'ISP proxies: from $4.30 a month.',
+      'ISP proxies in Georgia: $5.89 a month.',
+      'Mobile proxies: from $15.',
+    ]),
+    bestFor: englishFallback([
+      'Для работы с аккаунтами в антидетект-браузерах.',
+      'Если нужен постоянный IP определённой страны.',
+      'Если не можете найти нужное гео у других прокси-сервисов.',
+    ], [
+      'Managing accounts in antidetect browsers.',
+      'Keeping a fixed IP in a specific country.',
+      'Finding locations other proxy providers do not offer.',
+    ]),
+    considerations: englishFallback([
+      'Бесплатного теста нет.',
+      'На проверку прокси после покупки дают 24 часа.',
+      'При подтверждённой неисправности деньги возвращают на внутренний баланс.',
+      'Конкретный город не гарантируется.',
+      'Разные IP-чекеры могут по-разному определять страну.',
+    ], [
+      'There is no free trial.',
+      'You have 24 hours after purchase to test the proxy.',
+      'If a fault is confirmed, the refund goes to your ProxyJam balance.',
+      'A specific city is not guaranteed.',
+      'Different IP checkers may report different countries for the same IP.',
+    ]),
+    verdict: englishFallback(
+      'Ещё один вариант для тех, кому нужны статические ISP с безлимитным трафиком и возможностью оплаты через СБП. Особенно интересен наличием редких гео, в том числе Грузии.',
+      'ProxyJam is worth a look if you need a static ISP proxy with unlimited traffic, especially in locations that are hard to find elsewhere, like Georgia.',
+    ),
+  },
+};
+
 export const iproyalOffer = {
   id: 'p10',
   category: 'Proxy',

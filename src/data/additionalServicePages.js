@@ -68,4 +68,15 @@ export const additionalServicePages = [
     description: englishFallback('Обзор IPRoyal: резидентские прокси от 1 ГБ без срока, ISP, мобильные и серверные. Цены, оплата криптой и какие сайты закрыты без проверки личности.', 'IPRoyal review: residential proxies from 1 GB with no expiry, plus ISP, mobile and datacenter plans. Real prices, crypto payment and which sites need KYC.'),
     keywords: englishFallback('iproyal, iproyal отзывы, iproyal прокси, резидентские прокси, купить резидентские прокси, isp прокси', 'iproyal, iproyal review, iproyal pricing, residential proxies, isp proxies, iproyal kyc'),
   },
+  {
+    id: 'p11',
+    route: '/proxy-vpn/proxyjam',
+    title: englishFallback('ProxyJam: статические ISP-прокси с редкими гео | Hopscup', 'ProxyJam: static ISP proxies in rare locations | Hopscup'),
+    heading: englishFallback('ProxyJam: статические ISP-прокси с редкими гео', 'ProxyJam: static ISP proxies in hard-to-find locations'),
+    description: englishFallback(
+      'ProxyJam: статические ISP-прокси с безлимитным трафиком и выбором провайдера до покупки. Цены на прокси Грузии, оплата через СБП и условия возврата.',
+      'ProxyJam offers static ISP proxies with unlimited traffic. Choose your provider before buying, compare prices for Georgia and check the refund terms.',
+    ),
+    keywords: englishFallback('ProxyJam, ISP-прокси, прокси Грузии, статические прокси', 'ProxyJam, ISP proxies, Georgia proxies, static proxies'),
+  },
 ];
